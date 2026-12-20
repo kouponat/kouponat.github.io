@@ -1,0 +1,204 @@
+(function(){
+  var d=document;
+  d.documentElement.classList.add('js');
+
+  /* reveal on scroll */
+  var els=d.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+  /* failsafe: never leave content hidden if the observer stays quiet */
+  setTimeout(function(){ els.forEach(function(el){ el.classList.add('in'); }); }, 1200);
+
+  /* header condense on scroll */
+  var head=d.querySelector('.site-head'), ticking=false;
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      if(head) head.classList.toggle('scrolled', window.scrollY>12);
+      ticking=false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* toast */
+  var toast=d.getElementById('toast'), tmr;
+  function say(msg){
+    if(!toast) return;
+    toast.textContent=msg; toast.classList.add('show');
+    clearTimeout(tmr); tmr=setTimeout(function(){ toast.classList.remove('show'); },2600);
+  }
+
+  /* manual copy fallback */
+  var modal=d.getElementById('modal'), minput=d.getElementById('modal-code');
+  function manual(code){
+    if(!modal||!minput){ say('انسخ الكود: '+code); return; }
+    minput.value=code; modal.classList.add('open');
+    setTimeout(function(){ minput.focus(); minput.select(); },30);
+  }
+  if(modal){
+    modal.addEventListener('click',function(e){ if(e.target===modal) modal.classList.remove('open'); });
+    d.addEventListener('keydown',function(e){ if(e.key==='Escape') modal.classList.remove('open'); });
+  }
+
+  function copy(code){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(code).then(function(){ return true; },function(){ return legacy(code); });
+    }
+    return Promise.resolve(legacy(code));
+  }
+  function legacy(code){
+    var t=d.createElement('textarea');
+    t.value=code; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.top='-1000px';
+    d.body.appendChild(t); t.select();
+    var ok=false;
+    try{ ok=d.execCommand('copy'); }catch(e){ ok=false; }
+    d.body.removeChild(t);
+    return ok;
+  }
+
+  /* coupon buttons: copy + open store */
+  d.querySelectorAll('[data-coupon]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.getAttribute('data-code')||'';
+      var url=btn.getAttribute('data-open')||'';
+      var name=btn.getAttribute('data-name')||'المتجر';
+      var win=null;
+      if(url){ try{ win=window.open(url,'_blank','noopener'); }catch(e){ win=null; } }
+      copy(code).then(function(ok){
+        if(ok){
+          say(url ? ('تم نسخ الكود '+code+' ✓ وفتحنا '+name+' في تاب جديد') : ('تم نسخ الكود '+code+' ✓'));
+          morph(btn);
+        } else {
+          say('الكود جاهز تحت، انسخه يدوي');
+          manual(code);
+        }
+        if(url && !win){ /* popup blocked: show link */ }
+      });
+    });
+  });
+
+  /* start the rail at its first card in RTL */
+  var railEl=d.getElementById('rail');
+  if(railEl){ railEl.scrollLeft=0; }
+
+  /* copy feedback on the button itself */
+  function morph(btn){
+    var l1=btn.querySelector('.bc-1'), l2=btn.querySelector('.bc-2');
+    if(!l1) return;
+    var a=l1.textContent, b=l2?l2.textContent:'';
+    btn.classList.add('copied'); l1.textContent='تم النسخ ✓';
+    if(l2) l2.textContent='الصق الكود في صفحة الدفع';
+    setTimeout(function(){ btn.classList.remove('copied'); l1.textContent=a; if(l2) l2.textContent=b; }, 2200);
+  }
+
+  /* carousel arrows */
+  var rail=d.getElementById('rail');
+  d.querySelectorAll('[data-rail]').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(!rail) return;
+      var dir=b.getAttribute('data-rail')==='next'?-1:1; /* RTL: next = leftwards */
+      var step=Math.min(rail.clientWidth*.8,340);
+      rail.scrollBy({left:dir*step,behavior:'smooth'});
+    });
+  });
+
+  /* sticky cta on store pages */
+  var sc=d.getElementById('sticky');
+  var hero=d.querySelector('.phero');
+  if(sc&&hero&&'IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(en){ sc.classList.toggle('show', !en.isIntersecting); });
+    },{threshold:0});
+    io2.observe(hero);
+  }
+  var scb=d.getElementById('sticky-btn');
+  if(scb){
+    scb.addEventListener('click',function(){
+      var code=scb.getAttribute('data-code')||'';
+      var url=scb.getAttribute('data-open')||'';
+      var name=scb.getAttribute('data-name')||'المتجر';
+      if(url){ try{ window.open(url,'_blank','noopener'); }catch(e){} }
+      copy(code).then(function(ok){
+        if(ok){ say(url?('تم نسخ الكود '+code+' ✓ وفتحنا '+name):('تم نسخ الكود '+code+' ✓')); }
+        else { say('الكود جاهز، انسخه يدوي'); manual(code); }
+      });
+    });
+  }
+
+  /* lite youtube embed: iframe is only created on click */
+  d.querySelectorAll('.lite-video').forEach(function(f){
+    var b=f.querySelector('.lv-btn'); if(!b) return;
+    b.addEventListener('click',function(){
+      var id=f.getAttribute('data-vid')||''; if(!id) return;
+      var ifr=d.createElement('iframe');
+      ifr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl=ar';
+      ifr.title=f.getAttribute('data-title')||'فيديو';
+      ifr.setAttribute('allow','accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      ifr.setAttribute('allowfullscreen','');
+      ifr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      var fr=f.querySelector('.lv-frame');
+      fr.innerHTML=''; fr.appendChild(ifr);
+      f.classList.add('playing');
+    },{once:true});
+  });
+
+  /* days left on the offer (dates come from the store's own terms) */
+  var dl=d.querySelectorAll('.days-left');
+  dl.forEach(function(el){
+    var end=el.getAttribute('data-end'); if(!end) return;
+    var endDate=new Date(end+'T00:00:00');
+    if(isNaN(endDate.getTime())) return;
+    var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var days=Math.round((endDate-today)/86400000);
+    var txt=el.querySelector('.dl-txt'); if(!txt) return;
+    el.setAttribute('title','العرض ساري لحد '+end.split('-').reverse().join('-'));
+    if(days>10){ txt.textContent='باقي '+days+' يوم'; }
+    else if(days>2){ txt.textContent='باقي '+days+' يوم'; }
+    else if(days===2){ txt.textContent='باقي يومين'; }
+    else if(days===1){ txt.textContent='باقي يوم'; }
+    else if(days===0){ txt.textContent='آخر يوم'; }
+    else { txt.textContent='انتهى العرض'; el.classList.add('is-past'); }
+  });
+
+  /* scroll progress bar */
+  var pb=d.createElement('div'); pb.className='scroll-progress'; d.body.appendChild(pb);
+  var tick=false;
+  function drawBar(){
+    var h=d.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?Math.min(1,Math.max(0,h.scrollTop/max)):0;
+    pb.style.transform='scaleX('+p+')';
+    if(btnTop) btnTop.classList.toggle('show', h.scrollTop>560);
+    tick=false;
+  }
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(drawBar); } },{passive:true});
+  window.addEventListener('resize',drawBar,{passive:true});
+
+  /* back to top */
+  var btnTop=d.createElement('button'); btnTop.type='button'; btnTop.className='to-top'; btnTop.setAttribute('aria-label','ارجع لأول الصفحة');
+  btnTop.innerHTML='&#8593;';
+  btnTop.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  d.body.appendChild(btnTop);
+  drawBar();
+
+  /* modal input: select on focus/click (was an inline onclick, blocked by CSP) */
+  var mc=d.getElementById('modal-code');
+  if(mc){ mc.addEventListener('click',function(){ mc.select(); }); mc.addEventListener('focus',function(){ mc.select(); }); }
+
+  /* youtube thumbnail fallback (was an inline onerror, blocked by CSP) */
+  d.querySelectorAll('img[data-fallback]').forEach(function(im){
+    im.addEventListener('error',function(){ var f=im.getAttribute('data-fallback'); if(f && im.src!==f){ im.src=f; } },{once:true});
+  });
+
+  /* keep the rail aligned to its first card */
+  if(railEl){
+    var snapStart=function(){ try{ railEl.scrollTo({left:0,behavior:'auto'}); }catch(e){ railEl.scrollLeft=0; } };
+    snapStart(); window.addEventListener('load',snapStart); window.addEventListener('resize',snapStart,{passive:true});
+  }
+})();
