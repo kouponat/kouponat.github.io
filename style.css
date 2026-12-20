@@ -438,6 +438,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
 /* v6.5: product photos inside articles (reuses .store-photo) + footer social links */
 .article-body .store-photo{margin:1.9em 0}
+.store-photo img{margin-inline:auto}
 .article-body .store-photo img{border-radius:16px}
 .foot-social{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px}
 .foot-social .soc{display:inline-flex;align-items:center;gap:7px;color:#f0d9a6;font-weight:700;font-size:14.5px}
