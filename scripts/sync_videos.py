@@ -248,6 +248,8 @@ def main():
           % (len(entries), entries[0]["title"] if entries else "-"))
 
     changed = []
+    state_before = json.dumps([s.get("video") for s in config["stores"]],
+                              ensure_ascii=False, sort_keys=True)
     for store in config["stores"]:
         current = store.get("video") or {}
         pinned = (store.get("pinned") or "").strip()
@@ -301,10 +303,16 @@ def main():
         print("%s: %s -> %s" % (store["slug"], (current.get("id") or "none"),
                                 (video or {}).get("id") or "none"))
 
-    config["syncedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    with open(DATA_PATH, "w", encoding="utf-8") as fh:
-        json.dump(config, fh, ensure_ascii=False, indent=2)
-        fh.write("\n")
+    # Only rewrite the data file when a store's video actually moved. The
+    # timestamp alone must never be a reason to commit, or the workflow would
+    # add a commit every fifteen minutes for nothing.
+    state_after = json.dumps([s.get("video") for s in config["stores"]],
+                             ensure_ascii=False, sort_keys=True)
+    if state_after != state_before:
+        config["syncedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        with open(DATA_PATH, "w", encoding="utf-8") as fh:
+            json.dump(config, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
 
     if touch_heartbeat():
         changed.append("data/heartbeat.txt")
