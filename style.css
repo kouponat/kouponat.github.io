@@ -324,6 +324,22 @@ html.js .reveal.in{opacity:1;transform:none}
 .video-slot{margin:24px auto;max-width:420px;text-align:center;font-size:13.5px;color:#6b7873;background:rgba(255,253,249,.75);
   border:1px dashed var(--line);border-radius:14px;padding:14px 16px}
 
+/* the code button, repeated through an article */
+.code-cta{margin:20px 0 24px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--cream);box-shadow:var(--shadow)}
+.code-cta-k{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;
+  font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.code-cta-k b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;
+  font-size:16px;letter-spacing:1.2px;color:var(--teal-2);background:#f3efe4;border:1px dashed #d7c9a9;
+  border-radius:10px;padding:3px 10px}
+.code-cta .btn-coupon{box-shadow:0 12px 24px -18px rgba(0,0,0,.7)}
+.phero .code-cta{max-width:430px;margin:0 0 18px;background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.24);box-shadow:none}
+.phero .code-cta-k{color:#dfeee9}
+.phero .code-cta-k b{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34);color:#fff}
+.cta-box .code-cta{margin:0 0 14px;background:transparent;border:0;box-shadow:none;padding:0}
+.cta-alt{margin:0;text-align:center;font-size:14.5px}
+.cta-alt a{font-weight:700}
+
 /* v5 motion layer */
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;transform:scaleX(0);transform-origin:right center;
   background:linear-gradient(90deg,var(--gold),var(--teal));pointer-events:none;will-change:transform}

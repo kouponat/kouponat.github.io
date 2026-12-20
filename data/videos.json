@@ -1,0 +1,74 @@
+{
+  "channelId": "UCe56zlZ8U3LuIOMtcVNnEaA",
+  "channelUrl": "https://www.youtube.com/@couponatalkhaleej",
+  "syncedAt": "2026-12-20T15:51:56Z",
+  "stores": [
+    {
+      "slug": "noon",
+      "name": "نون",
+      "article": "articles/noon.html",
+      "code": "ARWA2014",
+      "keywords": [
+        "نون"
+      ],
+      "pinned": "",
+      "video": {
+        "id": "JRgNpybDfsg",
+        "title": "كود نون | كاش باك ١٠٪ على طلبك | ARWA2014 #Shorts",
+        "published": "2026-12-20T15:42:14+00:00",
+        "duration": null
+      }
+    },
+    {
+      "slug": "miniso",
+      "name": "مينيسو",
+      "article": "articles/miniso.html",
+      "code": "CM6AO",
+      "keywords": [
+        "مينيسو"
+      ],
+      "pinned": "",
+      "video": {
+        "id": "KuqRjVCJwjA",
+        "title": "كود خصم مينيسو CM6AO | خصم 10% لحد 100 ريال",
+        "published": "2026-12-19T09:59:33+00:00",
+        "duration": "PT20S"
+      }
+    },
+    {
+      "slug": "nakeel",
+      "name": "نخيل العجوة",
+      "article": "articles/nakeel-aljwa.html",
+      "code": "CM6L",
+      "keywords": [
+        "نخيل",
+        "العجوة",
+        "عجوة"
+      ],
+      "pinned": "",
+      "video": {
+        "id": "nh9e7nKSrVs",
+        "title": "كود خصم نخيل العجوة CM6L | خصم 10% وشحن مجاني",
+        "published": "2026-12-19T09:55:30+00:00",
+        "duration": "PT25S"
+      }
+    },
+    {
+      "slug": "natural-touch",
+      "name": "ناتشورال تاتش",
+      "article": "articles/natural-touch.html",
+      "code": "CM6IF",
+      "keywords": [
+        "ناتشورال",
+        "نتشورال"
+      ],
+      "pinned": "",
+      "video": {
+        "id": "GFssRNyTuRI",
+        "title": "كود ناتشورال تاتش | خصم ١٠٪ على طلبك | CM6IF #Shorts",
+        "published": "2026-12-20T15:37:53+00:00",
+        "duration": null
+      }
+    }
+  ]
+}

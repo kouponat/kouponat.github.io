@@ -1,0 +1,48 @@
+name: Sync article videos
+
+# Keeps every article's video pointing at that store's newest upload on the
+# channel. No server: this reads the public channel feed and commits the
+# result, and GitHub Pages publishes it.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-article-videos
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Match the channel's newest upload to each store
+        run: python3 scripts/sync_videos.py
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          git config user.name "couponat-video-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Videos: follow the channel's newest upload"
+          git push
+          # A push made with the workflow token does not always start the
+          # Pages build, so ask for one directly.
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds" \
+            -o /tmp/pages-build.json || true
+          cat /tmp/pages-build.json || true
