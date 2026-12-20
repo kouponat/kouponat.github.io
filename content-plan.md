@@ -120,3 +120,10 @@
 2. Deeplink لتلاتة حملات ملهمش بانر: بشتي LA2020، ديرمازون C55، شركة سالا G944GOV.
 3. صور لـ 7 متاجر لسه من غير صور.
 4. أربع مقالات ناقصة لو حبينا مقال لكل صفحة: سكون، سمارت هب، الأربش، الحياة ان.
+
+## 2026-12-20 late
+- 18 store pages live: 16 code pages + bshti (LA2020) + dermazon (C55). Sitemap 49 URLs.
+- Deeplinks generated on LinkAraby: بشتي https://bshti.com/?a_aid=664d0203263e9&a_cid=8b95f0eb ; ديرمازون https://www.dermazonestore.com/?a_aid=664d0203263e9&a_cid=6afaa00a
+- شركة سالا (G944GOV) blocked: generator says salaentertainment.com is not among LinkAraby's offers; the request form (bit.ly/DeeplinkRequest) is a Google Form restricted to LinkAraby's org. No link, no page.
+- The six doubtful codes (لوشا LA, شنطتي LA, فندق الحياة ان LA, مصاغات الأربش Link, سكون LA1, سمارت هب LA1) were re-read live in the campaigns list on 2026-12-20 21:01 EET and read exactly like that; they are not truncated. Ticket sent to affiliate@linkaraby.com from mnour.fm@gmail.com, subject «تأكيد صلاحية ٦ أكواد خصم», gmail id 1a294d0506117ed7. No follow-up to be sent.
+- Regen gotcha: gen_store_pages.py rewrites pages and wipes post-generation blocks (store photos, read-more links, logo chips). After any regen run: python3 /workspace/apply_extras.py (extras live in /workspace/page_extras.json).
