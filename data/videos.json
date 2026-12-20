@@ -17,7 +17,10 @@
         "title": "كود نون | كاش باك ١٠٪ على طلبك | ARWA2014 #Shorts",
         "published": "2026-12-20T15:42:14+00:00",
         "duration": null
-      }
+      },
+      "articles": [
+        "articles/noon.html"
+      ]
     },
     {
       "slug": "miniso",
@@ -33,7 +36,11 @@
         "title": "كود خصم مينيسو CM6AO | خصم 10% لحد 100 ريال",
         "published": "2026-12-19T09:59:33+00:00",
         "duration": null
-      }
+      },
+      "articles": [
+        "articles/miniso.html",
+        "articles/miniso-code-not-working.html"
+      ]
     },
     {
       "slug": "nakeel",
@@ -51,7 +58,10 @@
         "title": "كود خصم نخيل العجوة CM6L | خصم 10% وشحن مجاني",
         "published": "2026-12-19T09:55:30+00:00",
         "duration": "PT25S"
-      }
+      },
+      "articles": [
+        "articles/nakeel-aljwa.html"
+      ]
     },
     {
       "slug": "natural-touch",
@@ -68,7 +78,10 @@
         "title": "كود ناتشورال تاتش | خصم ١٠٪ على طلبك | CM6IF #Shorts",
         "published": "2026-12-20T15:37:53+00:00",
         "duration": null
-      }
+      },
+      "articles": [
+        "articles/natural-touch.html"
+      ]
     }
   ]
 }

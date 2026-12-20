@@ -292,14 +292,15 @@ def main():
 
         store["video"] = video
 
-        path = os.path.join(ROOT, store["article"])
-        with open(path, encoding="utf-8") as fh:
-            page = fh.read()
-        new_page = render_page(page, store, video, poster_name)
-        if new_page != page:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(new_page)
-            changed.append(store["article"])
+        for rel in (store.get("articles") or [store["article"]]):
+            path = os.path.join(ROOT, rel)
+            with open(path, encoding="utf-8") as fh:
+                page = fh.read()
+            new_page = render_page(page, store, video, poster_name)
+            if new_page != page:
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(new_page)
+                changed.append(rel)
         print("%s: %s -> %s" % (store["slug"], (current.get("id") or "none"),
                                 (video or {}).get("id") or "none"))
 
