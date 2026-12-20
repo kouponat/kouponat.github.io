@@ -134,3 +134,7 @@
 - Article: articles/shein-size-and-returns.html - sizing (Size Guide per product page, Check My Size) and returns, from Shein's own pages; sources at the foot.
 - IMPORTANT: Shein's US policy says 30 days, the Arabic policy (ar.shein.com/Return-Policy-a-281.html) says **15 يوم من الاستلام**. The Arabic one is what we publish. Exceptions list differs too (adds swimwear, party/event supplies, crafts, pet supplies; cosmetics only if the seal is broken).
 - Sitemap now 51 URLs.
+
+## 2026-12-20: Mumzworld
+- DCMnetwork Codes Hub campaign 1387, coupon-only. MOTASUQ: 10% sitewide, cap AED/SAR 40, both customer types, web and app; Bahrain, Jordan, Kuwait, Oman, Qatar, Saudi Arabia, UAE. Use the plain store destination because attribution is by code, not link.
+- Store: https://kouponat.github.io/mumzworld.html. Article: https://kouponat.github.io/articles/mumzworld-stroller-and-bag.html. Two Mumzworld listing images; video pending. Sitemap: 53 URLs.
