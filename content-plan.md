@@ -127,3 +127,9 @@
 - شركة سالا (G944GOV) blocked: generator says salaentertainment.com is not among LinkAraby's offers; the request form (bit.ly/DeeplinkRequest) is a Google Form restricted to LinkAraby's org. No link, no page.
 - The six doubtful codes (لوشا LA, شنطتي LA, فندق الحياة ان LA, مصاغات الأربش Link, سكون LA1, سمارت هب LA1) were re-read live in the campaigns list on 2026-12-20 21:01 EET and read exactly like that; they are not truncated. Ticket sent to affiliate@linkaraby.com from mnour.fm@gmail.com, subject «تأكيد صلاحية ٦ أكواد خصم», gmail id 1a294d0506117ed7. No follow-up to be sent.
 - Regen gotcha: gen_store_pages.py rewrites pages and wipes post-generation blocks (store photos, read-more links, logo chips). After any regen run: python3 /workspace/apply_extras.py (extras live in /workspace/page_extras.json).
+
+## 2026-12-20 night: Shein (link-only)
+- shein.html is a LINK page, not a code page: no code anywhere, the tracking link sits in the hero button and the sticky bar. Link: https://go.urtrackinglink.com/aff_c?offer_id=2037&aff_id=170265 (302 -> avatarmobi -> Shein).
+- Countries named: السعودية، الإمارات، مصر، البحرين، عمان، قطر. No discount % promised (programme states none). Empty video slot in place; the video says من الرابط في البايو.
+- Article: articles/shein-size-and-returns.html - sizing (Size Guide per product page, Check My Size) and returns (30 days, exceptions, requirements, steps), all from Shein's own pages; sources listed at the foot.
+- Sitemap now 51 URLs.
