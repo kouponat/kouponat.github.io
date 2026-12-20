@@ -435,3 +435,13 @@ html.js .reveal.in{opacity:1;transform:none}
 }
 .logo-chip.chip-nakeel{width:auto;min-width:0;padding:7px 9px}
 .logo-chip.chip-nakeel img{height:40px;width:auto}
+
+/* v6.5: product photos inside articles (reuses .store-photo) + footer social links */
+.article-body .store-photo{margin:1.9em 0}
+.article-body .store-photo img{border-radius:16px}
+.foot-social{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px}
+.foot-social .soc{display:inline-flex;align-items:center;gap:7px;color:#f0d9a6;font-weight:700;font-size:14.5px}
+.foot-social .soc:hover{color:#fff;text-decoration:none}
+.foot-social .soc-i{flex:0 0 auto;color:#f0d9a6}
+.foot-social .soc:hover .soc-i{color:#fff}
+.foot-social .soc:focus-visible{outline:2px solid #f0d9a6;outline-offset:3px;border-radius:6px}
