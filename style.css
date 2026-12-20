@@ -462,3 +462,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .foot-social .soc-i{flex:0 0 auto;color:#f0d9a6}
 .foot-social .soc:hover .soc-i{color:#fff}
 .foot-social .soc:focus-visible{outline:2px solid #f0d9a6;outline-offset:3px;border-radius:6px}
+
+/* link pages: sticky CTA anchor behaves like the button */
+.sticky-cta a{flex:1;border:0;border-radius:12px;padding:12px;font-family:inherit;font-weight:700;font-size:15px;
+  background:linear-gradient(180deg,#f0c469,var(--gold));color:#2a1c02;cursor:pointer;text-align:center;text-decoration:none}
