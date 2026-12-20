@@ -131,5 +131,6 @@
 ## 2026-12-20 night: Shein (link-only)
 - shein.html is a LINK page, not a code page: no code anywhere, the tracking link sits in the hero button and the sticky bar. Link: https://go.urtrackinglink.com/aff_c?offer_id=2037&aff_id=170265 (302 -> avatarmobi -> Shein).
 - Countries named: السعودية، الإمارات، مصر، البحرين، عمان، قطر. No discount % promised (programme states none). Empty video slot in place; the video says من الرابط في البايو.
-- Article: articles/shein-size-and-returns.html - sizing (Size Guide per product page, Check My Size) and returns (30 days, exceptions, requirements, steps), all from Shein's own pages; sources listed at the foot.
+- Article: articles/shein-size-and-returns.html - sizing (Size Guide per product page, Check My Size) and returns, from Shein's own pages; sources at the foot.
+- IMPORTANT: Shein's US policy says 30 days, the Arabic policy (ar.shein.com/Return-Policy-a-281.html) says **15 يوم من الاستلام**. The Arabic one is what we publish. Exceptions list differs too (adds swimwear, party/event supplies, crafts, pet supplies; cosmetics only if the seal is broken).
 - Sitemap now 51 URLs.
