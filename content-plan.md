@@ -302,3 +302,22 @@ When a code comes off a store page, the same commit must also fix index.html: th
 - Cannot be tested at all: إل جي SJAL30 (no cart on LG's Saudi site; the buy button hands off to a partner that never loads). Stays unpublished.
 - Held: كوفي بريت CB10 (refused, no store code to control against, programme asked).
 - Still untested: بشتي, ديرمازون, ممز ورلد, نمشي, نون, نزيه, بلندز, فندق الحياة ان, منصة سلة.
+
+## بشتي — LA2020 (2026-12-21)
+Tested at bshti.com checkout as guest. Cart: بشت ملكي بترولي, list 999.13 → 781.74 SAR, size 27 selected, name/خبن options set.
+Code LA2020 typed in the coupon box and applied. Store answered: «المنتجات في السلة لا يشملها الكوبون» and the total stayed 781.74. No discount.
+So: the store's coupon engine accepts the code but excludes the cart item. Our page claims 5% on the order in all countries, which a real cart does not show.
+Evidence: /workspace/affiliate-evidence/bshti-la2020-cart-2026-12-21.png
+Status: not proven working. Either the programme excludes premium items or the code is dead. Needs a question to LinkAraby; until then the page should not carry the code.
+
+## Failure shapes (updated 2026-12-21)
+1. invalid — the store says the code is wrong.
+2. exhausted — the store says the code was used up.
+3. shared — the same code sits on unrelated stores' campaigns (LA01).
+4. never issued — the campaign row shows a code that was never handed out.
+5. accepted-then-excluded — the sneakiest: the coupon box takes the code without error and the store silently excludes the cart's items («المنتجات في السلة لا يشملها الكوبون»). Nothing on the campaign page shows it; the customer finds out at checkout. Prove a code by the cart total dropping, never by the box accepting it.
+
+## بشتي LA2020 — corrected 2026-12-21
+Second test on a different category: محفظة بطاقات تمساح جملي, 651.30 → 618.73 SAR (5%, LA2020 applied, no error). So the code is alive and the rule is product eligibility: بشت ملكي بترولي 781.74 was excluded, the wallet is not.
+Page fixed: title, meta, og, twitter, JSON-LD, lead, facts, examples and FAQ now say 5% on covered products, with the two cart numbers as proof and a new FAQ on why the bisht gets nothing. Rail card on index.html and sitemap lastmod updated in the same commit.
+Evidence: bshti-la2020-cart-2026-12-21.png (excluded) and bshti-la2020-wallet-2026-12-21.png (618.73).
