@@ -257,3 +257,8 @@ A cart test is the only thing that separates 1–4. The campaign text proves non
 - articles/natvita-code-checkout.html and articles/smart-hub-code-checkout.html: taken down (404), removed from articles.html and sitemap.xml. An article whose subject is a dead code cannot stay up. Rewrite them as store guides if wanted.
 - Sitemap 55 URLs, both pages 200, links intact.
 - Tickets sent to LinkAraby: (a) LA2, RA1, TP, LA1 with cart evidence and the note that LA1 is exhausted not invalid, plus LA15's parked domain; (b) a separate question ticket for CB10 (confirm live + markets) and SJAL30 (which partner store completes LG orders).
+
+## 2026-12-21: CM6IF and CM6AO both proven alive
+- CM6IF ناتشورال تاتش (ntshop.sa, Zid): proven by the publishing desk in a real cart, 24.99 → 22.49 (10%), store said «تم تطبيق الكوبون بنجاح», and it stacks on an already-discounted item. Note: in my own guest cart the code showed no discount line and the Zid checkout demanded a WhatsApp OTP login — Zid stores only prove a code at checkout, so the desk's signed-in test is the valid one.
+- CM6AO مينيسو (miniso.sa, Salla): proven by me in a guest cart, 21.71 → 19.80, discount −1.91 = 10%. Screenshot /workspace/affiliate-evidence/cm6ao-miniso-cart-2026-12-21.png. Cart emptied.
+- Seven codes now proven in a real cart today: ADM77, T17, OM520, ADM45, AD15, LA11, CM6IF, CM6AO.
