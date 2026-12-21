@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://kouponat.github.io/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://kouponat.github.io/category-fashion.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kouponat.github.io/category-electronics.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kouponat.github.io/category-beauty.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kouponat.github.io/category-grocery.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kouponat.github.io/category-baby.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kouponat.github.io/category-jewellery.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kouponat.github.io/category-dining.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kouponat.github.io/category-home.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kouponat.github.io/articles.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://kouponat.github.io/articles/noon.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority><image:image><image:loc>https://kouponat.github.io/img/noon-smartwatch.webp</image:loc><image:title>ساعة ذكية بشاشة AMOLED من نون</image:title></image:image><image:image><image:loc>https://kouponat.github.io/img/noon-perfume.webp</image:loc><image:title>عطر خمرة من لطافة 100 مل من نون</image:title></image:image><image:image><image:loc>https://kouponat.github.io/img/noon-airfryer.webp</image:loc><image:title>قلاية هوائية Nutricook 4.5 لتر من نون</image:title></image:image></url>
   <url><loc>https://kouponat.github.io/articles/miniso-code-not-working.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority><image:image><image:loc>https://kouponat.github.io/img/miniso-storage.webp</image:loc><image:title>صندوق تخزين صغير من مينيسو</image:title></image:image><image:image><image:loc>https://kouponat.github.io/img/miniso-notebook.webp</image:loc><image:title>دفتر مذكرات بغلاف لينن من مينيسو</image:title></image:image></url>
