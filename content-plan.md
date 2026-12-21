@@ -239,3 +239,21 @@ Cart-tested on the live store, guest, nothing ordered, carts emptied:
 - غيدا LA15 15% — the store domain ghidaa.com is a GoDaddy PARKED page; nothing to build.
 Not yet cart-tested: جاشانمال AFLT119 (ar.jashanmal.com), التجربة الثرية Link10 (richexperience.sa), كيبلينغ AFLT1 (kipling.co.ae — Shopify, the product needs a size picked before the cart takes it).
 Conclusion so far: the programme's codes are stale across the board. A code is unproven until a cart accepts it; the campaign text is not evidence.
+
+## 2026-12-21: correction — the rot is per campaign, NOT network-wide
+Six LinkAraby-issued codes are alive in a real guest cart: ADM77 (ريبوك 15%), T17 (دي كي إن واي), OM520 (كلاركس 20%), ADM45 (ماماز اند باباز), AD15 (برفيوم كو 10%), LA11 (السكر ستور 5%). Do not write off a whole network on the strength of four dead campaigns.
+
+## 2026-12-21: failure shapes for a published code (all seen today)
+1. INVALID — store answers «الكود الذي ادخلته غير صحيح أو منتهي». LA2, RA1, TP.
+2. EXHAUSTED — «لقد انتهت عدد مرات استخدام الكوبون». The code is real but used up. LA1.
+3. SHARED ACROSS UNRELATED STORES — LA01 on natvita and on سمكو, LA1 on smart-hub and on سكون, one digit apart, pointed at stores they were never issued for.
+4. NEVER ISSUED — a campaign text with a code the store has no record of; only a cart test tells you.
+5. DEAD STORE — the campaign's domain is parked (ghidaa.com → GoDaddy) or gone.
+6. UNREACHABLE — the store refuses the browser outright (nazih.sa → 403), so the code stays unknown, not dead.
+A cart test is the only thing that separates 1–4. The campaign text proves none of them.
+
+## 2026-12-21: fixes made after the audit (commit 6310163)
+- natvita.html and smart-hub.html: code pulled everywhere (title, meta, JSON-LD, hero, code card, steps, terms, FAQ, sticky CTA), page rebuilt as link-only with the tracking link intact. Reason shown on the page: the store rejected the code in a real cart on 2026-12-21.
+- articles/natvita-code-checkout.html and articles/smart-hub-code-checkout.html: taken down (404), removed from articles.html and sitemap.xml. An article whose subject is a dead code cannot stay up. Rewrite them as store guides if wanted.
+- Sitemap 55 URLs, both pages 200, links intact.
+- Tickets sent to LinkAraby: (a) LA2, RA1, TP, LA1 with cart evidence and the note that LA1 is exhausted not invalid, plus LA15's parked domain; (b) a separate question ticket for CB10 (confirm live + markets) and SJAL30 (which partner store completes LG orders).
