@@ -187,5 +187,14 @@
 - Store: https://www.vperfumes.com/ae-ar (ar.vperfumes.com/home redirects there). Ships السعودية ودول الخليج. Code AD12 = 5%.
 - Cart verified on the live store: item 645 → 199 (already discounted), AD12 applied -9.95 AED, i.e. exactly 5%. Cart emptied.
 - The only banner (في للعطور - الصفحة الرئيسية) has a_bid=96cb067a, but the link lands on https://www.vperfumes.com/ae-ar/not-found (404). The deeplink generator refuses the domain.
-- So: no page for AD12 until a working link exists. Next step is a custom link from the programme (the generator's error points at a request form).
+- So: no page for AD12 until a working link exists. Custom link requested: the generator's own form (bit.ly/DeeplinkRequest) is a Google Form restricted to its organisation and cannot be opened from our account, so the request went in as a support ticket on portal.linkaraby.com/tickets (sent 2026-12-21, «تم إرسال التذكرة»). Use the ticket route for any other store in this state.
 - Caption rules for في للعطور: no publishing on the store's own social accounts; no Google search ads; no brand-name or similar keywords in paid ads.
+
+## 2026-12-21: the build step, with the destination check inside it
+Every store, every time, in this order — no step is a separate habit that can be skipped when the run is rushed:
+1. Read the campaign row text: name, store URL, code(s), market, commission, prohibitions.
+2. Take the link (banner panel → search the banner name → «إظهار الرابط المخصص للنشر»).
+3. Open that exact link and confirm it lands on the real store page, not a 404 and not another merchant. A bid existing proves nothing.
+4. Build the page with the code, the programme's own wording, and the prohibitions.
+5. Cart-check the code in a guest cart where the store allows it, screenshot, empty the cart.
+6. Push, then fetch the live page, index.html and sitemap.xml and confirm the entry is there.
