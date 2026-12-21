@@ -211,3 +211,12 @@ Every store, every time, in this order — no step is a separate habit that can 
 - The store shows its own codes on the cart page (sa 5% + free shipping min 100, ajsa 4%, سعودي 5%). The programme's code may have been superseded.
 - So: no page for LA2. If the programme updates the code, re-test before building. Cart emptied.
 - Caption rules for مجوهرات الغنيم: no publishing on the store's own social accounts; no brand-name or similar keywords in Google paid ads.
+
+## 2026-12-21: option when the programme's code is dead — the store's own code
+- A store that publishes its own live codes on its own pages can be built with one of those codes plus our tracking link: commission comes from the click, not from the code. This is ordinary coupon-site practice and it recovers stores where the programme's code quietly died.
+- Conditions, all of them, every time:
+  1. Read the campaign text first and confirm it does not forbid using codes the store itself publishes, or issuing anything other than their code.
+  2. Where the text is silent, ask main before building.
+  3. The page names the code as the store's own, never as ours.
+  4. The code still has to pass the cart test, and the link still has to land on the real page.
+- Not applied to مجوهرات الغنيم LA2 yet: ticket sent 2026-12-21 telling LinkAraby that LA2 is refused while the store's own «sa» works in the same cart, with the numbers. Wait for their answer so we do not publish a code they are about to replace.
