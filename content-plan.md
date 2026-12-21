@@ -373,3 +373,11 @@ Films in hand: noon, ماماز اند باباز, برفيوم كو, السكر
 - noon: shortlinks carry utm_source=C1000264L — attributed.
 - CodeMap and Omolah: not checked yet.
 Deep-category shortlist for six-category films: Bloomingdales, Cartlow, Jashanmal, Chattels & More, Eyewa.
+
+## 2026-12-21 14:29 — Admitad joined, deeplink route found, click NOT yet proven
+- Joined/requested (authorised by main, only these three): Eyewa AE SA KW QT OM — joined instantly. Bloomingdales AE KW — awaiting advertiser moderation. Cartlow SA AE — awaiting moderation.
+- Programme facts: Eyewa CPA 3.50–17.50%, five markets, offline promo codes available. Bloomingdales CPA 3.84–5% AE/KW, personal code only via manager/ticket, and its terms forbid posting codes publicly without approval — link-only until they approve in writing. Cartlow CPA 0.70–1.75% SA/AE, appliances & electronics.
+- THE ROUTE: the global Deeplink Generator cannot select a program (custom widget), but every program page has its own «Deeplink» tab (…/offers/<id>-<slug>/#deeplink) with one URL box that returns a tracked link. This is the mechanism for every Admitad advertiser.
+- Eyewa test link: https://dorinebeaumont.com/g/5brfq9vg0ia4d1f33c52b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fsa-en%2F
+  landed on: https://eyewa.com/sa-en/desktop?afsrc=1&im_ref=…&irgwc=1&irpid=2706011&sharedid=2545199
+- GATE NOT PASSED: store.admitad.com/en/webmaster/statistics/websites/?predefined_range=today (and week) shows «There is no data related to your request». Either the report date range is unset («Date range: –») or the params are not ours. NEXT: set an explicit date range in the report and look for the click with our ad space and subid; if absent, identify whose irpid=2706011 is before any page is built.
