@@ -152,3 +152,14 @@
 ## سلامة المستودع
 
 لو `git fsck` طلع تلف حقيقي (مش pack قديم)، نوقف النشر ونبلّغ فورًا.
+
+## 2026-12-21: how to get a tracking link (read this first)
+- Try the Deeplink Generator only for stores it accepts. When it answers «الرابط (...) غير متاح ضمن عروض منصة لينك عربي» that is about the DOMAIN, not about the campaign: a banner link almost always exists.
+- The reliable route for every campaign: الحملات → find the campaign row → «اضغط هنا لعرض رابط التسويق الخاص بك» → Banners & links → search the store name → «إظهار الرابط المخصص للنشر» → the published link is the `a_bid` URL in the textarea. Each banner carries its own a_bid; match the banner name to the market (e.g. DKNY (الامارات) - الصفحة الرئيسية → 17c3e489).
+- Reebok ADM77 = a_bid d1e8d7b5; DKNY T17 UAE = 17c3e489 (Kuwait ae1e2820, Saudi d4f6659f).
+- Sala G944GOV was parked as "no link" on the deeplink refusal alone. Re-check it with the banner route before treating it as blocked.
+
+## 2026-12-21: verified carts
+- Reebok ADM77: reebok.ae guest cart, 469.00 → 398.65 (15%). Verified.
+- DKNY T17: dkny.ae guest cart, 525.00 → 420.00 (-105.00, i.e. 20% on that item) although the campaign text says 10%. Page keeps the programme's 10%. Verified accepted.
+- dkny.com.sa has NO DNS record; dkny.ae and dkny.com.kw are live. DKNY page therefore uses the UAE link.
