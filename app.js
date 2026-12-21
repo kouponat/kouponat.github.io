@@ -203,6 +203,17 @@
     snapStart(); window.addEventListener('load',snapStart); window.addEventListener('resize',snapStart,{passive:true});
   }
 
+
+  /* the store row drifts on its own: one touch pauses it so the row can be scrolled by hand */
+  var railMarq=d.getElementById('rail');
+  if(railMarq){
+    var marqT=null;
+    railMarq.addEventListener('touchstart',function(){ railMarq.classList.add('is-paused'); if(marqT){clearTimeout(marqT);marqT=null;} },{passive:true});
+    railMarq.addEventListener('touchend',function(){ if(marqT){clearTimeout(marqT);} marqT=setTimeout(function(){ railMarq.classList.remove('is-paused'); },3000); },{passive:true});
+    railMarq.addEventListener('focusin',function(){ railMarq.classList.add('is-paused'); });
+    railMarq.addEventListener('focusout',function(){ railMarq.classList.remove('is-paused'); });
+  }
+
   /* "last updated" badge: show the page's real publish date instead of a hardcoded one */
   d.querySelectorAll('[data-lastmod]').forEach(function(el){
     var t = Date.parse(d.lastModified);
