@@ -414,3 +414,22 @@ Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, 
 - Asks for: store-wide personal code, percentage, discount vs cashback, cap/minimum, expiry, instant vs advertiser approval.
 - The first submit cut off mid-sentence and left a stray fragment; a follow-up reply on the same ticket closed it properly (system said «Your reply was successfully added»).
 - Awaiting their answer. Do not guess the percentage, cap or expiry.
+
+## Bench build 2026-12-21 — Jashanmal + Chattels & More
+### Jashanmal AE — campaign 27913, CPA 3.50% paid order, Regions UAE, Clothing/Footwear/Accessories
+- Applied 21.12 14:47 from ad space mohammad_moh40. NOT instant: «Awaiting moderation of advertiser». Avg moderation 3.6 d.
+- Deeplink tab greyed: «Codes and links will become available after you join the selected ad space to this program.» No deeplink, no sharedid possible.
+- Parent decision: park it, check on the six-hourly run, do not reopen before then.
+- Join dialog traffic defaults: Brand bidding Forbidden, Incentive Forbidden, Toolbar/Targeted/SEM/social Needs approval, Coupon services/Content site/YouTube/Cashback/Email Allowed.
+
+### Chattels & More AE — campaign 28365, CPA 7% paid order, Regions UAE, Furniture & Homeware
+- Joined instantly 21.12 14:48 (Leave Program shown). Approval rate 90%, CR 0.11%, EPC 2$, payment term «No data available» (notable gap).
+- Traffic rules: everything Allowed (banner, targeted, content site, loyalty, messengers, coupon services, YouTube, cashback, incentive, social, email, SEM). Only «Brand bidding — Forbidden», general rules open «Brand bidding is strictly prohibited». No pre-approval clause like Eyewa.
+- Deeplink generated: https://zmgig.com/g/sbeifyty7ra4d1f33c523829531933/?ulp=https%3A%2F%2Fwww.chattelsandmore.com%2F
+  Lands on https://www.chattelsandmore.com/en?tagtag_uid=3627164ab142be3ac1a6069863d785db&utm_source=admitad
+  Landing drops query params → no sharedid. Parked per parent: lands with live click token, attribution not proven from URL.
+- CURRENCY TRAP: storefront renders a «$» glyph; store's own JSON-LD says priceCurrency AED, price 24100 for «Florence 3 Seater Sofa – Sand». Never copy the glyph — write AED / درهم.
+- Store is client-rendered: category landing pages have no products; leaf pages need JS. Curl/JSON-LD parse unreliable.
+- Leaf categories chosen: living-room/sofas, dining/dining-tables, bedroom/beds, outdoor/outdoor-sofas, accessories/carpets-rugs, lighting/table-lamps.
+- Verified so far: 3 Seater Sofas → «Florence 3 Seater Sofa – Sand | Modular Fabric Sofa», $ 24,100, InStock.
+- OPEN: six products with prices (one per category) — read in the cloud browser, not curl. Programme «Coupons and promo codes» tab unread: public code vs personal code unknown.
