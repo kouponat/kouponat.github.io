@@ -201,4 +201,16 @@
     var snapStart=function(){ try{ railEl.scrollTo({left:0,behavior:'auto'}); }catch(e){ railEl.scrollLeft=0; } };
     snapStart(); window.addEventListener('load',snapStart); window.addEventListener('resize',snapStart,{passive:true});
   }
+
+  /* "last updated" badge: show the page's real publish date instead of a hardcoded one */
+  d.querySelectorAll('[data-lastmod]').forEach(function(el){
+    var t = Date.parse(d.lastModified);
+    if(!isNaN(t)){
+      var dt = new Date(t);
+      var mm = String(dt.getMonth()+1).padStart(2,'0');
+      var dd = String(dt.getDate()).padStart(2,'0');
+      el.textContent = dt.getFullYear()+'-'+mm+'-'+dd;
+      el.setAttribute('title','تاريخ آخر نشر للصفحة');
+    }
+  });
 })();
