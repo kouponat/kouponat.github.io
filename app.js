@@ -146,6 +146,7 @@
     },{once:true});
   });
 
+  function arNum(n){ return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];}); }
   /* days left on the offer (dates come from the store's own terms) */
   var dl=d.querySelectorAll('.days-left');
   dl.forEach(function(el){
@@ -155,9 +156,9 @@
     var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     var days=Math.round((endDate-today)/86400000);
     var txt=el.querySelector('.dl-txt'); if(!txt) return;
-    el.setAttribute('title','العرض ساري لحد '+end.split('-').reverse().join('-'));
-    if(days>10){ txt.textContent='باقي '+days+' يوم'; }
-    else if(days>2){ txt.textContent='باقي '+days+' يوم'; }
+    el.setAttribute('title','العرض ساري لحد '+arNum(end.split('-').reverse().join('-')));
+    if(days>10){ txt.textContent='باقي '+arNum(days)+' يوم'; }
+    else if(days>2){ txt.textContent='باقي '+arNum(days)+' يوم'; }
     else if(days===2){ txt.textContent='باقي يومين'; }
     else if(days===1){ txt.textContent='باقي يوم'; }
     else if(days===0){ txt.textContent='آخر يوم'; }
@@ -209,7 +210,7 @@
       var dt = new Date(t);
       var mm = String(dt.getMonth()+1).padStart(2,'0');
       var dd = String(dt.getDate()).padStart(2,'0');
-      el.textContent = (dt.getFullYear()+'-'+mm+'-'+dd).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});
+      el.textContent = arNum(dt.getFullYear()+'-'+mm+'-'+dd);
       el.setAttribute('title','تاريخ آخر نشر للصفحة');
     }
   });
