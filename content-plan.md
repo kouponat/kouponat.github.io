@@ -172,3 +172,20 @@
 - The campaign row on لينك عربي says «لا يوجد رابط تسويقي لهذه الحملة» — that is the programme's own statement, not a deeplink-generator refusal. So there is nothing to publish yet and no page is possible.
 - The campaign does carry a code (G944GOV, 25%, السعودية, store salaentertainment.com, commission 6% capped at 15 SAR) and offers a route to get a personal marketing coupon: «لطلب كوبون التسويق الخاص بك اضغط هنا» → https://portal.linkaraby.com/coupons/apply-for-coupon (store picker + notes + إرسال).
 - Do not build a Sala page until a link or a personal coupon exists.
+
+## 2026-12-21: two different "no link" sentences — never confuse them
+- «الرابط (...) غير متاح ضمن عروض منصة لينك عربي» from the Deeplink Generator = the generator won't build a link for that domain. It is a DETOUR, not a dead end: the banner panel usually has the link. Seen for dkny.ae, clarksstores.ae, vperfumes.com.
+- «لا يوجد رابط تسويقي لهذه الحملة» in the campaign row itself = the programme says the campaign has no tracking link at all. That is a DEAD END; no page can be built. Seen for شركة سالا للترفية (G944GOV).
+- A third case: the banner link exists but its destination is dead (AD12 → /ae-ar/not-found). Check every bid lands on a real page before building.
+
+## 2026-12-21: Sala (G944GOV) — request submitted, low priority
+- Requested a personal coupon through the portal form (email mnour.fm@gmail.com, store شركة سالا للترفية). The page then said «لديك طلب سابق على هذا المتجر», so the request is registered.
+- Eligibility the page states: 1000 clicks through your affiliate links + personal details completed. We are far below that, so expect a refusal. Do not wait on it.
+- Why it stays low priority: 6% commission capped at 15 SAR, and 25% off entertainment tickets is a thin offer for a coupon audience. Build only if a coupon actually arrives.
+
+## 2026-12-21: AD12 في للعطور — code works, link is broken
+- Store: https://www.vperfumes.com/ae-ar (ar.vperfumes.com/home redirects there). Ships السعودية ودول الخليج. Code AD12 = 5%.
+- Cart verified on the live store: item 645 → 199 (already discounted), AD12 applied -9.95 AED, i.e. exactly 5%. Cart emptied.
+- The only banner (في للعطور - الصفحة الرئيسية) has a_bid=96cb067a, but the link lands on https://www.vperfumes.com/ae-ar/not-found (404). The deeplink generator refuses the domain.
+- So: no page for AD12 until a working link exists. Next step is a custom link from the programme (the generator's error points at a request form).
+- Caption rules for في للعطور: no publishing on the store's own social accounts; no Google search ads; no brand-name or similar keywords in paid ads.
