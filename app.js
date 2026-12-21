@@ -297,16 +297,19 @@
       cmBtn.addEventListener('click', function(){
         var code = cmCode.textContent || '';
         if(cmOpen){ try{ window.open(cmOpen, '_blank', 'noopener'); }catch(e){} }
-        copy(code).then(function(ok){
-          if(ok){ cmBtn.textContent = 'تم النسخ ✓'; cmBtn.classList.add('is-copied'); }
-          else {
-            cmBtn.textContent = 'الكود جاهز — انسخه يدوي';
-            try{
-              var r = d.createRange(); r.selectNodeContents(cmCode);
-              var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-            }catch(e){}
-          }
-        });
+        var settled = false;
+        function finish(ok){
+          if(settled) return; settled = true;
+          clearTimeout(guard);
+          if(ok){ cmBtn.textContent = 'تم النسخ ✓'; cmBtn.classList.add('is-copied'); return; }
+          cmBtn.textContent = 'الكود جاهز — انسخه يدوي';
+          try{
+            var r = d.createRange(); r.selectNodeContents(cmCode);
+            var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+          }catch(e){}
+        }
+        var guard = setTimeout(function(){ finish(false); }, 1500);
+        copy(code).then(finish);
       });
     }
     cm.addEventListener('click', function(e){ if(e.target === cm) closeCm(); });
