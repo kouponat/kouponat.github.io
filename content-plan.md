@@ -271,3 +271,14 @@ A cart test is the only thing that separates 1–4. The campaign text proves non
 - CM6IF ناتشورال تاتش (ntshop.sa, Zid): proven by the publishing desk in a real cart, 24.99 → 22.49 (10%), store said «تم تطبيق الكوبون بنجاح», and it stacks on an already-discounted item. Note: in my own guest cart the code showed no discount line and the Zid checkout demanded a WhatsApp OTP login — Zid stores only prove a code at checkout, so the desk's signed-in test is the valid one.
 - CM6AO مينيسو (miniso.sa, Salla): proven by me in a guest cart, 21.71 → 19.80, discount −1.91 = 10%. Screenshot /workspace/affiliate-evidence/cm6ao-miniso-cart-2026-12-21.png. Cart emptied.
 - Seven codes now proven in a real cart today: ADM77, T17, OM520, ADM45, AD15, LA11, CM6IF, CM6AO.
+
+## 2026-12-21: HARD RULE — never sign in to the owner's accounts without telling main first
+- If a session expires on ANY of his accounts (noon, LinkAraby, DCMnetwork, CodeMap, Admitad, Partnerize, YouTube, TikTok, Instagram, Snapchat, the bank, anything) and the site asks for a verification code, a password reset or a new-device confirmation: STOP. Do not click through, do not trigger the code, do not ask the owner directly. Report to main that the account needs a sign-in and wait.
+- No sign-in to any of his accounts without telling main first. No second attempt at the same wall in one run.
+- Reading a page you are already signed in to is fine. Getting back in after a session drops is not.
+- Reason: a noon verification code reached the owner this morning that he never asked for, triggered by a task clicking through an expired noon Partners session.
+
+## 2026-12-21: audit progress at the end of this run
+- Proven alive (8): ADM77 ريبوك, T17 دي كي إن واي, OM520 كلاركس, ADM45 ماماز اند باباز, AD15 برفيوم كو, LA11 السكر ستور, CM6IF ناتشورال تاتش (desk test), CM6AO مينيسو.
+- Dead / unusable (5): LA2, RA1, TP, LA1 (exhausted), alarbash «Link» (rejected at 3,754 SAR — the code is literally the word Link, the never-issued shape), LA15 (parked domain).
+- Unverified: nazih ADM62 (store 403), blends AMD-008 (cart did not take the item, needs another attempt), plus the remaining pages: alhayah-in LA, bshti LA2020, dermazon C55, lusha LA, shantati LA, sukon LA1, salla S45ZG5LE, mumzworld MOTASUQ, namshi NMS79, noon ARWA2014.
