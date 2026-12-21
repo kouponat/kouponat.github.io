@@ -364,3 +364,12 @@ Tried to build the links by hand from a campaign id, as main suggested. The id i
 - The deeplink generator's campaign dropdown cannot be driven: it lists all 377 campaigns, typing does not filter it (bulk and keystroke modes both), and clicking an option leaves «لا شيء». Its list is not reachable from page scripts.
 Unrun diagnostic for next time: put bshti's a_cid (8b95f0eb) on another store's URL and see where it lands, to learn whether a_cid names the campaign.
 Second ticket filed and confirmed: LA2020 covered products, with both bshti cart results.
+
+## 2026-12-21 14:20 — supply problem: programme-level findings
+Owner rule in force: no underwear, lingerie or swimwear, ever. That kills stores whose range runs through it (مترو برازيل shapewear — page taken down commit a35d51f; ريبوك flagged for the same reason).
+Films in hand: noon, ماماز اند باباز, برفيوم كو, السكر ستور. Nothing else on the list can be filmed: no tracked link, or too narrow for six categories.
+- Admitad: 753 advertisers in our publisher account; «Personal promo codes» filter lists Gulf programmes (Bloomingdales AE/KW, Cartlow SA/AE, Chattels & More AE, Dabdoob KW, Diesel, DKNY, Eyewa AE/SA/KW/QA/OM, Footlocker, Jashanmal AE, Level Shoes GCC, Namshi GCC, Mamasandpapas AE/KW, Clarks, Beyond The Beach, CASETiFY, DHgate, Abdul Samad Al Qurashi). Deeplink Generator at store.admitad.com/en/webmaster/deeplink_generator/ answers «You don't have relevant programs» — we have joined no deeplink-capable programme. NEXT: join Bloomingdales, Cartlow, Eyewa, then retry the generator.
+- LinkAraby: a_bid banner link works (18 pages, two click-tested). Blocked where a campaign has no banner (5 in ticket).
+- noon: shortlinks carry utm_source=C1000264L — attributed.
+- CodeMap and Omolah: not checked yet.
+Deep-category shortlist for six-category films: Bloomingdales, Cartlow, Jashanmal, Chattels & More, Eyewa.
