@@ -147,6 +147,13 @@
   });
 
   function arNum(n){ return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];}); }
+
+  /* the year in the H1 and title is written at build time; refresh it if the calendar moved on */
+  d.querySelectorAll('[data-year]').forEach(function(el){
+    var y = arNum(String(new Date().getFullYear()));
+    if(el.textContent.trim() !== y) el.textContent = y;
+  });
+
   /* days left on the offer (dates come from the store's own terms) */
   var dl=d.querySelectorAll('.days-left');
   dl.forEach(function(el){
