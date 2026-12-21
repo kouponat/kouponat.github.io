@@ -163,3 +163,12 @@
 - Reebok ADM77: reebok.ae guest cart, 469.00 → 398.65 (15%). Verified.
 - DKNY T17: dkny.ae guest cart, 525.00 → 420.00 (-105.00, i.e. 20% on that item) although the campaign text says 10%. Page keeps the programme's 10%. Verified accepted.
 - dkny.com.sa has NO DNS record; dkny.ae and dkny.com.kw are live. DKNY page therefore uses the UAE link.
+
+## 2026-12-21: Clarks UAE live
+- https://kouponat.github.io/clarks.html — OM520 20% (full-price items), OM510 10% (discounted items), a_bid=1d2a5e80, الإمارات. Cart verified 395.00 → 316.00 (79.00 = 20%), guest checkout, cart emptied.
+- Getting the bid: the banner page lists banners for EVERY campaign. Search the banner name in the «عن» box on that page, press Enter, then «إظهار الرابط المخصص للنشر». Taking a bid without the banner name gives the wrong merchant (one landed on ar.patpat.com).
+
+## 2026-12-21: Sala G944GOV is genuinely without a link
+- The campaign row on لينك عربي says «لا يوجد رابط تسويقي لهذه الحملة» — that is the programme's own statement, not a deeplink-generator refusal. So there is nothing to publish yet and no page is possible.
+- The campaign does carry a code (G944GOV, 25%, السعودية, store salaentertainment.com, commission 6% capped at 15 SAR) and offers a route to get a personal marketing coupon: «لطلب كوبون التسويق الخاص بك اضغط هنا» → https://portal.linkaraby.com/coupons/apply-for-coupon (store picker + notes + إرسال).
+- Do not build a Sala page until a link or a personal coupon exists.
