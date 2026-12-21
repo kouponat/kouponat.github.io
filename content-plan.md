@@ -198,3 +198,16 @@ Every store, every time, in this order — no step is a separate habit that can 
 4. Build the page with the code, the programme's own wording, and the prohibitions.
 5. Cart-check the code in a guest cart where the store allows it, screenshot, empty the cart.
 6. Push, then fetch the live page, index.html and sitemap.xml and confirm the entry is there.
+
+## 2026-12-21: إي أوتلت AB01 — dead end
+- Campaign row: «لا يوجد رابط تسويقي لهذه الحملة». Code AB01 5%, ships السعودية/الإمارات/البحرين/الكويت/عمان/العراق, store إي أوتلت (first online outlet in the Middle East).
+- It is also NOT in the coupon-request list on the portal (that list has 18 stores; إي أوتلت is not one). So there is no route to a link right now. Parked.
+
+## 2026-12-21: مجوهرات الغنيم LA2 — code rejected by the store, do not publish
+- Link exists and works: a_bid=5e686a8a → https://alghunaim-jewelry.com/ar (a Cloudflare "التحقق البشري" page first, clears in a few seconds).
+- Campaign: LA2 5%, السعودية, store alghunaim-jewelry.com (Salla platform). Bonus gifts at 50k/100k/150k SAR monthly sales.
+- Cart test on the live store: added اسواره عيار 21 at 2,646 SAR, applied LA2 → «الكود الذي ادخلته غير صحيح أو منتهي». Tried LA2 and la2, both rejected.
+- Control in the same cart: the store's own public code «sa» applied 115.04 off (2,646 → 2,513.70), so the coupon box itself works and the store's own codes are live. LA2 specifically is dead.
+- The store shows its own codes on the cart page (sa 5% + free shipping min 100, ajsa 4%, سعودي 5%). The programme's code may have been superseded.
+- So: no page for LA2. If the programme updates the code, re-test before building. Cart emptied.
+- Caption rules for مجوهرات الغنيم: no publishing on the store's own social accounts; no brand-name or similar keywords in Google paid ads.
