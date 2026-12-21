@@ -522,3 +522,7 @@ html.js .reveal.in{opacity:1;transform:none}
 @keyframes rail-drift{from{transform:translateX(0)}to{transform:translateX(50%)}}
 @media(max-width:480px){.rail-track .rail-card{width:78vw}}
 @media(prefers-reduced-motion:reduce){.rail-track{animation:none!important}}
+
+/* v6.8: one line-icon family for the category bar */
+.cat-bar a{display:inline-flex;align-items:center;gap:7px}
+.cat-ico{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
