@@ -220,3 +220,12 @@ Every store, every time, in this order — no step is a separate habit that can 
   3. The page names the code as the store's own, never as ours.
   4. The code still has to pass the cart test, and the link still has to land on the real page.
 - Not applied to مجوهرات الغنيم LA2 yet: ticket sent 2026-12-21 telling LinkAraby that LA2 is refused while the store's own «sa» works in the same cart, with the numbers. Wait for their answer so we do not publish a code they are about to replace.
+
+## 2026-12-21: فكرة RA1 — rejected at the store, like LA2
+- Link works: a_bid=fbadae4c → https://fkrah7store.com (Cloudflare check first, clears). Campaign: RA1 5%, السعودية, store fkrah7store.com.
+- Cart test: 19 SAR item rejected, then 266 SAR (14 units) rejected — «الكود الذي ادخلته غير صحيح أو منتهي» both times. No store-published code visible to use as a control, so the box itself is unproven here; but the message is identical to LA2, where the box did work.
+- Two codes dead in a row (LA2, RA1). Check the next store's code before assuming the campaign text is right.
+
+## 2026-12-21: the rest of the list, surveyed (campaign row only, no cart test yet)
+Have a tracking link: توب ستايل TP 5% · جاشانمال AFLT119 5% · شركة غيدا LA15 15% · سمكو LA01 5% · التجربة الثرية Link10 10% · كيبلينغ AFLT1 5% (الإمارات).
+No tracking link (dead end unless a coupon is granted): إي أوتلت AB01 · مفارش الحبيب LAWSLB · Hohem HOHEM55.
