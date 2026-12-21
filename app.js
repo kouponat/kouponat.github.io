@@ -214,6 +214,17 @@
     railMarq.addEventListener('focusout',function(){ railMarq.classList.remove('is-paused'); });
   }
 
+
+  /* the category bar drifts too: one touch pauses it so a pill can be tapped */
+  var catBar=d.querySelector('.cat-bar');
+  if(catBar){
+    var catT=null;
+    catBar.addEventListener('touchstart',function(){ catBar.classList.add('is-paused'); if(catT){clearTimeout(catT);catT=null;} },{passive:true});
+    catBar.addEventListener('touchend',function(){ if(catT){clearTimeout(catT);} catT=setTimeout(function(){ catBar.classList.remove('is-paused'); },3000); },{passive:true});
+    catBar.addEventListener('focusin',function(){ catBar.classList.add('is-paused'); });
+    catBar.addEventListener('focusout',function(){ catBar.classList.remove('is-paused'); });
+  }
+
   /* "last updated" badge: show the page's real publish date instead of a hardcoded one */
   d.querySelectorAll('[data-lastmod]').forEach(function(el){
     var t = Date.parse(d.lastModified);
