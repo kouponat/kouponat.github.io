@@ -397,3 +397,13 @@ Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, 
 - Rules read in full: public codes on our own site/video are not forbidden. Forbidden: codes as comments on Eyewa's pages, >1 post/day with eyewa tag, brand bidding, account names with eyewa, paid social ads (Snapchat/FB/IG/TikTok) promoting Eyewa coupons (paid promotion of our own content is fine), Admitad link next to a code from another network.
 - TWO BLOCKERS before filming: (1) «All the creatives that are used for the promotion should be pre-approved» — our video needs Eyewa's approval; (2) no paid boosting of coupon posts.
 - Personal code NOT requested (main: fallback only).
+
+## B1G1 (Eyewa) — cart-proven 2026-12-21
+- Offer line in the cart, verbatim: «Buy One Get One Free On Selected Sunglasses! Expiry date : 31 Dec, 2027». Applies to selected sunglasses only (tiles labelled B1G1: BlackOut, 30Sundays), not lenses/glasses/accessories.
+- Free item: the second pair at the same price. Proven with 2 × BlackOut NINA II @188: cart read Subtotal 538, Product Discounts 162, Discount (B1G1) 188, Total SAR 188.0. Mixed-price pairs untested.
+- No minimum spend seen; end date published (31 Dec 2027).
+- STACKS with the sale price: the frame was already -30% (269→188) and B1G1 still applied on top.
+- EXTRA20 («Extra 20% off! Code: EXTRA20», Spectus optical frames) NOT cart-tested — fallback only.
+- Evidence: /workspace/affiliate-evidence/eyewa-b1g1-cart-2026-12-21.png
+- Guest bag on config-a still holds 2 items (remove control would not take a click); start next test from an empty bag.
+- Blocker before publishing: Eyewa requires creatives pre-approved before use.
