@@ -449,3 +449,10 @@ Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, 
 
 **قاعدة:** مش بنعمل صفحة تانية لنفس المتجر لو الصفحة موجودة؛ بنطوّرها. أي صفحة جديدة لازم نية مختلفة
 والصفحة القديمة تفضل هي صاحبة استعلام «كود خصم [متجر] [كود]».
+
+## 2026-12-21 15:45 — CB10 و SJAL30 اتشالوا من الموقع
+- كوفي بريت CB10: المتجر رفضه في سلة حقيقية اليوم برسالة «The code you entered is invalid or expired» والإجمالي ما اتغيرش. الصفحة بقت link-only (لينك لينك عربي a_bid=72e8e68a شغال)، المقال اتشال، كارت الريل والتيكر وكارت الرئيسية اتشالوا، sitemap 51.
+- إل جي SJAL30: مفيش سلة نجرّب عليها — lg.com/sa_en بيحوّل على متجر شريك البرنامج ما سمّاهوش. الصفحة link-only، اللينك شغال.
+- كوميت 2ce91ee.
+- الأكواد اللي على صفحات حية من غير إثبات سلة (10): nazih ADM62 (403)، blends AMD-008 (السلة رفضت المنتج)، shantati LA، alhayah-in LA، salla S45ZG5LE، dermazon C55، mumzworld MOTASUQ، namshi NMS79، nakeel-aljwa CM6L، noon ARWA2014 (التتبع متأكد، السلة لأ). natural-touch CM6IF متأكد عند الديسك بس (Zid OTP)، مش في سلتي كضيف.
+- مترو برازيل: مالوش وجود في كتالوج Admitad بحسابنا (بحث Metro و Brazil). اللينك بيفضل لينك عربي a_bid=1a251d80 اللي اتجرب عليه WALEED10.
