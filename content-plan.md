@@ -433,3 +433,17 @@ Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, 
 - Leaf categories chosen: living-room/sofas, dining/dining-tables, bedroom/beds, outdoor/outdoor-sofas, accessories/carpets-rugs, lighting/table-lamps.
 - Verified so far: 3 Seater Sofas → «Florence 3 Seater Sofa – Sand | Modular Fabric Sofa», $ 24,100, InStock.
 - OPEN: six products with prices (one per category) — read in the cloud browser, not curl. Programme «Coupons and promo codes» tab unread: public code vs personal code unknown.
+
+## متاجر برنامج لينك عربي (ماماز، السكر، برفيوم كو)
+
+الصفحات دي مش من تأليفي؛ وكيل تاني كتبها. اللي عملته: وصلتها بمعيار «الكود متجرَّب في السلة»:
+
+- ماماز اند باباز ADM45: أرقام السلة (299 → 254.15، خصم 45، «15% OFF — Save 45 AED»، سطر توصيل 30).
+- السكر ستور LA11: الكود اتقبل في سلة حقيقية والخصم 5% ظهر في الملخص. **ناقص: أرقام السلة.**
+- برفيوم كو AD15: نفس الحكاية بنسبة 10%. **ناقص: أرقام السلة.**
+
+كل واحدة فيها سؤال FAQ بنفس الـ schema، وخانة فيديو بالشكل اللي `scripts/sync_videos.py` بيملاها،
+والمتجر مسجّل في `data/videos.json` فالفيديو بيدخل لوحده أول ما ينزل على القناة.
+
+**قاعدة:** مش بنعمل صفحة تانية لنفس المتجر لو الصفحة موجودة؛ بنطوّرها. أي صفحة جديدة لازم نية مختلفة
+والصفحة القديمة تفضل هي صاحبة استعلام «كود خصم [متجر] [كود]».
