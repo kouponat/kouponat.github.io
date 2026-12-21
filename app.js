@@ -146,6 +146,14 @@
     },{once:true});
   });
 
+  function arNum(n){ return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];}); }
+
+  /* the year in the H1 and title is written at build time; refresh it if the calendar moved on */
+  d.querySelectorAll('[data-year]').forEach(function(el){
+    var y = arNum(String(new Date().getFullYear()));
+    if(el.textContent.trim() !== y) el.textContent = y;
+  });
+
   /* days left on the offer (dates come from the store's own terms) */
   var dl=d.querySelectorAll('.days-left');
   dl.forEach(function(el){
@@ -155,9 +163,9 @@
     var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     var days=Math.round((endDate-today)/86400000);
     var txt=el.querySelector('.dl-txt'); if(!txt) return;
-    el.setAttribute('title','العرض ساري لحد '+end.split('-').reverse().join('-'));
-    if(days>10){ txt.textContent='باقي '+days+' يوم'; }
-    else if(days>2){ txt.textContent='باقي '+days+' يوم'; }
+    el.setAttribute('title','العرض ساري لحد '+arNum(end.split('-').reverse().join('-')));
+    if(days>10){ txt.textContent='باقي '+arNum(days)+' يوم'; }
+    else if(days>2){ txt.textContent='باقي '+arNum(days)+' يوم'; }
     else if(days===2){ txt.textContent='باقي يومين'; }
     else if(days===1){ txt.textContent='باقي يوم'; }
     else if(days===0){ txt.textContent='آخر يوم'; }
@@ -201,4 +209,120 @@
     var snapStart=function(){ try{ railEl.scrollTo({left:0,behavior:'auto'}); }catch(e){ railEl.scrollLeft=0; } };
     snapStart(); window.addEventListener('load',snapStart); window.addEventListener('resize',snapStart,{passive:true});
   }
+
+
+  /* the store row drifts on its own: one touch pauses it so the row can be scrolled by hand */
+  var railMarq=d.getElementById('rail');
+  if(railMarq){
+    var marqT=null;
+    railMarq.addEventListener('touchstart',function(){ railMarq.classList.add('is-paused'); if(marqT){clearTimeout(marqT);marqT=null;} },{passive:true});
+    railMarq.addEventListener('touchend',function(){ if(marqT){clearTimeout(marqT);} marqT=setTimeout(function(){ railMarq.classList.remove('is-paused'); },3000); },{passive:true});
+    railMarq.addEventListener('focusin',function(){ railMarq.classList.add('is-paused'); });
+    railMarq.addEventListener('focusout',function(){ railMarq.classList.remove('is-paused'); });
+  }
+
+
+  /* the category bar drifts too: one touch pauses it so a pill can be tapped */
+  var catBar=d.querySelector('.cat-bar');
+  if(catBar){
+    var catT=null;
+    catBar.addEventListener('touchstart',function(){ catBar.classList.add('is-paused'); if(catT){clearTimeout(catT);catT=null;} },{passive:true});
+    catBar.addEventListener('touchend',function(){ if(catT){clearTimeout(catT);} catT=setTimeout(function(){ catBar.classList.remove('is-paused'); },3000); },{passive:true});
+    catBar.addEventListener('focusin',function(){ catBar.classList.add('is-paused'); });
+    catBar.addEventListener('focusout',function(){ catBar.classList.remove('is-paused'); });
+  }
+
+  /* "last updated" badge: show the page's real publish date instead of a hardcoded one */
+  d.querySelectorAll('[data-lastmod]').forEach(function(el){
+    var t = Date.parse(d.lastModified);
+    if(!isNaN(t)){
+      var dt = new Date(t);
+      var mm = String(dt.getMonth()+1).padStart(2,'0');
+      var dd = String(dt.getDate()).padStart(2,'0');
+      el.textContent = arNum(dt.getFullYear()+'-'+mm+'-'+dd);
+      el.setAttribute('title','تاريخ آخر نشر للصفحة');
+    }
+  });
+
+
+  /* v7.0: store search, code modal, verified line */
+  var searchInput = d.getElementById('store-search');
+  var emptyMsg = d.getElementById('ss-empty');
+  var railBox = d.querySelector('.rail');
+  function norm(t){
+    return (t||'').toLowerCase()
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+      .replace(/\u0649/g,'\u064a')
+      .replace(/\u0629/g,'\u0647')
+      .replace(/\u0624/g,'\u0648')
+      .replace(/\u0626/g,'\u064a')
+      .replace(/[\u064B-\u0652\u0640]/g,'')
+      .replace(/\s+/g,' ').trim();
+  }
+  var storeCards = [].slice.call(d.querySelectorAll('.rail-card'));
+  if(searchInput && storeCards.length){
+    var applySearch = function(){
+      var q = norm(searchInput.value);
+      var shown = 0;
+      storeCards.forEach(function(c){
+        var b = c.querySelector('.show-code');
+        var hay = norm(c.textContent) + ' ' + norm(b ? b.getAttribute('data-code') : '');
+        var ok = !q || hay.indexOf(q) > -1;
+        c.hidden = !ok;
+        if(ok) shown++;
+      });
+      if(emptyMsg) emptyMsg.hidden = !(q && shown === 0);
+      if(railBox){ railBox.classList.toggle('is-paused', !!q); railBox.classList.toggle('is-filtered', !!q); }
+    };
+    searchInput.addEventListener('input', applySearch);
+    searchInput.addEventListener('search', applySearch);
+    applySearch();
+  }
+
+  var cm = d.getElementById('codemodal');
+  if(cm){
+    var cmName = d.getElementById('cm-name'), cmCode = d.getElementById('cm-code'),
+        cmLogo = d.getElementById('cm-logo'), cmBtn = d.getElementById('cm-btn'),
+        cmOpen = '';
+    function closeCm(){ cm.hidden = true; d.body.style.overflow = ''; }
+    d.querySelectorAll('.show-code').forEach(function(b){
+      b.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        cmName.textContent = b.getAttribute('data-name') || '';
+        cmCode.textContent = b.getAttribute('data-code') || '';
+        var lg = b.getAttribute('data-logo') || '';
+        if(lg){ cmLogo.src = lg; cmLogo.alt = 'شعار ' + cmName.textContent; cmLogo.hidden = false; }
+        else { cmLogo.hidden = true; }
+        cmOpen = b.getAttribute('data-open') || '';
+        cmBtn.textContent = 'انسخ الكود وتسوّق';
+        cmBtn.classList.remove('is-copied');
+        cm.hidden = false;
+        setTimeout(function(){ cmBtn.focus(); }, 40);
+      });
+    });
+    if(cmBtn){
+      cmBtn.addEventListener('click', function(){
+        var code = cmCode.textContent || '';
+        if(cmOpen){ try{ window.open(cmOpen, '_blank', 'noopener'); }catch(e){} }
+        var settled = false;
+        function finish(ok){
+          if(settled) return; settled = true;
+          clearTimeout(guard);
+          if(ok){ cmBtn.textContent = 'تم النسخ ✓'; cmBtn.classList.add('is-copied'); return; }
+          cmBtn.textContent = 'الكود جاهز — انسخه يدوي';
+          try{
+            var r = d.createRange(); r.selectNodeContents(cmCode);
+            var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+          }catch(e){}
+        }
+        var guard = setTimeout(function(){ finish(false); }, 1500);
+        copy(code).then(finish);
+      });
+    }
+    cm.addEventListener('click', function(e){ if(e.target === cm) closeCm(); });
+    var cmx = cm.querySelector('.cm-x');
+    if(cmx) cmx.addEventListener('click', closeCm);
+    d.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !cm.hidden) closeCm(); });
+  }
+
 })();
