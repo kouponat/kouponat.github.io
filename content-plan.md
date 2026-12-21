@@ -350,3 +350,9 @@ Grep of all 32 store pages for a_aid / a_bid:
 ## Open decisions from main (2026-12-21)
 - nakeel-aljwa: try the deeplink generator for ajwa.com.sa first; if it yields a tracked link, build the page properly; if not, take the page down with its sitemap entry, rail card and article.
 - The other four untracked pages stay up until tonight; if not wired by then, they come down.
+
+## 2026-12-21 12:00 — approval check + ticket for the five links
+- Approvals: LinkAraby campaigns list still 377, same as the 05:54 snapshot. Nothing new approved, nothing built. Other networks not re-checked this run.
+- Ticket sent on portal.linkaraby.com (own sign-in needed; stored password went through with no code): «طلب روابط تسويقية لخمس حملات لا يظهر لها رابط في لوحة مواد التسويق». Names each campaign with its store and code (ميني سو CM6AO, ممز ورلد MOTASUQ, نمشي NMS79, ناتشورال تاتش CM6IF, نخيل العجوة CM6L) and asks for the a_aid/a_bid link for each, or a plain confirmation that a campaign has none. Portal answered «شكرا لك تم إرسال التذكرة».
+- Panel notes for next time: the deeplink generator's campaign dropdown is a custom widget that ignores typed filters and synthetic option clicks; the campaigns row link opens Promo-Materials unfiltered (PatPat/DHGate banners), so never take a bid from there without matching الحملة to the store.
+- Deadline wake set for 20:30 EET: wire what has links, take down what does not.
