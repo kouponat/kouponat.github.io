@@ -287,3 +287,8 @@ A cart test is the only thing that separates 1–4. The campaign text proves non
 ## 2026-12-21: alarbash «Link» pulled (commit 0b67f3f)
 - The campaign's code is the word «Link» and the store rejected it in a real cart at 3,754 SAR. Never a real code.
 - alarbash.html rebuilt link-only (a_bid=2e2f8972 kept), articles/alarbash-code-checkout.html taken down, removed from articles.html and sitemap.xml. Live: page 200 with no code, article 404, sitemap 55.
+
+## 2026-12-21: RULE — a code pull is not done until the homepage is done
+When a code comes off a store page, the same commit must also fix index.html: the rail card (code chip and the «خصم X% على الطلب» line), the top ticker entry, the JSON-LD ItemList name, and the sitemap if an article goes. A page that is honest while the homepage still promises the code is worse than both being wrong — it looks like we know and do not care.
+- Applied for سمارت هب, ناتفِيتا and مصاغات الأربش (commit 2e5139d): chips now read «من غير كود», rail lines read «لينك المتجر», ticker entries «من غير كود», JSON-LD names «عروض …».
+- Still carrying a code on the homepage because untested: سكون (LA1), شنطتي (LA), لوشا (LA), and the rest of the queue. Test before deciding.
