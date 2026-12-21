@@ -381,3 +381,11 @@ Deep-category shortlist for six-category films: Bloomingdales, Cartlow, Jashanma
 - Eyewa test link: https://dorinebeaumont.com/g/5brfq9vg0ia4d1f33c52b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fsa-en%2F
   landed on: https://eyewa.com/sa-en/desktop?afsrc=1&im_ref=…&irgwc=1&irpid=2706011&sharedid=2545199
 - GATE NOT PASSED: store.admitad.com/en/webmaster/statistics/websites/?predefined_range=today (and week) shows «There is no data related to your request». Either the report date range is unset («Date range: –») or the params are not ours. NEXT: set an explicit date range in the report and look for the click with our ad space and subid; if absent, identify whose irpid=2706011 is before any page is built.
+
+## Admitad publisher id — the discriminator (2026-12-21 14:30)
+Our Publisher ID is 2545199 (account settings, username mohamed_nour6481f, joined 26.06.2026). It appears in the Eyewa landing URL as sharedid=2545199, so the deeplink carries OUR id. irpid=2706011 is the programme's own id on its side.
+The banner tab hands out the same gateway address (dorinebeaumont.com/g/5brfq9vg0ia4d1f33c52b7da7466f8/), which confirms the deeplink tab is producing the program's real affiliate link.
+Reports page: still «Date range: –» and «There is no data related to your request» for today/week and with explicit date params — treat the report as broken, not as zero clicks.
+Standing gate: generate → click → read sharedid=2545199 in the landing URL.
+Deadline for the five untracked pages moved to 2026-12-22 20:30 (main's call).
+Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, market line for the five countries.
