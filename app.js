@@ -209,7 +209,7 @@
       var dt = new Date(t);
       var mm = String(dt.getMonth()+1).padStart(2,'0');
       var dd = String(dt.getDate()).padStart(2,'0');
-      el.textContent = dt.getFullYear()+'-'+mm+'-'+dd;
+      el.textContent = (dt.getFullYear()+'-'+mm+'-'+dd).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});
       el.setAttribute('title','تاريخ آخر نشر للصفحة');
     }
   });
