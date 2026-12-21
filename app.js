@@ -236,4 +236,77 @@
       el.setAttribute('title','تاريخ آخر نشر للصفحة');
     }
   });
+
+
+  /* v7.0: store search, code modal, verified line */
+  var searchInput = d.getElementById('store-search');
+  var emptyMsg = d.getElementById('ss-empty');
+  var railBox = d.querySelector('.rail');
+  function norm(t){
+    return (t||'').toLowerCase()
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+      .replace(/\u0649/g,'\u064a')
+      .replace(/\u0629/g,'\u0647')
+      .replace(/\u0624/g,'\u0648')
+      .replace(/\u0626/g,'\u064a')
+      .replace(/[\u064B-\u0652\u0640]/g,'')
+      .replace(/\s+/g,' ').trim();
+  }
+  var storeCards = [].slice.call(d.querySelectorAll('.rail-card'));
+  if(searchInput && storeCards.length){
+    var applySearch = function(){
+      var q = norm(searchInput.value);
+      var shown = 0;
+      storeCards.forEach(function(c){
+        var b = c.querySelector('.show-code');
+        var hay = norm(c.textContent) + ' ' + norm(b ? b.getAttribute('data-code') : '');
+        var ok = !q || hay.indexOf(q) > -1;
+        c.hidden = !ok;
+        if(ok) shown++;
+      });
+      if(emptyMsg) emptyMsg.hidden = !(q && shown === 0);
+      if(railBox){ railBox.classList.toggle('is-paused', !!q); railBox.classList.toggle('is-filtered', !!q); }
+    };
+    searchInput.addEventListener('input', applySearch);
+    searchInput.addEventListener('search', applySearch);
+    applySearch();
+  }
+
+  var cm = d.getElementById('codemodal');
+  if(cm){
+    var cmName = d.getElementById('cm-name'), cmCode = d.getElementById('cm-code'),
+        cmLogo = d.getElementById('cm-logo'), cmBtn = d.getElementById('cm-btn'),
+        cmOpen = '';
+    function closeCm(){ cm.hidden = true; d.body.style.overflow = ''; }
+    d.querySelectorAll('.show-code').forEach(function(b){
+      b.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        cmName.textContent = b.getAttribute('data-name') || '';
+        cmCode.textContent = b.getAttribute('data-code') || '';
+        var lg = b.getAttribute('data-logo') || '';
+        if(lg){ cmLogo.src = lg; cmLogo.alt = 'شعار ' + cmName.textContent; cmLogo.hidden = false; }
+        else { cmLogo.hidden = true; }
+        cmOpen = b.getAttribute('data-open') || '';
+        cmBtn.textContent = 'انسخ الكود وتسوّق';
+        cmBtn.classList.remove('is-copied');
+        cm.hidden = false;
+        setTimeout(function(){ cmBtn.focus(); }, 40);
+      });
+    });
+    if(cmBtn){
+      cmBtn.addEventListener('click', function(){
+        var code = cmCode.textContent || '';
+        if(cmOpen){ try{ window.open(cmOpen, '_blank', 'noopener'); }catch(e){} }
+        copy(code).then(function(ok){
+          if(ok){ cmBtn.textContent = 'تم النسخ ✓'; cmBtn.classList.add('is-copied'); }
+          else { manual(code); }
+        });
+      });
+    }
+    cm.addEventListener('click', function(e){ if(e.target === cm) closeCm(); });
+    var cmx = cm.querySelector('.cm-x');
+    if(cmx) cmx.addEventListener('click', closeCm);
+    d.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !cm.hidden) closeCm(); });
+  }
+
 })();
