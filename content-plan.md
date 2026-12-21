@@ -407,3 +407,10 @@ Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, 
 - Evidence: /workspace/affiliate-evidence/eyewa-b1g1-cart-2026-12-21.png
 - Guest bag on config-a still holds 2 items (remove control would not take a click); start next test from an empty bag.
 - Blocker before publishing: Eyewa requires creatives pre-approved before use.
+
+## Eyewa personal code — requested 2026-12-21 14:44
+- The panel's Promo code request tool (store.admitad.com/en/webmaster/promo_code_requests/create/) cannot be driven: the Ad Space combobox will not accept a selection (same custom-widget failure as the deeplink generator).
+- Filed through the programme's «Contact Support» (store.admitad.com/en/webmaster/ticket/add/?advcampaign=21562 → support.mitgo.com): ticket #24712 «Personal promo code request — Eyewa AE SA KW QT OM (campaign 21562)», open, normal priority, mnour.fm@gmail.com.
+- Asks for: store-wide personal code, percentage, discount vs cashback, cap/minimum, expiry, instant vs advertiser approval.
+- The first submit cut off mid-sentence and left a stray fragment; a follow-up reply on the same ticket closed it properly (system said «Your reply was successfully added»).
+- Awaiting their answer. Do not guess the percentage, cap or expiry.
