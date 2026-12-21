@@ -389,3 +389,11 @@ Reports page: still «Date range: –» and «There is no data related to your r
 Standing gate: generate → click → read sharedid=2545199 in the landing URL.
 Deadline for the five untracked pages moved to 2026-12-22 20:30 (main's call).
 Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, market line for the five countries.
+
+## Eyewa (Admitad) — film prep 2026-12-21
+- Store: eyewa.com, Saudi storefront /sa-en/. Programme: Eyewa AE SA KW QT OM, joined. CPA 3.50–17.50% paid order. Markets word for word: «UAE, Kuwait, Oman, Qatar, Saudi Arabia». Currency: store shows the Saudi riyal glyph, not the word SAR — band keeps the glyph alone.
+- Six categories, prices read off tiles today: Sunglasses NINA II BlackOut 188 (was 269) · Optical HARAJ Spectus 399 · Daily lenses 1-Day Moist Acuvue 147 (was 210) · Colour lenses Layala 2-pack 45 (was 149) · Accessories LUCILE Chain 30Sundays 79 · Kids SANDY Babamio 4-8y 249 (chosen over lens solution by main).
+- Store's own public codes on its pages: B1G1 (buy 1 get 1, sunglasses), EXTRA20 (20% off), LENSME50 (50% off 2nd). Main's call: film leads with the store's strongest public code (B1G1) and drives the click, not a personal code.
+- Rules read in full: public codes on our own site/video are not forbidden. Forbidden: codes as comments on Eyewa's pages, >1 post/day with eyewa tag, brand bidding, account names with eyewa, paid social ads (Snapchat/FB/IG/TikTok) promoting Eyewa coupons (paid promotion of our own content is fine), Admitad link next to a code from another network.
+- TWO BLOCKERS before filming: (1) «All the creatives that are used for the promotion should be pre-approved» — our video needs Eyewa's approval; (2) no paid boosting of coupon posts.
+- Personal code NOT requested (main: fallback only).
