@@ -84,6 +84,21 @@
         "articles/natural-touch.html",
         "articles/natural-touch-cm6if-terms.html"
       ]
+    },
+    {
+      "slug": "mamas-and-papas",
+      "name": "ماماز اند باباز",
+      "article": "articles/mamas-and-papas-code-checkout.html",
+      "code": "ADM45",
+      "keywords": [
+        "ماماز",
+        "باباز"
+      ],
+      "pinned": "",
+      "video": null,
+      "articles": [
+        "articles/mamas-and-papas-code-checkout.html"
+      ]
     }
   ]
 }
