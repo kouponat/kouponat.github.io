@@ -356,3 +356,11 @@ Grep of all 32 store pages for a_aid / a_bid:
 - Ticket sent on portal.linkaraby.com (own sign-in needed; stored password went through with no code): «طلب روابط تسويقية لخمس حملات لا يظهر لها رابط في لوحة مواد التسويق». Names each campaign with its store and code (ميني سو CM6AO, ممز ورلد MOTASUQ, نمشي NMS79, ناتشورال تاتش CM6IF, نخيل العجوة CM6L) and asks for the a_aid/a_bid link for each, or a plain confirmation that a campaign has none. Portal answered «شكرا لك تم إرسال التذكرة».
 - Panel notes for next time: the deeplink generator's campaign dropdown is a custom widget that ignores typed filters and synthetic option clicks; the campaigns row link opens Promo-Materials unfiltered (PatPat/DHGate banners), so never take a bid from there without matching الحملة to the store.
 - Deadline wake set for 20:30 EET: wire what has links, take down what does not.
+
+## 2026-12-21 12:04 — construct route (a_aid + a_cid) investigated
+Tried to build the links by hand from a campaign id, as main suggested. The id is not obtainable:
+- Campaign grid row HTML contains no 8-hex token (searched the whole row outerHTML).
+- Promo-materials banner blocks give the banner a_bid and the campaign name, not the campaign id.
+- The deeplink generator's campaign dropdown cannot be driven: it lists all 377 campaigns, typing does not filter it (bulk and keystroke modes both), and clicking an option leaves «لا شيء». Its list is not reachable from page scripts.
+Unrun diagnostic for next time: put bshti's a_cid (8b95f0eb) on another store's URL and see where it lands, to learn whether a_cid names the campaign.
+Second ticket filed and confirmed: LA2020 covered products, with both bshti cart results.
