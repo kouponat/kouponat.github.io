@@ -292,3 +292,13 @@ A cart test is the only thing that separates 1–4. The campaign text proves non
 When a code comes off a store page, the same commit must also fix index.html: the rail card (code chip and the «خصم X% على الطلب» line), the top ticker entry, the JSON-LD ItemList name, and the sitemap if an article goes. A page that is honest while the homepage still promises the code is worse than both being wrong — it looks like we know and do not care.
 - Applied for سمارت هب, ناتفِيتا and مصاغات الأربش (commit 2e5139d): chips now read «من غير كود», rail lines read «لينك المتجر», ticker entries «من غير كود», JSON-LD names «عروض …».
 - Still carrying a code on the homepage because untested: سكون (LA1), شنطتي (LA), لوشا (LA), and the rest of the queue. Test before deciding.
+
+## 2026-12-21: three more results, and سكون is off the site
+- شنطتي LA: ALIVE. Guest checkout shantatii.com, 349.00 → 331.55 (5%).
+- لوشا LA: ALIVE. Guest cart lusha1.com, 799 → 759.05 (−39.95, 5%). The store also advertises its own LU5 at 5% on its cart — ours works, so no need for it.
+- سكون LA1: the store is GONE. The campaign link redirects to sukon.sa, which has no DNS record. Page, article and homepage entry all taken down (commit cbf6f14); sitemap 53. A coupon site has nothing to say about a store that does not answer.
+- Proven alive count now eleven: ADM77, T17, OM520, ADM45, AD15, LA11, CM6IF, CM6AO, WALEED10 (desk), LA شنطتي, LA لوشا.
+- Desk-proven: مترو برازيل WALEED10 100.00 → 90.00.
+- Cannot be tested at all: إل جي SJAL30 (no cart on LG's Saudi site; the buy button hands off to a partner that never loads). Stays unpublished.
+- Held: كوفي بريت CB10 (refused, no store code to control against, programme asked).
+- Still untested: بشتي, ديرمازون, ممز ورلد, نمشي, نون, نزيه, بلندز, فندق الحياة ان, منصة سلة.
