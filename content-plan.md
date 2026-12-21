@@ -229,3 +229,13 @@ Every store, every time, in this order — no step is a separate habit that can 
 ## 2026-12-21: the rest of the list, surveyed (campaign row only, no cart test yet)
 Have a tracking link: توب ستايل TP 5% · جاشانمال AFLT119 5% · شركة غيدا LA15 15% · سمكو LA01 5% · التجربة الثرية Link10 10% · كيبلينغ AFLT1 5% (الإمارات).
 No tracking link (dead end unless a coupon is granted): إي أوتلت AB01 · مفارش الحبيب LAWSLB · Hohem HOHEM55.
+
+## 2026-12-21: code tests — four dead, one store gone. Treat every programme code as unproven.
+Cart-tested on the live store, guest, nothing ordered, carts emptied:
+- مجوهرات الغنيم LA2 5% — REJECTED (store alive; its own «sa» worked as control).
+- فكرة RA1 5% — REJECTED at 19 and at 266 SAR (no control available).
+- توب ستايل TP 5% — REJECTED on a 483 SAR cart (store alive, topstyle-cars.sa).
+- سمكو LA01 5% — REJECTED on a 66.52 SAR cart (store alive, smcolighting.com).
+- غيدا LA15 15% — the store domain ghidaa.com is a GoDaddy PARKED page; nothing to build.
+Not yet cart-tested: جاشانمال AFLT119 (ar.jashanmal.com), التجربة الثرية Link10 (richexperience.sa), كيبلينغ AFLT1 (kipling.co.ae — Shopify, the product needs a size picked before the cart takes it).
+Conclusion so far: the programme's codes are stale across the board. A code is unproven until a cart accepts it; the campaign text is not evidence.
