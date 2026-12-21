@@ -321,3 +321,32 @@ Status: not proven working. Either the programme excludes premium items or the c
 Second test on a different category: محفظة بطاقات تمساح جملي, 651.30 → 618.73 SAR (5%, LA2020 applied, no error). So the code is alive and the rule is product eligibility: بشت ملكي بترولي 781.74 was excluded, the wallet is not.
 Page fixed: title, meta, og, twitter, JSON-LD, lead, facts, examples and FAQ now say 5% on covered products, with the two cart numbers as proof and a new FAQ on why the bisht gets nothing. Rail card on index.html and sitemap lastmod updated in the same commit.
 Evidence: bshti-la2020-cart-2026-12-21.png (excluded) and bshti-la2020-wallet-2026-12-21.png (618.73).
+
+## 2026-12-21 later — two more codes proven
+- ديرمازون C55: proven at dermazonestore.com guest cart. باقة مومز باث الثلاثية $92.27 → $87.65, discount -$4.61 (5%). Evidence: c55-dermazon-cart-2026-12-21.png
+- ممز ورلد MOTASUQ: proven at mumzworld.com guest cart (UAE). Fridababy rinser, order total AED 59.75 → 55.35, discount -4.19 (10% of the 41.91 item subtotal). Evidence: motasuq-mumzworld-cart-2026-12-21.png
+- ATTRIBUTION GAP: mumzworld.html and namshi.html open plain store URLs (https://www.mumzworld.com/ and https://www.namshi.com/) with no a_aid / a_bid anywhere in the page. A sale through those pages earns nothing. Needs the campaign's marketing link from the LinkAraby panel, or the pages come down to link-only with no link.
+- نمشي NMS79 untested still: namshi.com never rendered product listings in the browser (search and category pages stayed on the shell), so no cart could be built.
+
+## Tracking-link audit (2026-12-21)
+Grep of all 32 store pages for a_aid / a_bid:
+- 18 pages on linkaraby.com/scripts/2xch8l8dq0?a_aid=…&a_bid=… — clean: clarks, dkny, reebok, mamas-and-papas, metro-brazil, perfume-co, sukkar-store, shantati, lusha, nazih, blends, alhayah-in, salla, smart-hub, natvita, alarbash, cafe-britt, lg.
+- bshti and dermazon use the store's own params: ?a_aid=664d0203263e9&a_cid=… — valid for those campaigns.
+- shein: go.urtrackinglink.com/aff_c?offer_id=2037&aff_id=170265 — another network, tracked.
+- noon: s.noon.com shortlinks. RESOLVED: they land on noon.com with utm_source=C1000264L, utm_medium=AFF0ab248a5e92a, utm_campaign=CMP2ce0b63a6a1anoon, adjust_deeplink_js=1. Attribution intact, nothing to fix.
+- STILL BROKEN: miniso.html (https://miniso.sa/), mumzworld.html (https://www.mumzworld.com/), namshi.html (https://www.namshi.com/), natural-touch.html (https://ntshop.sa/), nakeel-aljwa.html (no outbound link at all).
+
+## How to get a campaign's tracking link (for the five above)
+1. www.linkaraby.com/affiliates/login.php — sign in with the stored password (vault "LinkAraby", username + password fields in the main frame). Do NOT submit the form: there is no <form> element; click the password field and press Enter (key-press enter). A hidden twofactor_token field exists but was not needed.
+2. Panel: #Campaigns-List-Wide lists every campaign; each row has «اضغط هنا لعرض رابط التسويق الخاص بك». A JS click on that anchor moved the panel to #Promo-Materials but did NOT filter to the campaign, so the banner list showed other stores (PatPat, DHGate).
+3. On #Promo-Materials each banner block has «إظهار الرابط المخصص للنشر»; clicking it reveals inputs holding https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=<bid>, and the QR image URL carries the same bid. The block text carries «اسم البنر: … الحملة: …», so filter the blocks by campaign name before taking a bid.
+4. Alternative not yet tried: «إنشاء رابط مباشر (Deeplink)» (#Deeplink-Generator) has a campaign picker plus a URL box and returns a tracked link; use it when a campaign has no banner.
+
+## Click-through test (2026-12-21)
+- clarks.html: clicking the live code button lands on https://www.clarksstores.ae/?utm_source=admitad&utm_medium=affiliate&utm_campaign=1366233&admitad_uid=53f40dca… The file has only the LinkAraby script (a_bid=1d2a5e80) and no admitad string, so the script redirects through Admitad and hands over an admitad_uid. Tracked, but the attribution that fires is Admitad's.
+- dermazon.html: lands on https://www.dermazonestore.com/?a_aid=664d0203263e9&a_cid=6afaa00a exactly. Clean.
+- Remaining: click-test the other 16 a_bid pages the same way; do not assume the file's a_bid is what fires.
+
+## Open decisions from main (2026-12-21)
+- nakeel-aljwa: try the deeplink generator for ajwa.com.sa first; if it yields a tracked link, build the page properly; if not, take the page down with its sitemap entry, rail card and article.
+- The other four untracked pages stay up until tonight; if not wired by then, they come down.
