@@ -138,3 +138,17 @@
 ## 2026-12-20: Mumzworld
 - DCMnetwork Codes Hub campaign 1387, coupon-only. MOTASUQ: 10% sitewide, cap AED/SAR 40, both customer types, web and app; Bahrain, Jordan, Kuwait, Oman, Qatar, Saudi Arabia, UAE. Use the plain store destination because attribution is by code, not link.
 - Store: https://kouponat.github.io/mumzworld.html. Article: https://kouponat.github.io/articles/mumzworld-stroller-and-bag.html. Two Mumzworld listing images; video pending. Sitemap: 53 URLs.
+
+## بعد كل نشر: تحقق من الملفات المشتركة
+
+`index.html` و`articles.html` و`sitemap.xml` بيتكتبوا من أكتر من وكيل. بعد كل push:
+
+1. افتح النسخة الحية من `articles.html` و`sitemap.xml` وتأكد إن رابط المقال الجديد موجود.
+2. اتأكد إن مقالاتي القديمة لسه موجودة (لو واحدة اختفت، رجّعها).
+3. لو حاجة ناقصة، ضيفها واعمل push تاني، وبعدها اتحقق مرة كمان.
+
+التحقق ده جزء من النشر، مش خطوة زيادة.
+
+## سلامة المستودع
+
+لو `git fsck` طلع تلف حقيقي (مش pack قديم)، نوقف النشر ونبلّغ فورًا.
