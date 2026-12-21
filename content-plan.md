@@ -433,3 +433,19 @@ Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, 
 - Leaf categories chosen: living-room/sofas, dining/dining-tables, bedroom/beds, outdoor/outdoor-sofas, accessories/carpets-rugs, lighting/table-lamps.
 - Verified so far: 3 Seater Sofas → «Florence 3 Seater Sofa – Sand | Modular Fabric Sofa», $ 24,100, InStock.
 - OPEN: six products with prices (one per category) — read in the cloud browser, not curl. Programme «Coupons and promo codes» tab unread: public code vs personal code unknown.
+
+## متاجر برنامج لينك عربي (ماماز، السكر، برفيوم كو)
+
+الصفحات دي مش من تأليفي؛ وكيل تاني كتبها. اللي عملته: وصلتها بمعيار «الكود متجرَّب في السلة»:
+
+- ماماز اند باباز ADM45: متجرَّب 21.12: 299 → 254.15، خصم 45، «15% OFF — Save 45 AED»، وسطر توصيل 30 كان منفصل.
+- السكر ستور LA11: متجرَّب 21.12 09:57 على sukkarstore.com (سلة ضيف، من غير طلب): «اجمالي الطلب» 180 قبل الكود و171 بعده،
+  الكود اتقبل بدون خطأ، **ومافيش سطر خصم منفصل** — الصفحة أعادت حساب الإجمالي بس. 9 من 180 = 5%.
+- برفيوم كو AD15: متجرَّب 21.12 09:54 (سلة ضيف): Sub total 59.00 / Coupon (AD15) −5.90 / Total 53.10.
+  **ممنوع** نكتب دومين المتجر أو نلمّح ليه؛ اللينك المتتبع بيوصل لصفحة متجر مش برند المتجر، وبنسميها «صفحة المتجر» بس.
+
+كل واحدة فيها سؤال FAQ بنفس الـ schema، وخانة فيديو بالشكل اللي `scripts/sync_videos.py` بيملاها،
+والمتجر مسجّل في `data/videos.json` فالفيديو بيدخل لوحده أول ما ينزل على القناة.
+
+**قاعدة:** مش بنعمل صفحة تانية لنفس المتجر لو الصفحة موجودة؛ بنطوّرها. أي صفحة جديدة لازم نية مختلفة
+والصفحة القديمة تفضل هي صاحبة استعلام «كود خصم [متجر] [كود]».
