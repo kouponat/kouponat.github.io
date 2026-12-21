@@ -456,3 +456,13 @@ Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, 
 - كوميت 2ce91ee.
 - الأكواد اللي على صفحات حية من غير إثبات سلة (10): nazih ADM62 (403)، blends AMD-008 (السلة رفضت المنتج)، shantati LA، alhayah-in LA، salla S45ZG5LE، dermazon C55، mumzworld MOTASUQ، namshi NMS79، nakeel-aljwa CM6L، noon ARWA2014 (التتبع متأكد، السلة لأ). natural-touch CM6IF متأكد عند الديسك بس (Zid OTP)، مش في سلتي كضيف.
 - مترو برازيل: مالوش وجود في كتالوج Admitad بحسابنا (بحث Metro و Brazil). اللينك بيفضل لينك عربي a_bid=1a251d80 اللي اتجرب عليه WALEED10.
+
+## 2026-12-21 15:54 — اختبار الأكواد السبعة
+- **ممز ورلد MOTASUQ: اتأكد في سلة ضيف.** Classic World Play Kitchen 410 (من 839). السلة: Total 819.48، Product Discount −429، Item subtotal 390.48 → بعد الكود: Discount −39.05، Order total 369. يعني 410→369، والخصم 10% من 390.48. السلة نفسها كتبت «Yaay! You saved additional 39.05». أول إثبات سلة لممز ورلد. الصفحة لسه من غير لينك تتبع (من الخمسة).
+- **شنطتي LA + فندق الحياة ان LA: link-only** (الكود حرفين شكله placeholder، ما اتأكدش). المقالات اتشالت.
+- **منصة سلة S45ZG5LE: link-only** — لينك البرنامج بيفتح صفحة تسجيل الدخول، الكود على باقات الاشتراك، مفيش سلة ضيف.
+- **نمشي NMS79: link-only** — سلة الضيف بتقبل الكود وبتفضّي الخانة من غير خصم ومن غير رسالة، والدفع بيطلب حساب noon/Namshi.
+- **نزيه ADM62: لسه مش متأكد** — 403 Restricted Content (Varnish) على config-a تلات مرات النهاردة.
+- **ديرمازون C55: لسه مش متأكد** — صفحة المنتج بتترندر من غير زرار إضافة للسلة.
+- **بلندز AMD-008: لسه مش متأكد** — صفحات الأقسام من غير منتجات/لينكات منتجات.
+- sitemap 48. كوميت fe9b213.
