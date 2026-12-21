@@ -299,7 +299,13 @@
         if(cmOpen){ try{ window.open(cmOpen, '_blank', 'noopener'); }catch(e){} }
         copy(code).then(function(ok){
           if(ok){ cmBtn.textContent = 'تم النسخ ✓'; cmBtn.classList.add('is-copied'); }
-          else { manual(code); }
+          else {
+            cmBtn.textContent = 'الكود جاهز — انسخه يدوي';
+            try{
+              var r = d.createRange(); r.selectNodeContents(cmCode);
+              var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+            }catch(e){}
+          }
         });
       });
     }
