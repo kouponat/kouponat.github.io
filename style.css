@@ -775,3 +775,73 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-dots button[aria-selected="true"]{background:var(--brand,#0f1a2c)}
 
 .test-note{margin:0 0 14px;font-size:14px;line-height:1.7;color:#33415a;background:#f4f7fb;border-inline-start:3px solid #f0b23c;border-radius:10px;padding:10px 14px}
+
+/* ---------- slider v2 (main 2026-12-22): white card on a photo band ----------
+   Additive block only. Does not change .ds-life, .ds-scrim or any existing rule.
+   Desktop band 1440x520 (.deals-slider.is-v2), mobile canvas 390x560. */
+.deals-slider.is-v2{height:620px}
+.ds-slide.ds-life2{display:block;padding:0;overflow:hidden;position:relative;background:#f1f3f7;color:#152230}
+.ds-life2 .ds-bg2{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;background-position:center;z-index:0}
+.ds-life2 .ds-card{position:absolute;z-index:2;top:50%;right:clamp(16px,2.4vw,40px);transform:translateY(-50%);
+  width:min(430px,36%);background:rgba(255,255,255,.975);border-radius:18px;
+  box-shadow:0 16px 40px rgba(20,35,50,.20),0 2px 6px rgba(20,35,50,.10);
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px 20px 15px;text-align:right}
+.ds-life2 .ds-logo{padding:6px 12px;border-radius:10px}
+.ds-life2.ds-mid .ds-logo{background:transparent;border:0;padding:0;border-radius:0}
+.ds-life2 .ds-logo img{height:24px}
+.ds-life2 .ds-big{display:flex;flex-direction:row;align-items:flex-start;white-space:nowrap;direction:rtl;unicode-bidi:isolate;
+  margin:2px 0 0;font-size:clamp(42px,4.2vw,60px);line-height:1;font-weight:800;color:#152230;letter-spacing:-.01em}
+.ds-life2 .ds-big .cap{font-size:.24em;font-weight:700;align-self:flex-end;margin-bottom:.3em;margin-inline-start:.7em;color:#a16207}
+.ds-life2 .ds-disc{margin:0;font-size:clamp(17px,1.55vw,22px);font-weight:700;line-height:1.35;color:#152230}
+.ds-life2 .ds-note{margin:0;font-size:clamp(11.5px,1vw,14px);color:#4a5a72;line-height:1.45}
+.ds-life2 .ds-code{margin-top:4px;gap:8px}
+.ds-life2 .ds-code-val{min-width:112px;padding:9px 14px;font-size:17.5px;border-radius:11px}
+.ds-life2 .ds-copy{padding:9px 16px;font-size:14.5px;border-radius:11px}
+.ds-life2 .ds-more{font-size:12.5px;margin-top:1px}
+.ds-life2.ds-mid .ds-card{right:auto;left:50%;transform:translate(-50%,-50%);align-items:center;text-align:center;width:min(540px,46%)}
+@media (max-width:859px){
+  .deals-slider.is-v2{height:auto}
+  .ds-slide.ds-life2{aspect-ratio:390/560;min-height:0;height:auto;display:block;flex:0 0 100%}
+  .ds-life2 .ds-bg2{background-size:100% 100%}
+  .ds-life2 .ds-card{top:auto;bottom:4%;right:auto;left:50%;transform:translateX(-50%);
+    width:84%;padding:13px 14px 12px;gap:4px;border-radius:16px;align-items:center;text-align:center}
+  .ds-life2 .ds-logo{padding:5px 10px}
+  .ds-life2.ds-mid .ds-logo{padding:0}
+  .ds-life2.ds-mid .ds-card{width:88%;top:50%;bottom:auto;right:auto;left:50%;transform:translate(-50%,-50%)}
+  .ds-life2.ds-mid .ds-note{font-size:10px}
+  .ds-life2.ds-mid .ds-code{flex-wrap:nowrap}
+  .ds-life2 .ds-logo img{height:20px}
+  .ds-life2 .ds-big{font-size:clamp(34px,11vw,46px)}
+  .ds-life2 .ds-disc{font-size:15.5px}
+  .ds-life2 .ds-note{font-size:10.5px}
+  .ds-life2 .ds-code{gap:6px}
+  .ds-life2 .ds-code-val{min-width:96px;font-size:15px;padding:7px 11px}
+  .ds-life2 .ds-copy{font-size:12.5px;padding:8px 12px}
+  .ds-life2 .ds-more{font-size:11px}
+}
+
+/* per-store art for slider v2 (no inline styles: CSP style-src blocks style attributes) */
+.ds-life2[data-store="clarks"]{--brand:#123a5e}
+.ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks.jpg)}
+.ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks.jpg)}
+.ds-life2[data-store="dkny"]{--brand:#1c1c1c}
+.ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny.jpg)}
+.ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny.jpg)}
+.ds-life2[data-store="mamas"]{--brand:#a8805a}
+.ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas.jpg)}
+.ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas.jpg)}
+.ds-life2[data-store="miniso"]{--brand:#e60012}
+.ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.jpg)}
+.ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.jpg)}
+.ds-life2[data-store="reebok"]{--brand:#c8102e}
+.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.jpg)}
+.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.jpg)}
+.ds-life2[data-store="perfume-co"]{--brand:#0a1020}
+.ds-life2[data-store="perfume-co"] .ds-bg2{background-image:none;background:radial-gradient(120% 110% at 22% 8%,#20335c 0%,#131f39 42%,#0a1020 100%)}
+@media (max-width:859px){
+  .ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks-m.jpg)}
+  .ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny-m.jpg)}
+  .ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas-m.jpg)}
+  .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso-m.jpg)}
+  .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok-m.jpg)}
+}
