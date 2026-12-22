@@ -610,3 +610,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .pcard .pbuy{margin-top:auto;display:block;text-align:center;background:var(--teal);color:#fff;font-weight:700;font-size:14.5px;padding:11px 12px;border-radius:12px}
 .pcard .pbuy:hover{background:var(--teal-2)}
 @media(max-width:520px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pcard{padding:12px}.pcard .pname{font-size:14.5px}.pcard .pbuy{font-size:13px;padding:10px 8px}}
+
+/* v8.1: faq closing note */
+.faq-note{margin:10px 0 1.4em;font-size:15px;color:var(--ink-2)}
+.faq-note a{font-weight:700}
