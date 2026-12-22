@@ -492,3 +492,18 @@ Next: Eyewa code (Coupons tab / manager), six products with today's SAR prices, 
 - القيم المتفق عليها مع المدير: خصم 10% على كل المتجر، الكود KOUPONAT10، من 22 ديسمبر 2026 لـ 31 يناير 2027، المنطقة السعودية، طريقة الترويج: الموقع + تيك توك/انستجرام/يوتيوب مع لينك التتبع في نفس المنشور، وممنوع النشر على قنوات Eyewa.
 - الحالة: الفورم مفتوح ومملوء جزئيًا، ما اترفعش. عائق: قوائم Angular (mat-select) بتفتح overlay البلد وتمنع اختيار برنامج الأفلييت.
 - الخطوة الجاية: إعادة تحميل الفورم، اختيار Ad Space ثم تشغيل «I want a personal promo code» ثم البرنامج من الاسم أعلاه، وملء الخصم + الوحدة (%) + الكود + التاريخين + تعليق، ثم Submit. مفيش أي حاجة اترفعت.
+
+## Cart tests — 2026-12-22 (guest carts only, no account, no payment)
+| Store | Code | Result | Numbers from the cart itself |
+|---|---|---|---|
+| miniso.sa | CM6AO | PASS | pre-tax 95.65, tax 12.91, discount −9.57, total 98.99 (108.56 struck) = 10% |
+| lusha1.com | LA | PASS 5% | 799 → −39.95 → 759.05; coupon field locks (disabled input shows LA); bogus code cleared the discount, LA restored it |
+| bshti.com | LA2020 | PARTIAL | rejected on «بشت ملكي اسود» 607.83: «المنتجات في السلة لا يشملها الكوبون»; accepted on «فروة العلا اسود» 607.83: cart 1,215.66 → 1,185.27, saved 30.39 = 5% on the fur only |
+| reebok.ae | ADM77 | PASS 15% | 469.00 → 398.65 (70.35 off); cart.js: total_discount 7035, code applicable |
+| dkny.com.kw | T17 | PASS 20% | 75.000 KD → −15.000 → 60.000 KD, free shipping; cart.js: discount_code value 20.0% percentage, no other discount stacked. Page publishes 10% — flag to main. |
+| lg.com/sa_en | SJAL30 | FAIL | no add-to-cart; promo box: «"SJAL30" is a code that is not available on the product or is not valid.» |
+| cafebritt-saudi.com | CB10 | FAIL | 58 before and after; «الكود الذي ادخلته غير صحيح أو منتهي» |
+| clarksstores.com.kw | OM520 | FAIL | 38.000 KD full price; «Enter a valid discount code or gift card» |
+
+Evidence screenshots: /downloads/cloud-browser-20261222-145058.png (miniso), -145850.png (lusha), -150215.png (bshti reject), -150313.png (bshti accept), -150526.png (reebok), -150700.png (dkny).
+Lease L-wkn75n3maetfvgyibkh7wbyh3yijkntn released 17:07 with a report per site.
