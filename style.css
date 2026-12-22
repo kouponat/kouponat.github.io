@@ -811,7 +811,7 @@ html.js .reveal.in{opacity:1;transform:none}
   .deals-slider.is-v2{height:auto}
   .ds-slide.ds-life2{aspect-ratio:390/560;min-height:0;height:auto;display:block;flex:0 0 100%}
   .ds-life2 .ds-bg2{background-size:100% 100%}
-  .ds-life2 .ds-card{top:auto;bottom:4%;right:auto;left:50%;transform:translateX(-50%);
+  .ds-life2 .ds-card{top:auto;bottom:6%;right:auto;left:50%;transform:translateX(-50%);
     width:84%;padding:13px 14px 12px;gap:4px;border-radius:16px;align-items:center;text-align:center}
   .ds-life2 .ds-logo{padding:5px 10px}
   .ds-life2.ds-mid .ds-logo{padding:0}
