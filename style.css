@@ -845,3 +845,27 @@ html.js .reveal.in{opacity:1;transform:none}
   .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso-m.jpg)}
   .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok-m.jpg)}
 }
+
+/* menakart picks (electronics category) */
+.mk-sec{margin:34px 0 6px}
+.mk-sec h2{margin:0 0 .25em}
+.mk-sub{color:var(--ink-2);font-size:15.5px;margin:0 0 18px}
+.mk-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.mk-card{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow)}
+.mk-shot{background:#fff;border:1px solid #eef1f6;border-radius:12px;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.mk-shot img{width:100%;height:100%;object-fit:contain}
+.mk-name{margin:0;font-weight:700;font-size:14px;line-height:1.5;color:var(--ink);direction:ltr;text-align:left;letter-spacing:-.1px}
+.mk-price{margin:0;font-weight:700;font-size:18px;color:var(--teal-deep);display:flex;align-items:baseline;gap:6px}
+.mk-price small{font-size:12.5px;font-weight:400;color:var(--ink-2)}
+.mk-foot{margin-top:auto;display:flex;flex-direction:column;gap:9px}
+.mk-buy{display:block;text-align:center;background:var(--gold);color:#241a06;font-weight:700;font-size:14px;padding:11px 10px;border-radius:12px;line-height:1.3}
+.mk-buy:hover{background:var(--gold-2);text-decoration:none;color:#241a06}
+.mk-note{font-size:13.5px;line-height:1.75;color:var(--ink-2);margin:16px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+@media(max-width:520px){
+  .mk-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .mk-card{padding:10px;gap:7px}
+  .mk-name{font-size:11.5px;line-height:1.45}
+  .mk-price{font-size:15.5px}
+  .mk-buy{font-size:12px;padding:9px 6px}
+  .mk-note{font-size:12.5px;padding:10px 12px}
+}
