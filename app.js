@@ -412,3 +412,13 @@
   var ar = String(count).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
   if(count) n.textContent = ar + ' كودًا';
 })();
+
+/* same rule for the store index: the count comes from the list, not from a typed number */
+(function(){
+  var n = document.getElementById('stores-n');
+  var list = document.getElementById('store-index');
+  if(!n || !list) return;
+  var count = list.querySelectorAll('li').length;
+  if(!count) return;
+  n.textContent = String(count).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+})();
