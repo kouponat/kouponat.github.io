@@ -666,82 +666,68 @@ html.js .reveal.in{opacity:1;transform:none}
 @media(max-width:520px){.cashback-card{flex-wrap:wrap;gap:10px}.cb-go{width:100%;text-align:end}}
 .also-spelled{font-size:12.5px;color:#7a8699;margin:6px 0 22px;text-align:center}
 
-/* ---------- homepage deals slider (v3): one store per slide ---------- */
-.deals-slider{position:relative;height:430px;overflow:hidden;background:var(--teal-deep);margin:0 0 6px}
+/* ---------- homepage deals slider (v10, main 2026-12-22) ----------
+   Light band + mix-blend-mode:multiply so any white-background product photo
+   melts into the band instead of sitting in a white box. Dark variant (.is-dark)
+   only for stores whose photo already has its own dark/coloured background.
+   Mobile: photo on top, text underneath. Never text on top of a photo. */
+.deals-slider{position:relative;height:480px;overflow:hidden;background:#f1f3f7;margin:0 0 6px}
 .ds-track{display:flex;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1)}
-.ds-slide{flex:0 0 100%;height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:30px;padding:0 max(22px,calc((100% - 1120px)/2))}
-.ds-media{display:flex;align-items:center;justify-content:center;height:100%;padding:26px 0;overflow:hidden}
-.ds-media img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
-.ds-media-photo img{background:#fff;border-radius:20px;padding:12px;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
-.ds-media-logo img{max-height:170px;max-width:300px;background:#fff;border-radius:16px;padding:22px 28px}
-.ds-panel{color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-height:100%;overflow:hidden}
-.ds-media-logo ~ .ds-panel .ds-logo{display:none}
-.ds-logo{background:#fff;border-radius:12px;padding:9px 16px;display:inline-flex;align-items:center}
-.ds-logo img{height:32px;width:auto;display:block}
-.ds-disc{margin:0;font-size:clamp(24px,2.4vw,34px);font-weight:700;line-height:1.25}
-.ds-note{margin:0;color:#c8d5ea;font-size:15px;max-width:46ch}
-.ds-code{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:2px}
-.ds-code-val{display:inline-flex;align-items:center;justify-content:center;min-width:140px;padding:10px 16px;border:2px dashed rgba(255,255,255,.55);border-radius:14px;font-weight:700;font-size:20px;letter-spacing:.06em}
-.ds-copy{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--gold);color:#3a2600;border:0;border-radius:14px;padding:10px 20px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;line-height:1.25}
-.ds-copy:hover{background:#ffc85a}
+.ds-slide{position:relative;flex:0 0 100%;height:100%;display:flex;align-items:center;
+  justify-content:space-between;gap:clamp(24px,4vw,64px);padding-inline:max(24px,calc((100% - 1080px)/2));
+  background:linear-gradient(118deg,#fff 0%,var(--b1,#eef2f8) 58%,var(--b2,#e3e9f2) 100%);color:var(--ink,#0f1a2c)}
+.ds-media{order:2;flex:0 0 min(440px,42%);height:100%;display:flex;align-items:center;justify-content:center;padding:26px 0}
+.ds-media img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;
+  mix-blend-mode:multiply;background:transparent;border-radius:0;padding:0;box-shadow:none}
+.ds-panel{order:1;flex:1 1 auto;position:relative;z-index:2;display:flex;flex-direction:column;
+  align-items:flex-start;gap:11px;max-height:100%;overflow:hidden;color:#0f1a2c}
+.ds-nomark .ds-logo{display:none}
+.ds-logo{background:#fff;border:1px solid rgba(15,26,44,.10);border-radius:12px;padding:9px 16px;display:inline-flex;align-items:center}
+.ds-logo img{height:32px;width:auto;display:block;mix-blend-mode:normal}
+.ds-disc{margin:0;font-size:clamp(26px,2.6vw,38px);font-weight:800;line-height:1.25;color:#0f1a2c}
+.ds-note{margin:0;color:#4a5a72;font-size:15.5px;max-width:44ch}
+.ds-code{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:4px}
+.ds-code-val{display:inline-flex;align-items:center;justify-content:center;min-width:140px;padding:10px 16px;
+  border:2px dashed rgba(15,26,44,.34);border-radius:14px;font-weight:700;font-size:20px;letter-spacing:.06em;color:#0f1a2c}
+.ds-copy{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:var(--brand,#0f4c81);color:#fff;border:0;border-radius:14px;padding:10px 20px;font:inherit;
+  font-weight:700;font-size:16px;cursor:pointer;line-height:1.25}
+.ds-copy:hover{filter:brightness(1.12)}
 .ds-copy-b{display:none;font-size:12.5px;font-weight:400}
 .ds-copy.is-revealed .ds-copy-a{display:none}
 .ds-copy.is-revealed .ds-copy-b{display:block}
-.ds-more{color:#fff;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:1px}
-.ds-more:hover{text-decoration:none;border-color:#fff}
-.ds-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--teal);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
-.ds-arrow:hover{background:#fff}
+.ds-more{color:#0f1a2c;font-size:14.5px;border-bottom:1px solid rgba(15,26,44,.4);padding-bottom:1px}
+.ds-more:hover{text-decoration:none;border-color:#0f1a2c}
+/* dark variant: photo already carries its own dark/coloured background */
+.ds-slide.is-dark{background:linear-gradient(118deg,var(--b1,#1b3f77) 0%,var(--b2,#0a1b38) 74%);color:#fff}
+.ds-slide.is-dark .ds-media img{mix-blend-mode:normal;border-radius:18px}
+.ds-slide.is-dark .ds-panel{color:#fff}
+.ds-slide.is-dark .ds-disc{color:#fff}
+.ds-slide.is-dark .ds-note{color:#cfdcef}
+.ds-slide.is-dark .ds-code-val{color:#fff;border-color:rgba(255,255,255,.6)}
+.ds-slide.is-dark .ds-more{color:#fff;border-color:rgba(255,255,255,.5)}
+.ds-slide.is-dark .ds-copy{background:var(--gold);color:#3a2600}
+.ds-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
+  border:0;background:rgba(15,26,44,.78);color:#fff;font-size:24px;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.ds-arrow:hover{background:#0f1a2c}
 .ds-prev{inset-inline-start:14px}
 .ds-next{inset-inline-end:14px}
 .ds-dots{position:absolute;bottom:12px;inset-inline:0;display:flex;gap:7px;justify-content:center;z-index:3}
-.ds-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.42);cursor:pointer}
-.ds-dots button[aria-selected="true"]{background:#fff;width:22px;border-radius:5px}
-.rail-head{margin-bottom:10px}
+.ds-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(15,26,44,.28);cursor:pointer}
+.ds-dots button[aria-selected="true"]{background:#0f1a2c;width:22px;border-radius:5px}
 @media (max-width:859px){
-  .deals-slider{height:auto;aspect-ratio:4/5;max-height:none}
-  .ds-slide{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:16px 16px 34px}
-  .ds-media{order:2;padding:0;align-items:center;min-height:0;overflow:hidden}
-  .ds-media img{max-height:100%;max-width:100%}
-  .ds-media-logo img{max-height:130px;max-width:240px;padding:16px 20px}
-  .ds-panel{order:1;gap:9px}
-  .ds-disc{font-size:26px}
-  .ds-note{font-size:14.5px}
+  .deals-slider{height:auto}
+  .ds-track{height:auto;align-items:flex-start}
+  .ds-slide{flex-direction:column;align-items:stretch;gap:0;height:auto;min-height:540px;padding-inline:0}
+  .ds-media{order:1;flex:0 0 auto;height:230px;padding:10px 16px 0}
+  .ds-media img{max-height:220px}
+  .ds-panel{order:2;flex:1 1 auto;padding:14px 18px 46px;gap:9px;max-height:none}
+  .ds-disc{font-size:24px}
+  .ds-note{font-size:14px;max-width:100%}
   .ds-code-val{min-width:120px;font-size:18px;padding:10px 14px}
   .ds-copy{font-size:15px;padding:10px 16px}
   .ds-arrow{display:none}
+  .ds-slide.is-dark .ds-media{padding:0}
 }
 @media (prefers-reduced-motion:reduce){.ds-track{transition:none}}
-
-/* ---------- slider v4: full-bleed brand banner, text on the right ---------- */
-.deals-slider{height:480px;background:var(--teal-deep)}
-.ds-slide{position:relative;display:block;padding:0}
-.ds-bg{position:absolute;inset:0;overflow:hidden;background:var(--teal-deep)}
-.ds-bg img{width:100%;height:100%;object-fit:cover;object-position:22% 40%}
-.ds-scrim{position:absolute;inset:0;background:linear-gradient(to right,rgba(9,26,54,0) 0%,rgba(9,26,54,.25) 42%,rgba(9,26,54,.82) 74%,rgba(9,26,54,.95) 100%)}
-.ds-panel{position:relative;z-index:2;height:100%;max-width:min(560px,54%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding-inline-start:max(22px,calc((100% - 1120px)/2));margin-inline-end:auto;overflow:visible}
-.ds-panel .ds-logo{background:#fff}
-.ds-disc{text-shadow:0 2px 14px rgba(0,0,0,.45)}
-.ds-note{color:#dbe4f2}
-@media (max-width:859px){
-  .deals-slider{height:360px;aspect-ratio:auto}
-  .ds-bg img{object-position:center 30%}
-  .ds-scrim{background:linear-gradient(to top,rgba(9,26,54,.95) 0%,rgba(9,26,54,.86) 45%,rgba(9,26,54,.35) 75%,rgba(9,26,54,.05) 100%)}
-  .ds-panel{max-width:100%;justify-content:flex-end;padding:0 16px 44px;margin:0;gap:8px}
-  .ds-bg img{object-position:center 35%}
-  .ds-disc{font-size:24px}
-  .ds-note{font-size:13.5px;max-width:100%}
-}
-
-/* slider v5: designed band — portrait product photo blends into a brand gradient */
-.ds-bg{background:radial-gradient(120% 140% at 78% 50%,#1b3f77 0%,#12294f 45%,#0a1b38 100%)}
-.ds-bg img{position:absolute;inset-block:0;inset-inline-start:0;height:100%;width:auto;max-width:none;object-fit:contain;object-position:left center;
-  -webkit-mask-image:linear-gradient(to right,#000 58%,transparent 100%);mask-image:linear-gradient(to right,#000 58%,transparent 100%)}
-.ds-scrim{background:linear-gradient(to right,rgba(9,26,54,0) 30%,rgba(9,26,54,.35) 60%,rgba(9,26,54,.72) 100%)}
-@media (max-width:859px){
-  .ds-bg img{inset-inline-start:50%;transform:translateX(-50%);height:100%;-webkit-mask-image:linear-gradient(to top,#000 45%,transparent 100%);mask-image:linear-gradient(to top,#000 45%,transparent 100%)}
-  .ds-scrim{background:linear-gradient(to top,rgba(9,26,54,.92) 0%,rgba(9,26,54,.6) 55%,rgba(9,26,54,.15) 100%)}
-}
-
-/* slider v5b: image physically on the left, fading into the band toward the text */
-.ds-bg img{inset-inline-start:auto;left:0;right:auto}
-@media (max-width:859px){.ds-bg img{left:50%;right:auto}}
