@@ -749,7 +749,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-name{margin:0;font-size:clamp(21px,2vw,27px);font-weight:800;line-height:1.1;color:#0f1a2c;letter-spacing:.2px}
 .ds-life .ds-disc{color:#0f1a2c;text-shadow:0 1px 10px rgba(255,255,255,.75)}
 .ds-life .ds-note{color:#33415a}
-.ds-life .ds-code-val{color:#0f1a2c;border-color:rgba(15,26,44,.35);background:rgba(255,255,255,.72)}
+.ds-life .ds-code-val{color:#0f1a2c;border-color:rgba(15,26,44,.35);background:rgba(255,255,255,.90)}
 .ds-life .ds-more{color:#0f1a2c;border-color:rgba(15,26,44,.45)}
 .ds-life .ds-copy{background:var(--gold);color:#3a2600}
 @media (max-width:859px){
