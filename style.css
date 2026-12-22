@@ -599,3 +599,14 @@ html.js .reveal.in{opacity:1;transform:none}
 .rail.is-filtered .rail-track{animation:none;transform:none}
 .rail.is-filtered .rail-dup{display:none}
 @media(max-width:520px){#store-search{flex:1 1 100%;max-width:none}}
+
+/* v8.0: amazon picks grid */
+.disclosure{background:#fff8e6;border:1px solid #f0d79a;border-radius:14px;padding:14px 16px;margin:0 0 1.2em;font-size:15px;line-height:1.7;color:var(--ink)}
+.pgrp-h{margin:1.6em 0 .6em;font-size:19px;color:var(--teal-deep)}
+.pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin:0 0 .4em}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.pcard .pname{margin:0;font-weight:700;font-size:16px;line-height:1.5;color:var(--ink)}
+.pcard .pasin{font-size:12px;color:var(--ink-2);direction:ltr;text-align:right;letter-spacing:.3px}
+.pcard .pbuy{margin-top:auto;display:block;text-align:center;background:var(--teal);color:#fff;font-weight:700;font-size:14.5px;padding:11px 12px;border-radius:12px}
+.pcard .pbuy:hover{background:var(--teal-2)}
+@media(max-width:520px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pcard{padding:12px}.pcard .pname{font-size:14.5px}.pcard .pbuy{font-size:13px;padding:10px 8px}}
