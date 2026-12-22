@@ -409,5 +409,6 @@
   var grid = document.querySelector('.codes-grid');
   if(!n || !grid) return;
   var count = grid.querySelectorAll('.code-card').length;
-  if(count) n.textContent = count + ' كودًا';
+  var ar = String(count).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  if(count) n.textContent = ar + ' كودًا';
 })();
