@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kouponat.github.io/sitemap.xml
+Sitemap: https://kouponat.pages.dev/sitemap.xml

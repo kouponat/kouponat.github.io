@@ -1,4 +1,4 @@
-Contact: https://kouponat.github.io/contact.html
+Contact: https://kouponat.pages.dev/contact.html
 Expires: 2027-12-31T23:59:00.000Z
 Preferred-Languages: ar, en
-Canonical: https://kouponat.github.io/.well-known/security.txt
+Canonical: https://kouponat.pages.dev/.well-known/security.txt
