@@ -762,3 +762,14 @@ html.js .reveal.in{opacity:1;transform:none}
     margin:0;box-sizing:border-box;align-items:center;text-align:center;
     padding:18px 18px 40px;background:linear-gradient(160deg,#0e2440,#07111f)}
 }
+
+/* brand colour pass: the slide carries the store's own colour in its accents */
+.ds-life .ds-bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to right,color-mix(in srgb,var(--brand,#0f1a2c) 6%,transparent),transparent 40%)}
+.ds-life .ds-more{color:var(--brand,#0f1a2c);border-color:color-mix(in srgb,var(--brand,#0f1a2c) 45%,transparent)}
+.ds-life .ds-more:hover{border-color:var(--brand,#0f1a2c)}
+.ds-life .ds-code-val{border-color:color-mix(in srgb,var(--brand,#0f1a2c) 30%,transparent)}
+.ds-arrow{background:color-mix(in srgb,var(--brand,#0f1a2c) 10%,#fff);color:var(--brand,#0f1a2c);
+  border:1px solid color-mix(in srgb,var(--brand,#0f1a2c) 25%,transparent)}
+.ds-arrow:hover{background:var(--brand,#0f1a2c);color:#fff}
+.ds-dots button[aria-selected="true"]{background:var(--brand,#0f1a2c)}
