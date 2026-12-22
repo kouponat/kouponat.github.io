@@ -1997,3 +1997,17 @@ html.js .reveal.in{opacity:1;transform:none}
 
 /* centred cards keep a logo plate so the wordmark reads as the store's logo */
 .ds-life2.ds-mid[data-store="metro-brazil"] .ds-logo,.ds-life2.ds-mid[data-store="perfume-co"] .ds-logo,.ds-life2.ds-mid[data-store="miniso"] .ds-logo,.ds-life2.ds-mid[data-store="nakeel-aljwa"] .ds-logo{background:#fff;border:1px solid rgba(15,26,44,.10);border-radius:10px;padding:6px 12px}
+
+
+/* one-tap code button (main, 2026-12-23 00:56): copy, confirm on the button
+   itself, then the store opens on our tracking link. A store with no tracking
+   link gets «انسخ الكود» and opens nothing. */
+.ds-copy{text-align:center;line-height:1.25;max-width:100%;white-space:normal}
+.ds-code .ds-copy{flex:1 1 auto}
+.deals-slider .ds-copy.is-copied,.show-code.is-copied{background:#1d6b45;color:#fff}
+.show-code{line-height:1.3;white-space:normal}
+@media (max-width:520px){
+  .ds-life2 .ds-code,.ds-life2.ds-mid .ds-code{flex-wrap:wrap}
+  .ds-life2 .ds-copy,.ds-life2.ds-mid .ds-copy{flex:1 1 100%;font-size:12.5px;padding:9px 10px}
+}
+.ds-copy .nw,.show-code .nw{white-space:nowrap}

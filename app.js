@@ -60,6 +60,28 @@
     return ok;
   }
 
+  /* one tap on a code: copy it, say so on the button itself, and open the store
+     on our own tracking link. A store with no tracking link copies only and
+     opens nothing (main, 2026-12-23 00:56). The tab is opened inside the click
+     itself so the browser does not treat it as a popup and block it. */
+  d.querySelectorAll('[data-onetap]').forEach(function(btn){
+    var label = btn.querySelector('.ds-copy-t') || btn;
+    var resting = label.innerHTML;
+    var t = null;
+    btn.addEventListener('click', function(){
+      var code = btn.getAttribute('data-code') || '';
+      var url = btn.getAttribute('data-open') || '';
+      if(url){ try{ window.open(url, '_blank', 'noopener'); }catch(e){} }
+      copy(code).then(function(ok){
+        btn.classList.add('is-copied');
+        label.textContent = ok ? 'اتنسخ ✓' : 'انسخه من فوق';
+        clearTimeout(t);
+        t = setTimeout(function(){ btn.classList.remove('is-copied'); label.innerHTML = resting; }, 1800);
+        if(!ok) manual(code);
+      });
+    });
+  });
+
   /* coupon buttons: copy + open store */
   d.querySelectorAll('[data-coupon]').forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -289,6 +311,9 @@
         cmOpen = '';
     function closeCm(){ cm.hidden = true; d.body.style.overflow = ''; }
     d.querySelectorAll('.show-code').forEach(function(b){
+      /* the one-tap cards copy and open on their own handler below; they never
+         open this modal */
+      if(b.hasAttribute('data-onetap')) return;
       b.addEventListener('click', function(e){
         e.preventDefault(); e.stopPropagation();
         cmName.textContent = b.getAttribute('data-name') || '';
@@ -404,17 +429,10 @@
   window.addEventListener('pointercancel', function(){ endDrag(false); });
   window.addEventListener('blur', function(){ endDrag(false); });
 
+  /* the copy itself is handled by the one-tap handler in the block above; here we
+     only make sure a tap on the button stops the autoplay from moving the slide */
   root.querySelectorAll('.ds-copy').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var code = btn.getAttribute('data-code');
-      var open = btn.getAttribute('data-open');
-      btn.classList.add('is-revealed');
-      var t = btn.querySelector('.ds-copy-b');
-      if(t) t.textContent = code + ' — نسخ وفتح المتجر';
-      if(navigator.clipboard) navigator.clipboard.writeText(code).catch(function(){});
-      if(open) window.open(open, '_blank', 'noopener');
-      restart();
-    });
+    btn.addEventListener('click', function(){ restart(); });
   });
 
   go(0); start();
