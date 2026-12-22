@@ -754,7 +754,7 @@ html.js .reveal.in{opacity:1;transform:none}
 @media (max-width:859px){
   .ds-slide.ds-life{display:flex;flex-direction:column;min-height:520px;overflow:visible}
   .ds-life .ds-bg{position:relative;inset:auto;height:230px;width:100%}
-  .ds-life[data-i="2"] .ds-bg img{object-position:left center}
+  .ds-life[data-i="1"] .ds-bg img{object-position:left center}
   .ds-life .ds-scrim{display:none}
   .ds-life .ds-panel{width:100%;max-width:100%;height:auto;flex:1 1 auto;justify-content:center;
     margin:0;box-sizing:border-box;align-items:center;text-align:center;
