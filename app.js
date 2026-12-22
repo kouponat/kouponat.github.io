@@ -271,6 +271,9 @@
         c.hidden = !ok;
         if(ok) shown++;
       });
+      d.querySelectorAll('#store-index li').forEach(function(li){
+        li.hidden = !(!q || norm(li.textContent).indexOf(q) > -1);
+      });
       if(emptyMsg) emptyMsg.hidden = !(q && shown === 0);
       if(railBox){ railBox.classList.toggle('is-paused', !!q); railBox.classList.toggle('is-filtered', !!q); }
     };
