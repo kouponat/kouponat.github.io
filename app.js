@@ -402,3 +402,12 @@
 
   go(0); start();
 })();
+
+/* keep the published-code counter honest: it is derived from the cards, never typed by hand */
+(function(){
+  var n = document.querySelector('.codes-n');
+  var grid = document.querySelector('.codes-grid');
+  if(!n || !grid) return;
+  var count = grid.querySelectorAll('.code-card').length;
+  if(count) n.textContent = count + ' كودًا';
+})();
