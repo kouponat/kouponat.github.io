@@ -363,13 +363,18 @@
 
   if(prev) prev.addEventListener('click', function(){ go(i-1); restart(); });
   if(next) next.addEventListener('click', function(){ go(i+1); restart(); });
-  root.addEventListener('mouseenter', function(){ paused = true; });
-  root.addEventListener('mouseleave', function(){ paused = false; });
+  /* hover only exists on a mouse: on a phone the browser fires mouseenter after a
+     tap and never fires mouseleave, which left the autoplay paused for good */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    root.addEventListener('mouseenter', function(){ paused = true; });
+    root.addEventListener('mouseleave', function(){ paused = false; });
+  }
   root.addEventListener('focusin', function(){ paused = true; });
   root.addEventListener('focusout', function(){ paused = false; });
   document.addEventListener('visibilitychange', function(){ paused = document.hidden; });
 
   var sx = 0, dx = 0, dragging = false;
+  var lastI = slides.length - 1;
   root.addEventListener('pointerdown', function(e){
     if(e.target.closest('.ds-copy')) return;
     dragging = true; sx = e.clientX; dx = 0; paused = true;
@@ -377,15 +382,27 @@
   window.addEventListener('pointermove', function(e){
     if(!dragging) return;
     dx = e.clientX - sx;
+    /* the first slide cannot be pulled right and the last cannot be pulled left:
+       past the ends the drag only gives way a little, so the strip behind the track
+       is never exposed as a blank band (main, 2026-12-23 00:29) */
+    if((i === 0 && dx > 0) || (i === lastI && dx < 0)) dx = dx * 0.3;
     track.style.transition = 'none';
     track.style.transform = 'translateX(calc(' + (-i * 100) + '% + ' + dx + 'px))';
   });
-  window.addEventListener('pointerup', function(){
+  function endDrag(commit){
     if(!dragging) return;
     dragging = false; paused = false;
     track.style.transition = '';
-    if(Math.abs(dx) > 60) go(dx < 0 ? i + 1 : i - 1); else go(i);
-  });
+    if(commit && Math.abs(dx) > 60) go(dx < 0 ? i + 1 : i - 1); else go(i);
+    dx = 0;
+  }
+  window.addEventListener('pointerup', function(){ endDrag(true); });
+  /* a touch that turns into a page scroll is cancelled by the browser instead of
+     getting a pointerup. Without this the track stayed half-dragged (a blank band
+     with no photo and no card) and paused stayed true, so the slider never moved
+     again — the bug the user hit on his phone, 2026-12-23 00:29 */
+  window.addEventListener('pointercancel', function(){ endDrag(false); });
+  window.addEventListener('blur', function(){ endDrag(false); });
 
   root.querySelectorAll('.ds-copy').forEach(function(btn){
     btn.addEventListener('click', function(){
