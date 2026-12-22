@@ -1941,3 +1941,49 @@ html.js .reveal.in{opacity:1;transform:none}
 .st-badge{background:var(--b-tint,#eef3f7);color:var(--b-ink,#0d5c63)}
 .code-card{position:relative;overflow:hidden}
 .code-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--b,#354964)}
+
+/* one brand colour per store, read from the store's own logo or its own site
+   (main 2026-12-23 00:34: no black buttons, and the same colour in the store grid and
+   the code card). The stores whose logo is black took the primary colour from their own
+   site: clarks.com navy #103462, dkny.ae red #ca1d21, mamasandpapas.com.sa add-to-bag
+   teal #3f999c, metrobrazil.com gold #f4d465, ntshop.sa green #799c4a, bshti.com green
+   #023220. namshi.com and the perfume-co zid storefront show no colour of their own
+   (black and white), so they take the site navy. Zero black buttons. Card wash = brand
+   at 7% fading to white at 45%, logo plate and code box = brand at 11%, button = brand
+   whole. Lowest button ratio 4.70:1, lowest badge ratio 4.60:1 - all clear 4.5:1. */
+.cc-mumzworld{--b:#e50056;--b-wash:#fdedf3;--b-tint:#fce3ec;--cc-ink:#ffffff}
+.cc-namshi{--b:#1a2b4a;--b-wash:#eff0f2;--b-tint:#e6e8eb;--cc-ink:#ffffff}
+.cc-reebok{--b:#e02020;--b-wash:#fdefef;--b-tint:#fce6e6;--cc-ink:#ffffff}
+.cc-dkny{--b:#ca1d21;--b-wash:#fbefef;--b-tint:#f9e6e7;--cc-ink:#ffffff}
+.cc-mamas-and-papas{--b:#3f999c;--b-wash:#f2f8f8;--b-tint:#eaf4f4;--cc-ink:#0f1a2c}
+.cc-clarks{--b:#103462;--b-wash:#eef1f4;--b-tint:#e5e9ee;--cc-ink:#ffffff}
+.cc-perfume-co{--b:#1a2b4a;--b-wash:#eff0f2;--b-tint:#e6e8eb;--cc-ink:#ffffff}
+.cc-miniso{--b:#d02020;--b-wash:#fcefef;--b-tint:#fae6e6;--cc-ink:#ffffff}
+.cc-noon{--b:#e1c116;--b-wash:#fdfbef;--b-tint:#fcf8e5;--cc-ink:#0f1a2c}
+.cc-metro-brazil{--b:#f4d465;--b-wash:#fefcf4;--b-tint:#fefaee;--cc-ink:#0f1a2c}
+.cc-nakeel-aljwa{--b:#d0a040;--b-wash:#fcf8f2;--b-tint:#faf5ea;--cc-ink:#0f1a2c}
+.cc-natural-touch{--b:#799c4a;--b-wash:#f6f8f2;--b-tint:#f0f4eb;--cc-ink:#0f1a2c}
+.cc-sukkar-store{--b:#205080;--b-wash:#eff3f6;--b-tint:#e6ecf1;--cc-ink:#ffffff}
+.cc-lusha{--b:#a08070;--b-wash:#f8f6f5;--b-tint:#f5f1ef;--cc-ink:#0f1a2c}
+.cc-bshti{--b:#023220;--b-wash:#edf1ef;--b-tint:#e3e8e6;--cc-ink:#ffffff}
+.st-mumzworld{--b:#e50056;--b-wash:#fdedf3;--b-tint:#fce3ec;--b-ink:#ce004d}
+.st-namshi{--b:#1a2b4a;--b-wash:#eff0f2;--b-tint:#e6e8eb;--b-ink:#1a2b4a}
+.st-reebok{--b:#e02020;--b-wash:#fdefef;--b-tint:#fce6e6;--b-ink:#cd1c1c}
+.st-dkny{--b:#ca1d21;--b-wash:#fbefef;--b-tint:#f9e6e7;--b-ink:#ca1d21}
+.st-mamas-and-papas{--b:#3f999c;--b-wash:#f2f8f8;--b-tint:#eaf4f4;--b-ink:#317779}
+.st-clarks{--b:#103462;--b-wash:#eef1f4;--b-tint:#e5e9ee;--b-ink:#103462}
+.st-perfume-co{--b:#1a2b4a;--b-wash:#eff0f2;--b-tint:#e6e8eb;--b-ink:#1a2b4a}
+.st-miniso{--b:#d02020;--b-wash:#fcefef;--b-tint:#fae6e6;--b-ink:#cc1f1f}
+.st-noon{--b:#e1c116;--b-wash:#fdfbef;--b-tint:#fcf8e5;--b-ink:#826f0d}
+.st-metro-brazil{--b:#f4d465;--b-wash:#fefcf4;--b-tint:#fefaee;--b-ink:#8b6e0a}
+.st-nakeel-aljwa{--b:#d0a040;--b-wash:#fcf8f2;--b-tint:#faf5ea;--b-ink:#8d6923}
+.st-natural-touch{--b:#799c4a;--b-wash:#f6f8f2;--b-tint:#f0f4eb;--b-ink:#5b7638}
+.st-sukkar-store{--b:#205080;--b-wash:#eff3f6;--b-tint:#e6ecf1;--b-ink:#205080}
+.st-lusha{--b:#a08070;--b-wash:#f8f6f5;--b-tint:#f5f1ef;--b-ink:#836657}
+.st-bshti{--b:#023220;--b-wash:#edf1ef;--b-tint:#e3e8e6;--b-ink:#023220}
+.code-card{background:linear-gradient(180deg,var(--b-wash,#f6f7f9) 0%,#fff 45%)}
+.code-card .cc-logo img{background:var(--b-tint,#eef3f7)}
+.code-card .cc-code{background:var(--b-tint,#eef3f7);border:1.5px dashed var(--b,#354964);
+  border-radius:9px;padding:5px 10px;text-align:center}
+.code-card .show-code{background:var(--b,#354964);color:var(--cc-ink,#fff)}
+.code-card .show-code:hover{background:var(--b,#354964);color:var(--cc-ink,#fff);filter:brightness(1.12)}
