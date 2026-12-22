@@ -773,3 +773,5 @@ html.js .reveal.in{opacity:1;transform:none}
   border:1px solid color-mix(in srgb,var(--brand,#0f1a2c) 25%,transparent)}
 .ds-arrow:hover{background:var(--brand,#0f1a2c);color:#fff}
 .ds-dots button[aria-selected="true"]{background:var(--brand,#0f1a2c)}
+
+.test-note{margin:0 0 14px;font-size:14px;line-height:1.7;color:#33415a;background:#f4f7fb;border-inline-start:3px solid #f0b23c;border-radius:10px;padding:10px 14px}
