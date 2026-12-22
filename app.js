@@ -163,7 +163,7 @@
     var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     var days=Math.round((endDate-today)/86400000);
     var txt=el.querySelector('.dl-txt'); if(!txt) return;
-    el.setAttribute('title','العرض ساري لحد '+arNum(end.split('-').reverse().join('-')));
+    el.setAttribute('title','العرض ساري لين '+arNum(end.split('-').reverse().join('-')));
     if(days>10){ txt.textContent='باقي '+arNum(days)+' يوم'; }
     else if(days>2){ txt.textContent='باقي '+arNum(days)+' يوم'; }
     else if(days===2){ txt.textContent='باقي يومين'; }
@@ -271,6 +271,9 @@
         c.hidden = !ok;
         if(ok) shown++;
       });
+      d.querySelectorAll('#store-index li').forEach(function(li){
+        li.hidden = !(!q || norm(li.textContent).indexOf(q) > -1);
+      });
       if(emptyMsg) emptyMsg.hidden = !(q && shown === 0);
       if(railBox){ railBox.classList.toggle('is-paused', !!q); railBox.classList.toggle('is-filtered', !!q); }
     };
@@ -325,4 +328,77 @@
     d.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !cm.hidden) closeCm(); });
   }
 
+})();
+
+/* ---------- homepage deals slider (v3) ---------- */
+(function(){
+  var root = document.getElementById('top-deals');
+  if(!root) return;
+  var track = document.getElementById('ds-track');
+  var slides = Array.prototype.slice.call(track.children);
+  var dotsBox = document.getElementById('ds-dots');
+  var prev = root.querySelector('.ds-prev');
+  var next = root.querySelector('.ds-next');
+  var i = 0, timer = null, paused = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach(function(_, n){
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role','tab');
+    b.setAttribute('aria-label','العرض ' + (n+1));
+    b.addEventListener('click', function(){ go(n); restart(); });
+    dotsBox.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+
+  function go(n){
+    i = (n + slides.length) % slides.length;
+    track.style.transform = 'translateX(' + (i * 100) + '%)';
+    dots.forEach(function(d, k){ d.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    slides.forEach(function(s, k){ s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+  }
+  function start(){ if(reduce || timer) return; timer = setInterval(function(){ if(!paused) go(i+1); }, 5000); }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+  function restart(){ stop(); start(); }
+
+  if(prev) prev.addEventListener('click', function(){ go(i-1); restart(); });
+  if(next) next.addEventListener('click', function(){ go(i+1); restart(); });
+  root.addEventListener('mouseenter', function(){ paused = true; });
+  root.addEventListener('mouseleave', function(){ paused = false; });
+  root.addEventListener('focusin', function(){ paused = true; });
+  root.addEventListener('focusout', function(){ paused = false; });
+  document.addEventListener('visibilitychange', function(){ paused = document.hidden; });
+
+  var sx = 0, dx = 0, dragging = false;
+  root.addEventListener('pointerdown', function(e){
+    if(e.target.closest('.ds-copy')) return;
+    dragging = true; sx = e.clientX; dx = 0; paused = true;
+  });
+  window.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    dx = e.clientX - sx;
+    track.style.transition = 'none';
+    track.style.transform = 'translateX(calc(' + (-i * 100) + '% + ' + dx + 'px))';
+  });
+  window.addEventListener('pointerup', function(){
+    if(!dragging) return;
+    dragging = false; paused = false;
+    track.style.transition = '';
+    if(Math.abs(dx) > 60) go(dx < 0 ? i + 1 : i - 1); else go(i);
+  });
+
+  root.querySelectorAll('.ds-copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var code = btn.getAttribute('data-code');
+      var open = btn.getAttribute('data-open');
+      btn.classList.add('is-revealed');
+      var t = btn.querySelector('.ds-copy-b');
+      if(t) t.textContent = code + ' — نسخ وفتح المتجر';
+      if(navigator.clipboard) navigator.clipboard.writeText(code).catch(function(){});
+      if(open) window.open(open, '_blank', 'noopener');
+      restart();
+    });
+  });
+
+  go(0); start();
 })();
