@@ -715,7 +715,12 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-prev{inset-inline-start:14px}
 .ds-next{inset-inline-end:14px}
 .ds-dots{position:absolute;bottom:12px;inset-inline:0;display:flex;gap:7px;justify-content:center;z-index:3}
-.ds-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(15,26,44,.28);cursor:pointer}
+.ds-dots{gap:0}
+.ds-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(15,26,44,.28);cursor:pointer;
+  box-sizing:content-box;background-clip:content-box;outline-offset:2px}
+/* 24px touch target: the dot stays 9px, the hit area grows */
+.ds-dots button{position:relative}
+.ds-dots button::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .ds-dots button[aria-selected="true"]{background:#0f1a2c;width:22px;border-radius:5px}
 @media (max-width:859px){
   .deals-slider{height:auto}
@@ -730,7 +735,10 @@ html.js .reveal.in{opacity:1;transform:none}
   .ds-note{font-size:14px;max-width:100%}
   .ds-code-val{min-width:120px;font-size:18px;padding:10px 14px}
   .ds-copy{font-size:15px;padding:10px 16px}
-  .ds-arrow{display:none}
+  /* swipe is not obvious to everyone: keep the arrows, small and quiet */
+  .ds-arrow{display:flex;width:34px;height:34px;font-size:19px;opacity:.72}
+  .ds-arrow:active{opacity:1}
+  .ds-prev{inset-inline-start:8px}.ds-next{inset-inline-end:8px}
   .ds-slide.is-dark .ds-media{padding:0}
 }
 @media (prefers-reduced-motion:reduce){.ds-track{transition:none}}
@@ -791,7 +799,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-life2 .ds-logo img{height:24px}
 .ds-life2 .ds-big{display:flex;flex-direction:row;align-items:flex-start;white-space:nowrap;direction:rtl;unicode-bidi:isolate;
   margin:2px 0 0;font-size:clamp(42px,4.2vw,60px);line-height:1;font-weight:800;color:#152230;letter-spacing:-.01em}
-.ds-life2 .ds-big .cap{font-size:.24em;font-weight:700;align-self:flex-end;margin-bottom:.3em;margin-inline-start:.7em;color:#a16207}
+.ds-life2 .ds-big .cap{font-size:.34em;font-weight:700;align-self:flex-end;margin-bottom:.55em;margin-inline-start:.5em;color:#a16207}
 .ds-life2 .ds-disc{margin:0;font-size:clamp(17px,1.55vw,22px);font-weight:700;line-height:1.35;color:#152230}
 .ds-life2 .ds-note{margin:0;font-size:clamp(11.5px,1vw,14px);color:#4a5a72;line-height:1.45}
 .ds-life2 .ds-code{margin-top:4px;gap:8px}
@@ -822,28 +830,28 @@ html.js .reveal.in{opacity:1;transform:none}
 
 /* per-store art for slider v2 (no inline styles: CSP style-src blocks style attributes) */
 .ds-life2[data-store="clarks"]{--brand:#123a5e}
-.ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks.jpg)}
-.ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks.jpg)}
+.ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks.webp)}
+.ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks.webp)}
 .ds-life2[data-store="dkny"]{--brand:#1c1c1c}
-.ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny.jpg)}
-.ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny.jpg)}
+.ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny.webp)}
+.ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny.webp)}
 .ds-life2[data-store="mamas"]{--brand:#a8805a}
-.ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas.jpg)}
-.ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas.jpg)}
+.ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas.webp)}
+.ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas.webp)}
 .ds-life2[data-store="miniso"]{--brand:#e60012}
-.ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.jpg)}
-.ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.jpg)}
+.ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.webp)}
+.ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.webp)}
 .ds-life2[data-store="reebok"]{--brand:#c8102e}
-.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.jpg)}
-.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.jpg)}
+.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
+.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
 .ds-life2[data-store="perfume-co"]{--brand:#0a1020}
 .ds-life2[data-store="perfume-co"] .ds-bg2{background-image:none;background:radial-gradient(120% 110% at 22% 8%,#20335c 0%,#131f39 42%,#0a1020 100%)}
 @media (max-width:859px){
-  .ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks-m.jpg)}
-  .ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny-m.jpg)}
-  .ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas-m.jpg)}
-  .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso-m.jpg)}
-  .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok-m.jpg)}
+  .ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks-m.webp)}
+  .ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny-m.webp)}
+  .ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas-m.webp)}
+  .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso-m.webp)}
+  .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok-m.webp)}
 }
 
 /* menakart picks (electronics category) */
