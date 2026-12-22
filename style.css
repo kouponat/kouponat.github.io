@@ -651,3 +651,16 @@ html.js .reveal.in{opacity:1;transform:none}
   padding:5px 8px;box-shadow:0 6px 14px -8px rgba(0,0,0,.55);display:flex;align-items:center;max-width:46%}
 .thumb.photo .thumb-logo img{max-height:22px;max-width:100%;width:auto;height:auto;object-fit:contain;display:block}
 .thumb.photo .thumb-logo.txt{font-weight:700;font-size:12.5px;color:var(--teal-deep);white-space:nowrap}
+
+/* v8.4: spacing under the slider heading, and the noon cash-back block (main, 2026-12-22) */
+.rail-head{margin-bottom:16px}
+.cashback-card{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff8e6,#fff);
+  border:1px solid #f0d79a;border-radius:16px;padding:14px 18px;margin:6px 0 4px;text-decoration:none;color:var(--ink);
+  box-shadow:0 10px 24px -20px rgba(11,34,71,.6)}
+.cashback-card:hover{border-color:var(--gold-2)}
+.cb-badge{background:var(--gold);color:#1c1300;font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.cb-body{display:flex;flex-direction:column;gap:3px;flex:1 1 auto}
+.cb-body b{font-size:16.5px}
+.cb-sub{font-size:13px;color:#5c6a80}
+.cb-go{font-weight:700;color:var(--teal-deep);white-space:nowrap;font-size:14px}
+@media(max-width:520px){.cashback-card{flex-wrap:wrap;gap:10px}.cb-go{width:100%;text-align:end}}
