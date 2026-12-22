@@ -163,7 +163,7 @@
     var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     var days=Math.round((endDate-today)/86400000);
     var txt=el.querySelector('.dl-txt'); if(!txt) return;
-    el.setAttribute('title','العرض ساري لحد '+arNum(end.split('-').reverse().join('-')));
+    el.setAttribute('title','العرض ساري لين '+arNum(end.split('-').reverse().join('-')));
     if(days>10){ txt.textContent='باقي '+arNum(days)+' يوم'; }
     else if(days>2){ txt.textContent='باقي '+arNum(days)+' يوم'; }
     else if(days===2){ txt.textContent='باقي يومين'; }
