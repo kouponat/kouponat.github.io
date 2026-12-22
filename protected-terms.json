@@ -1,0 +1,333 @@
+{
+  "note": "أسماء علم لا تُترجم ولا تُستبدل آليًا. أي سكربت استبدال يجب أن يمر عبر safe_replace.py الذي يحمي هذه المصطلحات.",
+  "platforms": [
+    {
+      "canonical": "لينك عربي",
+      "latin": "LinkAraby",
+      "domain": "linkaraby.com",
+      "bad_variants": [
+        "رابط عربي",
+        "لينك العربي",
+        "رابط العربي",
+        "لينكارابي"
+      ]
+    },
+    {
+      "canonical": "كودماب",
+      "latin": "CodeMap",
+      "domain": "codemap.me",
+      "bad_variants": [
+        "كود ماب",
+        "خريطة الأكواد",
+        "كود ماب دوت مى"
+      ]
+    },
+    {
+      "canonical": "أدميتاد",
+      "latin": "Admitad",
+      "domain": "admitad.com",
+      "bad_variants": [
+        "ادميتاد",
+        "أدمتاد",
+        "أدميتاد"
+      ]
+    },
+    {
+      "canonical": "دي سي إم",
+      "latin": "DCMnetwork",
+      "domain": "dcmnetwork.com",
+      "bad_variants": [
+        "دي سي ام",
+        "دي سي إم نتورك"
+      ]
+    },
+    {
+      "canonical": "أمازون أسوشيتس",
+      "latin": "Amazon Associates",
+      "domain": "amazon.ae",
+      "bad_variants": [
+        "أمازون اسوشيتس",
+        "شركاء أمازون"
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "canonical": "أمازون الإمارات",
+      "latin": "Amazon AE",
+      "domain": "amazon.ae",
+      "bad_variants": [
+        "أمازون الامارات",
+        "امازون الإمارات"
+      ]
+    },
+    {
+      "canonical": "نون",
+      "latin": "noon",
+      "domain": "noon.com",
+      "bad_variants": [
+        "نون كوم"
+      ]
+    },
+    {
+      "canonical": "نمشي",
+      "latin": "Namshi",
+      "domain": "namshi.com",
+      "bad_variants": [
+        "نمشى"
+      ]
+    },
+    {
+      "canonical": "ماماز اند باباز",
+      "latin": "Mamas & Papas",
+      "domain": "mamasandpapas.ae",
+      "bad_variants": [
+        "ماماز أند باباز",
+        "ماماز وباباز"
+      ]
+    },
+    {
+      "canonical": "السكر ستور",
+      "latin": "Al Sukkar Store",
+      "domain": "alsukkarstore.com",
+      "bad_variants": [
+        "ستور السكر",
+        "السكر ستورز"
+      ]
+    },
+    {
+      "canonical": "دي كي إن واي",
+      "latin": "DKNY",
+      "domain": "dkny.com",
+      "bad_variants": [
+        "دي كي ان واي"
+      ]
+    },
+    {
+      "canonical": "كلاركس",
+      "latin": "Clarks",
+      "domain": "clarks.ae",
+      "bad_variants": [
+        "كلاركسز"
+      ]
+    },
+    {
+      "canonical": "مترو برازيل",
+      "latin": "Metro Brazil",
+      "domain": "metrobrazil.com",
+      "bad_variants": [
+        "ميترو برازيل"
+      ]
+    },
+    {
+      "canonical": "برفيوم كو",
+      "latin": "Perfume Co",
+      "domain": "perfumeco.com",
+      "bad_variants": [
+        "بيرفيوم كو",
+        "برفوم كو"
+      ]
+    },
+    {
+      "canonical": "ريبوك",
+      "latin": "Reebok",
+      "domain": "reebok.ae",
+      "bad_variants": [
+        "ريبوكك",
+        "ري بوك"
+      ]
+    },
+    {
+      "canonical": "لوشا",
+      "latin": "Lusha",
+      "domain": "lusha1.com",
+      "bad_variants": [
+        "لوشاا"
+      ]
+    },
+    {
+      "canonical": "بشتي",
+      "latin": "Bshti",
+      "domain": "bshti.com",
+      "bad_variants": [
+        "بشتى"
+      ]
+    },
+    {
+      "canonical": "نخيل العجوة",
+      "latin": "Nakeel Aljwa",
+      "domain": "ajwa.com.sa",
+      "bad_variants": [
+        "نخيل العجوه",
+        "نخيل عجوة"
+      ]
+    },
+    {
+      "canonical": "ميني سو",
+      "latin": "Miniso",
+      "domain": "miniso.sa",
+      "bad_variants": [
+        "ميني سوو",
+        "مينى سو"
+      ]
+    },
+    {
+      "canonical": "ناتشورال تاتش",
+      "latin": "Natural Touch",
+      "domain": "ntshop.sa",
+      "bad_variants": [
+        "ناتشورال تتش"
+      ]
+    },
+    {
+      "canonical": "ناتفيتا",
+      "latin": "Natvita",
+      "domain": "natvita.com",
+      "bad_variants": [
+        "ناتفيتاا",
+        "نات فيتا"
+      ]
+    },
+    {
+      "canonical": "نزيه",
+      "latin": "Nazih",
+      "domain": "nazih.com",
+      "bad_variants": [
+        "نزيهه"
+      ]
+    },
+    {
+      "canonical": "شنطتي",
+      "latin": "Shantati",
+      "domain": "shantatii.com",
+      "bad_variants": [
+        "شنطتى"
+      ]
+    },
+    {
+      "canonical": "سمارت هب",
+      "latin": "Smart Hub",
+      "domain": "smarthub.sa",
+      "bad_variants": [
+        "سمارت هوب",
+        "سمارت هب ١"
+      ]
+    },
+    {
+      "canonical": "ديرمازون",
+      "latin": "Dermazon",
+      "domain": "dermazon.com",
+      "bad_variants": [
+        "ديرمازونن",
+        "ديرمازون كوم"
+      ]
+    },
+    {
+      "canonical": "بلندز",
+      "latin": "Blends",
+      "domain": "blends.com",
+      "bad_variants": [
+        "بلندس"
+      ]
+    },
+    {
+      "canonical": "كوفي بريت",
+      "latin": "Cafe Britt",
+      "domain": "cafebritt.com",
+      "bad_variants": [
+        "كافيه بريت",
+        "كوفي برت"
+      ]
+    },
+    {
+      "canonical": "مصاغات الأربش",
+      "latin": "Alarbash",
+      "domain": "alarbash.com",
+      "bad_variants": [
+        "مصاغات الاربش"
+      ]
+    },
+    {
+      "canonical": "ممزورلد",
+      "latin": "Mumzworld",
+      "domain": "mumzworld.com",
+      "bad_variants": [
+        "مامزورلد",
+        "ممز وورلد"
+      ]
+    },
+    {
+      "canonical": "شي إن",
+      "latin": "SHEIN",
+      "domain": "shein.com",
+      "bad_variants": [
+        "شي إنن",
+        "شيء إن"
+      ]
+    },
+    {
+      "canonical": "إل جي السعودية",
+      "latin": "LG Saudi",
+      "domain": "lg.com",
+      "bad_variants": [
+        "ال جي السعودية",
+        "إل جي السعوديه"
+      ]
+    },
+    {
+      "canonical": "باث اند بودي وركس",
+      "latin": "Bath & Body Works",
+      "domain": "bathandbodyworks.ae",
+      "bad_variants": [
+        "باث أند بودي وركس"
+      ]
+    },
+    {
+      "canonical": "مدركير",
+      "latin": "Mothercare",
+      "domain": "mothercare.ae",
+      "bad_variants": [
+        "ماذركير",
+        "مدر كير"
+      ]
+    },
+    {
+      "canonical": "أندر أرمور",
+      "latin": "Under Armour",
+      "domain": "underarmour.ae",
+      "bad_variants": [
+        "اندر ارمور"
+      ]
+    }
+  ],
+  "codes": [
+    "CM6L",
+    "CM6IF",
+    "CM6AO",
+    "C5M18",
+    "LA11",
+    "LA2020",
+    "LA",
+    "ADM45",
+    "ADM77",
+    "AD15",
+    "T17",
+    "OM520",
+    "OM510",
+    "WALEED10",
+    "ARWA2014",
+    "C55",
+    "GIFT25"
+  ],
+  "accepted_aliases": {
+    "ميني سو": [
+      "مينيسو"
+    ],
+    "شي إن": [
+      "شي ان"
+    ],
+    "سمارت هب": [
+      "سمارت هب 1"
+    ]
+  }
+}
