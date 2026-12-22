@@ -910,3 +910,62 @@ html.js .reveal.in{opacity:1;transform:none}
 .code-card .show-code{margin-top:auto}
 .codes-note{font-size:13px;line-height:1.7;color:var(--ink-2);margin:14px 0 0}
 @media(max-width:520px){.codes-grid{grid-template-columns:1fr 1fr;gap:10px}.code-card{padding:11px}.cc-code{font-size:16px}.code-card .show-code{font-size:12.5px;padding:9px 6px}}
+
+/* brand colours: one per store, read from its own logo (main 2026-12-22 23:45).
+   --b is the bar, --b-soft the card wash, --b-tint the badge plate, --b-ink the
+   badge text, already darkened to clear 4.5:1 on --b-tint. */
+.st-amazon-ae{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-agoda{--b:#eab028;--b-wash:#fcf6e5;--b-tint:#fcf4e1;--b-ink:#8a650d}
+.st-airalo{--b:#d54b5b;--b-wash:#fae9eb;--b-tint:#f9e6e8;--b-ink:#c02d3e}
+.st-clarks{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-dkny{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-reebok{--b:#e8423f;--b-wash:#fce8e8;--b-tint:#fce5e4;--b-ink:#c81b18}
+.st-bshti{--b:#eca63c;--b-wash:#fdf4e8;--b-tint:#fcf3e4;--b-ink:#955f0f}
+.st-dermazon{--b:#ca1889;--b-wash:#f9e3f1;--b-tint:#f8dfee;--b-ink:#c11783}
+.st-mumzworld{--b:#d0155b;--b-wash:#f9e3eb;--b-tint:#f8dee8;--b-ink:#c71457}
+.st-shein{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-eyewa{--b:#32a2a2;--b-wash:#e6f4f4;--b-tint:#e2f2f2;--b-ink:#247373}
+.st-namshi{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-noon{--b:#e1c116;--b-wash:#fbf8e3;--b-tint:#fbf6de;--b-ink:#7b690c}
+.st-lg{--b:#960f39;--b-wash:#f2e2e7;--b-tint:#f0dde3;--b-ink:#960f39}
+.st-mamas-and-papas{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-metro-brazil{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-nazih{--b:#c1d84c;--b-wash:#f8faea;--b-tint:#f6fae6;--b-ink:#637219}
+.st-cafe-britt{--b:#6f3d2a;--b-wash:#eee8e5;--b-tint:#ebe4e1;--b-ink:#6f3d2a}
+.st-blends{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-perfume-co{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-sukkar-store{--b:#4a7292;--b-wash:#e9eef2;--b-tint:#e6ebf0;--b-ink:#476d8b}
+.st-smart-hub{--b:#6d88bb;--b-wash:#edf1f7;--b-tint:#ebeef5;--b-ink:#4b68a0}
+.st-shantati{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-lusha{--b:#b19176;--b-wash:#f6f2ef;--b-tint:#f4f0ec;--b-ink:#81634a}
+.st-alarbash{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-natvita{--b:#6abe70;--b-wash:#edf7ee;--b-tint:#eaf6eb;--b-ink:#35793a}
+.st-jashanmal{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-miniso{--b:#d5323a;--b-wash:#fae6e7;--b-tint:#f9e2e3;--b-ink:#c1282f}
+.st-nakeel-aljwa{--b:#c6a24f;--b-wash:#f8f4ea;--b-tint:#f7f2e6;--b-ink:#84692b}
+.st-natural-touch{--b:#304869;--b-wash:#e6e9ed;--b-tint:#e2e5ea;--b-ink:#304869}
+.cc-mumzworld{--b:#d0155b;--b-soft:#f9e3eb;--b-ink:#c71457}
+.cc-namshi{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
+.cc-reebok{--b:#e8423f;--b-soft:#fce8e8;--b-ink:#c81b18}
+.cc-dkny{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
+.cc-mamas-and-papas{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
+.cc-clarks{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
+.cc-perfume-co{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
+.cc-miniso{--b:#d5323a;--b-soft:#fae6e7;--b-ink:#c1282f}
+.cc-noon{--b:#e1c116;--b-soft:#fbf8e3;--b-ink:#7b690c}
+.cc-metro-brazil{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
+.cc-nakeel-aljwa{--b:#c6a24f;--b-soft:#f8f4ea;--b-ink:#84692b}
+.cc-natural-touch{--b:#304869;--b-soft:#e6e9ed;--b-ink:#304869}
+.cc-sukkar-store{--b:#4a7292;--b-soft:#e9eef2;--b-ink:#476d8b}
+.cc-lusha{--b:#b19176;--b-soft:#f6f2ef;--b-ink:#81634a}
+.cc-bshti{--b:#eca63c;--b-soft:#fdf4e8;--b-ink:#955f0f}
+.cc-badge-end{}
+
+/* brand colours in use — the 3px bar, the top wash, the badge plate (vars above).
+   The colour lives at the top of the card and fades to clean white by 45%, so 30
+   cards read as 30 brands without tinting the page (main 2026-12-22 23:54). */
+.st-card{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--b-wash,#f6f7f9) 0%,#fff 45%)}
+.st-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--b,#354964)}
+.st-badge{background:var(--b-tint,#eef3f7);color:var(--b-ink,#0d5c63)}
+.code-card{position:relative;overflow:hidden}
+.code-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--b,#354964)}
