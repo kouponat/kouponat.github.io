@@ -665,3 +665,47 @@ html.js .reveal.in{opacity:1;transform:none}
 .cb-go{font-weight:700;color:var(--teal-deep);white-space:nowrap;font-size:14px}
 @media(max-width:520px){.cashback-card{flex-wrap:wrap;gap:10px}.cb-go{width:100%;text-align:end}}
 .also-spelled{font-size:12.5px;color:#7a8699;margin:6px 0 22px;text-align:center}
+
+/* ---------- homepage deals slider (v3): one store per slide ---------- */
+.deals-slider{position:relative;height:460px;overflow:hidden;background:var(--teal-deep);margin:0 0 6px}
+.ds-track{display:flex;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.ds-slide{flex:0 0 100%;height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:26px;padding:0 max(22px,calc((100% - 1120px)/2))}
+.ds-media{display:flex;align-items:center;justify-content:center;height:100%;padding:26px 0;overflow:hidden}
+.ds-media img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.ds-media-logo img{max-height:170px;max-width:300px;background:#fff;border-radius:16px;padding:22px 28px}
+.ds-panel{color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-height:100%;overflow:hidden}
+.ds-logo{background:#fff;border-radius:12px;padding:9px 16px;display:inline-flex;align-items:center}
+.ds-logo img{height:32px;width:auto;display:block}
+.ds-disc{margin:0;font-size:clamp(24px,2.4vw,34px);font-weight:700;line-height:1.25}
+.ds-note{margin:0;color:#c8d5ea;font-size:15px;max-width:46ch}
+.ds-code{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:2px}
+.ds-code-val{display:inline-flex;align-items:center;justify-content:center;min-width:140px;padding:10px 16px;border:2px dashed rgba(255,255,255,.55);border-radius:14px;font-weight:700;font-size:20px;letter-spacing:.06em}
+.ds-copy{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--gold);color:#3a2600;border:0;border-radius:14px;padding:10px 20px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;line-height:1.25}
+.ds-copy:hover{background:#ffc85a}
+.ds-copy-b{display:none;font-size:12.5px;font-weight:400}
+.ds-copy.is-revealed .ds-copy-a{display:none}
+.ds-copy.is-revealed .ds-copy-b{display:block}
+.ds-more{color:#fff;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:1px}
+.ds-more:hover{text-decoration:none;border-color:#fff}
+.ds-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--teal);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.ds-arrow:hover{background:#fff}
+.ds-prev{inset-inline-start:14px}
+.ds-next{inset-inline-end:14px}
+.ds-dots{position:absolute;bottom:12px;inset-inline:0;display:flex;gap:7px;justify-content:center;z-index:3}
+.ds-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.42);cursor:pointer}
+.ds-dots button[aria-selected="true"]{background:#fff;width:22px;border-radius:5px}
+.rail-head{margin-bottom:10px}
+@media (max-width:859px){
+  .deals-slider{height:auto;aspect-ratio:4/5;max-height:none}
+  .ds-slide{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:16px 16px 34px}
+  .ds-media{order:2;padding:0;align-items:center;min-height:0;overflow:hidden}
+  .ds-media img{max-height:100%;max-width:100%}
+  .ds-media-logo img{max-height:130px;max-width:240px;padding:16px 20px}
+  .ds-panel{order:1;gap:9px}
+  .ds-disc{font-size:26px}
+  .ds-note{font-size:14.5px}
+  .ds-code-val{min-width:120px;font-size:18px;padding:10px 14px}
+  .ds-copy{font-size:15px;padding:10px 16px}
+  .ds-arrow{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ds-track{transition:none}}
