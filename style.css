@@ -933,7 +933,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .st-nazih{--b:#c1d84c;--b-wash:#f8faea;--b-tint:#f6fae6;--b-ink:#637219}
 .st-cafe-britt{--b:#6f3d2a;--b-wash:#eee8e5;--b-tint:#ebe4e1;--b-ink:#6f3d2a}
 .st-blends{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
-.st-perfume-co{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-perfume-co{--b:#6f42c1;--b-wash:#f5f2fb;--b-tint:#efeaf8;--b-ink:#6f42c1}
 .st-sukkar-store{--b:#4a7292;--b-wash:#e9eef2;--b-tint:#e6ebf0;--b-ink:#476d8b}
 .st-smart-hub{--b:#6d88bb;--b-wash:#edf1f7;--b-tint:#ebeef5;--b-ink:#4b68a0}
 .st-shantati{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
@@ -950,7 +950,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .cc-dkny{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
 .cc-mamas-and-papas{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
 .cc-clarks{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
-.cc-perfume-co{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
+.cc-perfume-co{--b:#6f42c1;--b-wash:#f5f2fb;--b-tint:#efeaf8;--cc-ink:#ffffff}
 .cc-miniso{--b:#d5323a;--b-soft:#fae6e7;--b-ink:#c1282f}
 .cc-noon{--b:#e1c116;--b-soft:#fbf8e3;--b-ink:#7b690c}
 .cc-metro-brazil{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
@@ -1905,7 +1905,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .st-nazih{--b:#c1d84c;--b-wash:#f8faea;--b-tint:#f6fae6;--b-ink:#637219}
 .st-cafe-britt{--b:#6f3d2a;--b-wash:#eee8e5;--b-tint:#ebe4e1;--b-ink:#6f3d2a}
 .st-blends{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
-.st-perfume-co{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
+.st-perfume-co{--b:#6f42c1;--b-wash:#f5f2fb;--b-tint:#efeaf8;--b-ink:#6f42c1}
 .st-sukkar-store{--b:#4a7292;--b-wash:#e9eef2;--b-tint:#e6ebf0;--b-ink:#476d8b}
 .st-smart-hub{--b:#6d88bb;--b-wash:#edf1f7;--b-tint:#ebeef5;--b-ink:#4b68a0}
 .st-shantati{--b:#354964;--b-wash:#e7e9ec;--b-tint:#e3e6e9;--b-ink:#354964}
@@ -1922,7 +1922,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .cc-dkny{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
 .cc-mamas-and-papas{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
 .cc-clarks{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
-.cc-perfume-co{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
+.cc-perfume-co{--b:#6f42c1;--b-wash:#f5f2fb;--b-tint:#efeaf8;--cc-ink:#ffffff}
 .cc-miniso{--b:#d5323a;--b-soft:#fae6e7;--b-ink:#c1282f}
 .cc-noon{--b:#e1c116;--b-soft:#fbf8e3;--b-ink:#7b690c}
 .cc-metro-brazil{--b:#354964;--b-soft:#e7e9ec;--b-ink:#354964}
@@ -1948,7 +1948,8 @@ html.js .reveal.in{opacity:1;transform:none}
    site: clarks.com navy #103462, dkny.ae red #ca1d21, mamasandpapas.com.sa add-to-bag
    teal #3f999c, metrobrazil.com gold #f4d465, ntshop.sa green #799c4a, bshti.com green
    #023220. namshi.com and the perfume-co zid storefront show no colour of their own
-   (black and white), so they take the site navy. Zero black buttons. Card wash = brand
+   (black and white), so they take the site navy - perfume-co then moved to the purple
+   its own storefront uses (#6f42c1) because the navy sat next to Clarks' navy. Zero black buttons. Card wash = brand
    at 7% fading to white at 45%, logo plate and code box = brand at 11%, button = brand
    whole. Lowest button ratio 4.70:1, lowest badge ratio 4.60:1 - all clear 4.5:1. */
 .cc-mumzworld{--b:#e50056;--b-wash:#fdedf3;--b-tint:#fce3ec;--cc-ink:#ffffff}
@@ -1957,7 +1958,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .cc-dkny{--b:#ca1d21;--b-wash:#fbefef;--b-tint:#f9e6e7;--cc-ink:#ffffff}
 .cc-mamas-and-papas{--b:#3f999c;--b-wash:#f2f8f8;--b-tint:#eaf4f4;--cc-ink:#0f1a2c}
 .cc-clarks{--b:#103462;--b-wash:#eef1f4;--b-tint:#e5e9ee;--cc-ink:#ffffff}
-.cc-perfume-co{--b:#1a2b4a;--b-wash:#eff0f2;--b-tint:#e6e8eb;--cc-ink:#ffffff}
+.cc-perfume-co{--b:#6f42c1;--b-wash:#f5f2fb;--b-tint:#efeaf8;--cc-ink:#ffffff}
 .cc-miniso{--b:#d02020;--b-wash:#fcefef;--b-tint:#fae6e6;--cc-ink:#ffffff}
 .cc-noon{--b:#e1c116;--b-wash:#fdfbef;--b-tint:#fcf8e5;--cc-ink:#0f1a2c}
 .cc-metro-brazil{--b:#f4d465;--b-wash:#fefcf4;--b-tint:#fefaee;--cc-ink:#0f1a2c}
@@ -1972,7 +1973,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .st-dkny{--b:#ca1d21;--b-wash:#fbefef;--b-tint:#f9e6e7;--b-ink:#ca1d21}
 .st-mamas-and-papas{--b:#3f999c;--b-wash:#f2f8f8;--b-tint:#eaf4f4;--b-ink:#317779}
 .st-clarks{--b:#103462;--b-wash:#eef1f4;--b-tint:#e5e9ee;--b-ink:#103462}
-.st-perfume-co{--b:#1a2b4a;--b-wash:#eff0f2;--b-tint:#e6e8eb;--b-ink:#1a2b4a}
+.st-perfume-co{--b:#6f42c1;--b-wash:#f5f2fb;--b-tint:#efeaf8;--b-ink:#6f42c1}
 .st-miniso{--b:#d02020;--b-wash:#fcefef;--b-tint:#fae6e6;--b-ink:#cc1f1f}
 .st-noon{--b:#e1c116;--b-wash:#fdfbef;--b-tint:#fcf8e5;--b-ink:#826f0d}
 .st-metro-brazil{--b:#f4d465;--b-wash:#fefcf4;--b-tint:#fefaee;--b-ink:#8b6e0a}
