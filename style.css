@@ -671,17 +671,18 @@ html.js .reveal.in{opacity:1;transform:none}
    melts into the band instead of sitting in a white box. Dark variant (.is-dark)
    only for stores whose photo already has its own dark/coloured background.
    Mobile: photo on top, text underneath. Never text on top of a photo. */
-.deals-slider{position:relative;height:480px;overflow:hidden;background:#f1f3f7;margin:0 0 6px}
+.deals-slider{position:relative;height:380px;overflow:hidden;background:#f1f3f7;margin:0 0 6px}
 .ds-track{display:flex;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1)}
 .ds-slide{position:relative;flex:0 0 100%;height:100%;display:flex;align-items:center;
   justify-content:space-between;gap:clamp(24px,4vw,64px);padding-inline:max(24px,calc((100% - 1080px)/2));
   background:linear-gradient(118deg,#fff 0%,var(--b1,#eef2f8) 58%,var(--b2,#e3e9f2) 100%);color:var(--ink,#0f1a2c)}
-.ds-media{order:2;flex:0 0 min(440px,42%);height:100%;display:flex;align-items:center;justify-content:center;padding:26px 0}
-.ds-media img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;
+.ds-media{order:2;flex:0 0 45%;height:100%;display:flex;align-items:center;justify-content:center;padding:0}
+.ds-media img{max-height:85%;max-width:100%;width:auto;height:auto;object-fit:contain;
   mix-blend-mode:multiply;background:transparent;border-radius:0;padding:0;box-shadow:none}
 .ds-panel{order:1;flex:1 1 auto;position:relative;z-index:2;display:flex;flex-direction:column;
   align-items:flex-start;gap:11px;max-height:100%;overflow:hidden;color:#0f1a2c}
 .ds-nomark .ds-logo{display:none}
+.ds-cut .ds-media img{mix-blend-mode:normal}
 .ds-logo{background:#fff;border:1px solid rgba(15,26,44,.10);border-radius:12px;padding:9px 16px;display:inline-flex;align-items:center}
 .ds-logo img{height:32px;width:auto;display:block;mix-blend-mode:normal}
 .ds-disc{margin:0;font-size:clamp(26px,2.6vw,38px);font-weight:800;line-height:1.25;color:#0f1a2c}
@@ -719,11 +720,13 @@ html.js .reveal.in{opacity:1;transform:none}
 @media (max-width:859px){
   .deals-slider{height:auto}
   .ds-track{height:auto;align-items:flex-start}
-  .ds-slide{flex-direction:column;align-items:stretch;gap:0;height:auto;min-height:540px;padding-inline:0}
-  .ds-media{order:1;flex:0 0 auto;height:230px;padding:10px 16px 0}
-  .ds-media img{max-height:220px}
-  .ds-panel{order:2;flex:1 1 auto;padding:14px 18px 46px;gap:9px;max-height:none}
+  .ds-slide{flex-direction:column;align-items:stretch;gap:0;height:auto;min-height:460px;padding-inline:0}
+  .ds-media{order:1;flex:0 0 auto;height:196px;padding:6px 16px 0}
+  .ds-media img{max-height:190px}
+  .ds-panel{order:2;flex:1 1 auto;padding:10px 18px 44px;gap:9px;max-height:none}
   .ds-disc{font-size:24px}
+  .ds-logo{padding:7px 13px}
+  .ds-logo img{height:26px}
   .ds-note{font-size:14px;max-width:100%}
   .ds-code-val{min-width:120px;font-size:18px;padding:10px 14px}
   .ds-copy{font-size:15px;padding:10px 16px}
