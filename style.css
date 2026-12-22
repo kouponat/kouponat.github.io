@@ -969,3 +969,11 @@ html.js .reveal.in{opacity:1;transform:none}
 .st-badge{background:var(--b-tint,#eef3f7);color:var(--b-ink,#0d5c63)}
 .code-card{position:relative;overflow:hidden}
 .code-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--b,#354964)}
+
+/* desktop band: the card sits on the right, so the field under it gets a soft wash
+   from that side; the photo keeps its own colours to the left of the card (main,
+   2026-12-23 00:18). Scoped above the mobile breakpoint, where the card is centred. */
+@media (min-width:860px){
+  .ds-life2 .ds-bg2::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(270deg,rgba(241,243,247,.97) 0%,rgba(241,243,247,.92) 26%,rgba(241,243,247,.46) 38%,rgba(241,243,247,0) 50%)}
+}
