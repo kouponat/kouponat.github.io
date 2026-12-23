@@ -1,6 +1,12 @@
 /* UI language: Arabic is the default; /en/ pages set lang="en". Declared once,
    outside the blocks below, because more than one block needs it. */
 var IS_EN = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+/* Arabic-Indic digits for the Arabic pages, Latin digits for the English ones.
+   Declared at the top level because several blocks below use them. */
+var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+function arNum(n){ return String(n).replace(/[0-9]/g, function(c){ return AR_DIGITS[+c]; }); }
+function T(ar, en){ return IS_EN ? en : ar; }
+function num(n){ return IS_EN ? String(n) : arNum(n); }
 (function(){
   var d=document;
   d.documentElement.classList.add('js');
