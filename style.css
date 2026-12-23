@@ -2246,3 +2246,15 @@ html.js .reveal.in{opacity:1;transform:none}
   .ds-life2 .ds-scrim2,.ds-life2.ds-txt-left .ds-scrim2{
     background:linear-gradient(to top,rgba(255,255,255,.92) 0,rgba(255,255,255,.88) 20%,rgba(255,255,255,.55) 32%,rgba(255,255,255,0) 44%)!important}
 }
+/* v17: mobile fixes from the live check — the copy button keeps the store colour
+   (a generic button background was winning on small screens) and the light wash
+   shrinks to the text block instead of whitening the whole lower slide. */
+.ds-life2 .ds-copy{background:var(--btn);color:var(--btn-ink);border:0}
+.ds-life2 .ds-copy:hover{filter:brightness(1.08)}
+@media (max-width:859px){
+  .ds-life2 .ds-scrim2,.ds-life2.ds-txt-left .ds-scrim2{
+    background:linear-gradient(to top,rgba(255,255,255,.80) 0,rgba(255,255,255,.74) 26%,rgba(255,255,255,.42) 40%,rgba(255,255,255,0) 52%)!important}
+}
+/* the dots sat on the photo at 0.28 opacity and disappeared */
+.deals-slider .ds-dots button{background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.deals-slider .ds-dots button[aria-selected="true"]{background:#fff}
