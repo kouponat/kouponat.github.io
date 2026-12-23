@@ -176,6 +176,41 @@
      "text": "All the offer terms"
     }
    ]
+  },
+  {
+   "id": "dkny",
+   "layout": "photo",
+   "name_ar": "دي كي إن واي",
+   "name_en": "DKNY",
+   "pct": "٢٠٪",
+   "cap": "خصم",
+   "disc_ar": "على طلبك",
+   "pct_en": "20%",
+   "cap_en": "off",
+   "disc_en": "on your order",
+   "code": "T17",
+   "note_ar": "الإمارات · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "note_en": "UAE · tested in a real cart, 22 December",
+   "country": "AE",
+   "verified": "2026-12-22",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=17c3e489",
+   "page": "/dkny",
+   "page_en": "/en/dkny",
+   "img": "/img/slide-dkny-hero.jpg",
+   "img_m": "/img/slide-dkny-hero-m.jpg",
+   "logo": "/img/dkny-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/dkny",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/dkny",
+     "text": "All the offer terms"
+    }
+   ]
   }
  ]
 }

@@ -2372,6 +2372,19 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="namshi"] .ds-meta3{font-size:clamp(11px,.85vw,13px);line-height:1.5}
 }
 [dir="ltr"] .ds-life3[data-store="namshi"] .ds-row3{flex-direction:row-reverse}
+/* dkny: same fixed-column layout, their black panel on the right. */
+.ds-life3[data-store="dkny"]{background:#1c1c1c}
+.ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero.jpg);background-position:left center}
+@media (min-width:860px){
+  .ds-life3[data-store="dkny"] .ds-copy3{width:min(560px,40%);padding:0 66px 0 34px;gap:8px}
+  .ds-life3[data-store="dkny"] .ds-copy3::before{inset:0;border-radius:0;background:#1c1c1c;-webkit-mask-image:none;mask-image:none}
+  .ds-life3[data-store="dkny"] .ds-val3{min-width:0;padding:13px 16px;font-size:clamp(20px,1.9vw,28px)}
+  .ds-life3[data-store="dkny"] .ds-buy3{padding:15px 16px;font-size:clamp(13px,1.15vw,16px)}
+  .ds-life3[data-store="dkny"] .ds-offer3{font-size:clamp(15px,1.35vw,19px);margin-top:4px}
+  .ds-life3[data-store="dkny"] .ds-meta3{font-size:clamp(11px,.85vw,13px);line-height:1.5}
+}
+.ds-life3[data-store="dkny"] .ds-row3{justify-content:flex-end}
+[dir="ltr"] .ds-life3[data-store="dkny"] .ds-row3{flex-direction:row-reverse}
 .ds-life3[data-store="namshi"] .ds-row3{justify-content:flex-end}
 @media (max-width:859px){
   .ds-slide.ds-life3{aspect-ratio:390/560;min-height:0;height:auto;flex:0 0 100%}
@@ -2396,6 +2409,9 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg)}
   .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg)}
   .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg);background-position:center}
+  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg);background-position:center}
+  .ds-life3[data-store="dkny"] .ds-copy3{width:auto;padding:78px 18px 36px}
+  .ds-life3[data-store="dkny"] .ds-copy3::before{display:none}
   .ds-life3[data-store="namshi"] .ds-copy3{width:auto;padding:78px 18px 36px}
   .ds-life3[data-store="namshi"] .ds-copy3::before{display:none}
 }
