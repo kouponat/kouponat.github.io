@@ -271,7 +271,7 @@
       var dt = new Date(t);
       var mm = String(dt.getMonth()+1).padStart(2,'0');
       var dd = String(dt.getDate()).padStart(2,'0');
-      el.textContent = arNum(dt.getFullYear()+'-'+mm+'-'+dd);
+      el.textContent = num(dt.getFullYear()+'-'+mm+'-'+dd);
       el.setAttribute('title',T('تاريخ آخر نشر للصفحة','Page last published'));
     }
   });
@@ -377,8 +377,11 @@
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
+  function lf(o, base){ return IS_EN ? (o[base+'_en'] || o[base+'_ar'] || '') : (o[base+'_ar'] || o[base+'_en'] || ''); }
+
   function moreLinks(o){
-    return (o.links||[]).map(function(l){
+    var links = IS_EN ? (o.links_en || o.links || []) : (o.links || []);
+    return links.map(function(l){
       var ext = /^https?:/i.test(l.href) && l.href.indexOf('kouponat.pages.dev') === -1;
       return '<a class="ds-more" href="' + esc(l.href) + '"' +
         (ext ? ' target="_blank" rel="sponsored noopener"' : '') + '>' + esc(l.text) + '</a>';
@@ -391,12 +394,12 @@
       '<div class="ds-bg2"></div><div class="ds-scrim2"></div>' +
       '<span class="ds-logo"><img src="' + esc(o.logo) + '" alt="" width="200" height="96" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"></span>' +
       '<div class="ds-card">' +
-        '<p class="ds-big" dir="rtl">' + esc(o.pct) + '<span class="cap">' + esc(o.cap) + '</span></p>' +
-        '<p class="ds-name">' + esc(o.name_ar) + ' · ' + esc(o.name_en) + '</p>' +
-        '<p class="ds-disc">' + esc(o.disc_ar) + '</p>' +
-        '<p class="ds-note">' + esc(o.note_ar) + '</p>' +
+        '<p class="ds-big"' + (IS_EN?'':' dir="rtl"') + '>' + esc(lf(o,'pct')) + '<span class="cap">' + esc(lf(o,'cap')) + '</span></p>' +
+        '<p class="ds-name">' + esc(lf(o,"name")) + ' · ' + esc(o.name_en) + '</p>' +
+        '<p class="ds-disc">' + esc(lf(o,'disc')) + '</p>' +
+        '<p class="ds-note">' + esc(lf(o,'note')) + '</p>' +
         '<div class="ds-code"><span class="ds-code-val" data-code-val>' + esc(o.code) + '</span>' +
-        '<button class="ds-copy" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(o.name_ar) + '"><span class="ds-copy-t">' + T('انسخ الكود <span class="nw">واذهب إلى المتجر</span>','Copy the code <span class="nw">and go to the store</span>') + '</span></button></div>' +
+        '<button class="ds-copy" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(lf(o,"name")) + '"><span class="ds-copy-t">' + T('انسخ الكود <span class="nw">واذهب إلى المتجر</span>','Copy the code <span class="nw">and go to the store</span>') + '</span></button></div>' +
         moreLinks(o) +
       '</div></article>';
   }
@@ -408,10 +411,10 @@
       '<div class="ds-photo"></div><div class="ds-shade"></div>' +
       '<div class="ds-copy3">' +
         '<div class="ds-names"><span class="ds-ar">' + esc(o.name_ar) + '</span><span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span></div>' +
-        '<p class="ds-offer3">' + esc(o.cap) + ' <b>' + esc(o.pct) + '</b> ' + esc(o.disc_ar) + '</p>' +
+        '<p class="ds-offer3">' + esc(lf(o,'cap')) + ' <b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'disc')) + '</p>' +
         '<div class="ds-row3"><span class="ds-val3">' + esc(o.code) + '</span>' +
-        '<button class="ds-buy3" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(o.name_ar) + '">' + T('انسخ الكود واشتري','Copy the code and buy') + '</button></div>' +
-        '<p class="ds-meta3">' + esc(o.note_ar) + '</p>' +
+        '<button class="ds-buy3" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(lf(o,"name")) + '">' + T('انسخ الكود واشتري','Copy the code and buy') + '</button></div>' +
+        '<p class="ds-meta3">' + esc(lf(o,'note')) + '</p>' +
       '</div></article>';
   }
 

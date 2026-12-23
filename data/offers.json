@@ -24,7 +24,18 @@
      "href": "https://kouponat.pages.dev/miniso",
      "text": "كل شروط العرض ←"
     }
-   ]
+   ],
+   "pct_en": "10%",
+   "cap_en": "off",
+   "disc_en": "on the included items",
+   "note_en": "Saudi Arabia · tested in a real cart, 22 December",
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/miniso",
+     "text": "All the offer terms"
+    }
+   ],
+   "page_en": "/en/miniso"
   },
   {
    "id": "natural-touch",
@@ -48,7 +59,18 @@
      "href": "https://kouponat.pages.dev/natural-touch",
      "text": "كل شروط العرض ←"
     }
-   ]
+   ],
+   "pct_en": "10%",
+   "cap_en": "off",
+   "disc_en": "on your order",
+   "note_en": "Saudi Arabia · tested in a real cart, 23 December",
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/natural-touch",
+     "text": "All the offer terms"
+    }
+   ],
+   "page_en": "/en/natural-touch"
   }
  ]
 }
