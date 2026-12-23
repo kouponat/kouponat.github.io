@@ -2353,3 +2353,8 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg)}
   .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg)}
 }
+
+/* language switch: shown only on pages that have a twin in the other language */
+.head-nav a.lang-switch{border:1px solid color-mix(in srgb, var(--ink-2) 38%, transparent);border-radius:999px;padding:.22em .7em;line-height:1.25;font-size:.92em}
+.head-nav a.lang-switch::after{display:none}
+.head-nav a.lang-switch:hover{background:color-mix(in srgb, var(--ink-2) 10%, transparent);color:var(--ink-2)}

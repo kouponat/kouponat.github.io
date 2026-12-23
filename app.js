@@ -2,6 +2,11 @@
   var d=document;
   d.documentElement.classList.add('js');
 
+  /* UI language: Arabic is the default; /en/ pages set lang="en" */
+  var IS_EN = (d.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+  function T(ar, en){ return IS_EN ? en : ar; }
+  function num(n){ return IS_EN ? String(n) : arNum(n); }
+
   /* reveal on scroll */
   var els=d.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
@@ -35,7 +40,7 @@
   /* manual copy fallback */
   var modal=d.getElementById('modal'), minput=d.getElementById('modal-code');
   function manual(code){
-    if(!modal||!minput){ say('انسخ الكود: '+code); return; }
+    if(!modal||!minput){ say(T('انسخ الكود: ','Copy the code: ')+code); return; }
     minput.value=code; modal.classList.add('open');
     setTimeout(function(){ minput.focus(); minput.select(); },30);
   }
@@ -75,7 +80,7 @@
         if(url){ try{ window.open(url, '_blank', 'noopener'); }catch(e){} }
         copy(code).then(function(ok){
           btn.classList.add('is-copied');
-          label.textContent = ok ? 'اتنسخ ✓' : 'انسخه من فوق';
+          label.textContent = ok ? T('اتنسخ ✓','Copied ✓') : T('انسخه من فوق','Copy it above');
           clearTimeout(t);
           t = setTimeout(function(){ btn.classList.remove('is-copied'); label.innerHTML = resting; }, 1800);
           if(!ok) manual(code);
@@ -91,15 +96,15 @@
     btn.addEventListener('click',function(){
       var code=btn.getAttribute('data-code')||'';
       var url=btn.getAttribute('data-open')||'';
-      var name=btn.getAttribute('data-name')||'المتجر';
+      var name=btn.getAttribute('data-name')||T('المتجر','the store');
       var win=null;
       if(url){ try{ win=window.open(url,'_blank','noopener'); }catch(e){ win=null; } }
       copy(code).then(function(ok){
         if(ok){
-          say(url ? ('تم نسخ الكود '+code+' ✓ وفتحنا '+name+' في تاب جديد') : ('تم نسخ الكود '+code+' ✓'));
+          say(url ? T('تم نسخ الكود '+code+' ✓ وفتحنا '+name+' في تاب جديد','Code '+code+' copied and '+name+' opened in a new tab') : T('تم نسخ الكود '+code+' ✓','Code '+code+' copied'));
           morph(btn);
         } else {
-          say('الكود جاهز تحت، انسخه يدوي');
+          say(T('الكود جاهز تحت، انسخه يدوي','The code is ready below, copy it manually'));
           manual(code);
         }
         if(url && !win){ /* popup blocked: show link */ }
@@ -116,8 +121,8 @@
     var l1=btn.querySelector('.bc-1'), l2=btn.querySelector('.bc-2');
     if(!l1) return;
     var a=l1.textContent, b=l2?l2.textContent:'';
-    btn.classList.add('copied'); l1.textContent='تم النسخ ✓';
-    if(l2) l2.textContent='الصق الكود في صفحة الدفع';
+    btn.classList.add('copied'); l1.textContent=T('تم النسخ ✓','Copied ✓');
+    if(l2) l2.textContent=T('الصق الكود في صفحة الدفع','Paste the code at checkout');
     setTimeout(function(){ btn.classList.remove('copied'); l1.textContent=a; if(l2) l2.textContent=b; }, 2200);
   }
 
@@ -146,11 +151,11 @@
     scb.addEventListener('click',function(){
       var code=scb.getAttribute('data-code')||'';
       var url=scb.getAttribute('data-open')||'';
-      var name=scb.getAttribute('data-name')||'المتجر';
+      var name=scb.getAttribute('data-name')||T('المتجر','the store');
       if(url){ try{ window.open(url,'_blank','noopener'); }catch(e){} }
       copy(code).then(function(ok){
-        if(ok){ say(url?('تم نسخ الكود '+code+' ✓ وفتحنا '+name):('تم نسخ الكود '+code+' ✓')); }
-        else { say('الكود جاهز، انسخه يدوي'); manual(code); }
+        if(ok){ say(url?T('تم نسخ الكود '+code+' ✓ وفتحنا '+name,'Code '+code+' copied and '+name+' opened'):T('تم نسخ الكود '+code+' ✓','Code '+code+' copied')); }
+        else { say(T('الكود جاهز، انسخه يدوي','The code is ready, copy it manually')); manual(code); }
       });
     });
   }
@@ -161,8 +166,8 @@
     b.addEventListener('click',function(){
       var id=f.getAttribute('data-vid')||''; if(!id) return;
       var ifr=d.createElement('iframe');
-      ifr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl=ar';
-      ifr.title=f.getAttribute('data-title')||'فيديو';
+      ifr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl='+(IS_EN?'en':'ar');
+      ifr.title=f.getAttribute('data-title')||T('فيديو','Video');
       ifr.setAttribute('allow','accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
       ifr.setAttribute('allowfullscreen','');
       ifr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
@@ -189,13 +194,14 @@
     var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     var days=Math.round((endDate-today)/86400000);
     var txt=el.querySelector('.dl-txt'); if(!txt) return;
-    el.setAttribute('title','العرض ساري لين '+arNum(end.split('-').reverse().join('-')));
-    if(days>10){ txt.textContent='باقي '+arNum(days)+' يوم'; }
-    else if(days>2){ txt.textContent='باقي '+arNum(days)+' يوم'; }
-    else if(days===2){ txt.textContent='باقي يومين'; }
-    else if(days===1){ txt.textContent='باقي يوم'; }
-    else if(days===0){ txt.textContent='آخر يوم'; }
-    else { txt.textContent='انتهى العرض'; el.classList.add('is-past'); }
+    var endTxt = end.split('-').reverse().join('-');
+    el.setAttribute('title', T('العرض ساري لين '+arNum(endTxt), 'Offer valid until '+endTxt));
+    var dTxt = num(days);
+    if(days>1){ txt.textContent = T('باقي '+dTxt+' يوم', dTxt+' days left'); }
+    else if(days===2){ txt.textContent = T('باقي يومين','2 days left'); }
+    else if(days===1){ txt.textContent = T('باقي يوم','1 day left'); }
+    else if(days===0){ txt.textContent = T('آخر يوم','Last day'); }
+    else { txt.textContent = T('انتهى العرض','Offer ended'); el.classList.add('is-past'); }
   });
 
   /* scroll progress bar */
@@ -213,7 +219,7 @@
   window.addEventListener('resize',drawBar,{passive:true});
 
   /* back to top */
-  var btnTop=d.createElement('button'); btnTop.type='button'; btnTop.className='to-top'; btnTop.setAttribute('aria-label','ارجع لأول الصفحة');
+  var btnTop=d.createElement('button'); btnTop.type='button'; btnTop.className='to-top'; btnTop.setAttribute('aria-label',T('ارجع لأول الصفحة','Back to top'));
   btnTop.innerHTML='&#8593;';
   btnTop.addEventListener('click',function(){
     try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
@@ -266,7 +272,7 @@
       var mm = String(dt.getMonth()+1).padStart(2,'0');
       var dd = String(dt.getDate()).padStart(2,'0');
       el.textContent = arNum(dt.getFullYear()+'-'+mm+'-'+dd);
-      el.setAttribute('title','تاريخ آخر نشر للصفحة');
+      el.setAttribute('title',T('تاريخ آخر نشر للصفحة','Page last published'));
     }
   });
 
@@ -323,10 +329,10 @@
         cmName.textContent = b.getAttribute('data-name') || '';
         cmCode.textContent = b.getAttribute('data-code') || '';
         var lg = b.getAttribute('data-logo') || '';
-        if(lg){ cmLogo.src = lg; cmLogo.alt = 'شعار ' + cmName.textContent; cmLogo.hidden = false; }
+        if(lg){ cmLogo.src = lg; cmLogo.alt = T('شعار ','Logo ') + cmName.textContent; cmLogo.hidden = false; }
         else { cmLogo.hidden = true; }
         cmOpen = b.getAttribute('data-open') || '';
-        cmBtn.textContent = 'انسخ الكود وتسوّق';
+        cmBtn.textContent = T('انسخ الكود وتسوّق','Copy the code and shop');
         cmBtn.classList.remove('is-copied');
         cm.hidden = false;
         setTimeout(function(){ cmBtn.focus(); }, 40);
@@ -340,8 +346,8 @@
         function finish(ok){
           if(settled) return; settled = true;
           clearTimeout(guard);
-          if(ok){ cmBtn.textContent = 'تم النسخ ✓'; cmBtn.classList.add('is-copied'); return; }
-          cmBtn.textContent = 'الكود جاهز — انسخه يدوي';
+          if(ok){ cmBtn.textContent = T('تم النسخ ✓','Copied ✓'); cmBtn.classList.add('is-copied'); return; }
+          cmBtn.textContent = T('الكود جاهز — انسخه يدوي','Code ready - copy it manually');
           try{
             var r = d.createRange(); r.selectNodeContents(cmCode);
             var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
@@ -390,7 +396,7 @@
         '<p class="ds-disc">' + esc(o.disc_ar) + '</p>' +
         '<p class="ds-note">' + esc(o.note_ar) + '</p>' +
         '<div class="ds-code"><span class="ds-code-val" data-code-val>' + esc(o.code) + '</span>' +
-        '<button class="ds-copy" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(o.name_ar) + '"><span class="ds-copy-t">انسخ الكود <span class="nw">واذهب إلى المتجر</span></span></button></div>' +
+        '<button class="ds-copy" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(o.name_ar) + '"><span class="ds-copy-t">' + T('انسخ الكود <span class="nw">واذهب إلى المتجر</span>','Copy the code <span class="nw">and go to the store</span>') + '</span></button></div>' +
         moreLinks(o) +
       '</div></article>';
   }
@@ -404,7 +410,7 @@
         '<div class="ds-names"><span class="ds-ar">' + esc(o.name_ar) + '</span><span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span></div>' +
         '<p class="ds-offer3">' + esc(o.cap) + ' <b>' + esc(o.pct) + '</b> ' + esc(o.disc_ar) + '</p>' +
         '<div class="ds-row3"><span class="ds-val3">' + esc(o.code) + '</span>' +
-        '<button class="ds-buy3" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(o.name_ar) + '">انسخ الكود واشتري</button></div>' +
+        '<button class="ds-buy3" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(o.name_ar) + '">' + T('انسخ الكود واشتري','Copy the code and buy') + '</button></div>' +
         '<p class="ds-meta3">' + esc(o.note_ar) + '</p>' +
       '</div></article>';
   }
@@ -435,7 +441,7 @@
   slides.forEach(function(_, n){
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role','tab');
-    b.setAttribute('aria-label','العرض ' + (n+1));
+    b.setAttribute('aria-label',T('العرض ','Slide ') + (n+1));
     b.addEventListener('click', function(){ go(n); restart(); });
     dotsBox.appendChild(b);
   });
@@ -511,7 +517,7 @@
   if(!n || !grid) return;
   var count = grid.querySelectorAll('.code-card').length;
   var ar = String(count).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
-  if(count) n.textContent = ar + ' كودًا';
+  if(count) n.textContent = IS_EN ? (count + (count===1?' code':' codes')) : (ar + ' كودًا');
 })();
 
 /* same rule for the store index: the count comes from the list, not from a typed number */
