@@ -2154,3 +2154,21 @@ html.js .reveal.in{opacity:1;transform:none}
   .ds-life2.ds-soft .ds-scrim2,.ds-life2.ds-txt-left .ds-scrim2{
     background:linear-gradient(to top,rgba(6,10,16,.97) 0,rgba(6,10,16,.94) 34%,rgba(6,10,16,.78) 50%,rgba(6,10,16,.30) 64%,rgba(6,10,16,0) 76%)}
 }
+
+/* v6 contrast pass (main 2026-12-23 10:19): every button and small line must read
+   on the photo it sits on. Dark brand buttons are lifted to a light tint of the
+   store's own palette so the button itself clears 3:1 against the scrim, and the
+   small links go white with a shadow instead of the brand colour. */
+.ds-life2[data-store="dkny"]{--btn:#cfcfcf;--btn-ink:#121212}
+.ds-life2[data-store="clarks"]{--btn:#2a72ac;--btn-ink:#fff}
+.ds-life2[data-store="perfume-co"]{--btn:#93a4c9;--btn-ink:#0b1020}
+.ds-life2[data-store="metro-brazil"]{--btn:#d9d9d9;--btn-ink:#111}
+.ds-life2[data-store="mamas"]{--btn:#c79a68;--btn-ink:#1b1208}
+.ds-life2 .ds-more{color:#fff;border-bottom-color:rgba(255,255,255,.65);text-shadow:0 1px 6px rgba(0,0,0,.65)}
+.ds-life2 .ds-note{color:rgba(255,255,255,.94);text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ds-life2 .ds-name,.ds-life2 .ds-disc,.ds-life2 .ds-big{text-shadow:0 2px 12px rgba(0,0,0,.55)}
+/* dark brand bands: the store's own logo file is transparent, so it needs a small
+   white plate to stay legible on its own brand colour (multiply would erase it) */
+.ds-life2[data-store="miniso"] .ds-logo,.ds-life2[data-store="mumzworld"] .ds-logo,
+.ds-life2[data-store="mamas"] .ds-logo,.ds-life2[data-store="metro-brazil"] .ds-logo{
+  mix-blend-mode:normal;background:rgba(255,255,255,.94);border-radius:8px;padding:5px 9px}
