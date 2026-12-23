@@ -905,12 +905,11 @@ html.js .reveal.in{opacity:1;transform:none}
 .code-card{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
 .cc-name{margin:0;font-weight:700;font-size:15px;color:var(--ink);line-height:1.4}
 .cc-logo{display:flex;align-items:center;justify-content:flex-start;height:30px;margin:0}
-.cc-logo img{height:24px;width:auto;max-width:84px;object-fit:contain;display:block;
-  background:#fff;border-radius:7px;padding:3px 6px;box-sizing:content-box}
+.cc-logo img{height:24px;width:auto;max-width:84px;object-fit:contain;display:block}
 .cc-code{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;font-weight:700;color:var(--teal-deep);letter-spacing:.5px}
 .code-card .show-code{margin-top:auto}
 .codes-note{font-size:13px;line-height:1.7;color:var(--ink-2);margin:14px 0 0}
-@media(max-width:520px){.codes-grid{grid-template-columns:1fr 1fr;gap:10px}.code-card{padding:11px}.cc-code{font-size:16px}.code-card .show-code{font-size:12.5px;padding:9px 6px}}
+@media(max-width:520px){.codes-grid{grid-template-columns:1fr 1fr;gap:10px}.code-card{padding:11px}.cc-code{font-size:16px}.code-card .show-code{font-size:12.5px;padding:9px 4px;flex-direction:column;gap:0}}
 
 /* brand colours: one per store, read from its own logo (main 2026-12-22 23:45).
    --b is the bar, --b-soft the card wash, --b-tint the badge plate, --b-ink the
@@ -1884,12 +1883,11 @@ html.js .reveal.in{opacity:1;transform:none}
 .code-card{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
 .cc-name{margin:0;font-weight:700;font-size:15px;color:var(--ink);line-height:1.4}
 .cc-logo{display:flex;align-items:center;justify-content:flex-start;height:30px;margin:0}
-.cc-logo img{height:24px;width:auto;max-width:84px;object-fit:contain;display:block;
-  background:#fff;border-radius:7px;padding:3px 6px;box-sizing:content-box}
+.cc-logo img{height:24px;width:auto;max-width:84px;object-fit:contain;display:block}
 .cc-code{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;font-weight:700;color:var(--teal-deep);letter-spacing:.5px}
 .code-card .show-code{margin-top:auto}
 .codes-note{font-size:13px;line-height:1.7;color:var(--ink-2);margin:14px 0 0}
-@media(max-width:520px){.codes-grid{grid-template-columns:1fr 1fr;gap:10px}.code-card{padding:11px}.cc-code{font-size:16px}.code-card .show-code{font-size:12.5px;padding:9px 6px}}
+@media(max-width:520px){.codes-grid{grid-template-columns:1fr 1fr;gap:10px}.code-card{padding:11px}.cc-code{font-size:16px}.code-card .show-code{font-size:12.5px;padding:9px 4px;flex-direction:column;gap:0}}
 
 /* brand colours: one per store, read from its own logo (main 2026-12-22 23:45).
    --b is the bar, --b-soft the card wash, --b-tint the badge plate, --b-ink the
@@ -1991,7 +1989,19 @@ html.js .reveal.in{opacity:1;transform:none}
 .st-lusha{--b:#a08070;--b-wash:#f8f6f5;--b-tint:#f5f1ef;--b-ink:#836657}
 .st-bshti{--b:#023220;--b-wash:#edf1ef;--b-tint:#e3e8e6;--b-ink:#023220}
 .code-card{background:linear-gradient(180deg,var(--b-wash,#f6f7f9) 0%,#fff 45%)}
-.code-card .cc-logo img{background:var(--b-tint,#eef3f7)}
+/* logo sits on the card itself: no plate, no tinted box (main 2026-12-23 07:47) */
+.code-card .cc-logo img{background:none;height:16px;max-width:120px}
+.cc-reebok .cc-logo img{height:20px}
+.cc-dkny .cc-logo img{height:16px}
+.cc-namshi .cc-logo img{height:15px}
+.cc-mumzworld .cc-logo img{height:19px}
+.cc-mamas-and-papas .cc-logo img{height:25px}
+.cc-clarks .cc-logo img{height:18px}
+.cc-perfume-co .cc-logo img{height:14px}
+.cc-miniso .cc-logo img{height:26px}
+.cc-bshti .cc-logo img{height:26px}
+.cc-sukkar-store .cc-logo img{height:17px}
+.cc-lusha .cc-logo img{height:17px}
 .code-card .cc-code{background:var(--b-tint,#eef3f7);border:1.5px dashed var(--b,#354964);
   border-radius:9px;padding:5px 10px;text-align:center}
 .code-card .show-code{background:var(--b,#354964);color:var(--cc-ink,#fff)}
