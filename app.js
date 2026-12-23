@@ -181,7 +181,7 @@
 
   /* the year in the H1 and title is written at build time; refresh it if the calendar moved on */
   d.querySelectorAll('[data-year]').forEach(function(el){
-    var y = arNum(String(new Date().getFullYear()));
+    var y = num(String(new Date().getFullYear()));
     if(el.textContent.trim() !== y) el.textContent = y;
   });
 
