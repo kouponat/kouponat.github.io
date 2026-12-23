@@ -2297,3 +2297,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 
 /* v9.4: plain note beside a text logo chip */
 .logo-note{display:block;margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2);font-weight:400}
+
+/* landscape (16:9) video figures — vertical Shorts keep the 9/16 frame above */
+.lite-video.lv-wide{max-width:560px}
+.lite-video.lv-wide .lv-frame{aspect-ratio:16/9}
