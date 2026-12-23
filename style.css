@@ -2301,3 +2301,53 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* landscape (16:9) video figures — vertical Shorts keep the 9/16 frame above */
 .lite-video.lv-wide{max-width:560px}
 .lite-video.lv-wide .lv-frame{aspect-ratio:16/9}
+
+/* ---------- homepage slider: photo slides (ds-life3) ----------
+   The merchant's own photo fills the slide edge to edge. No white card, no
+   panel, no solid colour behind the picture. The store name (Arabic and
+   English), the offer, the code and the check date sit straight on the photo
+   with a soft warm scrim and a text shadow: measured worst-case contrast
+   6.9:1 on white text. Codes come from data/offers.json, never from the HTML. */
+.ds-slide.ds-life3{display:block;padding:0;position:relative;overflow:hidden;background:#1b1208;color:#fff}
+.ds-life3 .ds-photo{position:absolute;inset:0;z-index:0;background-repeat:no-repeat;background-size:cover;background-position:center}
+.ds-life3 .ds-shade{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ds-life3 .ds-copy3{position:absolute;z-index:2;top:0;bottom:0;right:0;width:min(620px,46%);
+  padding:0 clamp(22px,3.6vw,60px) 0 0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.ds-life3 .ds-copy3::before{content:"";position:absolute;inset:-40px -20px -40px -90px;z-index:-1;
+  background:radial-gradient(120% 120% at 92% 50%, rgba(26,14,6,.66) 0%, rgba(26,14,6,.52) 34%, rgba(26,14,6,.26) 62%, rgba(26,14,6,.07) 82%, rgba(26,14,6,0) 100%);
+  -webkit-mask-image:linear-gradient(to left,#000 0%,#000 42%,rgba(0,0,0,.55) 72%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to left,#000 0%,#000 42%,rgba(0,0,0,.55) 72%,rgba(0,0,0,0) 100%)}
+.ds-life3 .ds-names{display:flex;flex-direction:column;gap:3px}
+.ds-life3 .ds-ar{font-size:clamp(32px,3.4vw,48px);font-weight:700;line-height:1.08;letter-spacing:-.5px}
+.ds-life3 .ds-en{font-size:clamp(13px,1.3vw,18px);font-weight:400;letter-spacing:.22em;text-align:right;opacity:.95}
+.ds-life3 .ds-offer3{margin:8px 0 0;font-size:clamp(17px,1.7vw,24px);font-weight:400}
+.ds-life3 .ds-offer3 b{font-weight:700;font-size:1.25em}
+.ds-life3 .ds-row3{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.ds-life3 .ds-val3{display:inline-flex;align-items:center;justify-content:center;min-width:clamp(150px,15vw,224px);padding:15px 24px;
+  border:2px dashed rgba(255,255,255,.78);border-radius:14px;background:rgba(255,255,255,.10);
+  font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;font-size:clamp(22px,2.4vw,35px);font-weight:700;letter-spacing:.10em}
+.ds-life3 .ds-buy3{display:inline-flex;align-items:center;justify-content:center;padding:17px 26px;border:0;border-radius:14px;
+  background:linear-gradient(180deg,#f7c463,#f0b23c);color:#0f1a2c;font:inherit;font-weight:700;font-size:clamp(15px,1.4vw,19px);
+  white-space:nowrap;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.ds-life3 .ds-buy3:hover{filter:brightness(1.06)}
+.ds-life3 .ds-buy3.is-copied{background:linear-gradient(180deg,#a8e6a3,#7fd47a)}
+.ds-life3 .ds-meta3{margin:8px 0 0;font-size:clamp(12px,1vw,15px);opacity:.94}
+.ds-life3 .ds-ar,.ds-life3 .ds-en,.ds-life3 .ds-offer3,.ds-life3 .ds-meta3,.ds-life3 .ds-val3{
+  text-shadow:0 2px 16px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.8)}
+/* natural touch: their own banner photo, cropped to 1440x620 (header band removed) */
+.ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero.jpg);background-position:center}
+@media (max-width:859px){
+  .ds-slide.ds-life3{aspect-ratio:390/560;min-height:0;height:auto;flex:0 0 100%}
+  .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:78px 18px 36px;gap:5px;
+    background:linear-gradient(to top,rgba(18,9,3,.98) 0%,rgba(18,9,3,.97) 32%,rgba(18,9,3,.93) 48%,rgba(18,9,3,.74) 62%,rgba(18,9,3,.34) 78%,rgba(18,9,3,.08) 90%,rgba(18,9,3,0) 100%)}
+  .ds-life3 .ds-copy3::before{display:none}
+  .ds-life3 .ds-names{gap:1px}
+  .ds-life3 .ds-ar{font-size:29px;letter-spacing:-.3px}
+  .ds-life3 .ds-en{font-size:11.5px;letter-spacing:.18em}
+  .ds-life3 .ds-offer3{font-size:15.5px;margin-top:2px}
+  .ds-life3 .ds-row3{gap:7px;margin-top:8px;flex-wrap:nowrap}
+  .ds-life3 .ds-val3{min-width:0;flex:0 0 auto;padding:11px 12px;font-size:22px;letter-spacing:.05em}
+  .ds-life3 .ds-buy3{flex:1 1 auto;padding:12px 10px;font-size:13.5px}
+  .ds-life3 .ds-meta3{font-size:11px;margin-top:3px;opacity:.9}
+  .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg)}
+}

@@ -64,23 +64,27 @@
      on our own tracking link. A store with no tracking link copies only and
      opens nothing (main, 2026-12-23 00:56). The tab is opened inside the click
      itself so the browser does not treat it as a popup and block it. */
-  d.querySelectorAll('[data-onetap]').forEach(function(btn){
-    var label = btn.querySelector('.ds-copy-t') || btn;
-    var resting = label.innerHTML;
-    var t = null;
-    btn.addEventListener('click', function(){
-      var code = btn.getAttribute('data-code') || '';
-      var url = btn.getAttribute('data-open') || '';
-      if(url){ try{ window.open(url, '_blank', 'noopener'); }catch(e){} }
-      copy(code).then(function(ok){
-        btn.classList.add('is-copied');
-        label.textContent = ok ? 'اتنسخ ✓' : 'انسخه من فوق';
-        clearTimeout(t);
-        t = setTimeout(function(){ btn.classList.remove('is-copied'); label.innerHTML = resting; }, 1800);
-        if(!ok) manual(code);
+  function bindOneTap(scope){
+    (scope||d).querySelectorAll('[data-onetap]').forEach(function(btn){
+      var label = btn.querySelector('.ds-copy-t') || btn;
+      var resting = label.innerHTML;
+      var t = null;
+      btn.addEventListener('click', function(){
+        var code = btn.getAttribute('data-code') || '';
+        var url = btn.getAttribute('data-open') || '';
+        if(url){ try{ window.open(url, '_blank', 'noopener'); }catch(e){} }
+        copy(code).then(function(ok){
+          btn.classList.add('is-copied');
+          label.textContent = ok ? 'اتنسخ ✓' : 'انسخه من فوق';
+          clearTimeout(t);
+          t = setTimeout(function(){ btn.classList.remove('is-copied'); label.innerHTML = resting; }, 1800);
+          if(!ok) manual(code);
+        });
       });
     });
-  });
+  }
+  bindOneTap(d);
+  window.__bindOneTap = bindOneTap;
 
   /* coupon buttons: copy + open store */
   d.querySelectorAll('[data-coupon]').forEach(function(btn){
@@ -360,8 +364,69 @@
   var root = document.getElementById('top-deals');
   if(!root) return;
   var track = document.getElementById('ds-track');
-  var slides = Array.prototype.slice.call(track.children);
   var dotsBox = document.getElementById('ds-dots');
+  if(!track || !dotsBox) return;
+
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function moreLinks(o){
+    return (o.links||[]).map(function(l){
+      var ext = /^https?:/i.test(l.href) && l.href.indexOf('kouponat.pages.dev') === -1;
+      return '<a class="ds-more" href="' + esc(l.href) + '"' +
+        (ext ? ' target="_blank" rel="sponsored noopener"' : '') + '>' + esc(l.text) + '</a>';
+    }).join('');
+  }
+
+  /* the band slide: the flat art already in /img plus the white card */
+  function bandSlide(o, i){
+    return '<article class="ds-slide ds-life2 ' + esc(o.cls||'') + '" data-i="' + i + '" aria-roledescription="slide" aria-label="' + esc(o.name_ar) + '" data-store="' + esc(o.id) + '">' +
+      '<div class="ds-bg2"></div><div class="ds-scrim2"></div>' +
+      '<span class="ds-logo"><img src="' + esc(o.logo) + '" alt="" width="200" height="96" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"></span>' +
+      '<div class="ds-card">' +
+        '<p class="ds-big" dir="rtl">' + esc(o.pct) + '<span class="cap">' + esc(o.cap) + '</span></p>' +
+        '<p class="ds-name">' + esc(o.name_ar) + ' · ' + esc(o.name_en) + '</p>' +
+        '<p class="ds-disc">' + esc(o.disc_ar) + '</p>' +
+        '<p class="ds-note">' + esc(o.note_ar) + '</p>' +
+        '<div class="ds-code"><span class="ds-code-val" data-code-val>' + esc(o.code) + '</span>' +
+        '<button class="ds-copy" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(o.name_ar) + '"><span class="ds-copy-t">انسخ الكود <span class="nw">واذهب إلى المتجر</span></span></button></div>' +
+        moreLinks(o) +
+      '</div></article>';
+  }
+
+  /* the photo slide: the merchant's own photo fills the slide, the store name in
+     Arabic and English, the offer and the code sit straight on top of it */
+  function photoSlide(o, i){
+    return '<article class="ds-slide ds-life3" data-i="' + i + '" aria-roledescription="slide" aria-label="' + esc(o.name_ar) + '" data-store="' + esc(o.id) + '">' +
+      '<div class="ds-photo"></div><div class="ds-shade"></div>' +
+      '<div class="ds-copy3">' +
+        '<div class="ds-names"><span class="ds-ar">' + esc(o.name_ar) + '</span><span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span></div>' +
+        '<p class="ds-offer3">' + esc(o.cap) + ' <b>' + esc(o.pct) + '</b> ' + esc(o.disc_ar) + '</p>' +
+        '<div class="ds-row3"><span class="ds-val3">' + esc(o.code) + '</span>' +
+        '<button class="ds-buy3" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(o.name_ar) + '">انسخ الكود واشتري</button></div>' +
+        '<p class="ds-meta3">' + esc(o.note_ar) + '</p>' +
+      '</div></article>';
+  }
+
+  function paint(list){
+    if(!list || !list.length){ root.hidden = true; return; }
+    track.innerHTML = list.map(function(o, i){ return o.layout === 'photo' ? photoSlide(o, i) : bandSlide(o, i); }).join('');
+    if(window.__bindOneTap) window.__bindOneTap(track);
+    root.hidden = false;
+    initSlider();
+  }
+
+  if(window.fetch && window.Promise){
+    fetch('/data/offers.json', {cache:'no-cache'})
+      .then(function(r){ if(!r.ok) throw new Error('offers ' + r.status); return r.json(); })
+      .then(function(doc){ paint((doc && doc.offers) || []); })
+      .catch(function(){ root.hidden = true; });
+  } else { root.hidden = true; }
+
+  function initSlider(){
+
+  var slides = Array.prototype.slice.call(track.children);
   var prev = root.querySelector('.ds-prev');
   var next = root.querySelector('.ds-next');
   var i = 0, timer = null, paused = false;
@@ -431,11 +496,12 @@
 
   /* the copy itself is handled by the one-tap handler in the block above; here we
      only make sure a tap on the button stops the autoplay from moving the slide */
-  root.querySelectorAll('.ds-copy').forEach(function(btn){
+  root.querySelectorAll('[data-onetap]').forEach(function(btn){
     btn.addEventListener('click', function(){ restart(); });
   });
 
   go(0); start();
+  }
 })();
 
 /* keep the published-code counter honest: it is derived from the cards, never typed by hand */

@@ -1,0 +1,250 @@
+{
+ "_comment": "Single source of truth for the home slider. Codes, offers and dates come from here; index.html carries no code. Update a row here and the slide follows. Verified date = the day the code was last checked in a real cart.",
+ "updated": "2026-12-23",
+ "offers": [
+  {
+   "id": "clarks",
+   "layout": "band",
+   "name_ar": "كلاركس",
+   "name_en": "Clarks",
+   "pct": "٢٠٪",
+   "cap": "خصم",
+   "disc_ar": "على المنتجات بالسعر الكامل",
+   "code": "OM520",
+   "note_ar": "الإمارات · متحقق في سلة حقيقية ٢١ ديسمبر",
+   "country": "AE",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1d2a5e80",
+   "page": "/clarks",
+   "img": "/img/band-clarks.webp",
+   "img_m": "/img/band-clarks-m.webp",
+   "logo": "/img/clarks-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/clarks",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "cls": "ds-soft ds-txt-left"
+  },
+  {
+   "id": "dkny",
+   "layout": "band",
+   "name_ar": "دي كي إن واي",
+   "name_en": "DKNY",
+   "pct": "٢٠٪",
+   "cap": "خصم",
+   "disc_ar": "على طلبك",
+   "code": "T17",
+   "note_ar": "الإمارات والكويت · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "country": "AE",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=17c3e489",
+   "page": "/dkny",
+   "img": "/img/band-dkny.webp",
+   "img_m": "/img/band-dkny-m.webp",
+   "logo": "/img/dkny-logo.webp",
+   "links": [
+    {
+     "href": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=ae1e2820",
+     "text": "متجر الكويت dkny.com.kw ←"
+    },
+    {
+     "href": "https://kouponat.pages.dev/dkny",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "cls": "ds-soft"
+  },
+  {
+   "id": "mamas",
+   "layout": "band",
+   "name_ar": "ماماز آند باباز",
+   "name_en": "Mamas & Papas",
+   "pct": "١٥٪",
+   "cap": "خصم",
+   "disc_ar": "على طلبك",
+   "code": "ADM45",
+   "note_ar": "الإمارات · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "country": "AE",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=59166026",
+   "page": "/mamas",
+   "img": "/img/band-mamas.webp",
+   "img_m": "/img/band-mamas-m.webp",
+   "logo": "/img/mamas-and-papas-logo.svg",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/mamas-and-papas",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "cls": "ds-soft"
+  },
+  {
+   "id": "miniso",
+   "layout": "band",
+   "name_ar": "ميني سو",
+   "name_en": "MINISO",
+   "pct": "١٠٪",
+   "cap": "خصم",
+   "disc_ar": "على الأصناف المشمولة",
+   "code": "CM6AO",
+   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "country": "SA",
+   "open": "https://miniso.sa/?utm_source=linkaraby&utm_medium=referral&a_aid=664d0203263e9&a_bid=6dfcadad",
+   "page": "/miniso",
+   "img": "/img/band-miniso.webp",
+   "img_m": "/img/band-miniso-m.webp",
+   "logo": "/img/miniso-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/miniso",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "cls": "ds-soft"
+  },
+  {
+   "id": "reebok",
+   "layout": "band",
+   "name_ar": "ريبوك",
+   "name_en": "Reebok",
+   "pct": "١٥٪",
+   "cap": "خصم",
+   "disc_ar": "على الطلب",
+   "code": "ADM77",
+   "note_ar": "الإمارات · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "country": "AE",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d1e8d7b5",
+   "page": "/reebok",
+   "img": "/img/band-reebok.webp",
+   "img_m": "/img/band-reebok-m.webp",
+   "logo": "/img/reebok-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/reebok",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "cls": ""
+  },
+  {
+   "id": "perfume-co",
+   "layout": "band",
+   "name_ar": "برفيوم كو",
+   "name_en": "Perfume Co",
+   "pct": "١٠٪",
+   "cap": "خصم",
+   "disc_ar": "على العطور",
+   "code": "AD15",
+   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "country": "SA",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4",
+   "page": "/perfume-co",
+   "img": "/img/band-perfume-co.webp",
+   "img_m": "/img/band-perfume-co-m.webp",
+   "logo": "/img/perfume-co-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/perfume-co",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "cls": "ds-soft"
+  },
+  {
+   "id": "metro-brazil",
+   "layout": "band",
+   "name_ar": "مترو برازيل",
+   "name_en": "Metro Brazil",
+   "pct": "١٠٪",
+   "cap": "خصم",
+   "disc_ar": "على الطلب",
+   "code": "WALEED10",
+   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "country": "SA",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1a251d80",
+   "page": "/metro-brazil",
+   "img": "/img/band-metro-brazil.webp",
+   "img_m": "/img/band-metro-brazil-m.webp",
+   "logo": "/img/metro-brazil-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/metro-brazil",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "cls": "ds-soft"
+  },
+  {
+   "id": "nakeel-aljwa",
+   "layout": "band",
+   "name_ar": "نخيل الجوى",
+   "name_en": "Nakeel Aljwa",
+   "pct": "١٠٪",
+   "cap": "خصم",
+   "disc_ar": "على الطلب",
+   "code": "CM6L",
+   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "country": "SA",
+   "open": "https://ajwa.com.sa/",
+   "page": "/nakeel-aljwa",
+   "img": "/img/band-nakeel-aljwa.webp",
+   "img_m": "/img/band-nakeel-aljwa-m.webp",
+   "logo": "/img/nakeel-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/nakeel-aljwa",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "cls": "ds-soft"
+  },
+  {
+   "id": "mumzworld",
+   "layout": "band",
+   "name_ar": "ممزورلد",
+   "name_en": "Mumzworld",
+   "pct": "١٠٪",
+   "cap": "خصم",
+   "disc_ar": "بحد أقصى ٤٠ د.إ",
+   "code": "MOTASUQ",
+   "note_ar": "الإمارات · متحقق في سلة حقيقية ٢١ و٢٣ ديسمبر",
+   "country": "AE",
+   "open": "https://www.mumzworld.com/",
+   "page": "/mumzworld",
+   "img": "/img/band-mumzworld.webp",
+   "img_m": "/img/band-mumzworld-m.webp",
+   "logo": "/img/mumzworld-logo.svg",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/mumzworld",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "cls": "ds-soft"
+  },
+  {
+   "id": "natural-touch",
+   "layout": "photo",
+   "name_ar": "ناتشورال تاتش",
+   "name_en": "natural touch",
+   "pct": "١٠٪",
+   "cap": "خصم",
+   "disc_ar": "على طلبك من المتجر",
+   "code": "CM6IF",
+   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٣ ديسمبر",
+   "country": "SA",
+   "verified": "2026-12-23",
+   "open": "https://ntshop.sa/",
+   "page": "/natural-touch",
+   "img": "/img/slide-nt-hero.jpg",
+   "img_m": "/img/slide-nt-hero-m.jpg",
+   "logo": "/img/nt-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/natural-touch",
+     "text": "كل شروط العرض ←"
+    }
+   ]
+  }
+ ]
+}
