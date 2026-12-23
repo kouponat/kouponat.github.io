@@ -2089,12 +2089,12 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-life2[data-store="mumzworld"]{--btn:#e60058;--btn-ink:#fff}
 
 .ds-life2 .ds-scrim2{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(to left,rgba(6,10,16,.95) 0,rgba(6,10,16,.90) 20%,rgba(6,10,16,.62) 30%,rgba(6,10,16,.22) 38%,rgba(6,10,16,0) 46%);
+  background:linear-gradient(to left,rgba(8,12,18,.70) 0,rgba(8,12,18,.62) 20%,rgba(8,12,18,.38) 30%,rgba(8,12,18,.14) 38%,rgba(8,12,18,0) 46%);
   -webkit-mask-image:linear-gradient(to top,#000 0 58%,rgba(0,0,0,.6) 72%,transparent 90%);
   mask-image:linear-gradient(to top,#000 0 58%,rgba(0,0,0,.6) 72%,transparent 90%)}
 /* photos whose subject sits on the right: the words move to the left and the scrim mirrors */
 .ds-life2.ds-txt-left .ds-scrim2{
-  background:linear-gradient(to right,rgba(6,10,16,.95) 0,rgba(6,10,16,.90) 20%,rgba(6,10,16,.62) 30%,rgba(6,10,16,.22) 38%,rgba(6,10,16,0) 46%)}
+  background:linear-gradient(to right,rgba(8,12,18,.70) 0,rgba(8,12,18,.62) 20%,rgba(8,12,18,.38) 30%,rgba(8,12,18,.14) 38%,rgba(8,12,18,0) 46%)}
 .ds-life2 .ds-name{margin:0;font-size:clamp(18px,1.55vw,23px);font-weight:800;line-height:1.2;color:#fff}
 
 @media (min-width:860px){
@@ -2119,9 +2119,9 @@ html.js .reveal.in{opacity:1;transform:none}
   .deals-slider.is-v2{height:auto}
   .ds-slide.ds-life2{aspect-ratio:390/560;height:auto;min-height:0}
   .ds-life2 .ds-bg2{background-size:cover;background-position:center top}
-  .ds-life2 .ds-scrim2{background:linear-gradient(to top,rgba(6,10,16,.96) 0,rgba(6,10,16,.93) 34%,rgba(6,10,16,.74) 50%,rgba(6,10,16,.28) 64%,rgba(6,10,16,0) 76%);
+  .ds-life2 .ds-scrim2{background:linear-gradient(to top,rgba(8,12,18,.70) 0,rgba(8,12,18,.66) 34%,rgba(8,12,18,.48) 50%,rgba(8,12,18,.18) 64%,rgba(8,12,18,0) 76%);
     -webkit-mask-image:none;mask-image:none}
-  .ds-life2.ds-txt-left .ds-scrim2{background:linear-gradient(to top,rgba(6,10,16,.96) 0,rgba(6,10,16,.93) 34%,rgba(6,10,16,.74) 50%,rgba(6,10,16,.28) 64%,rgba(6,10,16,0) 76%)}
+  .ds-life2.ds-txt-left .ds-scrim2{background:linear-gradient(to top,rgba(8,12,18,.70) 0,rgba(8,12,18,.66) 34%,rgba(8,12,18,.48) 50%,rgba(8,12,18,.18) 64%,rgba(8,12,18,0) 76%)}
   .ds-life2 .ds-logo{position:absolute;z-index:3;top:14px;right:14px;background:none;border:0;padding:0;border-radius:0;mix-blend-mode:multiply}
   .ds-life2.ds-txt-left .ds-logo{right:auto;left:14px}
   .ds-life2 .ds-logo img{height:22px}
@@ -2173,3 +2173,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-life2[data-store="miniso"] .ds-logo,.ds-life2[data-store="mumzworld"] .ds-logo,
 .ds-life2[data-store="mamas"] .ds-logo,.ds-life2[data-store="metro-brazil"] .ds-logo{
   mix-blend-mode:normal;background:none;border:0;padding:0}
+/* reebok's photo is the brightest of the nine: its own scrim runs one step darker
+   so white copy clears 4.5:1 over the wooden bench */
+.ds-life2[data-store="reebok"] .ds-scrim2{background:linear-gradient(to left,rgba(8,12,18,.80) 0,rgba(8,12,18,.72) 20%,rgba(8,12,18,.44) 30%,rgba(8,12,18,.16) 38%,rgba(8,12,18,0) 46%)}
+@media (max-width:859px){.ds-life2[data-store="reebok"] .ds-scrim2{background:linear-gradient(to top,rgba(8,12,18,.76) 0,rgba(8,12,18,.72) 34%,rgba(8,12,18,.52) 50%,rgba(8,12,18,.18) 64%,rgba(8,12,18,0) 76%)}}
