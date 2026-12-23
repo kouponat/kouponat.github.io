@@ -3,39 +3,41 @@
  "updated": "2026-12-24",
  "offers": [
   {
-   "id": "newyear",
+   "id": "natural-touch",
    "layout": "photo",
-   "name_ar": "مترو برازيل",
-   "name_en": "METRO BRAZIL",
-   "greet_ar": "كل سنة وأنت طيب",
-   "greet_en": "Happy New Year",
+   "name_ar": "ناتشورال تاتش",
+   "name_en": "natural touch",
    "pct": "١٠٪",
    "cap": "خصم",
-   "disc_ar": "على طلبك",
-   "pct_en": "10%",
-   "cap_en": "off",
-   "disc_en": "on your order",
-   "code": "WALEED10",
-   "note_ar": "يعمل في السعودية والإمارات · متحقق في سلة حقيقية ٢١ ديسمبر",
-   "note_en": "Works in Saudi Arabia and the UAE · tested in a real cart, 21 December",
-   "country": "SA+AE",
-   "verified": "2026-12-21",
-   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1a251d80",
-   "page": "/metro-brazil",
-   "page_en": "/en/metro-brazil",
-   "logo": "/img/metro-brazil-logo.webp",
+   "disc_ar": "على طلبك من المتجر",
+   "code": "CM6IF",
+   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٣ ديسمبر",
+   "country": "SA",
+   "verified": "2026-12-23",
+   "open": "https://ntshop.sa/",
+   "page": "/natural-touch",
+   "img": "/img/slide-nt-hero.jpg",
+   "img_m": "/img/slide-nt-hero-m.jpg",
+   "logo": "/img/nt-logo.webp",
    "links": [
     {
-     "href": "https://kouponat.pages.dev/metro-brazil",
+     "href": "https://kouponat.pages.dev/natural-touch",
      "text": "كل شروط العرض ←"
     }
    ],
+   "pct_en": "10%",
+   "cap_en": "off",
+   "disc_en": "on your order",
+   "note_en": "Saudi Arabia · tested in a real cart, 23 December",
    "links_en": [
     {
-     "href": "https://kouponat.pages.dev/en/metro-brazil",
+     "href": "https://kouponat.pages.dev/en/natural-touch",
      "text": "All the offer terms"
     }
-   ]
+   ],
+   "page_en": "/en/natural-touch",
+   "greet_ar": "كل سنة وأنت طيب",
+   "greet_en": "Happy New Year"
   },
   {
    "id": "nakeel-aljwa",
@@ -108,39 +110,37 @@
    "page_en": "/en/miniso"
   },
   {
-   "id": "natural-touch",
+   "id": "perfume-co",
    "layout": "photo",
-   "name_ar": "ناتشورال تاتش",
-   "name_en": "natural touch",
+   "name_ar": "برفيوم كو",
+   "name_en": "PERFUME CO.",
    "pct": "١٠٪",
    "cap": "خصم",
-   "disc_ar": "على طلبك من المتجر",
-   "code": "CM6IF",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٣ ديسمبر",
-   "country": "SA",
-   "verified": "2026-12-23",
-   "open": "https://ntshop.sa/",
-   "page": "/natural-touch",
-   "img": "/img/slide-nt-hero.jpg",
-   "img_m": "/img/slide-nt-hero-m.jpg",
-   "logo": "/img/nt-logo.webp",
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/natural-touch",
-     "text": "كل شروط العرض ←"
-    }
-   ],
+   "disc_ar": "على طلبك",
    "pct_en": "10%",
    "cap_en": "off",
    "disc_en": "on your order",
-   "note_en": "Saudi Arabia · tested in a real cart, 23 December",
-   "links_en": [
+   "code": "AD15",
+   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٠ ديسمبر",
+   "note_en": "Saudi Arabia · tested in a real cart, 20 December",
+   "country": "SA",
+   "verified": "2026-12-20",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4",
+   "page": "/perfume-co",
+   "page_en": "/en/perfume-co",
+   "logo": "/img/perfume-co-logo.webp",
+   "links": [
     {
-     "href": "https://kouponat.pages.dev/en/natural-touch",
-     "text": "All the offer terms"
+     "href": "https://kouponat.pages.dev/perfume-co",
+     "text": "كل شروط العرض ←"
     }
    ],
-   "page_en": "/en/natural-touch"
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/perfume-co",
+     "text": "All the offer terms"
+    }
+   ]
   }
  ]
 }

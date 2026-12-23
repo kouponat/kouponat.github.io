@@ -420,9 +420,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
       '<div class="ds-copy3">' +
         (o.logo ? '<img class="ds-logo3" src="' + esc(o.logo) + '" alt="' + esc(o.name_en) + '" width="248" height="153" loading="lazy" decoding="async">' : '') +
         (o.greet_ar || o.greet_en ? '<p class="ds-greet">' + esc(lf(o,'greet')) + '</p>' : '') +
-        '<div class="ds-names">' + (IS_EN
-          ? '<span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span>'
-          : '<span class="ds-ar">' + esc(o.name_ar) + '</span><span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span>') + '</div>' +
+        '<div class="ds-names"><span class="ds-ar">' + esc(o.name_ar) + '</span><span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span></div>' +
         '<p class="ds-offer3">' + (IS_EN
           ? '<b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'cap')) + ' ' + esc(lf(o,'disc'))
           : esc(lf(o,'cap')) + ' <b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'disc'))) + '</p>' +
