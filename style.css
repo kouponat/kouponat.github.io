@@ -2364,6 +2364,9 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 }
 /* the code and the button stay inside the panel, clear of the bottle, in both languages */
 .ds-life3[data-store="namshi"] .ds-row3{justify-content:flex-end}
+/* on the English pages the row runs left to right, which pushed the code box back
+   over the bottle; reversing it keeps the code on the dark panel, as in Arabic */
+[dir="ltr"] .ds-life3[data-store="namshi"] .ds-row3{flex-direction:row-reverse}
 .ds-life3[data-store="namshi"] .ds-copy3::before{
   background:linear-gradient(90deg, rgba(12,12,14,0) 26%, rgba(12,12,14,.55) 44%, rgba(12,12,14,.95) 58%, #0c0c0e 100%);
   -webkit-mask-image:none;mask-image:none}
