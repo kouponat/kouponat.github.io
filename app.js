@@ -418,7 +418,9 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     return '<article class="ds-slide ds-life3" data-i="' + i + '" aria-roledescription="slide" aria-label="' + esc(o.name_ar) + '" data-store="' + esc(o.id) + '">' +
       '<div class="ds-photo"></div><div class="ds-shade"></div>' +
       '<div class="ds-copy3">' +
-        '<div class="ds-names"><span class="ds-ar">' + esc(o.name_ar) + '</span><span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span></div>' +
+        '<div class="ds-names">' + (IS_EN
+          ? '<span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span>'
+          : '<span class="ds-ar">' + esc(o.name_ar) + '</span><span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span>') + '</div>' +
         '<p class="ds-offer3">' + esc(lf(o,'cap')) + ' <b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'disc')) + '</p>' +
         '<div class="ds-row3"><span class="ds-val3">' + esc(o.code) + '</span>' +
         '<button class="ds-buy3" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(lf(o,"name")) + '">' + T('انسخ الكود واشتري','Copy the code and buy') + '</button></div>' +
@@ -526,7 +528,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   var n = document.querySelector('.codes-n');
   var grid = document.querySelector('.codes-grid');
   if(!n || !grid) return;
-  var count = grid.querySelectorAll('.code-card').length;
+  var count = grid.querySelectorAll('.code-card:not(.link-card)').length;
   var ar = String(count).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
   if(count) n.textContent = IS_EN ? (count + (count===1?' code':' codes')) : (ar + ' كودًا');
 })();
