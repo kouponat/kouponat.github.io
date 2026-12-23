@@ -2294,3 +2294,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 
 /* v9.3: cards keep their natural height so a card without a photo does not stretch */
 .pgrid{align-items:start}
+
+/* v9.4: plain note beside a text logo chip */
+.logo-note{display:block;margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2);font-weight:400}
