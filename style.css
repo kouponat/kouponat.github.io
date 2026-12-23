@@ -859,8 +859,8 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.webp)}
 .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.webp)}
 .ds-life2[data-store="reebok"]{--brand:#c8102e}
-.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
-.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
+.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp?v=3e68a360)}
+.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp?v=3e68a360)}
 .ds-life2[data-store="perfume-co"]{--brand:#0a1020}
 .ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co.webp?v=48eb2e5c)}
 @media (max-width:859px){
@@ -1833,8 +1833,8 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.webp)}
 .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso.webp)}
 .ds-life2[data-store="reebok"]{--brand:#c8102e}
-.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
-.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
+.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp?v=3e68a360)}
+.ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp?v=3e68a360)}
 .ds-life2[data-store="perfume-co"]{--brand:#0a1020}
 .ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co.webp?v=48eb2e5c)}
 .ds-life2[data-store="metro-brazil"] .ds-bg2{background-image:url(/img/band-metro-brazil.webp?v=48eb2e5c)}
@@ -2282,3 +2282,9 @@ html.js .reveal.in{opacity:1;transform:none}
 /* v9.1: two-up product grid for articles with four photos */
 .pgrid.p2{grid-template-columns:repeat(2,1fr);max-width:600px;margin-inline:auto}
 @media(max-width:520px){.pgrid.p2{grid-template-columns:1fr 1fr}}
+
+/* Slider bands: the first slide's photo loads with the page, the other eight wait
+   for the load event (app.js adds .bgs-ready). A phone on a slow network gets the
+   code and the first photo instead of 265 KB of backgrounds. Shape and motion are
+   untouched: the same rules apply the moment the class lands. */
+html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{background-image:none}

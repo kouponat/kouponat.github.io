@@ -457,3 +457,12 @@
   if(!count) return;
   n.textContent = String(count).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
 })();
+
+/* slider bands are gated behind .bgs-ready so they do not compete with the code
+   cards for bandwidth; the timeout keeps the second slide from ever appearing
+   without its photo when load is slow */
+(function(){
+  function ready(){ document.documentElement.classList.add('bgs-ready'); }
+  window.addEventListener('load', ready, {once:true});
+  setTimeout(ready, 2500);
+})();
