@@ -2291,3 +2291,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 
 /* v9.2: buy-oriented closing line at the end of every article */
 .buy-close{margin:1.5em 0 .3em;padding:14px 18px;border-radius:14px;background:#eef6ff;border:1px solid #cfe0f5;color:var(--ink);font-weight:700;font-size:16.5px;line-height:1.7;text-align:center}
+
+/* v9.3: cards keep their natural height so a card without a photo does not stretch */
+.pgrid{align-items:start}
