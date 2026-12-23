@@ -2051,3 +2051,12 @@ html.js .reveal.in{opacity:1;transform:none}
 /* cashback badge on a code card: sits beside the store name, adds no height */
 .cc-head{display:flex;align-items:center;gap:6px}
 .cc-badge-sm{background:var(--gold);color:#1c1300;font-weight:800;font-size:11.5px;line-height:1.25;border-radius:999px;padding:2px 9px;white-space:nowrap;flex:0 0 auto}
+
+/* store heroes on cyan: same gold button inside the white coupon card, navy text
+   at 5.76:1 on #3AA6DE (--teal-deep is the token the site paints logo marks with) */
+.phero-store{background:#3AA6DE}
+.phero-store .crumbs,.phero-store .crumbs a{color:#0b2247}
+.phero-store h1{color:#0b2247}
+.phero-store .lead,.phero-store .lead b{color:#0b2247}
+.phero-store .meta-row,.phero-store .meta-row b{color:#0b2247}
+.phero-store > .wrap > .alt-row a{background:#eaf0f7;border-color:#d8e0eb;color:#0b2247}
