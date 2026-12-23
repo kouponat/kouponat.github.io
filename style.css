@@ -2011,3 +2011,22 @@ html.js .reveal.in{opacity:1;transform:none}
   .ds-life2 .ds-copy,.ds-life2.ds-mid .ds-copy{flex:1 1 100%;font-size:12.5px;padding:9px 10px}
 }
 .ds-copy .nw,.show-code .nw{white-space:nowrap}
+
+/* product tile on the centred slides (main, 2026-12-23 05:20): the store's own
+   product shot sits in its own rounded card floating on the brand colour, so the
+   edge is deliberate instead of a white-to-colour gradient trying to hide itself */
+.ds-shot{position:relative;z-index:2;flex:0 0 auto;width:clamp(150px,17.5vw,252px);aspect-ratio:1;
+  border-radius:20px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 22px 44px -20px rgba(8,18,36,.5)}
+.ds-shot img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:860px){
+  .ds-life2.ds-mid{display:flex;align-items:center;justify-content:center;
+    gap:clamp(24px,3.4vw,56px);padding-inline:clamp(20px,3vw,48px)}
+  .ds-life2.ds-mid .ds-shot{position:relative;top:auto;left:auto;transform:none}
+  .ds-life2.ds-mid .ds-card{position:relative;top:auto;left:auto;right:auto;transform:none;margin:0}
+}
+@media (max-width:859px){
+  .ds-shot{position:absolute;top:3%;left:50%;transform:translateX(-50%);width:28%;border-radius:16px;
+    box-shadow:0 14px 30px -14px rgba(8,18,36,.45)}
+}
+}
