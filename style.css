@@ -2359,9 +2359,14 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* namshi: their own product photo (Chloe Love Story bottle, light marble) fills
    the slide; the scrim runs deeper than the default because the frame is pale. */
 .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero.jpg);background-position:center}
-.ds-life3[data-store="namshi"] .ds-copy3{width:min(720px,54%);padding-right:clamp(60px,5.4vw,88px)}
+@media (min-width:860px){
+  .ds-life3[data-store="namshi"] .ds-copy3{width:min(720px,54%);padding-right:clamp(60px,5.4vw,88px)}
+}
+/* the code and the button stay inside the panel, clear of the bottle, in both languages */
+.ds-life3[data-store="namshi"] .ds-row3{justify-content:flex-end}
 .ds-life3[data-store="namshi"] .ds-copy3::before{
-  background:radial-gradient(125% 125% at 94% 50%, rgba(12,12,14,.90) 0%, rgba(12,12,14,.78) 34%, rgba(12,12,14,.46) 62%, rgba(12,12,14,.12) 84%, rgba(12,12,14,0) 100%)}
+  background:linear-gradient(90deg, rgba(12,12,14,0) 26%, rgba(12,12,14,.55) 44%, rgba(12,12,14,.95) 58%, #0c0c0e 100%);
+  -webkit-mask-image:none;mask-image:none}
 @media (max-width:859px){
   .ds-slide.ds-life3{aspect-ratio:390/560;min-height:0;height:auto;flex:0 0 100%}
   .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:78px 18px 36px;gap:5px;
