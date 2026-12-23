@@ -2358,3 +2358,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .head-nav a.lang-switch{border:1px solid color-mix(in srgb, var(--ink-2) 38%, transparent);border-radius:999px;padding:.22em .7em;line-height:1.25;font-size:.92em}
 .head-nav a.lang-switch::after{display:none}
 .head-nav a.lang-switch:hover{background:color-mix(in srgb, var(--ink-2) 10%, transparent);color:var(--ink-2)}
+
+/* ghost buttons on a light panel (e.g. the hotel-search pair): white-on-white otherwise */
+.panel .btn-ghost,.article-body .btn-ghost,.wrap .btn-ghost:not(.phero-home .btn-ghost){background:#eef2f7;border-color:#d3dbe6;color:#0b2247}
+.panel .btn-ghost:hover,.article-body .btn-ghost:hover{background:#e3eaf3;border-color:#c3ceda}
