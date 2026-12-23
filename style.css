@@ -2362,7 +2362,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life3[data-store="namshi"]{background:#0c0c0e}
 .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero.jpg);background-position:left center}
 @media (min-width:860px){
-  .ds-life3[data-store="namshi"] .ds-copy3{width:min(560px,40%);padding:0 36px 0 34px;gap:8px}
+  .ds-life3[data-store="namshi"] .ds-copy3{width:min(560px,40%);padding:0 66px 0 34px;gap:8px}
   .ds-life3[data-store="namshi"] .ds-copy3::before{
     inset:0;border-radius:0;background:#0c0c0e;
     -webkit-mask-image:none;mask-image:none}
