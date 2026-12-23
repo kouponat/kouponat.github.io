@@ -418,10 +418,14 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     return '<article class="ds-slide ds-life3" data-i="' + i + '" aria-roledescription="slide" aria-label="' + esc(o.name_ar) + '" data-store="' + esc(o.id) + '">' +
       '<div class="ds-photo"></div><div class="ds-shade"></div>' +
       '<div class="ds-copy3">' +
+        (o.logo ? '<img class="ds-logo3" src="' + esc(o.logo) + '" alt="' + esc(o.name_en) + '" width="248" height="153" loading="lazy" decoding="async">' : '') +
+        (o.greet_ar || o.greet_en ? '<p class="ds-greet">' + esc(lf(o,'greet')) + '</p>' : '') +
         '<div class="ds-names">' + (IS_EN
           ? '<span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span>'
           : '<span class="ds-ar">' + esc(o.name_ar) + '</span><span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span>') + '</div>' +
-        '<p class="ds-offer3">' + esc(lf(o,'cap')) + ' <b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'disc')) + '</p>' +
+        '<p class="ds-offer3">' + (IS_EN
+          ? '<b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'cap')) + ' ' + esc(lf(o,'disc'))
+          : esc(lf(o,'cap')) + ' <b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'disc'))) + '</p>' +
         '<div class="ds-row3"><span class="ds-val3">' + esc(o.code) + '</span>' +
         '<button class="ds-buy3" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(lf(o,"name")) + '">' + T('انسخ الكود واشتري','Copy the code and buy') + '</button></div>' +
         '<p class="ds-meta3">' + esc(lf(o,'note')) + '</p>' +

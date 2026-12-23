@@ -2318,6 +2318,25 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   -webkit-mask-image:linear-gradient(to left,#000 0%,#000 42%,rgba(0,0,0,.55) 72%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(to left,#000 0%,#000 42%,rgba(0,0,0,.55) 72%,rgba(0,0,0,0) 100%)}
 .ds-life3 .ds-names{display:flex;flex-direction:column;gap:3px}
+/* the store's own logo, from the merchant's site, above the name. Nothing
+   else on the slide moves: same photo, same scrim, same colours. */
+.ds-life3 .ds-logo3{height:auto;width:auto;max-height:clamp(34px,3.4vw,50px);max-width:min(260px,30vw);align-self:flex-end;margin:0 0 8px;
+  padding:7px 11px;border-radius:11px;background:rgba(255,255,255,.94);
+  box-shadow:0 6px 18px rgba(0,0,0,.45)}
+[dir="rtl"] .ds-life3 .ds-logo3{align-self:flex-start}
+.ds-life3 .ds-greet{margin:0 0 2px;font-size:clamp(15px,1.5vw,21px);font-weight:700;color:#f7d98a;
+  text-shadow:0 2px 16px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.8)}
+/* the new-year slide: no merchant photo exists for a greeting, so the slide is
+   metro brazil's own colours (deep green and gold) as a painted backdrop, with
+   the same photo-slide furniture: logo, both names, the verified code. */
+.ds-life3[data-store="newyear"] .ds-photo{background:
+  repeating-linear-gradient(115deg, rgba(255,255,255,.04) 0 1px, rgba(255,255,255,0) 1px 28px),
+  radial-gradient(72% 92% at 78% 44%, rgba(247,217,138,.34) 0%, rgba(247,217,138,.10) 40%, rgba(11,59,46,0) 74%),
+  radial-gradient(90% 120% at 8% 96%, rgba(24,138,102,.55) 0%, rgba(11,59,46,0) 62%),
+  linear-gradient(135deg,#083024 0%,#0e4a37 48%,#082a1f 100%)}
+.ds-life3[data-store="newyear"] .ds-copy3::before{background:none;-webkit-mask-image:none;mask-image:none}
+.ds-life3[data-store="newyear"] .ds-buy3{background:linear-gradient(180deg,#ffd77a,#e6b23c);color:#08281e}
+.ds-life3[data-store="newyear"] .ds-val3{border-color:rgba(247,217,138,.9);background:rgba(247,217,138,.12);color:#ffe9b8}
 .ds-life3 .ds-ar{font-size:clamp(32px,3.4vw,48px);font-weight:700;line-height:1.08;letter-spacing:-.5px}
 .ds-life3 .ds-en{font-size:clamp(13px,1.3vw,18px);font-weight:400;letter-spacing:.22em;text-align:right;opacity:.95}
 .ds-life3 .ds-offer3{margin:8px 0 0;font-size:clamp(17px,1.7vw,24px);font-weight:400}
@@ -2337,11 +2356,22 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* natural touch: their own banner photo, cropped to 1440x620 (header band removed) */
 .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero.jpg);background-position:center}
 .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero.jpg);background-position:center}
+/* nakeel aljwa: their own product photo (gold plate of ajwa dates) fills the
+   slide; the scrim is a touch stronger because the studio floor is pale, so
+   white text keeps its contrast. Button stays the house gold of the box. */
+.ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero.jpg);background-position:52% center}
+.ds-life3[data-store="nakeel-aljwa"] .ds-copy3::before{
+  background:radial-gradient(125% 125% at 94% 50%, rgba(20,11,4,.84) 0%, rgba(20,11,4,.72) 34%, rgba(20,11,4,.40) 62%, rgba(20,11,4,.10) 84%, rgba(20,11,4,0) 100%)}
 @media (max-width:859px){
   .ds-slide.ds-life3{aspect-ratio:390/560;min-height:0;height:auto;flex:0 0 100%}
   .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:78px 18px 36px;gap:5px;
     background:linear-gradient(to top,rgba(18,9,3,.98) 0%,rgba(18,9,3,.97) 32%,rgba(18,9,3,.93) 48%,rgba(18,9,3,.74) 62%,rgba(18,9,3,.34) 78%,rgba(18,9,3,.08) 90%,rgba(18,9,3,0) 100%)}
   .ds-life3 .ds-copy3::before{display:none}
+  .ds-life3 .ds-logo3{max-height:34px;max-width:180px;margin-bottom:4px;padding:5px 8px}
+  .ds-life3 .ds-greet{font-size:15px;margin-bottom:1px}
+  /* on a phone the two arrows sat on top of the store logo, so they go: a
+     swipe already moves the slider */
+  .deals-slider .ds-prev,.deals-slider .ds-next{display:none}
   .ds-life3 .ds-names{gap:1px}
   .ds-life3 .ds-ar{font-size:29px;letter-spacing:-.3px}
   .ds-life3 .ds-en{font-size:11.5px;letter-spacing:.18em}
@@ -2352,6 +2382,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3 .ds-meta3{font-size:11px;margin-top:3px;opacity:.9}
   .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg)}
   .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg)}
+  .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg)}
 }
 
 /* language switch: shown only on pages that have a twin in the other language */
@@ -2410,3 +2441,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* the blurred blow-up of the merchant's own product photo, per store. A class
    rule, not an inline style: the site's CSP allows style-src 'self' only. */
 .ds-life4[data-store="nakeel-aljwa"]{background-image:url(/img/slide-ajwa-bg.jpg);background-size:cover;background-position:center;background-repeat:no-repeat}
+/* Nakheel Aljwa: their own product photo, cropped to the band and enlarged so it
+   covers the slide edge to edge. No card, no panel, no solid colour. */
+.ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero.jpg);background-position:center}

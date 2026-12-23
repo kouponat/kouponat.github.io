@@ -3,8 +3,43 @@
  "updated": "2026-12-24",
  "offers": [
   {
+   "id": "newyear",
+   "layout": "photo",
+   "name_ar": "مترو برازيل",
+   "name_en": "METRO BRAZIL",
+   "greet_ar": "كل سنة وأنت طيب",
+   "greet_en": "Happy New Year",
+   "pct": "١٠٪",
+   "cap": "خصم",
+   "disc_ar": "على طلبك",
+   "pct_en": "10%",
+   "cap_en": "off",
+   "disc_en": "on your order",
+   "code": "WALEED10",
+   "note_ar": "يعمل في السعودية والإمارات · متحقق في سلة حقيقية ٢١ ديسمبر",
+   "note_en": "Works in Saudi Arabia and the UAE · tested in a real cart, 21 December",
+   "country": "SA+AE",
+   "verified": "2026-12-21",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1a251d80",
+   "page": "/metro-brazil",
+   "page_en": "/en/metro-brazil",
+   "logo": "/img/metro-brazil-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/metro-brazil",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/metro-brazil",
+     "text": "All the offer terms"
+    }
+   ]
+  },
+  {
    "id": "nakeel-aljwa",
-   "layout": "product",
+   "layout": "photo",
    "name_ar": "نخيل العجوة",
    "name_en": "NAKHEEL AL AJWA",
    "pct": "١٠٪",
@@ -21,8 +56,6 @@
    "open": "https://ajwa.com.sa/",
    "page": "/nakeel-aljwa",
    "page_en": "/en/nakeel-aljwa",
-   "img_bg": "/img/slide-ajwa-bg.jpg",
-   "img_cut": "/img/slide-ajwa-cut.webp",
    "logo": "/img/nakeel-logo.webp",
    "links": [
     {
@@ -35,7 +68,9 @@
      "href": "https://kouponat.pages.dev/en/nakeel-aljwa",
      "text": "All the offer terms"
     }
-   ]
+   ],
+   "img": "/img/slide-ajwa-hero.jpg",
+   "img_m": "/img/slide-ajwa-hero-m.jpg"
   },
   {
    "id": "miniso",
