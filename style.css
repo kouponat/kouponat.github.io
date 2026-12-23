@@ -2373,11 +2373,11 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life4 .ds-pveil{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(130% 120% at 50% 26%,rgba(0,0,0,0) 40%,rgba(0,0,0,.22) 100%),
              linear-gradient(to top,rgba(8,5,2,.90) 0%,rgba(8,5,2,.66) 26%,rgba(8,5,2,.16) 50%,rgba(8,5,2,0) 66%)}
-.ds-life4 .ds-pwrap{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:10px 0 178px}
-.ds-life4 .ds-prod{max-height:min(430px,100%);max-width:min(520px,42%);width:auto;height:auto;object-fit:contain;
+.ds-life4 .ds-pwrap{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:8px 0 210px}
+.ds-life4 .ds-prod{max-height:min(396px,100%);max-width:min(520px,42%);width:auto;height:auto;object-fit:contain;
   filter:drop-shadow(0 22px 34px rgba(0,0,0,.6))}
-.ds-life4 .ds-pcopy{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 20px 14px;
-  display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ds-life4 .ds-pcopy{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 20px 26px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;max-height:200px}
 .ds-life4 .ds-pnames{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap}
 .ds-life4 .ds-par{font-size:clamp(21px,2.1vw,29px);font-weight:700;line-height:1.1}
 .ds-life4 .ds-pen{font-size:clamp(11px,1.05vw,14px);font-weight:400;letter-spacing:.18em;opacity:.95}
@@ -2392,15 +2392,15 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   white-space:nowrap;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.4)}
 .ds-life4 .ds-pbuy:hover{filter:brightness(1.06)}
 .ds-life4 .ds-pbuy.is-copied{background:linear-gradient(180deg,#a8e6a3,#7fd47a)}
-.ds-life4 .ds-pnote{margin:2px 0 0;font-size:clamp(11px,.95vw,14px);opacity:.92}
+.ds-life4 .ds-pnote{margin:1px 0 0;font-size:clamp(10px,.9vw,13px);line-height:1.25;opacity:.92}
 .ds-life4 .ds-par,.ds-life4 .ds-pen,.ds-life4 .ds-poffer,.ds-life4 .ds-pnote,.ds-life4 .ds-pval{
   text-shadow:0 2px 14px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.8)}
 @media (max-width:859px){
   .ds-slide.ds-life4{aspect-ratio:390/540;min-height:0;height:auto;flex:0 0 100%}
   .ds-life4 .ds-pbg{inset:0;transform:scale(1.05)}
-  .ds-life4 .ds-pwrap{padding:12px 0 168px}
-  .ds-life4 .ds-prod{max-width:82%;max-height:100%}
-  .ds-life4 .ds-pcopy{padding:0 16px 22px;gap:7px}
+  .ds-life4 .ds-pwrap{padding:12px 0 196px}
+  .ds-life4 .ds-prod{max-width:88%;max-height:100%}
+  .ds-life4 .ds-pcopy{padding:0 16px 26px;gap:6px}
   .ds-life4 .ds-par{font-size:26px}
   .ds-life4 .ds-pen{font-size:11px;letter-spacing:.18em}
   .ds-life4 .ds-poffer{font-size:16px}

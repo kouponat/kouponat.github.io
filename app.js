@@ -440,7 +440,9 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
         '<div class="ds-pnames">' + (IS_EN
           ? '<span class="ds-pen" dir="ltr">' + esc(o.name_en) + '</span>'
           : '<span class="ds-par">' + esc(o.name_ar) + '</span><span class="ds-pen" dir="ltr">' + esc(o.name_en) + '</span>') + '</div>' +
-        '<p class="ds-poffer">' + esc(lf(o,'cap')) + ' <b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'disc')) + '</p>' +
+        '<p class="ds-poffer">' + (IS_EN
+          ? '<b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'cap')) + ' ' + esc(lf(o,'disc'))
+          : esc(lf(o,'cap')) + ' <b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'disc'))) + '</p>' +
         '<div class="ds-prow"><span class="ds-pval">' + esc(o.code) + '</span>' +
         '<button class="ds-pbuy" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(lf(o,"name")) + '">' + T('انسخ الكود واشتري','Copy the code and buy') + '</button></div>' +
         '<p class="ds-pnote">' + esc(lf(o,'note')) + '</p>' +
