@@ -246,6 +246,41 @@
      "text": "All the offer terms"
     }
    ]
+  },
+  {
+   "id": "clarks",
+   "layout": "photo",
+   "name_ar": "كلاركس",
+   "name_en": "Clarks",
+   "pct": "٢٠٪",
+   "cap": "خصم",
+   "disc_ar": "على المنتجات غير المخفضة",
+   "pct_en": "20%",
+   "cap_en": "off",
+   "disc_en": "on full-price items",
+   "code": "OM520",
+   "note_ar": "الإمارات · متحقق في سلة حقيقية ٢ ديسمبر",
+   "note_en": "UAE · tested in a real cart, 2 December",
+   "country": "AE",
+   "verified": "2026-12-02",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1d2a5e80",
+   "page": "/clarks",
+   "page_en": "/en/clarks",
+   "img": "/img/slide-clarks-hero.jpg",
+   "img_m": "/img/slide-clarks-hero-m.jpg",
+   "logo": "/img/clarks-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/clarks",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/clarks",
+     "text": "All the offer terms"
+    }
+   ]
   }
  ]
 }
