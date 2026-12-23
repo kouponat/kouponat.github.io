@@ -837,7 +837,9 @@ html.js .reveal.in{opacity:1;transform:none}
   .ds-life2 .ds-big{font-size:clamp(34px,11vw,46px)}
   .ds-life2 .ds-disc{font-size:15.5px}
   .ds-life2 .ds-note{font-size:10.5px}
-  .ds-life2 .ds-code{gap:6px}
+  .ds-life2 .ds-code{gap:6px;width:100%;justify-content:center;flex-wrap:wrap}
+  .ds-life2 .ds-copy{flex:1 1 100%;min-width:0;white-space:normal;line-height:1.22}
+  .ds-life2 .ds-more{margin-top:3px}
   .ds-life2 .ds-code-val{min-width:96px;font-size:15px;padding:7px 11px}
   .ds-life2 .ds-copy{font-size:12.5px;padding:8px 12px}
   .ds-life2 .ds-more{font-size:11px}
@@ -1809,7 +1811,9 @@ html.js .reveal.in{opacity:1;transform:none}
   .ds-life2 .ds-big{font-size:clamp(34px,11vw,46px)}
   .ds-life2 .ds-disc{font-size:15.5px}
   .ds-life2 .ds-note{font-size:10.5px}
-  .ds-life2 .ds-code{gap:6px}
+  .ds-life2 .ds-code{gap:6px;width:100%;justify-content:center;flex-wrap:wrap}
+  .ds-life2 .ds-copy{flex:1 1 100%;min-width:0;white-space:normal;line-height:1.22}
+  .ds-life2 .ds-more{margin-top:3px}
   .ds-life2 .ds-code-val{min-width:96px;font-size:15px;padding:7px 11px}
   .ds-life2 .ds-copy{font-size:12.5px;padding:8px 12px}
   .ds-life2 .ds-more{font-size:11px}
@@ -2068,3 +2072,85 @@ html.js .reveal.in{opacity:1;transform:none}
 .phero-home .eyebrow{background:rgba(11,34,71,.09);border-color:rgba(11,34,71,.26);color:#0b2247}
 .phero-home .btn-ghost{background:#eaf0f7;border-color:#d8e0eb;color:#0b2247}
 .phero-home .btn-ghost:hover{background:#e2ebf5;border-color:#c9d6e6}
+
+/* Slider v4: the band is one full-bleed photo from the store's own site. The logo sits
+   in the corner with no chip, the offer text sits on the photo, and the scrim is a
+   narrow band under the text only: clear for the first ~60% of the width, dark in the
+   last ~35% where the words are. No card, no cut-out products, no flat grey fill. */
+.ds-life2{--btn:#c8102e;--btn-ink:#fff}
+.ds-life2[data-store="clarks"]{--btn:#1d5c8f;--btn-ink:#fff}
+.ds-life2[data-store="dkny"]{--btn:#3d3d3d;--btn-ink:#fff}
+.ds-life2[data-store="mamas"]{--btn:#a8805a;--btn-ink:#1b1208}
+.ds-life2[data-store="miniso"]{--btn:#e60012;--btn-ink:#fff}
+.ds-life2[data-store="reebok"]{--btn:#c8102e;--btn-ink:#fff}
+.ds-life2[data-store="perfume-co"]{--btn:#33405c;--btn-ink:#fff}
+.ds-life2[data-store="metro-brazil"]{--btn:#3f3f3f;--btn-ink:#fff}
+.ds-life2[data-store="nakeel-aljwa"]{--btn:#26783a;--btn-ink:#fff}
+.ds-life2[data-store="mumzworld"]{--btn:#e60058;--btn-ink:#fff}
+
+.ds-life2 .ds-scrim2{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to left,rgba(6,10,16,.95) 0,rgba(6,10,16,.90) 20%,rgba(6,10,16,.62) 30%,rgba(6,10,16,.22) 38%,rgba(6,10,16,0) 46%);
+  -webkit-mask-image:linear-gradient(to top,#000 0 58%,rgba(0,0,0,.6) 72%,transparent 90%);
+  mask-image:linear-gradient(to top,#000 0 58%,rgba(0,0,0,.6) 72%,transparent 90%)}
+/* photos whose subject sits on the right: the words move to the left and the scrim mirrors */
+.ds-life2.ds-txt-left .ds-scrim2{
+  background:linear-gradient(to right,rgba(6,10,16,.95) 0,rgba(6,10,16,.90) 20%,rgba(6,10,16,.62) 30%,rgba(6,10,16,.22) 38%,rgba(6,10,16,0) 46%)}
+.ds-life2 .ds-name{margin:0;font-size:clamp(18px,1.55vw,23px);font-weight:800;line-height:1.2;color:#fff}
+
+@media (min-width:860px){
+  .ds-life2 .ds-bg2{background-size:cover;background-position:center;background-repeat:no-repeat}
+  .ds-life2 .ds-logo{position:absolute;z-index:3;top:26px;right:34px;background:none;border:0;padding:0;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
+  .ds-life2.ds-txt-left .ds-logo{right:auto;left:34px}
+  .ds-life2 .ds-logo img{height:36px}
+  .ds-life2 .ds-card{position:absolute;z-index:2;top:auto;bottom:0;right:0;left:auto;transform:none;
+    width:min(560px,40%);padding:0 38px 26px;background:none;box-shadow:none;border-radius:0;
+    align-items:flex-end;text-align:right;gap:5px}
+  .ds-life2.ds-txt-left .ds-card{right:auto;left:0;align-items:flex-start;text-align:left}
+  .ds-life2 .ds-big{color:#fff;font-size:clamp(40px,4.2vw,56px);text-shadow:0 2px 16px rgba(0,0,0,.5)}
+  .ds-life2 .ds-big .cap{color:#fff}
+  .ds-life2 .ds-disc{color:#fff}
+  .ds-life2 .ds-note{color:rgba(255,255,255,.90)}
+  .ds-life2 .ds-code-val{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:800;letter-spacing:.06em}
+  .ds-life2 .ds-copy{background:var(--btn);color:var(--btn-ink);border:0}
+  .ds-life2 .ds-more{color:#fff;border-bottom-color:rgba(255,255,255,.55)}
+}
+
+@media (max-width:859px){
+  .deals-slider.is-v2{height:auto}
+  .ds-slide.ds-life2{aspect-ratio:390/560;height:auto;min-height:0}
+  .ds-life2 .ds-bg2{background-size:cover;background-position:center top}
+  .ds-life2 .ds-scrim2{background:linear-gradient(to top,rgba(6,10,16,.96) 0,rgba(6,10,16,.93) 34%,rgba(6,10,16,.74) 50%,rgba(6,10,16,.28) 64%,rgba(6,10,16,0) 76%);
+    -webkit-mask-image:none;mask-image:none}
+  .ds-life2.ds-txt-left .ds-scrim2{background:linear-gradient(to top,rgba(6,10,16,.96) 0,rgba(6,10,16,.93) 34%,rgba(6,10,16,.74) 50%,rgba(6,10,16,.28) 64%,rgba(6,10,16,0) 76%)}
+  .ds-life2 .ds-logo{position:absolute;z-index:3;top:14px;right:14px;background:none;border:0;padding:0;border-radius:0;mix-blend-mode:multiply}
+  .ds-life2.ds-txt-left .ds-logo{right:auto;left:14px}
+  .ds-life2 .ds-logo img{height:22px}
+  .ds-life2 .ds-card{position:absolute;z-index:2;top:auto;bottom:0;left:0;right:0;transform:none;
+    width:100%;padding:0 18px 24px;background:none;box-shadow:none;border-radius:0;
+    align-items:center;text-align:center;gap:4px}
+  .ds-life2.ds-txt-left .ds-card{left:0;right:0;align-items:center;text-align:center}
+  .ds-life2 .ds-name{font-size:15px}
+  .ds-life2 .ds-big{color:#fff;font-size:clamp(32px,10.5vw,42px)}
+  .ds-life2 .ds-big .cap{color:#fff}
+  .ds-life2 .ds-disc{color:#fff;font-size:15px}
+  .ds-life2 .ds-note{color:rgba(255,255,255,.88);font-size:10.5px}
+  .ds-life2 .ds-code{gap:6px;width:100%;justify-content:center;flex-wrap:wrap}
+  .ds-life2 .ds-copy{flex:1 1 100%;min-width:0;white-space:normal;line-height:1.22}
+  .ds-life2 .ds-more{margin-top:3px}
+  .ds-life2 .ds-code-val{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:14.5px;padding:7px 10px;min-width:92px}
+  .ds-life2 .ds-copy{background:var(--btn);color:var(--btn-ink);border:0;font-size:12px;padding:8px 11px}
+  .ds-life2 .ds-more{color:#fff;border-bottom-color:rgba(255,255,255,.55);font-size:10.5px}
+}
+
+/* Slides whose band is a composed product collage rather than one full-bleed photo:
+   the words sit on a soft light field, so the scrim has to cover the corner properly. */
+.ds-life2.ds-soft .ds-scrim2{
+  background:radial-gradient(120% 130% at 100% 100%,rgba(6,10,16,.96) 0,rgba(6,10,16,.92) 34%,rgba(6,10,16,.66) 54%,rgba(6,10,16,.26) 74%,rgba(6,10,16,0) 90%);
+  -webkit-mask-image:none;mask-image:none}
+/* a photo whose subject is on the right: same corner, mirrored */
+.ds-life2.ds-txt-left .ds-scrim2{
+  background:radial-gradient(120% 130% at 0% 100%,rgba(6,10,16,.96) 0,rgba(6,10,16,.92) 34%,rgba(6,10,16,.66) 54%,rgba(6,10,16,.26) 74%,rgba(6,10,16,0) 90%)}
+@media (max-width:859px){
+  .ds-life2.ds-soft .ds-scrim2,.ds-life2.ds-txt-left .ds-scrim2{
+    background:linear-gradient(to top,rgba(6,10,16,.97) 0,rgba(6,10,16,.94) 34%,rgba(6,10,16,.78) 50%,rgba(6,10,16,.30) 64%,rgba(6,10,16,0) 76%)}
+}
