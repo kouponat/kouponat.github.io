@@ -475,6 +475,12 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   var next = root.querySelector('.ds-next');
   var i = 0, timer = null, paused = false;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the strip runs right-to-left on the Arabic pages and left-to-right on the
+     English ones, so the distance the track travels has an opposite sign on each:
+     with a flat +100% the English pages slid the strip the wrong way and showed
+     an empty band from the second slide on */
+  var rtl = (getComputedStyle(document.documentElement).direction || 'rtl') === 'rtl';
+  function shift(n){ return (rtl ? n : -n) * 100; }
 
   slides.forEach(function(_, n){
     var b = document.createElement('button');
@@ -487,7 +493,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
 
   function go(n){
     i = (n + slides.length) % slides.length;
-    track.style.transform = 'translateX(' + (i * 100) + '%)';
+    track.style.transform = 'translateX(' + shift(i) + '%)';
     dots.forEach(function(d, k){ d.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
     slides.forEach(function(s, k){ s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
   }
@@ -519,9 +525,11 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     /* the first slide cannot be pulled right and the last cannot be pulled left:
        past the ends the drag only gives way a little, so the strip behind the track
        is never exposed as a blank band (main, 2026-12-23 00:29) */
-    if((i === 0 && dx > 0) || (i === lastI && dx < 0)) dx = dx * 0.3;
+    var overStart = rtl ? dx < 0 : dx > 0;
+    var overEnd = rtl ? dx > 0 : dx < 0;
+    if((i === 0 && overStart) || (i === lastI && overEnd)) dx = dx * 0.3;
     track.style.transition = 'none';
-    track.style.transform = 'translateX(calc(' + (-i * 100) + '% + ' + dx + 'px))';
+    track.style.transform = 'translateX(calc(' + shift(i) + '% + ' + dx + 'px))';
   });
   function endDrag(commit){
     if(!dragging) return;
