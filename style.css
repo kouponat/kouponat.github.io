@@ -2356,20 +2356,23 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   background:radial-gradient(125% 125% at 94% 50%, rgba(8,6,4,.86) 0%, rgba(8,6,4,.74) 34%, rgba(8,6,4,.42) 62%, rgba(8,6,4,.10) 84%, rgba(8,6,4,0) 100%)}
 .ds-life3[data-store="nakeel-aljwa"] .ds-copy3::before{
   background:radial-gradient(125% 125% at 94% 50%, rgba(20,11,4,.84) 0%, rgba(20,11,4,.72) 34%, rgba(20,11,4,.40) 62%, rgba(20,11,4,.10) 84%, rgba(20,11,4,0) 100%)}
-/* namshi: their own product photo (Chloe Love Story bottle, light marble) fills
-   the slide; the scrim runs deeper than the default because the frame is pale. */
-.ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero.jpg);background-position:center}
+/* namshi: their own product photo (Chloe Love Story bottle) fills the left of the
+   slide; the copy is a fixed-width solid column on the right, so no line of text
+   ever runs across the picture. Their black is the slide's black. */
+.ds-life3[data-store="namshi"]{background:#0c0c0e}
+.ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero.jpg);background-position:left center}
 @media (min-width:860px){
-  .ds-life3[data-store="namshi"] .ds-copy3{width:min(720px,54%);padding-right:clamp(60px,5.4vw,88px)}
+  .ds-life3[data-store="namshi"] .ds-copy3{width:min(560px,40%);padding:0 36px 0 34px;gap:8px}
+  .ds-life3[data-store="namshi"] .ds-copy3::before{
+    inset:0;border-radius:0;background:#0c0c0e;
+    -webkit-mask-image:none;mask-image:none}
+  .ds-life3[data-store="namshi"] .ds-val3{min-width:0;padding:13px 16px;font-size:clamp(20px,1.9vw,28px)}
+  .ds-life3[data-store="namshi"] .ds-buy3{padding:15px 16px;font-size:clamp(13px,1.15vw,16px)}
+  .ds-life3[data-store="namshi"] .ds-offer3{font-size:clamp(15px,1.35vw,19px);margin-top:4px}
+  .ds-life3[data-store="namshi"] .ds-meta3{font-size:clamp(11px,.85vw,13px);line-height:1.5}
 }
-/* the code and the button stay inside the panel, clear of the bottle, in both languages */
-.ds-life3[data-store="namshi"] .ds-row3{justify-content:flex-end}
-/* on the English pages the row runs left to right, which pushed the code box back
-   over the bottle; reversing it keeps the code on the dark panel, as in Arabic */
 [dir="ltr"] .ds-life3[data-store="namshi"] .ds-row3{flex-direction:row-reverse}
-.ds-life3[data-store="namshi"] .ds-copy3::before{
-  background:linear-gradient(90deg, rgba(12,12,14,0) 26%, rgba(12,12,14,.55) 44%, rgba(12,12,14,.95) 58%, #0c0c0e 100%);
-  -webkit-mask-image:none;mask-image:none}
+.ds-life3[data-store="namshi"] .ds-row3{justify-content:flex-end}
 @media (max-width:859px){
   .ds-slide.ds-life3{aspect-ratio:390/560;min-height:0;height:auto;flex:0 0 100%}
   .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:78px 18px 36px;gap:5px;
@@ -2392,7 +2395,9 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg)}
   .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg)}
   .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg)}
-  .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg)}
+  .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg);background-position:center}
+  .ds-life3[data-store="namshi"] .ds-copy3{width:auto;padding:78px 18px 36px}
+  .ds-life3[data-store="namshi"] .ds-copy3::before{display:none}
 }
 
 /* language switch: shown only on pages that have a twin in the other language */
