@@ -2362,3 +2362,51 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* ghost buttons on a light panel (e.g. the hotel-search pair): white-on-white otherwise */
 .panel .btn-ghost,.article-body .btn-ghost,.wrap .btn-ghost:not(.phero-home .btn-ghost){background:#eef2f7;border-color:#d3dbe6;color:#0b2247}
 .panel .btn-ghost:hover,.article-body .btn-ghost:hover{background:#e3eaf3;border-color:#c3ceda}
+
+/* ---------- homepage slider: product slides (ds-life4) ----------
+   The merchant's own product photo, cut out of its white studio background,
+   standing on a blurred blow-up of that same photo edge to edge. No card, no
+   side panel, no solid colour behind the product. Name in Arabic and English,
+   the code, and no price anywhere. The code comes from data/offers.json. */
+.ds-slide.ds-life4{display:block;padding:0;position:relative;overflow:hidden;background:#141a10;color:#fff}
+.ds-life4 .ds-pbg{position:absolute;inset:0;z-index:0;background-repeat:no-repeat;background-size:cover;background-position:center;transform:scale(1.04)}
+.ds-life4 .ds-pveil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(130% 120% at 50% 26%,rgba(0,0,0,0) 40%,rgba(0,0,0,.22) 100%),
+             linear-gradient(to top,rgba(8,5,2,.90) 0%,rgba(8,5,2,.66) 26%,rgba(8,5,2,.16) 50%,rgba(8,5,2,0) 66%)}
+.ds-life4 .ds-pwrap{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:10px 0 178px}
+.ds-life4 .ds-prod{max-height:min(430px,100%);max-width:min(520px,42%);width:auto;height:auto;object-fit:contain;
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.6))}
+.ds-life4 .ds-pcopy{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 20px 14px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ds-life4 .ds-pnames{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap}
+.ds-life4 .ds-par{font-size:clamp(21px,2.1vw,29px);font-weight:700;line-height:1.1}
+.ds-life4 .ds-pen{font-size:clamp(11px,1.05vw,14px);font-weight:400;letter-spacing:.18em;opacity:.95}
+.ds-life4 .ds-poffer{margin:0;font-size:clamp(14px,1.35vw,18px);font-weight:400}
+.ds-life4 .ds-poffer b{font-weight:700;font-size:1.2em}
+.ds-life4 .ds-prow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+.ds-life4 .ds-pval{display:inline-flex;align-items:center;justify-content:center;min-width:clamp(132px,12vw,186px);padding:10px 20px;
+  border:2px dashed rgba(255,255,255,.8);border-radius:13px;background:rgba(255,255,255,.12);
+  font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;font-size:clamp(20px,2.1vw,30px);font-weight:700;letter-spacing:.1em}
+.ds-life4 .ds-pbuy{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border:0;border-radius:13px;
+  background:linear-gradient(180deg,#f7c463,#f0b23c);color:#0f1a2c;font:inherit;font-weight:700;font-size:clamp(14px,1.3vw,18px);
+  white-space:nowrap;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.ds-life4 .ds-pbuy:hover{filter:brightness(1.06)}
+.ds-life4 .ds-pbuy.is-copied{background:linear-gradient(180deg,#a8e6a3,#7fd47a)}
+.ds-life4 .ds-pnote{margin:2px 0 0;font-size:clamp(11px,.95vw,14px);opacity:.92}
+.ds-life4 .ds-par,.ds-life4 .ds-pen,.ds-life4 .ds-poffer,.ds-life4 .ds-pnote,.ds-life4 .ds-pval{
+  text-shadow:0 2px 14px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.8)}
+@media (max-width:859px){
+  .ds-slide.ds-life4{aspect-ratio:390/540;min-height:0;height:auto;flex:0 0 100%}
+  .ds-life4 .ds-pbg{inset:0;transform:scale(1.05)}
+  .ds-life4 .ds-pwrap{padding:12px 0 168px}
+  .ds-life4 .ds-prod{max-width:82%;max-height:100%}
+  .ds-life4 .ds-pcopy{padding:0 16px 22px;gap:7px}
+  .ds-life4 .ds-par{font-size:26px}
+  .ds-life4 .ds-pen{font-size:11px;letter-spacing:.18em}
+  .ds-life4 .ds-poffer{font-size:16px}
+  .ds-life4 .ds-pval{font-size:22px;padding:11px 18px;min-width:132px}
+  .ds-life4 .ds-pbuy{font-size:15px;padding:13px 20px}
+}
+/* the blurred blow-up of the merchant's own product photo, per store. A class
+   rule, not an inline style: the site's CSP allows style-src 'self' only. */
+.ds-life4[data-store="nakeel-aljwa"]{background-image:url(/img/slide-ajwa-bg.jpg);background-size:cover;background-position:center;background-repeat:no-repeat}

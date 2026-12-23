@@ -428,9 +428,28 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
       '</div></article>';
   }
 
+  /* the product slide: the merchant's own product photo, cut out of its white
+     studio background, standing on a blurred blow-up of that same photo. No
+     card, no panel, no solid colour. Name in Arabic and English, the code, and
+     no price anywhere. */
+  function productSlide(o, i){
+    return '<article class="ds-slide ds-life4" data-i="' + i + '" aria-roledescription="slide" aria-label="' + esc(o.name_ar) + '" data-store="' + esc(o.id) + '">' +
+      '<div class="ds-pveil"></div>' +
+      '<div class="ds-pwrap"><img class="ds-prod" src="' + esc(o.img_cut) + '" alt="' + esc(lf(o,'name')) + '" width="880" height="676" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async"></div>' +
+      '<div class="ds-pcopy">' +
+        '<div class="ds-pnames">' + (IS_EN
+          ? '<span class="ds-pen" dir="ltr">' + esc(o.name_en) + '</span>'
+          : '<span class="ds-par">' + esc(o.name_ar) + '</span><span class="ds-pen" dir="ltr">' + esc(o.name_en) + '</span>') + '</div>' +
+        '<p class="ds-poffer">' + esc(lf(o,'cap')) + ' <b>' + esc(lf(o,'pct')) + '</b> ' + esc(lf(o,'disc')) + '</p>' +
+        '<div class="ds-prow"><span class="ds-pval">' + esc(o.code) + '</span>' +
+        '<button class="ds-pbuy" type="button" data-onetap data-code="' + esc(o.code) + '" data-open="' + esc(o.open||'') + '" data-name="' + esc(lf(o,"name")) + '">' + T('انسخ الكود واشتري','Copy the code and buy') + '</button></div>' +
+        '<p class="ds-pnote">' + esc(lf(o,'note')) + '</p>' +
+      '</div></article>';
+  }
+
   function paint(list){
     if(!list || !list.length){ root.hidden = true; return; }
-    track.innerHTML = list.map(function(o, i){ return o.layout === 'photo' ? photoSlide(o, i) : bandSlide(o, i); }).join('');
+    track.innerHTML = list.map(function(o, i){ return o.layout === 'product' ? productSlide(o, i) : (o.layout === 'photo' ? photoSlide(o, i) : bandSlide(o, i)); }).join('');
     if(window.__bindOneTap) window.__bindOneTap(track);
     root.hidden = false;
     initSlider();

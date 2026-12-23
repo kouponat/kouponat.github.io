@@ -1,7 +1,42 @@
 {
  "_comment": "Single source of truth for the home slider. Only stores with a real horizontal product photo from the store's own site appear here (layout: photo). A store without one stays off the slider until a photo is found; its code still lives on its own page. Change a row here and the slide follows.",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "offers": [
+  {
+   "id": "nakeel-aljwa",
+   "layout": "product",
+   "name_ar": "نخيل العجوة",
+   "name_en": "NAKHEEL AL AJWA",
+   "pct": "١٠٪",
+   "cap": "خصم",
+   "disc_ar": "على طلبك",
+   "disc_en": "on your order",
+   "pct_en": "10%",
+   "cap_en": "off",
+   "code": "CM6L",
+   "note_ar": "السعودية · متحقق في سلة حقيقية ٢١ ديسمبر",
+   "note_en": "Saudi Arabia · tested in a real cart, 21 December",
+   "country": "SA",
+   "verified": "2026-12-21",
+   "open": "https://ajwa.com.sa/",
+   "page": "/nakeel-aljwa",
+   "page_en": "/en/nakeel-aljwa",
+   "img_bg": "/img/slide-ajwa-bg.jpg",
+   "img_cut": "/img/slide-ajwa-cut.webp",
+   "logo": "/img/nakeel-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/nakeel-aljwa",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/nakeel-aljwa",
+     "text": "All the offer terms"
+    }
+   ]
+  },
   {
    "id": "miniso",
    "layout": "photo",
