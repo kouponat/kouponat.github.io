@@ -2060,3 +2060,11 @@ html.js .reveal.in{opacity:1;transform:none}
 .phero-store .lead,.phero-store .lead b{color:#0b2247}
 .phero-store .meta-row,.phero-store .meta-row b{color:#0b2247}
 .phero-store > .wrap > .alt-row a{background:#eaf0f7;border-color:#d8e0eb;color:#0b2247}
+
+/* home hero: same cyan as the store pages, navy ink */
+.phero-home{background:#3AA6DE;color:#0b2247}
+.phero-home::after{display:none}
+.phero-home h1,.phero-home .hero-sub{color:#0b2247}
+.phero-home .eyebrow{background:rgba(11,34,71,.09);border-color:rgba(11,34,71,.26);color:#0b2247}
+.phero-home .btn-ghost{background:#eaf0f7;border-color:#d8e0eb;color:#0b2247}
+.phero-home .btn-ghost:hover{background:#e2ebf5;border-color:#c9d6e6}
