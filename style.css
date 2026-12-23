@@ -2288,3 +2288,6 @@ html.js .reveal.in{opacity:1;transform:none}
    code and the first photo instead of 265 KB of backgrounds. Shape and motion are
    untouched: the same rules apply the moment the class lands. */
 html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{background-image:none}
+
+/* v9.2: buy-oriented closing line at the end of every article */
+.buy-close{margin:1.5em 0 .3em;padding:14px 18px;border-radius:14px;background:#eef6ff;border:1px solid #cfe0f5;color:var(--ink);font-weight:700;font-size:16.5px;line-height:1.7;text-align:center}
