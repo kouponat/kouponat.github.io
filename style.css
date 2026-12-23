@@ -860,13 +860,13 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
 .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
 .ds-life2[data-store="perfume-co"]{--brand:#0a1020}
-.ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co.webp?v=41555089)}
+.ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co.webp?v=48eb2e5c)}
 @media (max-width:859px){
   .ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks-m.webp)}
   .ds-life2[data-store="dkny"] .ds-bg2{background-image:url(/img/band-dkny-m.webp)}
   .ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas-m.webp)}
   .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso-m.webp)}
-  .ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co-m.webp?v=41555089)}
+  .ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co-m.webp?v=48eb2e5c)}
   .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok-m.webp)}
 }
 
@@ -1833,9 +1833,9 @@ html.js .reveal.in{opacity:1;transform:none}
 .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
 .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok.webp)}
 .ds-life2[data-store="perfume-co"]{--brand:#0a1020}
-.ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co.webp?v=41555089)}
-.ds-life2[data-store="metro-brazil"] .ds-bg2{background-image:url(/img/band-metro-brazil.webp?v=41555089)}
-.ds-life2[data-store="nakeel-aljwa"] .ds-bg2{background-image:url(/img/band-nakeel-aljwa.webp?v=41555089)}
+.ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co.webp?v=48eb2e5c)}
+.ds-life2[data-store="metro-brazil"] .ds-bg2{background-image:url(/img/band-metro-brazil.webp?v=48eb2e5c)}
+.ds-life2[data-store="nakeel-aljwa"] .ds-bg2{background-image:url(/img/band-nakeel-aljwa.webp?v=48eb2e5c)}
 .ds-life2[data-store="mumzworld"] .ds-bg2{background-image:url(/img/band-mumzworld.webp)}
 @media (max-width:859px){
   .ds-life2[data-store="clarks"] .ds-bg2{background-image:url(/img/band-clarks-m.webp)}
@@ -1843,9 +1843,9 @@ html.js .reveal.in{opacity:1;transform:none}
   .ds-life2[data-store="mamas"] .ds-bg2{background-image:url(/img/band-mamas-m.webp)}
   .ds-life2[data-store="miniso"] .ds-bg2{background-image:url(/img/band-miniso-m.webp)}
   .ds-life2[data-store="reebok"] .ds-bg2{background-image:url(/img/band-reebok-m.webp)}
-  .ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co-m.webp?v=41555089)}
-  .ds-life2[data-store="metro-brazil"] .ds-bg2{background-image:url(/img/band-metro-brazil-m.webp?v=41555089)}
-  .ds-life2[data-store="nakeel-aljwa"] .ds-bg2{background-image:url(/img/band-nakeel-aljwa-m.webp?v=41555089)}
+  .ds-life2[data-store="perfume-co"] .ds-bg2{background-image:url(/img/band-perfume-co-m.webp?v=48eb2e5c)}
+  .ds-life2[data-store="metro-brazil"] .ds-bg2{background-image:url(/img/band-metro-brazil-m.webp?v=48eb2e5c)}
+  .ds-life2[data-store="nakeel-aljwa"] .ds-bg2{background-image:url(/img/band-nakeel-aljwa-m.webp?v=48eb2e5c)}
   .ds-life2[data-store="mumzworld"] .ds-bg2{background-image:url(/img/band-mumzworld-m.webp)}
 }
 
