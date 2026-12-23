@@ -211,6 +211,41 @@
      "text": "All the offer terms"
     }
    ]
+  },
+  {
+   "id": "reebok",
+   "layout": "photo",
+   "name_ar": "ريبوك",
+   "name_en": "Reebok",
+   "pct": "١٥٪",
+   "cap": "خصم",
+   "disc_ar": "على طلبك",
+   "pct_en": "15%",
+   "cap_en": "off",
+   "disc_en": "on your order",
+   "code": "ADM77",
+   "note_ar": "الإمارات · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "note_en": "UAE · tested in a real cart, 22 December",
+   "country": "AE",
+   "verified": "2026-12-22",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d1e8d7b5",
+   "page": "/reebok",
+   "page_en": "/en/reebok",
+   "img": "/img/slide-reebok-hero.jpg",
+   "img_m": "/img/slide-reebok-hero-m.jpg",
+   "logo": "/img/reebok-logo.webp",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/reebok",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/reebok",
+     "text": "All the offer terms"
+    }
+   ]
   }
  ]
 }
