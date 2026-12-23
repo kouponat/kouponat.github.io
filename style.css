@@ -2336,6 +2336,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   text-shadow:0 2px 16px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.8)}
 /* natural touch: their own banner photo, cropped to 1440x620 (header band removed) */
 .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero.jpg);background-position:center}
+.ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero.jpg);background-position:center}
 @media (max-width:859px){
   .ds-slide.ds-life3{aspect-ratio:390/560;min-height:0;height:auto;flex:0 0 100%}
   .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:78px 18px 36px;gap:5px;
@@ -2350,4 +2351,5 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3 .ds-buy3{flex:1 1 auto;padding:12px 10px;font-size:13.5px}
   .ds-life3 .ds-meta3{font-size:11px;margin-top:3px;opacity:.9}
   .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg)}
+  .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg)}
 }
