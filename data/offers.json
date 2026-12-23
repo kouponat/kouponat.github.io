@@ -141,6 +141,41 @@
      "text": "All the offer terms"
     }
    ]
+  },
+  {
+   "id": "namshi",
+   "layout": "photo",
+   "name_ar": "نمشي",
+   "name_en": "namshi",
+   "pct": "٥٪",
+   "cap": "كاش باك",
+   "disc_ar": "على طلبك",
+   "pct_en": "5%",
+   "cap_en": "cashback",
+   "disc_en": "on your order",
+   "code": "nms330",
+   "note_ar": "السعودية والإمارات · بحد أقصى ١٠ ريال أو درهم · متحقق ٢٣ ديسمبر",
+   "note_en": "Saudi Arabia and the UAE · up to 10 SAR or AED · tested 23 December",
+   "country": "SA",
+   "verified": "2026-12-23",
+   "open": "https://www.namshi.com/",
+   "page": "/namshi",
+   "page_en": "/en/namshi",
+   "img": "/img/slide-namshi-hero.jpg",
+   "img_m": "/img/slide-namshi-hero-m.jpg",
+   "logo": "/img/namshi-logo.svg",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/namshi",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/namshi",
+     "text": "All the offer terms"
+    }
+   ]
   }
  ]
 }

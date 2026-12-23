@@ -2356,6 +2356,12 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   background:radial-gradient(125% 125% at 94% 50%, rgba(8,6,4,.86) 0%, rgba(8,6,4,.74) 34%, rgba(8,6,4,.42) 62%, rgba(8,6,4,.10) 84%, rgba(8,6,4,0) 100%)}
 .ds-life3[data-store="nakeel-aljwa"] .ds-copy3::before{
   background:radial-gradient(125% 125% at 94% 50%, rgba(20,11,4,.84) 0%, rgba(20,11,4,.72) 34%, rgba(20,11,4,.40) 62%, rgba(20,11,4,.10) 84%, rgba(20,11,4,0) 100%)}
+/* namshi: their own product photo (Chloe Love Story bottle, light marble) fills
+   the slide; the scrim runs deeper than the default because the frame is pale. */
+.ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero.jpg);background-position:center}
+.ds-life3[data-store="namshi"] .ds-copy3{width:min(720px,54%);padding-right:clamp(60px,5.4vw,88px)}
+.ds-life3[data-store="namshi"] .ds-copy3::before{
+  background:radial-gradient(125% 125% at 94% 50%, rgba(12,12,14,.90) 0%, rgba(12,12,14,.78) 34%, rgba(12,12,14,.46) 62%, rgba(12,12,14,.12) 84%, rgba(12,12,14,0) 100%)}
 @media (max-width:859px){
   .ds-slide.ds-life3{aspect-ratio:390/560;min-height:0;height:auto;flex:0 0 100%}
   .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:78px 18px 36px;gap:5px;
@@ -2378,6 +2384,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg)}
   .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg)}
   .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg)}
+  .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg)}
 }
 
 /* language switch: shown only on pages that have a twin in the other language */
