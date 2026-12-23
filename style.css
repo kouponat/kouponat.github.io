@@ -1977,6 +1977,7 @@ html.js .reveal.in{opacity:1;transform:none}
 .cc-sukkar-store{--b:#205080;--b-wash:#eff3f6;--b-tint:#e6ecf1;--cc-ink:#ffffff}
 .cc-lusha{--b:#a08070;--b-wash:#f8f6f5;--b-tint:#f5f1ef;--cc-ink:#0f1a2c}
 .cc-bshti{--b:#023220;--b-wash:#edf1ef;--b-tint:#e3e8e6;--cc-ink:#ffffff}
+.cc-airalo{--b:#d54b5b;--b-wash:#fae9eb;--b-tint:#f9e6e8;--cc-ink:#ffffff}
 .st-mumzworld{--b:#e50056;--b-wash:#fdedf3;--b-tint:#fce3ec;--b-ink:#ce004d}
 .st-namshi{--b:#1a2b4a;--b-wash:#eff0f2;--b-tint:#e6e8eb;--b-ink:#1a2b4a}
 .st-reebok{--b:#e02020;--b-wash:#fdefef;--b-tint:#fce6e6;--b-ink:#cd1c1c}
@@ -2055,6 +2056,12 @@ html.js .reveal.in{opacity:1;transform:none}
 /* cashback badge on a code card: sits beside the store name, adds no height */
 .cc-head{display:flex;align-items:center;gap:6px}
 .cc-badge-sm{background:var(--gold);color:#1c1300;font-weight:800;font-size:11.5px;line-height:1.25;border-radius:999px;padding:2px 9px;white-space:nowrap;flex:0 0 auto}
+/* a code that dies on a date says so on the card itself (main 2026-12-23 12:54) */
+.cc-meta{margin:0;font-size:11.8px;line-height:1.5;color:#5c6a80}
+.cc-chip{display:inline-block;background:#fdeceb;border:1px solid #f2c6c2;color:#b3261e;font-weight:800;
+  font-size:11.5px;line-height:1.4;border-radius:999px;padding:1px 9px;white-space:nowrap}
+/* the airalo wordmark is wider than the plate, so it was clipped on the left */
+.logo-plate.plate-airalo img{height:auto;max-height:46px;max-width:100%;width:auto}
 
 /* store heroes on cyan: same gold button inside the white coupon card, navy text
    at 5.76:1 on #3AA6DE (--teal-deep is the token the site paints logo marks with) */
