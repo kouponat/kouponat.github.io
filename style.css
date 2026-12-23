@@ -1999,9 +1999,11 @@ html.js .reveal.in{opacity:1;transform:none}
 .cc-clarks .cc-logo img{height:18px}
 .cc-perfume-co .cc-logo img{height:14px}
 .cc-miniso .cc-logo img{height:26px}
-.cc-bshti .cc-logo img{height:26px}
+.cc-bshti .cc-logo img{height:34px}
 .cc-sukkar-store .cc-logo img{height:17px}
 .cc-lusha .cc-logo img{height:17px}
+.cc-metro-brazil .cc-logo img{height:18px}
+.cc-noon .cc-logo img{height:18px}
 .code-card .cc-code{background:var(--b-tint,#eef3f7);border:1.5px dashed var(--b,#354964);
   border-radius:9px;padding:5px 10px;text-align:center}
 .code-card .show-code{background:var(--b,#354964);color:var(--cc-ink,#fff)}
