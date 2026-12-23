@@ -385,7 +385,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
-  function lf(o, base){ return IS_EN ? (o[base+'_en'] || o[base+'_ar'] || '') : (o[base+'_ar'] || o[base+'_en'] || ''); }
+  function lf(o, base){ return IS_EN ? (o[base+'_en'] || o[base] || o[base+'_ar'] || '') : (o[base+'_ar'] || o[base] || o[base+'_en'] || ''); }
 
   function moreLinks(o){
     var links = IS_EN ? (o.links_en || o.links || []) : (o.links || []);
