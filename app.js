@@ -1,9 +1,11 @@
+/* UI language: Arabic is the default; /en/ pages set lang="en". Declared once,
+   outside the blocks below, because more than one block needs it. */
+var IS_EN = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
 (function(){
   var d=document;
   d.documentElement.classList.add('js');
 
   /* UI language: Arabic is the default; /en/ pages set lang="en" */
-  var IS_EN = (d.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
   function T(ar, en){ return IS_EN ? en : ar; }
   function num(n){ return IS_EN ? String(n) : arNum(n); }
 
