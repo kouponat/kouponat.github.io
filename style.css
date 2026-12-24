@@ -2356,22 +2356,12 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   background:radial-gradient(125% 125% at 94% 50%, rgba(8,6,4,.86) 0%, rgba(8,6,4,.74) 34%, rgba(8,6,4,.42) 62%, rgba(8,6,4,.10) 84%, rgba(8,6,4,0) 100%)}
 .ds-life3[data-store="nakeel-aljwa"] .ds-copy3::before{
   background:radial-gradient(125% 125% at 94% 50%, rgba(20,11,4,.84) 0%, rgba(20,11,4,.72) 34%, rgba(20,11,4,.40) 62%, rgba(20,11,4,.10) 84%, rgba(20,11,4,0) 100%)}
-/* namshi: their own product photo (Chloe Love Story bottle) fills the left of the
-   slide; the copy is a fixed-width solid column on the right, so no line of text
-   ever runs across the picture. Their black is the slide's black. */
-.ds-life3[data-store="namshi"]{background:#0c0c0e}
-.ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero.jpg);background-position:left center}
-@media (min-width:860px){
-  .ds-life3[data-store="namshi"] .ds-copy3{width:min(560px,40%);padding:0 66px 0 34px;gap:8px}
-  .ds-life3[data-store="namshi"] .ds-copy3::before{
-    inset:0;border-radius:0;background:#0c0c0e;
-    -webkit-mask-image:none;mask-image:none}
-  .ds-life3[data-store="namshi"] .ds-val3{min-width:0;padding:13px 16px;font-size:clamp(20px,1.9vw,28px)}
-  .ds-life3[data-store="namshi"] .ds-buy3{padding:15px 16px;font-size:clamp(13px,1.15vw,16px)}
-  .ds-life3[data-store="namshi"] .ds-offer3{font-size:clamp(15px,1.35vw,19px);margin-top:4px}
-  .ds-life3[data-store="namshi"] .ds-meta3{font-size:clamp(11px,.85vw,13px);line-height:1.5}
-}
-[dir="ltr"] .ds-life3[data-store="namshi"] .ds-row3{flex-direction:row-reverse}
+/* namshi: their own bottle photo fills the slide edge to edge, the way miniso
+   does. No panel, no solid column: the scrim on the right is the store's own
+   black, soft, so the copy reads over the picture. */
+.ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero.jpg);background-position:center}
+.ds-life3[data-store="namshi"] .ds-copy3::before{
+  background:radial-gradient(125% 125% at 94% 50%, rgba(10,10,12,.82) 0%, rgba(10,10,12,.68) 34%, rgba(10,10,12,.36) 62%, rgba(10,10,12,.09) 84%, rgba(10,10,12,0) 100%)}
 /* dkny: same fixed-column layout, their black panel on the right. */
 .ds-life3[data-store="dkny"]{background:#1c1c1c}
 .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero.jpg);background-position:left center}
@@ -2398,19 +2388,11 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 }
 .ds-life3[data-store="reebok"] .ds-row3{justify-content:flex-end}
 [dir="ltr"] .ds-life3[data-store="reebok"] .ds-row3{flex-direction:row-reverse}
-/* clarks: their loafer on their own studio grey, their navy as the panel. */
-.ds-life3[data-store="clarks"]{background:#123a5e}
-.ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero.jpg);background-position:left center}
-@media (min-width:860px){
-  .ds-life3[data-store="clarks"] .ds-copy3{width:min(560px,40%);padding:0 66px 0 34px;gap:8px}
-  .ds-life3[data-store="clarks"] .ds-copy3::before{inset:0;border-radius:0;background:#123a5e;-webkit-mask-image:none;mask-image:none}
-  .ds-life3[data-store="clarks"] .ds-val3{min-width:0;padding:13px 16px;font-size:clamp(20px,1.9vw,28px)}
-  .ds-life3[data-store="clarks"] .ds-buy3{padding:15px 16px;font-size:clamp(13px,1.15vw,16px)}
-  .ds-life3[data-store="clarks"] .ds-offer3{font-size:clamp(15px,1.35vw,19px);margin-top:4px}
-  .ds-life3[data-store="clarks"] .ds-meta3{font-size:clamp(11px,.85vw,13px);line-height:1.5}
-}
-.ds-life3[data-store="clarks"] .ds-row3{justify-content:flex-end}
-[dir="ltr"] .ds-life3[data-store="clarks"] .ds-row3{flex-direction:row-reverse}
+/* clarks: their loafer on their own studio grey, edge to edge like miniso; the
+   scrim is their navy, soft, so the copy reads over the picture. */
+.ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero.jpg);background-position:center}
+.ds-life3[data-store="clarks"] .ds-copy3::before{
+  background:radial-gradient(125% 125% at 94% 50%, rgba(10,30,52,.86) 0%, rgba(10,30,52,.72) 34%, rgba(10,30,52,.40) 62%, rgba(10,30,52,.10) 84%, rgba(10,30,52,0) 100%)}
 /* mamas & papas: their own Ocarro 2 set on their white, their charcoal (#323232, the grey in their logo and palette) as the panel. */
 .ds-life3[data-store="mamas-and-papas"]{background:#323232}
 .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero.jpg);background-position:left center}
@@ -2424,7 +2406,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 }
 .ds-life3[data-store="mamas-and-papas"] .ds-row3{justify-content:flex-end}
 [dir="ltr"] .ds-life3[data-store="mamas-and-papas"] .ds-row3{flex-direction:row-reverse}
-.ds-life3[data-store="namshi"] .ds-row3{justify-content:flex-end}
 @media (max-width:859px){
   .ds-slide.ds-life3{aspect-ratio:390/560;min-height:0;height:auto;flex:0 0 100%}
   .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:78px 18px 36px;gap:5px;
@@ -2452,14 +2433,10 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg);background-position:center}
   .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg);background-position:center}
   .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg);background-position:center}
-  .ds-life3[data-store="clarks"] .ds-copy3{width:auto;padding:78px 18px 36px}
-  .ds-life3[data-store="clarks"] .ds-copy3::before{display:none}
   .ds-life3[data-store="reebok"] .ds-copy3{width:auto;padding:78px 18px 36px}
   .ds-life3[data-store="reebok"] .ds-copy3::before{display:none}
   .ds-life3[data-store="dkny"] .ds-copy3{width:auto;padding:78px 18px 36px}
   .ds-life3[data-store="dkny"] .ds-copy3::before{display:none}
-  .ds-life3[data-store="namshi"] .ds-copy3{width:auto;padding:78px 18px 36px}
-  .ds-life3[data-store="namshi"] .ds-copy3::before{display:none}
 }
 
 /* language switch: shown only on pages that have a twin in the other language */
