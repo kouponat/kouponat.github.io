@@ -2580,9 +2580,9 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 }
 
 .country-filter{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 4px;justify-content:center}
-.cf-btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;line-height:1;padding:9px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e8eef5;cursor:pointer}
-.cf-btn:hover{background:rgba(255,255,255,.12)}
+.cf-btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;line-height:1;padding:9px 13px;border-radius:999px;border:1px solid rgba(16,32,54,.16);background:#fff;color:#1a2230;cursor:pointer;box-shadow:0 1px 2px rgba(16,32,54,.06)}
+.cf-btn:hover{background:#eef2f7}
 .cf-btn.is-on{background:#f5c451;border-color:#f5c451;color:#1a2230;font-weight:700}
 .cf-flag{width:24px;height:16px;border-radius:2px;display:block;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
-.cf-note{text-align:center;font-size:13px;color:#9fb0c2;margin:6px 0 0}
+.cf-note{text-align:center;font-size:13px;color:#5b6b7d;margin:6px 0 0}
 .st-card[hidden]{display:none}
