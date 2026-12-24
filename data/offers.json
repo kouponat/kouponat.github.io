@@ -1,181 +1,286 @@
 {
- "_comment": "Single source of truth for the home slider. Only stores with a real horizontal product photo from the store's own site appear here (layout: photo). A store without one stays off the slider until a photo is found; its code still lives on its own page. Change a row here and the slide follows.",
- "updated": "2026-12-24",
- "offers": [
-  {
-   "id": "natural-touch",
-   "layout": "photo",
-   "name_ar": "ناتشورال تاتش",
-   "name_en": "natural touch",
-   "pct": "١٠٪",
-   "cap": "خصم",
-   "disc_ar": "على طلبك من المتجر",
-   "code": "CM6IF",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
-   "country": "SA",
-   "verified": "2026-12-22",
-   "open": "https://ntshop.sa/",
-   "page": "/natural-touch",
-   "img": "/img/slide-nt-hero.jpg",
-   "img_m": "/img/slide-nt-hero-m.jpg",
-   "logo": "/img/nt-logo.webp",
-   "links": [
+  "_comment": "Single source of truth for the home slider. Only stores with a real horizontal product photo from the store's own site appear here (layout: photo). A store without one stays off the slider until a photo is found; its code still lives on its own page. Change a row here and the slide follows.",
+  "updated": "2026-12-24",
+  "offers": [
     {
-     "href": "https://kouponat.pages.dev/natural-touch",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "pct_en": "10%",
-   "cap_en": "off",
-   "disc_en": "on your order",
-   "note_en": "Saudi Arabia · tested in a real cart, 22 December",
-   "links_en": [
+      "id": "natural-touch",
+      "layout": "photo",
+      "name_ar": "ناتشورال تاتش",
+      "name_en": "natural touch",
+      "pct": "١٠٪",
+      "cap": "خصم",
+      "disc_ar": "على طلبك من المتجر",
+      "code": "CM6IF",
+      "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
+      "country": "SA",
+      "verified": "2026-12-22",
+      "open": "https://ntshop.sa/",
+      "page": "/natural-touch",
+      "img": "/img/slide-nt-hero.jpg",
+      "img_m": "/img/slide-nt-hero-m.jpg",
+      "logo": "/img/nt-logo.webp",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/natural-touch",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "pct_en": "10%",
+      "cap_en": "off",
+      "disc_en": "on your order",
+      "note_en": "Saudi Arabia · tested in a real cart, 22 December",
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/en/natural-touch",
+          "text": "All the offer terms"
+        }
+      ],
+      "page_en": "/en/natural-touch",
+      "greet_ar": "كل سنة وأنت طيب",
+      "greet_en": "Happy New Year"
+    },
     {
-     "href": "https://kouponat.pages.dev/en/natural-touch",
-     "text": "All the offer terms"
-    }
-   ],
-   "page_en": "/en/natural-touch",
-   "greet_ar": "كل سنة وأنت طيب",
-   "greet_en": "Happy New Year"
-  },
-  {
-   "id": "nakeel-aljwa",
-   "layout": "photo",
-   "name_ar": "نخيل العجوة",
-   "name_en": "NAKHEEL AL AJWA",
-   "pct": "١٠٪",
-   "cap": "خصم",
-   "disc_ar": "على طلبك",
-   "disc_en": "on your order",
-   "pct_en": "10%",
-   "cap_en": "off",
-   "code": "CM6L",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
-   "note_en": "Saudi Arabia · tested in a real cart, 22 December",
-   "country": "SA",
-   "verified": "2026-12-22",
-   "open": "https://ajwa.com.sa/",
-   "page": "/nakeel-aljwa",
-   "page_en": "/en/nakeel-aljwa",
-   "logo": "/img/nakeel-logo.webp",
-   "links": [
+      "id": "nakeel-aljwa",
+      "layout": "photo",
+      "name_ar": "نخيل العجوة",
+      "name_en": "NAKHEEL AL AJWA",
+      "pct": "١٠٪",
+      "cap": "خصم",
+      "disc_ar": "على طلبك",
+      "disc_en": "on your order",
+      "pct_en": "10%",
+      "cap_en": "off",
+      "code": "CM6L",
+      "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
+      "note_en": "Saudi Arabia · tested in a real cart, 22 December",
+      "country": "SA",
+      "verified": "2026-12-22",
+      "open": "https://ajwa.com.sa/",
+      "page": "/nakeel-aljwa",
+      "page_en": "/en/nakeel-aljwa",
+      "logo": "/img/nakeel-logo.webp",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/nakeel-aljwa",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/en/nakeel-aljwa",
+          "text": "All the offer terms"
+        }
+      ],
+      "img": "/img/slide-ajwa-hero.jpg",
+      "img_m": "/img/slide-ajwa-hero-m.jpg"
+    },
     {
-     "href": "https://kouponat.pages.dev/nakeel-aljwa",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "links_en": [
+      "id": "miniso",
+      "layout": "photo",
+      "name_ar": "ميني سو",
+      "name_en": "MINISO",
+      "pct": "١٠٪",
+      "cap": "خصم",
+      "disc_ar": "على الأصناف المشمولة",
+      "code": "CM6AO",
+      "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
+      "country": "SA",
+      "verified": "2026-12-22",
+      "open": "https://miniso.sa/?utm_source=linkaraby&utm_medium=referral&a_aid=664d0203263e9&a_bid=6dfcadad",
+      "page": "/miniso",
+      "img": "/img/slide-miniso-hero.jpg",
+      "img_m": "/img/slide-miniso-hero-m.jpg",
+      "logo": "/img/miniso-logo.webp",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/miniso",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "pct_en": "10%",
+      "cap_en": "off",
+      "disc_en": "on the included items",
+      "note_en": "Saudi Arabia · tested in a real cart, 22 December",
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/en/miniso",
+          "text": "All the offer terms"
+        }
+      ],
+      "page_en": "/en/miniso"
+    },
     {
-     "href": "https://kouponat.pages.dev/en/nakeel-aljwa",
-     "text": "All the offer terms"
-    }
-   ],
-   "img": "/img/slide-ajwa-hero.jpg",
-   "img_m": "/img/slide-ajwa-hero-m.jpg"
-  },
-  {
-   "id": "miniso",
-   "layout": "photo",
-   "name_ar": "ميني سو",
-   "name_en": "MINISO",
-   "pct": "١٠٪",
-   "cap": "خصم",
-   "disc_ar": "على الأصناف المشمولة",
-   "code": "CM6AO",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
-   "country": "SA",
-   "verified": "2026-12-22",
-   "open": "https://miniso.sa/?utm_source=linkaraby&utm_medium=referral&a_aid=664d0203263e9&a_bid=6dfcadad",
-   "page": "/miniso",
-   "img": "/img/slide-miniso-hero.jpg",
-   "img_m": "/img/slide-miniso-hero-m.jpg",
-   "logo": "/img/miniso-logo.webp",
-   "links": [
+      "id": "perfume-co",
+      "layout": "photo",
+      "name_ar": "برفيوم كو",
+      "name_en": "PERFUME CO.",
+      "pct": "١٠٪",
+      "cap": "خصم",
+      "disc_ar": "على طلبك",
+      "pct_en": "10%",
+      "cap_en": "off",
+      "disc_en": "on your order",
+      "code": "AD15",
+      "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
+      "note_en": "Saudi Arabia · tested in a real cart, 22 December",
+      "country": "SA",
+      "verified": "2026-12-22",
+      "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4",
+      "page": "/perfume-co",
+      "page_en": "/en/perfume-co",
+      "logo": "/img/perfume-co-logo.webp",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/perfume-co",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/en/perfume-co",
+          "text": "All the offer terms"
+        }
+      ]
+    },
     {
-     "href": "https://kouponat.pages.dev/miniso",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "pct_en": "10%",
-   "cap_en": "off",
-   "disc_en": "on the included items",
-   "note_en": "Saudi Arabia · tested in a real cart, 22 December",
-   "links_en": [
+      "id": "tfasel",
+      "layout": "photo",
+      "name_ar": "تفاصيل ستور",
+      "name_en": "TFASEL STOR",
+      "pct": "٥٪",
+      "cap": "خصم",
+      "disc_ar": "على طلبك من المتجر",
+      "code": "CM6Y",
+      "note_ar": "السعودية · متحقق في سلة حقيقية ٢٤ ديسمبر",
+      "country": "SA",
+      "verified": "2026-12-24",
+      "open": "https://tfaselstor.com/",
+      "page": "/tfasel-stor",
+      "img": "/img/slide-tfasel-hero.jpg",
+      "img_m": "/img/slide-tfasel-hero-m.jpg",
+      "logo": "/img/tfasel-logo.webp",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/tfasel-stor",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "pct_en": "5%",
+      "cap_en": "off",
+      "disc_en": "on your order",
+      "note_en": "Saudi Arabia · tested in a real cart, 24 December",
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/tfasel-stor",
+          "text": "All the offer terms"
+        }
+      ],
+      "page_en": "/tfasel-stor"
+    },
     {
-     "href": "https://kouponat.pages.dev/en/miniso",
-     "text": "All the offer terms"
-    }
-   ],
-   "page_en": "/en/miniso"
-  },
-  {
-   "id": "perfume-co",
-   "layout": "photo",
-   "name_ar": "برفيوم كو",
-   "name_en": "PERFUME CO.",
-   "pct": "١٠٪",
-   "cap": "خصم",
-   "disc_ar": "على طلبك",
-   "pct_en": "10%",
-   "cap_en": "off",
-   "disc_en": "on your order",
-   "code": "AD15",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
-   "note_en": "Saudi Arabia · tested in a real cart, 22 December",
-   "country": "SA",
-   "verified": "2026-12-22",
-   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4",
-   "page": "/perfume-co",
-   "page_en": "/en/perfume-co",
-   "logo": "/img/perfume-co-logo.webp",
-   "links": [
+      "id": "dkny",
+      "layout": "photo",
+      "name_ar": "دي كي إن واي",
+      "name_en": "DKNY",
+      "pct": "٢٠٪",
+      "cap": "خصم",
+      "disc_ar": "على طلبك من المتجر",
+      "disc_en": "on your order",
+      "pct_en": "20%",
+      "cap_en": "off",
+      "code": "T17",
+      "note_ar": "الإمارات · متحقق في سلة حقيقية ٢٢ ديسمبر",
+      "note_en": "UAE · tested in a real cart, 22 December",
+      "country": "AE",
+      "verified": "2026-12-22",
+      "open": "https://dkny.ae",
+      "page": "/dkny",
+      "page_en": "/en/dkny",
+      "img": "/img/slide-dkny-hero.jpg",
+      "img_m": "/img/slide-dkny-hero-m.jpg",
+      "logo": "/img/dkny-logo.webp",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/dkny",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/en/dkny",
+          "text": "All the offer terms"
+        }
+      ]
+    },
     {
-     "href": "https://kouponat.pages.dev/perfume-co",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "links_en": [
+      "id": "reebok",
+      "layout": "photo",
+      "name_ar": "ريبوك",
+      "name_en": "REEBOK",
+      "pct": "١٥٪",
+      "cap": "خصم",
+      "disc_ar": "على طلبك من المتجر",
+      "disc_en": "on your order",
+      "pct_en": "15%",
+      "cap_en": "off",
+      "code": "ADM77",
+      "note_ar": "الإمارات · متحقق في سلة حقيقية ٢٢ ديسمبر",
+      "note_en": "UAE · tested in a real cart, 22 December",
+      "country": "AE",
+      "verified": "2026-12-22",
+      "open": "https://www.reebok.ae",
+      "page": "/reebok",
+      "page_en": "/en/reebok",
+      "img": "/img/slide-reebok-hero.jpg",
+      "img_m": "/img/slide-reebok-hero-m.jpg",
+      "logo": "/img/reebok-logo.webp",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/reebok",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/en/reebok",
+          "text": "All the offer terms"
+        }
+      ]
+    },
     {
-     "href": "https://kouponat.pages.dev/en/perfume-co",
-     "text": "All the offer terms"
+      "id": "clarks",
+      "layout": "photo",
+      "name_ar": "كلاركس",
+      "name_en": "CLARKS",
+      "pct": "٢٠٪",
+      "cap": "خصم",
+      "disc_ar": "على طلبك من المتجر",
+      "disc_en": "on your order",
+      "pct_en": "20%",
+      "cap_en": "off",
+      "code": "OM520",
+      "note_ar": "الإمارات · متحقق في سلة حقيقية ٢١ ديسمبر",
+      "note_en": "UAE · tested in a real cart, 21 December",
+      "country": "AE",
+      "verified": "2026-12-21",
+      "open": "https://www.clarksstores.ae",
+      "page": "/clarks",
+      "page_en": "/en/clarks",
+      "img": "/img/slide-clarks-hero.jpg",
+      "img_m": "/img/slide-clarks-hero-m.jpg",
+      "logo": "/img/clarks-logo.webp",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/clarks",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/en/clarks",
+          "text": "All the offer terms"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "tfasel",
-   "layout": "photo",
-   "name_ar": "تفاصيل ستور",
-   "name_en": "TFASEL STOR",
-   "pct": "٥٪",
-   "cap": "خصم",
-   "disc_ar": "على طلبك من المتجر",
-   "code": "CM6Y",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٤ ديسمبر",
-   "country": "SA",
-   "verified": "2026-12-24",
-   "open": "https://tfaselstor.com/",
-   "page": "/tfasel-stor",
-   "img": "/img/slide-tfasel-hero.jpg",
-   "img_m": "/img/slide-tfasel-hero-m.jpg",
-   "logo": "/img/tfasel-logo.webp",
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/tfasel-stor",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "pct_en": "5%",
-   "cap_en": "off",
-   "disc_en": "on your order",
-   "note_en": "Saudi Arabia · tested in a real cart, 24 December",
-   "links_en": [
-    {
-     "href": "https://kouponat.pages.dev/tfasel-stor",
-     "text": "All the offer terms"
-    }
-   ],
-   "page_en": "/tfasel-stor"
-  }
- ]
+  ]
 }

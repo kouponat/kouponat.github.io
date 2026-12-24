@@ -2312,7 +2312,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life3 .ds-photo{position:absolute;inset:0;z-index:0;background-repeat:no-repeat;background-size:cover;background-position:center}
 .ds-life3 .ds-shade{position:absolute;inset:0;z-index:1;pointer-events:none}
 .ds-life3 .ds-copy3{position:absolute;z-index:2;top:0;bottom:0;right:0;width:min(620px,46%);
-  padding:0 clamp(22px,3.6vw,60px) 0 0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  padding:0 clamp(26px,5.6vw,88px) 0 0;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .ds-life3{--scrim:26,14,6}
 /* the scrim stays inside the copy column: dark enough behind the words, gone
    by the left edge of the column, so the picture keeps its detail behind it. */
@@ -2368,7 +2368,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life3[data-store="namshi"]{--scrim:10,10,12}
 /* dkny: same fixed-column layout, their black panel on the right. */
 .ds-life3[data-store="dkny"]{--scrim:28,28,28}
-.ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero.jpg);background-position:left center}
+.ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero.jpg?v=3);background-position:left center}
 @media (min-width:860px){
   .ds-life3[data-store="dkny"] .ds-val3{min-width:0;padding:13px 16px;font-size:clamp(20px,1.9vw,28px)}
   .ds-life3[data-store="dkny"] .ds-buy3{padding:15px 16px;font-size:clamp(13px,1.15vw,16px)}
@@ -2377,7 +2377,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 }
 /* reebok: their navy Club C on white, their red as the panel. */
 .ds-life3[data-store="reebok"]{--scrim:176,14,42}
-.ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero.jpg);background-position:left center}
+.ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero.jpg?v=3);background-position:left center}
 @media (min-width:860px){
   .ds-life3[data-store="reebok"] .ds-val3{min-width:0;padding:13px 16px;font-size:clamp(20px,1.9vw,28px)}
   .ds-life3[data-store="reebok"] .ds-buy3{padding:15px 16px;font-size:clamp(13px,1.15vw,16px)}
@@ -2386,7 +2386,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 }
 /* clarks: their loafer on their own studio grey, edge to edge like miniso; the
    scrim is their navy, soft, so the copy reads over the picture. */
-.ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero.jpg);background-position:center}
+.ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero.jpg?v=3);background-position:center}
 .ds-life3[data-store="clarks"]{--scrim:10,30,52}
 /* mamas & papas: their own Ocarro 2 set on their white, their charcoal (#323232, the grey in their logo and palette) as the panel. */
 .ds-life3[data-store="mamas-and-papas"]{--scrim:50,50,50}
@@ -2436,9 +2436,9 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg)}
   .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg)}
   .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg);background-position:center}
-  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg);background-position:center}
-  .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg);background-position:center}
-  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg);background-position:center}
+  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg?v=3);background-position:center}
+  .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg?v=3);background-position:center}
+  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg?v=3);background-position:center}
   .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg);background-position:center}
   .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero-m.jpg);background-position:center}
 }
