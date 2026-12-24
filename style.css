@@ -2349,7 +2349,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   text-shadow:0 2px 16px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.8)}
 /* natural touch: their own banner photo, cropped to 1440x620 (header band removed) */
 .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero.jpg);background-position:center}
-.ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero.jpg);background-position:center}
+.ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero.jpg?v=2);background-position:center}
 .ds-life3[data-store="tfasel"]{--scrim:20,12,6}
 .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero.jpg);background-position:center}
 /* nakeel aljwa: their own product photo (gold plate of ajwa dates) fills the
