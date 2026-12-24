@@ -2587,8 +2587,8 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .cf-note{text-align:center;font-size:13px;color:#5b6b7d;margin:6px 0 0}
 .st-card[hidden]{display:none}
 
-.lk-order{margin:10px 0 0;font-size:15px;line-height:1.7;color:#1a2230}
-.lk-order b{display:block;font-weight:700}
-.lk-order span{display:block;font-size:13px;color:#5b6b7d;margin-top:2px}
+.lk-order{margin:12px 0 0;font-size:15px;line-height:1.7;color:#f2f6fa}
+.lk-order b{display:block;font-weight:700;color:#fff}
+.lk-order span{display:block;font-size:13px;color:#c3d0dd;margin-top:2px}
 .rc-linkbtn{display:block;text-align:center;padding:10px 12px;margin-bottom:8px;border-radius:10px;border:1px solid rgba(16,32,54,.16);background:#fff;color:#1a2230;font-weight:700;font-size:14px;text-decoration:none}
 .rc-linkbtn:hover{background:#eef2f7}
