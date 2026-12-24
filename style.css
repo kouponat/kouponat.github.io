@@ -2509,3 +2509,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* wide wordmark logos inside the store chip (tfasel stor) */
 .logo-chip.wide{height:56px;padding:8px 16px}
 .logo-chip.wide img{max-height:40px}
+
+/* percentages must be readable at a glance: the arabic five can close up and read as a zero */
+.ds-life3 .ds-offer3 b{font-weight:800;letter-spacing:.01em}
+.pct{font-weight:800;font-size:1.15em;letter-spacing:.01em}
