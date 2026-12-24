@@ -2597,5 +2597,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .coupon .lk-order span{color:#5b6b7d}
 
 .coupon-stack{display:flex;flex-direction:column;gap:16px;max-width:520px;margin:6px 0 0}
+@media (min-width:1100px){.coupon-stack{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:none}}
+.coupon-stack .coupon{max-width:none;width:100%}
 .coupon-stack .coupon{max-width:none;width:100%}
 .phero-store .lead{max-width:none}
