@@ -2500,3 +2500,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* Nakheel Aljwa: their own product photo, cropped to the band and enlarged so it
    covers the slide edge to edge. No card, no panel, no solid colour. */
 .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero.jpg);background-position:center}
+
+/* wide wordmark logos inside the store chip (tfasel stor) */
+.logo-chip.wide{height:56px;padding:8px 16px}
+.logo-chip.wide img{max-height:40px}
