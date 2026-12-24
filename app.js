@@ -586,3 +586,34 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   window.addEventListener('load', ready, {once:true});
   setTimeout(ready, 2500);
 })();
+
+(function(){
+  var bar=document.getElementById('country-filter');
+  if(!bar) return;
+  var note=document.getElementById('cf-note');
+  var cards=[].slice.call(document.querySelectorAll('.st-card[data-c]'));
+  var details=document.querySelector('details.all-stores');
+  function apply(c){
+    var shown=0;
+    cards.forEach(function(el){
+      var ok = (c==='all') || (el.getAttribute('data-c')||'').split(' ').indexOf(c)>-1;
+      var li=el.closest('li')||el;
+      li.hidden = !ok;
+      if(ok) shown++;
+    });
+    [].forEach.call(bar.querySelectorAll('.cf-btn'),function(b){
+      var on=b.getAttribute('data-c')===c;
+      b.classList.toggle('is-on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    if(note){
+      if(c==='all'){note.hidden=true;note.textContent='';}
+      else{note.hidden=false;note.textContent=shown+' متجر';}
+    }
+    if(c!=='all' && details) details.open=true;
+  }
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('.cf-btn'); if(!b) return;
+    apply(b.getAttribute('data-c'));
+  });
+})();
