@@ -2318,6 +2318,10 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
    by the left edge of the column, so the picture keeps its detail behind it. */
 .ds-life3 .ds-copy3::before{content:"";position:absolute;inset:-40px -20px -40px 0;z-index:-1;
   background:linear-gradient(to left, rgba(var(--scrim),.82) 0%, rgba(var(--scrim),.68) 26%, rgba(var(--scrim),.42) 52%, rgba(var(--scrim),.15) 76%, rgba(var(--scrim),0) 100%)}
+/* english copy is left-aligned, so it starts at the column's left edge: the
+   scrim reaches the photo a little further and is already dark under the words */
+[dir="ltr"] .ds-life3 .ds-copy3::before{inset:-40px -20px -40px -150px;
+  background:linear-gradient(to left, rgba(var(--scrim),.86) 0%, rgba(var(--scrim),.82) 52%, rgba(var(--scrim),.78) 76%, rgba(var(--scrim),.62) 86%, rgba(var(--scrim),.24) 93%, rgba(var(--scrim),0) 100%)}
 .ds-life3 .ds-names{display:flex;flex-direction:column;gap:3px;text-align:right}
 /* the store's own logo, from the merchant's site, above the name. Nothing
    else on the slide moves: same photo, same scrim, same colours. */
