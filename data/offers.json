@@ -281,6 +281,76 @@
           "text": "All the offer terms"
         }
       ]
+    },
+    {
+      "id": "mamas-and-papas",
+      "layout": "photo",
+      "name_ar": "ماماز اند باباز",
+      "name_en": "mamas & papas",
+      "pct": "١٥٪",
+      "cap": "خصم",
+      "disc_ar": "على الأسعار الكاملة · ١٠٪ على المخفّضة",
+      "pct_en": "15%",
+      "cap_en": "off",
+      "disc_en": "on full-price items · 10% on discounted",
+      "code": "ADM45",
+      "note_ar": "السعودية والإمارات · متحقق في سلة حقيقية ٢٤ ديسمبر",
+      "note_en": "Saudi Arabia and the UAE · tested in a real cart, 24 December",
+      "country": "SA,AE",
+      "verified": "2026-12-24",
+      "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=59166026",
+      "page": "/mamas-and-papas",
+      "page_en": "/en/mamas-and-papas",
+      "logo": "/img/mamas-and-papas-logo.svg",
+      "img": "/img/slide-mamas-hero.jpg",
+      "img_m": "/img/slide-mamas-hero-m.jpg",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/mamas-and-papas",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/en/mamas-and-papas",
+          "text": "All the offer terms"
+        }
+      ]
+    },
+    {
+      "id": "metro-brazil",
+      "layout": "photo",
+      "name_ar": "مترو برازيل",
+      "name_en": "metro brazil",
+      "pct": "١٠٪",
+      "cap": "خصم",
+      "disc_ar": "على طلبك",
+      "pct_en": "10%",
+      "cap_en": "off",
+      "disc_en": "on your order",
+      "code": "WALEED10",
+      "note_ar": "جميع الدول · متحقق في سلة حقيقية ٢٢ ديسمبر",
+      "note_en": "All countries · tested in a real cart, 22 December",
+      "country": "all",
+      "verified": "2026-12-22",
+      "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1a251d80",
+      "page": "/metro-brazil",
+      "page_en": "/en/metro-brazil",
+      "logo": "/img/metro-brazil-logo.webp",
+      "img": "/img/slide-metro-hero.jpg",
+      "img_m": "/img/slide-metro-hero-m.jpg",
+      "links": [
+        {
+          "href": "https://kouponat.pages.dev/metro-brazil",
+          "text": "كل شروط العرض ←"
+        }
+      ],
+      "links_en": [
+        {
+          "href": "https://kouponat.pages.dev/en/metro-brazil",
+          "text": "All the offer terms"
+        }
+      ]
     }
   ]
 }
