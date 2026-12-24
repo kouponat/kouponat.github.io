@@ -2571,3 +2571,10 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .head-nav a.lang-switch{min-height:44px;padding:.34em .6em;font-size:.92em}
   .head-nav a.lang-switch .ls-ico{width:14px;height:14px}
 }
+
+/* The English nav carries one link more than the Arabic one (Articles), so on a
+   narrow phone Contact steps aside as well; it is in the footer on every
+   English page. Measured at 390px: Stores + Articles + the switch fit on one row. */
+@media (max-width:480px){
+  html[lang="en"] .head-nav a[href$="/contact"]{display:none}
+}
