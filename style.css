@@ -2513,3 +2513,14 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* percentages must be readable at a glance: the arabic five can close up and read as a zero */
 .ds-life3 .ds-offer3 b{font-weight:800;letter-spacing:.01em}
 .pct{font-weight:800;font-size:1.15em;letter-spacing:.01em}
+
+/* language switch: readable, and it shows which language you are in */
+.head-nav a.lang-switch{display:inline-flex;align-items:center;gap:.42em;padding:.34em .8em;min-height:34px;
+  border:1px solid color-mix(in srgb, var(--ink-2) 30%, transparent);border-radius:999px;background:#fff;
+  font-size:.95em;line-height:1.2;text-decoration:none;white-space:nowrap}
+.head-nav a.lang-switch .ls-ico{width:15px;height:15px;flex:0 0 auto;opacity:.85}
+.head-nav a.lang-switch .ls-cur{font-weight:800;color:var(--ink)}
+.head-nav a.lang-switch .ls-sep{color:var(--ink-2);opacity:.45;margin:0 .1em}
+.head-nav a.lang-switch .ls-alt{font-weight:400;color:var(--ink-2)}
+.head-nav a.lang-switch:hover{background:color-mix(in srgb, var(--ink-2) 9%, #fff)}
+@media (max-width:640px){.head-nav a.lang-switch{min-height:44px;padding:.45em .85em;font-size:1em}}
