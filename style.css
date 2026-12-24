@@ -2524,3 +2524,50 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .head-nav a.lang-switch .ls-alt{font-weight:400;color:var(--ink-2)}
 .head-nav a.lang-switch:hover{background:color-mix(in srgb, var(--ink-2) 9%, #fff)}
 @media (max-width:640px){.head-nav a.lang-switch{min-height:44px;padding:.45em .85em;font-size:1em}}
+
+/* ---------- navy palette: Mohammad picked navy, 24 Dec 2026 ----------
+   One navy token set drives the header, both hero types and the footer, so the
+   bar, the heroes and the footer can never drift apart again. Text on navy is
+   white; the amber button keeps the same gold it had. */
+:root{
+  --head:#0b1f3a;        /* header bar */
+  --head-2:#16406e;      /* highlight at the top-right of a hero */
+  --head-deep:#08182c;   /* the darkest end of the hero wash */
+  --head-ink:#e9eef7;    /* nav text on navy */
+  --head-ink-2:#cfd9e8;  /* secondary text on navy */
+  --head-wash:radial-gradient(120% 95% at 85% 0%,var(--head-2) 0%,var(--head) 58%,var(--head-deep) 100%);
+}
+.site-head{background:color-mix(in srgb, var(--head) 94%, transparent);border-bottom:1px solid rgba(255,255,255,.12)}
+.brand{color:#fff}
+.brand small{color:var(--head-ink-2)}
+.head-nav a{color:var(--head-ink)}
+.head-nav a:hover,.head-nav a:focus-visible{color:var(--gold)}
+.head-nav a::after{background:var(--gold)}
+/* the language switch stays a white pill, so it reads on the dark bar */
+.head-nav a.lang-switch{color:var(--ink-2)}
+.head-nav a.lang-switch::after{display:none}
+.hero,.phero,.phero-store,.phero-home{background:var(--head-wash)}
+.phero-home{color:#fff}
+.phero-home h1,.phero-home .hero-sub{color:#fff}
+.phero-home .eyebrow{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.24);color:var(--gold-soft)}
+.phero-home .btn-ghost,.phero-store > .wrap > .alt-row a{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.30);color:#fff}
+.phero-home .btn-ghost:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.40)}
+.phero-store .crumbs,.phero-store .crumbs a{color:#dbe4f1}
+.phero-store h1{color:#fff}
+.phero-store .lead,.phero-store .lead b{color:#eef3fa}
+.phero-store .meta-row,.phero-store .meta-row b{color:#eef3fa}
+.site-foot{background:var(--head)}
+
+/* ---------- header on a narrow phone ----------
+   At 390px the brand was being squeezed to 50px and the three links wrapped
+   onto two lines. The brand keeps its full width, the links sit on one row, and
+   the About link steps aside: it is in the footer on every page. */
+@media (max-width:480px){
+  .site-head .wrap{gap:8px}
+  .brand{flex:0 0 auto}
+  .brand-lockup{height:26px}
+  .head-nav{gap:10px;font-size:13px;flex:0 0 auto}
+  .head-nav a[href$="/about"]{display:none}
+  .head-nav a.lang-switch{min-height:44px;padding:.34em .6em;font-size:.92em}
+  .head-nav a.lang-switch .ls-ico{width:14px;height:14px}
+}
