@@ -2394,7 +2394,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
    or the copy reads as grey-on-grey. */
 .ds-life3[data-store="noon"]{--scrim:12,12,12}
 [dir="rtl"] .ds-life3[data-store="noon"] .ds-copy3::before{inset:-40px -20px -40px 0;
-  background:linear-gradient(to left, rgba(var(--scrim),.90) 0%, rgba(var(--scrim),.88) 58%, rgba(var(--scrim),.80) 78%, rgba(var(--scrim),.46) 90%, rgba(var(--scrim),0) 100%)}
+  background:linear-gradient(to left, rgba(var(--scrim),.90) 0%, rgba(var(--scrim),.88) 44%, rgba(var(--scrim),.74) 66%, rgba(var(--scrim),.42) 82%, rgba(var(--scrim),.12) 93%, rgba(var(--scrim),0) 100%)}
 .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero.jpg);background-position:left center}
 .ds-life3[data-store="noon"] .ds-buy3{background:linear-gradient(180deg,#feee00,#eeda00);color:#111}
 .ds-life3[data-store="noon"] .ds-buy3.is-copied{background:linear-gradient(180deg,#a8e6a3,#7fd47a);color:#0f1a2c}
