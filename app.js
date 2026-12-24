@@ -188,8 +188,12 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   function arNum(n){ return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];}); }
 
   /* the year in the H1 and title is written at build time; refresh it if the calendar moved on */
+  /* from December on the offer year is the coming one: people read these pages
+     while shopping for next year, so the label follows the calendar. */
+  var _now = new Date();
+  var offerYear = _now.getMonth() >= 11 ? _now.getFullYear() + 1 : _now.getFullYear();
   d.querySelectorAll('[data-year]').forEach(function(el){
-    var y = num(String(new Date().getFullYear()));
+    var y = num(String(offerYear));
     if(el.textContent.trim() !== y) el.textContent = y;
   });
 
