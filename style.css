@@ -2592,3 +2592,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .lk-order span{display:block;font-size:13px;color:#c3d0dd;margin-top:2px}
 .rc-linkbtn{display:block;text-align:center;padding:10px 12px;margin-bottom:8px;border-radius:10px;border:1px solid rgba(16,32,54,.16);background:#fff;color:#1a2230;font-weight:700;font-size:14px;text-decoration:none}
 .rc-linkbtn:hover{background:#eef2f7}
+
+.coupon .lk-order,.coupon .lk-order b{color:#1a2230}
+.coupon .lk-order span{color:#5b6b7d}
