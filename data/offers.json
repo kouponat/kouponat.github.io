@@ -318,36 +318,36 @@
       ]
     },
     {
-      "id": "metro-brazil",
+      "id": "qasr-alawani",
       "layout": "photo",
-      "name_ar": "مترو برازيل",
-      "name_en": "metro brazil",
+      "name_ar": "قصر العواني",
+      "name_en": "qasr alawani",
       "pct": "١٠٪",
       "cap": "خصم",
-      "disc_ar": "على طلبك",
+      "disc_ar": "بحد أقصى ١٥ ريال",
       "pct_en": "10%",
       "cap_en": "off",
-      "disc_en": "on your order",
-      "code": "WALEED10",
-      "note_ar": "جميع الدول · متحقق في سلة حقيقية ٢٢ ديسمبر",
-      "note_en": "All countries · tested in a real cart, 22 December",
-      "country": "all",
-      "verified": "2026-12-22",
-      "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1a251d80",
-      "page": "/metro-brazil",
-      "page_en": "/en/metro-brazil",
-      "logo": "/img/metro-brazil-logo.webp",
-      "img": "/img/slide-metro-hero.jpg",
-      "img_m": "/img/slide-metro-hero-m.jpg",
+      "disc_en": "capped at SAR 15",
+      "code": "8AFR",
+      "note_ar": "السعودية · متحقق في سلة حقيقية ٢٤ ديسمبر",
+      "note_en": "Saudi Arabia · tested in a real cart, 24 December",
+      "country": "SA",
+      "verified": "2026-12-24",
+      "open": "https://qasralawani.com/",
+      "page": "/qasralawani",
+      "page_en": "/en/qasralawani",
+      "logo": "",
+      "img": "/img/slide-qasr-hero.jpg",
+      "img_m": "/img/slide-qasr-hero-m.jpg",
       "links": [
         {
-          "href": "https://kouponat.pages.dev/metro-brazil",
+          "href": "https://kouponat.pages.dev/qasralawani",
           "text": "كل شروط العرض ←"
         }
       ],
       "links_en": [
         {
-          "href": "https://kouponat.pages.dev/en/metro-brazil",
+          "href": "https://kouponat.pages.dev/en/qasralawani",
           "text": "All the offer terms"
         }
       ]
