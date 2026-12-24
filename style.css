@@ -2388,6 +2388,18 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life3[data-store="clarks"]{--scrim:10,30,52}
 /* mamas & papas: their own Ocarro 2 set on their white, their charcoal (#323232, the grey in their logo and palette) as the panel. */
 .ds-life3[data-store="mamas-and-papas"]{--scrim:50,50,50}
+/* noon: their own Nutricook air fryer on noon's white listing background, the
+   scrim in noon's black, and the button in noon's own yellow with black text. */
+.ds-life3[data-store="noon"]{--scrim:17,17,17}
+.ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero.jpg);background-position:left center}
+.ds-life3[data-store="noon"] .ds-buy3{background:linear-gradient(180deg,#feee00,#eeda00);color:#111}
+.ds-life3[data-store="noon"] .ds-buy3.is-copied{background:linear-gradient(180deg,#a8e6a3,#7fd47a);color:#0f1a2c}
+@media (min-width:860px){
+  .ds-life3[data-store="noon"] .ds-val3{min-width:0;padding:13px 16px;font-size:clamp(20px,1.9vw,28px)}
+  .ds-life3[data-store="noon"] .ds-buy3{padding:15px 16px;font-size:clamp(13px,1.15vw,16px)}
+  .ds-life3[data-store="noon"] .ds-offer3{font-size:clamp(15px,1.35vw,19px);margin-top:4px}
+  .ds-life3[data-store="noon"] .ds-meta3{font-size:clamp(11px,.85vw,13px);line-height:1.5}
+}
 .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero.jpg);background-position:left center}
 @media (min-width:860px){
   .ds-life3[data-store="mamas-and-papas"] .ds-val3{min-width:0;padding:13px 16px;font-size:clamp(20px,1.9vw,28px)}
@@ -2422,6 +2434,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg);background-position:center}
   .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg);background-position:center}
   .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg);background-position:center}
+  .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero-m.jpg);background-position:center}
 }
 
 /* language switch: shown only on pages that have a twin in the other language */
