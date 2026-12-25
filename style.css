@@ -2416,9 +2416,10 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="mamas-and-papas"] .ds-meta3{font-size:clamp(11px,.85vw,13px);line-height:1.5}
 }
 @media (max-width:859px){
-  /* v8: the slide is as tall as its own content now (photo band + copy panel). */
-  .ds-slide.ds-life3{aspect-ratio:auto;height:auto;min-height:0;flex:0 0 100%;
-    display:flex;flex-direction:column;background:rgb(var(--scrim))}
+  /* v9: a 3:4 portrait slide — the photo fills it, the copy sits on the lower
+     half. The phone asset is born at this ratio, so cover crops nothing. */
+  .ds-slide.ds-life3{aspect-ratio:3/4;height:auto;min-height:0;flex:0 0 100%;
+    display:block;background:#1b1208}
   .ds-life3 .ds-copy3{gap:6px}
   .ds-life3 .ds-copy3::before{display:none}
   .ds-life3 .ds-logo3{max-height:34px;max-width:180px;margin-bottom:4px;padding:5px 8px}
@@ -2434,21 +2435,27 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3 .ds-val3{min-width:0;flex:0 0 auto;padding:11px 12px;font-size:22px;letter-spacing:.05em}
   .ds-life3 .ds-buy3{flex:1 1 auto;padding:12px 10px;font-size:13.5px}
   .ds-life3 .ds-meta3{font-size:11px;margin-top:3px;opacity:.9}
-  /* v8 (2026-12-25): a 1440x620 photo cannot fill a portrait slide without
-     cropping the product, and every attempt to make it fit (a centre crop, a
-     fitted band over a blurred copy) read as a cut picture with a shadow under
-     it. On a phone the photo is now a band at its own proportions, full width,
-     and the copy sits on the store's own scrim colour underneath. Nothing is
-     cropped, nothing is blurred, no overlay shadow. */
-  .ds-life3 .ds-photo{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1440/620;
+  /* v9 (2026-12-25): portrait photo fills the slide and the words sit on the
+     lower half over one light gradient under the text only — no blur layer over
+     the picture, no hard shadow strip. Each store's phone asset is its own
+     product photo rebuilt at 3:4, so nothing is cut at the top. */
+  .ds-life3 .ds-photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;
     background-size:cover;background-position:center}
-  .ds-life3 .ds-shade{display:none}
-  .ds-life3 .ds-copy3{position:static;top:auto;bottom:auto;left:auto;right:auto;width:auto;
-    background:none;padding:16px 16px 20px}
+  .ds-life3 .ds-shade{display:block;position:absolute;left:0;right:0;bottom:0;top:auto;height:60%;
+    background:linear-gradient(to top,rgba(var(--scrim),.93) 0%,rgba(var(--scrim),.88) 24%,rgba(var(--scrim),.66) 48%,rgba(var(--scrim),.32) 70%,rgba(var(--scrim),.08) 88%,rgba(var(--scrim),0) 100%)}
+  .ds-life3 .ds-copy3{position:absolute;top:auto;bottom:0;left:0;right:0;width:auto;
+    background:none;padding:0 16px 18px;justify-content:flex-end;gap:6px}
   .ds-life3 .ds-copy3::before{display:none}
-  /* equal-height slides: the shorter copy panels fill with the same scrim
-     colour instead of leaving a strip of page background under the card */
-  .deals-slider.is-v2 .ds-track{align-items:stretch}
+  .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg?v=9)}
+  .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg?v=9)}
+  .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg?v=9)}
+  .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg?v=9)}
+  .ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero-m.jpg?v=9)}
+  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg?v=9)}
+  .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg?v=9)}
+  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg?v=9)}
+  .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg?v=9)}
+  .ds-life3[data-store="qasr-alawani"] .ds-photo{background-image:url(/img/slide-qasr-hero-m.jpg?v=9)}
 }
 
 /* language switch: shown only on pages that have a twin in the other language */
