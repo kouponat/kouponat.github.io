@@ -2687,7 +2687,8 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .deals-slider.is-v2{max-width:none;margin:0 0 12px;padding:0}
   .ds-track{gap:0}
   .ds-slide.ds-life3{flex:0 0 100%;aspect-ratio:1440/640}
-  .ds-life3 .ds-shade{height:74%}
+  .ds-life3 .ds-shade{height:54%}
+  .ds-life3[data-store="natural-touch"] .ds-shade{height:62%}
   .ds-life3 .ds-copy3{padding:0 clamp(24px,4vw,64px) 28px;gap:8px}
   .ds-life3 .ds-logo3{max-height:46px;max-width:230px;margin-bottom:8px;padding:7px 11px}
   .ds-life3 .ds-greet{font-size:17px;margin-bottom:2px}
