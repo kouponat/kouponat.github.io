@@ -482,29 +482,41 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
      with a flat +100% the English pages slid the strip the wrong way and showed
      an empty band from the second slide on */
   var rtl = (getComputedStyle(document.documentElement).direction || 'rtl') === 'rtl';
-  function shift(n){ return (rtl ? n : -n) * 100; }
+  /* one card per step, measured in pixels: a desktop shows three cards at once,
+     so a step of 100% of the track would jump a whole group and skip two */
+  function gapPx(){ var g = parseFloat(getComputedStyle(track).columnGap); return isNaN(g) ? 0 : g; }
+  function cardPx(){ return slides[0] ? slides[0].getBoundingClientRect().width + gapPx() : 0; }
+  function perView(){ var w = cardPx(); var vw = track.getBoundingClientRect().width || 1;
+    var n = Math.round(vw / w); return Math.max(1, Math.min(slides.length, n || 1)); }
+  function maxIndex(){ return Math.max(0, slides.length - perView()); }
+  function shiftPx(n){ return (rtl ? n : -n) * cardPx(); }
 
   slides.forEach(function(_, n){
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role','tab');
     b.setAttribute('aria-label',T('العرض ','Slide ') + (n+1));
-    b.addEventListener('click', function(){ go(n); restart(); });
+    b.addEventListener('click', function(){ go(n * perView()); restart(); });
     dotsBox.appendChild(b);
   });
   var dots = Array.prototype.slice.call(dotsBox.children);
 
   function go(n){
-    i = (n + slides.length) % slides.length;
-    track.style.transform = 'translateX(' + shift(i) + '%)';
-    dots.forEach(function(d, k){ d.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-    slides.forEach(function(s, k){ s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    var per = perView(), max = maxIndex();
+    if(n < 0) i = max; else if(n > max) i = 0; else i = n;
+    track.style.transform = 'translateX(' + shiftPx(i) + 'px)';
+    var page = Math.round(i / per), pages = Math.ceil(slides.length / per);
+    dots.forEach(function(d, k){
+      d.setAttribute('aria-selected', k === page ? 'true' : 'false');
+      d.style.display = (k < pages) ? '' : 'none';
+    });
+    slides.forEach(function(s, k){ s.setAttribute('aria-hidden', (k >= i && k < i + per) ? 'false' : 'true'); });
   }
-  function start(){ if(reduce || timer) return; timer = setInterval(function(){ if(!paused) go(i+1); }, 5000); }
+  function start(){ if(reduce || timer) return; timer = setInterval(function(){ if(!paused) go(i+perView()); }, 5000); }
   function stop(){ if(timer){ clearInterval(timer); timer = null; } }
   function restart(){ stop(); start(); }
 
-  if(prev) prev.addEventListener('click', function(){ go(i-1); restart(); });
-  if(next) next.addEventListener('click', function(){ go(i+1); restart(); });
+  if(prev) prev.addEventListener('click', function(){ go(i-perView()); restart(); });
+  if(next) next.addEventListener('click', function(){ go(i+perView()); restart(); });
   /* hover only exists on a mouse: on a phone the browser fires mouseenter after a
      tap and never fires mouseleave, which left the autoplay paused for good */
   if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -516,7 +528,6 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   document.addEventListener('visibilitychange', function(){ paused = document.hidden; });
 
   var sx = 0, dx = 0, dragging = false;
-  var lastI = slides.length - 1;
   root.addEventListener('pointerdown', function(e){
     if(e.target.closest('.ds-copy')) return;
     dragging = true; sx = e.clientX; dx = 0; paused = true;
@@ -529,9 +540,9 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
        is never exposed as a blank band (main, 2026-12-23 00:29) */
     var overStart = rtl ? dx < 0 : dx > 0;
     var overEnd = rtl ? dx > 0 : dx < 0;
-    if((i === 0 && overStart) || (i === lastI && overEnd)) dx = dx * 0.3;
+    if((i === 0 && overStart) || (i >= maxIndex() && overEnd)) dx = dx * 0.3;
     track.style.transition = 'none';
-    track.style.transform = 'translateX(calc(' + shift(i) + '% + ' + dx + 'px))';
+    track.style.transform = 'translateX(calc(' + shiftPx(i) + 'px + ' + dx + 'px))';
   });
   function endDrag(commit){
     if(!dragging) return;
@@ -540,6 +551,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     if(commit && Math.abs(dx) > 60) go(dx < 0 ? i + 1 : i - 1); else go(i);
     dx = 0;
   }
+  window.addEventListener('resize', function(){ go(i); });
   window.addEventListener('pointerup', function(){ endDrag(true); });
   /* a touch that turns into a page scroll is cancelled by the browser instead of
      getting a pointerup. Without this the track stayed half-dragged (a blank band
