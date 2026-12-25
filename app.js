@@ -502,21 +502,24 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
 
   function go(n){
     var per = perView(), max = maxIndex();
-    if(n < 0) i = max; else if(n > max) i = 0; else i = n;
+    if(n < 0) i = max; else if(n > max) i = max; else i = n;
     track.style.transform = 'translateX(' + shiftPx(i) + 'px)';
-    var page = Math.round(i / per), pages = Math.ceil(slides.length / per);
+    /* the last group starts at max, which is not a multiple of per, so the page a
+       position belongs to is the last group whose start is at or before it */
+    var pages = Math.ceil(slides.length / per), page = 0;
+    for(var k = 0; k < pages; k++){ if(Math.min(k * per, max) <= i) page = k; }
     dots.forEach(function(d, k){
       d.setAttribute('aria-selected', k === page ? 'true' : 'false');
       d.style.display = (k < pages) ? '' : 'none';
     });
     slides.forEach(function(s, k){ s.setAttribute('aria-hidden', (k >= i && k < i + per) ? 'false' : 'true'); });
   }
-  function start(){ if(reduce || timer) return; timer = setInterval(function(){ if(!paused) go(i+perView()); }, 5000); }
+  function start(){ if(reduce || timer) return; timer = setInterval(function(){ if(!paused){ var max = maxIndex(); go(i >= max ? 0 : i + perView()); } }, 5000); }
   function stop(){ if(timer){ clearInterval(timer); timer = null; } }
   function restart(){ stop(); start(); }
 
   if(prev) prev.addEventListener('click', function(){ go(i-perView()); restart(); });
-  if(next) next.addEventListener('click', function(){ go(i+perView()); restart(); });
+  if(next) next.addEventListener('click', function(){ var max = maxIndex(); go(i >= max ? 0 : i + perView()); restart(); });
   /* hover only exists on a mouse: on a phone the browser fires mouseenter after a
      tap and never fires mouseleave, which left the autoplay paused for good */
   if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
