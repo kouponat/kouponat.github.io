@@ -2632,3 +2632,47 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
    store card on a phone and hid its logo. Swiping up is natural on a phone, so
    it stays on desktop only. */
 @media (max-width:859px){.to-top{display:none}}
+
+/* ---------- v10: one card at every width ----------
+   The slide is the same 3:4 portrait card on a desktop as on a phone: the same
+   photo asset (the 3:4 one), the same copy in the lower half, the same gradient
+   under it. Only the size changes: the slider is capped at 460px and centred on
+   a desktop instead of running the full 1440px width. */
+.deals-slider.is-v2{height:auto;max-width:460px;margin:6px auto 12px}
+.ds-track{height:auto;align-items:stretch}
+.ds-slide.ds-life3{flex:0 0 100%;aspect-ratio:3/4;height:auto;min-height:0;display:block;
+  position:relative;overflow:hidden;background:#1b1208;color:#fff}
+.ds-life3 .ds-photo{position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:center}
+.ds-life3 .ds-shade{display:block;position:absolute;left:0;right:0;bottom:0;top:auto;height:60%;
+  background:linear-gradient(to top,rgba(var(--scrim),.93) 0%,rgba(var(--scrim),.88) 24%,rgba(var(--scrim),.66) 48%,rgba(var(--scrim),.32) 70%,rgba(var(--scrim),.08) 88%,rgba(var(--scrim),0) 100%)}
+.ds-life3 .ds-copy3{position:absolute;top:auto;bottom:0;left:0;right:0;width:auto;background:none;
+  padding:0 16px 18px;justify-content:flex-end;gap:6px}
+.ds-life3 .ds-copy3::before{display:none}
+.ds-life3 .ds-logo3{max-height:34px;max-width:180px;margin-bottom:4px;padding:5px 8px}
+.ds-life3 .ds-greet{font-size:15px;margin-bottom:1px}
+.ds-life3 .ds-names{gap:1px}
+.ds-life3 .ds-ar{font-size:29px;letter-spacing:-.3px}
+.ds-life3 .ds-en{font-size:11.5px;letter-spacing:.18em}
+.ds-life3 .ds-offer3{font-size:15.5px;margin-top:2px}
+.ds-life3 .ds-row3{gap:7px;margin-top:8px;flex-wrap:nowrap}
+.ds-life3 .ds-val3{min-width:0;flex:0 0 auto;padding:11px 12px;font-size:22px;letter-spacing:.05em}
+.ds-life3 .ds-buy3{flex:1 1 auto;padding:12px 10px;font-size:13.5px}
+.ds-life3 .ds-meta3{font-size:11px;margin-top:3px;opacity:.9}
+/* natural-touch's own photo is a white tube: a denser shade under the copy only */
+.ds-life3[data-store="natural-touch"] .ds-shade{height:70%;
+  background:linear-gradient(to top,rgba(var(--scrim),.97) 0%,rgba(var(--scrim),.94) 28%,rgba(var(--scrim),.84) 48%,rgba(var(--scrim),.55) 68%,rgba(var(--scrim),.18) 88%,rgba(var(--scrim),0) 100%)}
+.ds-life3[data-store="natural-touch"] .ds-greet,
+.ds-life3[data-store="natural-touch"] .ds-ar,
+.ds-life3[data-store="natural-touch"] .ds-en,
+.ds-life3[data-store="natural-touch"] .ds-offer3{text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 16px rgba(0,0,0,.4)}
+/* one 3:4 asset per store, used at every width */
+.ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg?v=9)}
+.ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg?v=9)}
+.ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg?v=9)}
+.ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg?v=9)}
+.ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero-m.jpg?v=9)}
+.ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg?v=9)}
+.ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg?v=9)}
+.ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg?v=9)}
+.ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg?v=9)}
+.ds-life3[data-store="qasr-alawani"] .ds-photo{background-image:url(/img/slide-qasr-hero-m.jpg?v=9)}
