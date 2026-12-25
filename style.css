@@ -2416,8 +2416,11 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="mamas-and-papas"] .ds-meta3{font-size:clamp(11px,.85vw,13px);line-height:1.5}
 }
 @media (max-width:859px){
-  .ds-slide.ds-life3{aspect-ratio:390/560;min-height:0;height:auto;flex:0 0 100%}
-  .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:78px 18px 36px;gap:5px;
+  /* v7: the slide height follows the screen, not the 390x560 design canvas.
+     At 390x560 it filled two thirds of a phone screen and pushed the codes
+     below the fold. */
+  .ds-slide.ds-life3{aspect-ratio:auto;height:clamp(340px,54vh,460px);min-height:0;flex:0 0 100%}
+  .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:64px 16px 24px;gap:5px;
     background:linear-gradient(to top,rgba(var(--scrim),.95) 0%,rgba(var(--scrim),.92) 34%,rgba(var(--scrim),.82) 52%,rgba(var(--scrim),.58) 66%,rgba(var(--scrim),.26) 80%,rgba(var(--scrim),.06) 92%,rgba(var(--scrim),0) 100%)}
   .ds-life3 .ds-copy3::before{display:none}
   .ds-life3 .ds-logo3{max-height:34px;max-width:180px;margin-bottom:4px;padding:5px 8px}
@@ -2433,16 +2436,21 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3 .ds-val3{min-width:0;flex:0 0 auto;padding:11px 12px;font-size:22px;letter-spacing:.05em}
   .ds-life3 .ds-buy3{flex:1 1 auto;padding:12px 10px;font-size:13.5px}
   .ds-life3 .ds-meta3{font-size:11px;margin-top:3px;opacity:.9}
-  .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg)}
-  .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg)}
-  .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg)}
-  .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg)}
-  .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg);background-position:center}
-  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg?v=3);background-position:center}
-  .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg?v=3);background-position:center}
-  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg?v=3);background-position:center}
-  .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg);background-position:center}
-  .ds-life3[data-store="qasr-alawani"] .ds-photo{background-image:url(/img/slide-qasr-hero-m.jpg);background-position:center}
+  /* v7 (2026-12-25): the phone assets were centre crops of the 1440x620 photo,
+     so a portrait slide zoomed into the middle and cut the product. They are
+     recomposed at 390x560 now: the whole photo fitted to the width over a soft
+     blurred copy of itself, so nothing is cropped and nothing is zoomed. */
+  .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg?v=2)}
+  .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg?v=2)}
+  .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg?v=2);background-position:center}
+  .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg?v=2)}
+  .ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero-m.jpg?v=2);background-position:center}
+  .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg?v=2);background-position:center}
+  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg?v=4);background-position:center}
+  .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg?v=4);background-position:center}
+  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg?v=4);background-position:center}
+  .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg?v=2);background-position:center}
+  .ds-life3[data-store="qasr-alawani"] .ds-photo{background-image:url(/img/slide-qasr-hero-m.jpg?v=2);background-position:center}
   .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero-m.jpg);background-position:center}
 }
 
@@ -2504,7 +2512,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life4[data-store="nakeel-aljwa"]{background-image:url(/img/slide-ajwa-bg.jpg);background-size:cover;background-position:center;background-repeat:no-repeat}
 /* Nakheel Aljwa: their own product photo, cropped to the band and enlarged so it
    covers the slide edge to edge. No card, no panel, no solid colour. */
-.ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero.jpg);background-position:center}
 
 /* wide wordmark logos inside the store chip (tfasel stor) */
 .logo-chip.wide{height:56px;padding:8px 16px}
@@ -2603,3 +2610,14 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .phero-store .lead{max-width:none}
 
 .coupon-lbl .cf-flag{display:inline-block;vertical-align:-3px;margin-inline-end:6px}
+
+/* v7 (2026-12-25): the condensed header still carried the old light background
+   while the brand lockup is white on navy. As soon as the bar condensed the
+   wordmark disappeared. The bar is navy in both states now; the shadow keeps
+   the condensed state readable as a bar. */
+.site-head.scrolled{background:color-mix(in srgb, var(--head) 96%, transparent);box-shadow:0 8px 24px -18px rgba(0,0,0,.85)}
+
+/* v7 (2026-12-25): the floating back-to-top button sat on top of the left-hand
+   store card on a phone and hid its logo. Swiping up is natural on a phone, so
+   it stays on desktop only. */
+@media (max-width:859px){.to-top{display:none}}
