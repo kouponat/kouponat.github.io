@@ -2416,12 +2416,10 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3[data-store="mamas-and-papas"] .ds-meta3{font-size:clamp(11px,.85vw,13px);line-height:1.5}
 }
 @media (max-width:859px){
-  /* v7: the slide height follows the screen, not the 390x560 design canvas.
-     At 390x560 it filled two thirds of a phone screen and pushed the codes
-     below the fold. */
-  .ds-slide.ds-life3{aspect-ratio:auto;height:clamp(340px,54vh,460px);min-height:0;flex:0 0 100%}
-  .ds-life3 .ds-copy3{top:auto;bottom:0;right:0;left:0;width:auto;padding:64px 16px 24px;gap:5px;
-    background:linear-gradient(to top,rgba(var(--scrim),.95) 0%,rgba(var(--scrim),.92) 34%,rgba(var(--scrim),.82) 52%,rgba(var(--scrim),.58) 66%,rgba(var(--scrim),.26) 80%,rgba(var(--scrim),.06) 92%,rgba(var(--scrim),0) 100%)}
+  /* v8: the slide is as tall as its own content now (photo band + copy panel). */
+  .ds-slide.ds-life3{aspect-ratio:auto;height:auto;min-height:0;flex:0 0 100%;
+    display:flex;flex-direction:column;background:rgb(var(--scrim))}
+  .ds-life3 .ds-copy3{gap:6px}
   .ds-life3 .ds-copy3::before{display:none}
   .ds-life3 .ds-logo3{max-height:34px;max-width:180px;margin-bottom:4px;padding:5px 8px}
   .ds-life3 .ds-greet{font-size:15px;margin-bottom:1px}
@@ -2436,22 +2434,21 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3 .ds-val3{min-width:0;flex:0 0 auto;padding:11px 12px;font-size:22px;letter-spacing:.05em}
   .ds-life3 .ds-buy3{flex:1 1 auto;padding:12px 10px;font-size:13.5px}
   .ds-life3 .ds-meta3{font-size:11px;margin-top:3px;opacity:.9}
-  /* v7 (2026-12-25): the phone assets were centre crops of the 1440x620 photo,
-     so a portrait slide zoomed into the middle and cut the product. They are
-     recomposed at 390x560 now: the whole photo fitted to the width over a soft
-     blurred copy of itself, so nothing is cropped and nothing is zoomed. */
-  .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg?v=2)}
-  .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg?v=2)}
-  .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg?v=2);background-position:center}
-  .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg?v=2)}
-  .ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero-m.jpg?v=2);background-position:center}
-  .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg?v=2);background-position:center}
-  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg?v=4);background-position:center}
-  .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg?v=4);background-position:center}
-  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg?v=4);background-position:center}
-  .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg?v=2);background-position:center}
-  .ds-life3[data-store="qasr-alawani"] .ds-photo{background-image:url(/img/slide-qasr-hero-m.jpg?v=2);background-position:center}
-  .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero-m.jpg);background-position:center}
+  /* v8 (2026-12-25): a 1440x620 photo cannot fill a portrait slide without
+     cropping the product, and every attempt to make it fit (a centre crop, a
+     fitted band over a blurred copy) read as a cut picture with a shadow under
+     it. On a phone the photo is now a band at its own proportions, full width,
+     and the copy sits on the store's own scrim colour underneath. Nothing is
+     cropped, nothing is blurred, no overlay shadow. */
+  .ds-life3 .ds-photo{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1440/620;
+    background-size:cover;background-position:center}
+  .ds-life3 .ds-shade{display:none}
+  .ds-life3 .ds-copy3{position:static;top:auto;bottom:auto;left:auto;right:auto;width:auto;
+    background:none;padding:16px 16px 20px}
+  .ds-life3 .ds-copy3::before{display:none}
+  /* equal-height slides: the shorter copy panels fill with the same scrim
+     colour instead of leaving a strip of page background under the card */
+  .deals-slider.is-v2 .ds-track{align-items:stretch}
 }
 
 /* language switch: shown only on pages that have a twin in the other language */
