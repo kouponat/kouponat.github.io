@@ -2443,6 +2443,13 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
     background-size:cover;background-position:center}
   .ds-life3 .ds-shade{display:block;position:absolute;left:0;right:0;bottom:0;top:auto;height:60%;
     background:linear-gradient(to top,rgba(var(--scrim),.93) 0%,rgba(var(--scrim),.88) 24%,rgba(var(--scrim),.66) 48%,rgba(var(--scrim),.32) 70%,rgba(var(--scrim),.08) 88%,rgba(var(--scrim),0) 100%)}
+  /* natural-touch's photo is a white tube: denser shade only under the copy, nothing tinted higher up */
+  .ds-life3[data-store="natural-touch"] .ds-shade{height:70%;
+    background:linear-gradient(to top,rgba(var(--scrim),.97) 0%,rgba(var(--scrim),.94) 28%,rgba(var(--scrim),.84) 48%,rgba(var(--scrim),.55) 68%,rgba(var(--scrim),.18) 88%,rgba(var(--scrim),0) 100%)}
+  .ds-life3[data-store="natural-touch"] .ds-greet,
+  .ds-life3[data-store="natural-touch"] .ds-ar,
+  .ds-life3[data-store="natural-touch"] .ds-en,
+  .ds-life3[data-store="natural-touch"] .ds-offer3{text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 16px rgba(0,0,0,.4)}
   .ds-life3 .ds-copy3{position:absolute;top:auto;bottom:0;left:0;right:0;width:auto;
     background:none;padding:0 16px 18px;justify-content:flex-end;gap:6px}
   .ds-life3 .ds-copy3::before{display:none}
