@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /.prev/
+Disallow: /README.md
 
 Sitemap: https://kouponat.pages.dev/sitemap.xml
