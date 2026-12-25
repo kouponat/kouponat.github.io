@@ -2666,16 +2666,16 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life3[data-store="natural-touch"] .ds-en,
 .ds-life3[data-store="natural-touch"] .ds-offer3{text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 16px rgba(0,0,0,.4)}
 /* one 3:4 asset per store, used at every width */
-.ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg?v=12)}
-.ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg?v=12)}
-.ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg?v=12)}
-.ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg?v=12)}
-.ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero-m.jpg?v=12)}
-.ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg?v=12)}
-.ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg?v=12)}
-.ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg?v=12)}
-.ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg?v=12)}
-.ds-life3[data-store="qasr-alawani"] .ds-photo{background-image:url(/img/slide-qasr-hero-m.jpg?v=12)}
+.ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero-m.jpg?v=13)}
+.ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero-m.jpg?v=13)}
+.ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg?v=13)}
+.ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero-m.jpg?v=13)}
+.ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero-m.jpg?v=13)}
+.ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-m.jpg?v=13)}
+.ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg?v=13)}
+.ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-m.jpg?v=13)}
+.ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero-m.jpg?v=13)}
+.ds-life3[data-store="qasr-alawani"] .ds-photo{background-image:url(/img/slide-qasr-hero-m.jpg?v=13)}
 
 /* the card is 460px wide on a desktop, so its section heading lines up with it
    and the arrows move to the top corners, off the store logo and the photo's
@@ -2700,14 +2700,14 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .ds-life3 .ds-buy3{flex:0 0 auto;padding:15px 26px;font-size:15px}
   .ds-life3 .ds-meta3{font-size:12px;margin-top:5px}
   .deals-slider .ds-arrow{top:50%;transform:translateY(-50%)}
-  .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero.jpg?v=12)}
-  .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero.jpg?v=12)}
-  .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero.jpg?v=12)}
-  .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero.jpg?v=12)}
-  .ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero.jpg?v=12)}
-  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero.jpg?v=12)}
-  .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero.jpg?v=12)}
-  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero.jpg?v=12)}
-  .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero.jpg?v=12)}
-  .ds-life3[data-store="qasr-alawani"] .ds-photo{background-image:url(/img/slide-qasr-hero.jpg?v=12)}
+  .ds-life3[data-store="natural-touch"] .ds-photo{background-image:url(/img/slide-nt-hero.jpg?v=13)}
+  .ds-life3[data-store="nakeel-aljwa"] .ds-photo{background-image:url(/img/slide-ajwa-hero.jpg?v=13)}
+  .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero.jpg?v=13)}
+  .ds-life3[data-store="perfume-co"] .ds-photo{background-image:url(/img/slide-perfume-hero.jpg?v=13)}
+  .ds-life3[data-store="tfasel"] .ds-photo{background-image:url(/img/slide-tfasel-hero.jpg?v=13)}
+  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero.jpg?v=13)}
+  .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero.jpg?v=13)}
+  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero.jpg?v=13)}
+  .ds-life3[data-store="mamas-and-papas"] .ds-photo{background-image:url(/img/slide-mamas-hero.jpg?v=13)}
+  .ds-life3[data-store="qasr-alawani"] .ds-photo{background-image:url(/img/slide-qasr-hero.jpg?v=13)}
 }
