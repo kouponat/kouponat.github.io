@@ -2601,3 +2601,5 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .coupon-stack .coupon{max-width:none;width:100%}
 .coupon-stack .coupon{max-width:none;width:100%}
 .phero-store .lead{max-width:none}
+
+.coupon-lbl .cf-flag{display:inline-block;vertical-align:-3px;margin-inline-end:6px}
