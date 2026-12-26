@@ -2801,6 +2801,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .phero.phero-store[data-store="smart-hub"]{--hb:109,136,187}
 .phero.phero-store[data-store="sukkar-store"]{--hb:32,80,128}
 .phero.phero-store[data-store="tfasel-stor"]{--hb:99,24,52}
+.phero.phero-store[data-store="dar-al-maratib"]{--hb:168,153,138}
 .phero.phero-store[data-store="the-luxury-closet"]{--hb:43,43,43}
 .phero-store .crumbs,.phero-store .crumbs a{color:#4d5a6e}
 .phero-store h1{color:#0b1d33}
@@ -2868,5 +2869,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* three cards were shipping with no store colour at all and fell back to the
    page default: give each the same colour its own page and slide already use */
 .cc-tfasel{--b:#631834;--b-soft:#f3ecef;--b-ink:#4f132a}
+.cc-dar-al-maratib{--b:#a8998a;--b-soft:#f5f2ee;--b-ink:#7d6e5f}
 .cc-qasralawani{--b:#b03c30;--b-soft:#f9efee;--b-ink:#963329}
 .cc-loca-beauty{--b:#2e4058;--b-soft:#eaedf1;--b-ink:#233247}
