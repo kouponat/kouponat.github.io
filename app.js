@@ -589,7 +589,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   if(!n || !list) return;
   var count = list.querySelectorAll('li').length;
   if(!count) return;
-  n.textContent = String(count).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  n.textContent = IS_EN ? String(count) : String(count).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
 })();
 
 /* slider bands are gated behind .bgs-ready so they do not compete with the code
