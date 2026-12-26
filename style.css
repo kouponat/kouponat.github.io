@@ -2976,6 +2976,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 
 /* logo chip: room for a stacked brand logo (e.g. BLENDS بلندز) without
    changing the card or the hero layout (approved 2026-12-26) */
-.logo-chip{height:auto;min-height:56px;padding:9px 14px}
-.logo-chip img{max-height:56px;max-width:160px}
-@media(max-width:480px){.logo-chip{min-height:46px;padding:7px 11px}.logo-chip img{max-height:44px;max-width:124px}}
+.logo-chip{height:auto;min-height:64px;padding:9px 14px}
+.logo-chip img{height:54px;width:auto;max-width:170px;max-height:54px}
+@media(max-width:480px){.logo-chip{min-height:52px;padding:7px 11px}.logo-chip img{height:42px;width:auto;max-width:130px;max-height:42px}}
