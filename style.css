@@ -2959,3 +2959,8 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .prod-name{margin:0;font-weight:700;font-size:14px;line-height:1.4}
 .prod-line{margin:0;font-size:13px;color:#5b6b7d;line-height:1.5}
 @media(max-width:520px){.prod-grid{grid-template-columns:1fr}.prod-card{padding:10px}}
+
+/* the two-code note on a store page: sits above the first coupon box */
+.two-codes-note{margin:0 0 12px;padding:12px 14px;background:#f4faf8;border:1px solid var(--line);border-inline-start:4px solid var(--teal,#0f6b5c);border-radius:12px;font-size:14px;line-height:1.6}
+
+.meta-ver2{margin:6px 0 0;font-size:13.5px;font-weight:700;color:var(--teal-deep,#0d5c52)}
