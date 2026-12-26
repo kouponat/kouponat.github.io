@@ -2831,3 +2831,21 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 }
 
 /* css re-published 2026-12-26 10:21 after a zero-filled blob; no rule changed */
+/* the three big stores in the one slider: their four-department art on both
+   screens, so a phone never falls back to the wide desktop picture */
+.ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero.jpg?v=15);background-position:center}
+.ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero.jpg?v=15);background-position:center}
+.ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-hero.jpg?v=15);background-position:center}
+@media (max-width:859px){
+  .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero-m.jpg?v=15)}
+  .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg?v=15)}
+  .ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-hero-m.jpg?v=15)}
+}
+/* the hero products read better a third bigger, and nearer the copy column */
+@media (min-width:1001px){.phero-arts{width:min(50%,720px);height:clamp(190px,20vw,300px)}}
+/* two products, not three: in the half-hero there is room for two at a size
+   that reads from across the room, and two never crowd the copy column */
+@media (min-width:1001px){
+  .phero-arts{width:min(46%,700px);height:clamp(210px,23vw,330px);justify-content:flex-start;gap:16px}
+  .phero-arts img{max-width:46%}
+}

@@ -216,14 +216,13 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     else { txt.textContent = T('انتهى العرض','Offer ended'); el.classList.add('is-past'); }
   });
 
-  /* scroll progress bar */
-  var pb=d.createElement('div'); pb.className='scroll-progress'; d.body.appendChild(pb);
+  /* reading-progress bar removed: at the top of the page it left a gold sliver
+     over the navbar, which reads as a broken element. */
   var tick=false;
   function drawBar(){
     var h=d.documentElement;
     var max=h.scrollHeight-h.clientHeight;
     var p=max>0?Math.min(1,Math.max(0,h.scrollTop/max)):0;
-    pb.style.transform='scaleX('+p+')';
     if(btnTop) btnTop.classList.toggle('show', h.scrollTop>560);
     tick=false;
   }
