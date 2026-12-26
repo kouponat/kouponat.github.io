@@ -2049,25 +2049,6 @@ html.js .reveal.in{opacity:1;transform:none}
 .st-lusha{--b:#a08070;--b-wash:#f8f6f5;--b-tint:#f5f1ef;--b-ink:#836657}
 .st-bshti{--b:#023220;--b-wash:#edf1ef;--b-tint:#e3e8e6;--b-ink:#023220}
 .code-card{background:linear-gradient(180deg,var(--b-wash,#f6f7f9) 0%,#fff 45%)}
-/* logo sits on the card itself: no plate, no tinted box (main 2026-12-23 07:47) */
-.code-card .cc-logo img{background:none;height:16px;max-width:120px}
-.cc-reebok .cc-logo img{height:20px}
-.cc-dkny .cc-logo img{height:16px}
-.cc-namshi .cc-logo img{height:15px}
-.cc-mumzworld .cc-logo img{height:19px}
-.cc-mamas-and-papas .cc-logo img{height:25px}
-.cc-clarks .cc-logo img{height:18px}
-.cc-perfume-co .cc-logo img{height:14px}
-.cc-miniso .cc-logo img{height:26px}
-.cc-bshti .cc-logo img{height:34px}
-.cc-sukkar-store .cc-logo img{height:17px}
-.cc-lusha .cc-logo img{height:17px}
-.cc-metro-brazil .cc-logo img{height:18px}
-.cc-noon .cc-logo img{height:18px}
-.cc-natural-touch .cc-logo{height:38px}
-.cc-natural-touch .cc-logo img{height:38px}
-.cc-nakeel-aljwa .cc-logo{height:38px}
-.cc-nakeel-aljwa .cc-logo img{height:38px}
 .code-card .cc-code{background:var(--b-tint,#eef3f7);border:1.5px dashed var(--b,#354964);
   border-radius:9px;padding:5px 10px;text-align:center}
 .code-card .show-code{background:var(--b,#354964);color:var(--cc-ink,#fff)}
@@ -2953,39 +2934,16 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .tbl td:last-child,.tbl th:last-child{white-space:normal}
 .tbl td:nth-child(2){white-space:normal}
 
-/* one logo panel for every code card: a 2:1 box, the logo centred inside it,
-   so a wide wordmark and a square mark read at the same visual size */
-.code-card .cc-logo{display:flex;align-items:center;justify-content:center;width:100%;max-width:116px;
-  aspect-ratio:2/1;height:auto;margin:0 auto 4px;padding:7px 9px;background:#fff;
-  border:1px solid var(--line);border-radius:10px;box-sizing:border-box}
-.code-card .cc-logo img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;display:block;background:none}
-@media(max-width:520px){
-  .code-card .cc-logo{max-width:100%;margin-bottom:3px;padding:6px 7px;border-radius:9px}
-  .code-card .cc-logo img{height:auto;max-height:100%;max-width:100%}
-}
-
-/* per-logo visual weight: the box is 2:1, each logo gets the height that makes
-   it read the same size as the others instead of the same physical height */
-.code-card.cc-qasralawani .cc-logo img{max-height:46%}
-.code-card.cc-the-luxury-closet .cc-logo img{max-height:46%}
-.code-card.cc-mumzworld .cc-logo img{max-height:46%}
-.code-card.cc-namshi .cc-logo img{max-height:54%}
-.code-card.cc-reebok .cc-logo img{max-height:54%}
-.code-card.cc-dkny .cc-logo img{max-height:62%}
-.code-card.cc-mamas-and-papas .cc-logo img{max-height:62%}
-.code-card.cc-clarks .cc-logo img{max-height:54%}
-.code-card.cc-perfume-co .cc-logo img{max-height:46%}
-.code-card.cc-miniso .cc-logo img{max-height:74%}
-.code-card.cc-noon .cc-logo img{max-height:62%}
-.code-card.cc-metro-brazil .cc-logo img{max-height:46%}
-.code-card.cc-nakeel-aljwa .cc-logo img{max-height:88%}
-.code-card.cc-natural-touch .cc-logo img{max-height:88%}
-.code-card.cc-loca-beauty .cc-logo img{max-height:62%}
-.code-card.cc-sukkar-store .cc-logo img{max-height:46%}
-.code-card.cc-lusha .cc-logo img{max-height:46%}
-.code-card.cc-tfasel .cc-logo img{max-height:54%}
-.code-card.cc-dar-al-maratib .cc-logo img{max-height:46%}
-.code-card.cc-dar-al-maratib .cc-logo,.code-card.cc-tfasel .cc-logo{padding:3px 5px}
+/* one logo canvas for every code card, the way almowafir does it (2026-12-26):
+   every logo file is pre-fitted to the same 2:1 canvas (img/lg/*.png), so a wide
+   wordmark and a square mark read at the same visual size and nothing stretches.
+   The logo sits straight on the card: no plate, no border, no tinted box. */
+.code-card .cc-logo{display:flex;align-items:center;justify-content:center;
+  width:100%;aspect-ratio:2/1;height:auto;margin:0 0 2px;padding:0;
+  background:none;border:0;border-radius:0;box-sizing:border-box}
+.code-card .cc-logo img{width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain;display:block;background:none;border:0}
+@media(max-width:520px){.code-card .cc-logo{margin-bottom:0}}
 
 /* the store's own video, inside the content: 16:9, nothing loads until the
    browser reaches it, no player library */
