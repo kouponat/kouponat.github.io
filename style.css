@@ -2914,6 +2914,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .cc-ver{color:var(--teal-deep,#0d5c52);font-weight:700}
 .cc-ver-plain{color:#5b6b7d;font-weight:600}
 .cc-report{color:#5b6b7d;text-decoration:underline;white-space:nowrap;font-size:10.5px}
+.cc-guide{display:block;margin-top:7px;font-size:11px;font-weight:700;color:#14356b;text-decoration:underline;line-height:1.3}
 .cc-report:hover{color:var(--teal-deep,#0d5c52)}
 .report-code{display:inline-block;margin:8px 0 0;font-size:12.5px;color:#5b6b7d;text-decoration:underline}
 .report-code:hover{color:var(--teal-deep,#0d5c52)}
