@@ -183,15 +183,6 @@
    "name_en": "Dermazon"
   },
   {
-   "slug": "noon-egypt",
-   "code": "34MN8",
-   "verified_on": "2026-12-25",
-   "kind": "cart",
-   "expires": null,
-   "name_ar": "نون مصر",
-   "name_en": "noon Egypt"
-  },
-  {
    "slug": "airalo",
    "code": "HAPPY50",
    "verified_on": null,
