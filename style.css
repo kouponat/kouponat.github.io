@@ -2981,3 +2981,13 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 @media(max-width:480px){.logo-chip{min-height:50px;padding:7px 10px}.logo-chip img{max-height:36px;max-width:96px}}
 /* the chip must size to its logo, never shrink inside the hero flex row */
 .phero-head .logo-chip{flex:0 0 auto}
+
+/* v9 (2026-12-26): one logo rule for the whole site — the mark reads at 65% of its plate
+   width (76% of the plate's inner box, which is 65% of the plate), with even air around it.
+   The image files are tight-cropped now, so nothing is padded inside the file. */
+.logo-plate img{width:auto;height:auto;max-width:76%;max-height:96%;object-fit:contain;object-position:center;display:block;margin:auto}
+.logo-plate.plate-nakeel img{width:auto;height:auto;max-width:76%;max-height:96%}
+.logo-plate.plate-natural img{width:auto;height:auto;max-width:76%;max-height:96%}
+.code-card .cc-logo{width:100%;max-width:none;aspect-ratio:auto;height:auto;margin:0 auto 4px;justify-content:center}
+.code-card .cc-logo img{width:auto;height:auto;max-width:76%;max-height:64px;object-fit:contain;object-position:center;display:block}
+@media(max-width:520px){.code-card .cc-logo img{max-height:56px}}
