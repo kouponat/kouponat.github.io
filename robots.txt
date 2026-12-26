@@ -4,3 +4,4 @@ Disallow: /.prev/
 Disallow: /README.md
 
 Sitemap: https://kouponat.pages.dev/sitemap.xml
+Sitemap: https://kouponat.pages.dev/sitemap-plain.xml
