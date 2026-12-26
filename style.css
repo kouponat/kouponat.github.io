@@ -2970,5 +2970,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .phero-head h1 .h1-year{display:inline-block;white-space:nowrap}
 @media(max-width:560px){
   .phero-head h1{font-size:clamp(20px,5.3vw,26px);line-height:1.45}
-  .phero-head h1 .h1-year{margin-inline-start:.25em}
+  /* the year goes on its own line so it never sits on the Latin code */
+  .phero-head h1 .h1-year{display:block;margin:2px 0 0}
 }
