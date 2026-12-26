@@ -2849,3 +2849,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .phero-arts{width:min(46%,700px);height:clamp(210px,23vw,330px);justify-content:flex-start;gap:16px}
   .phero-arts img{max-width:46%}
 }
+/* qasr alawani had no brand colour at all: its card fell back to the grey
+   default while its slide carried the store's terracotta. One store, one colour. */
+.st-qasralawani{--b:#b03c30;--b-wash:#f9efee;--b-tint:#f6e8e6;--b-ink:#963329}
