@@ -2757,3 +2757,60 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life3 .ds-val3{color:#0f1826;border-color:rgba(15,24,38,.40);background:rgba(255,255,255,.86)}
 .ds-life3 .ds-logo3{background:#fff;box-shadow:0 4px 14px rgba(20,30,50,.16)}
 .ds-life3 .ds-buy3{box-shadow:0 8px 20px rgba(20,30,50,.20)}
+
+/* ---------- store-page hero: the store's own colour washed to paper ----------
+   Same wash as that store's slider card, so a page and its card can never
+   disagree: --hb is the store's own colour, 9% of it at the top of the hero and
+   22% at the bottom. Copy is dark ink, the coupon block keeps its cream ground
+   and the button keeps the house gold. Navy stays on the home, country and
+   category heroes; only the store pages go light. */
+.phero.phero-store{--hb:46,64,88;
+  background:linear-gradient(180deg,rgba(var(--hb),.09) 0%,rgba(var(--hb),.22) 100%) #fff;
+  color:#0b1d33}
+.phero.phero-store[data-store="agoda"]{--hb:252,183,22}
+.phero.phero-store[data-store="airalo"]{--hb:64,64,64}
+.phero.phero-store[data-store="alarbash"]{--hb:208,160,96}
+.phero.phero-store[data-store="amazon-ae"]{--hb:16,16,32}
+.phero.phero-store[data-store="blends"]{--hb:0,0,0}
+.phero.phero-store[data-store="bshti"]{--hb:16,64,48}
+.phero.phero-store[data-store="cafe-britt"]{--hb:80,44,30}
+.phero.phero-store[data-store="clarks"]{--hb:46,64,88}
+.phero.phero-store[data-store="dermazon"]{--hb:192,16,128}
+.phero.phero-store[data-store="dkny"]{--hb:46,64,88}
+.phero.phero-store[data-store="eyewa"]{--hb:50,162,162}
+.phero.phero-store[data-store="jashanmal"]{--hb:16,16,16}
+.phero.phero-store[data-store="lg"]{--hb:112,112,112}
+.phero.phero-store[data-store="loca-beauty"]{--hb:16,16,16}
+.phero.phero-store[data-store="lusha"]{--hb:96,80,48}
+.phero.phero-store[data-store="mamas-and-papas"]{--hb:46,64,88}
+.phero.phero-store[data-store="metro-brazil"]{--hb:0,0,0}
+.phero.phero-store[data-store="miniso"]{--hb:211,51,58}
+.phero.phero-store[data-store="mumzworld"]{--hb:0,122,255}
+.phero.phero-store[data-store="nakeel-aljwa"]{--hb:198,163,79}
+.phero.phero-store[data-store="namshi"]{--hb:16,16,20}
+.phero.phero-store[data-store="natural-touch"]{--hb:23,32,48}
+.phero.phero-store[data-store="natvita"]{--hb:64,176,64}
+.phero.phero-store[data-store="nazih"]{--hb:176,208,64}
+.phero.phero-store[data-store="noon"]{--hb:247,208,0}
+.phero.phero-store[data-store="noon-egypt"]{--hb:247,208,0}
+.phero.phero-store[data-store="perfume-co"]{--hb:46,64,88}
+.phero.phero-store[data-store="qasralawani"]{--hb:176,60,48}
+.phero.phero-store[data-store="reebok"]{--hb:229,68,65}
+.phero.phero-store[data-store="shantati"]{--hb:16,32,32}
+.phero.phero-store[data-store="shein"]{--hb:0,0,0}
+.phero.phero-store[data-store="smart-hub"]{--hb:46,64,88}
+.phero.phero-store[data-store="sukkar-store"]{--hb:16,64,96}
+.phero.phero-store[data-store="tfasel-stor"]{--hb:99,24,52}
+.phero.phero-store[data-store="the-luxury-closet"]{--hb:0,0,0}
+.phero-store .crumbs,.phero-store .crumbs a{color:#4d5a6e}
+.phero-store h1{color:#0b1d33}
+.phero-store .lead,.phero-store .lead b{color:#1d2938}
+.phero-store .meta-row,.phero-store .meta-row b{color:#46536a}
+.phero-store > .wrap > .alt-row a{background:rgba(255,255,255,.78);border-color:rgba(15,25,40,.16);color:#0b1d33}
+.phero-store .logo-chip{background:#fff;border:1px solid rgba(15,25,40,.08);box-shadow:0 8px 18px -12px rgba(20,30,50,.55)}
+.phero-store .coupon{box-shadow:0 18px 36px -26px rgba(20,30,50,.5)}
+/* the two spots inside a store hero that were white-on-navy */
+.phero-store .lk-order{color:#33415a}
+.phero-store .lk-order b{color:#0b1d33}
+.phero-store .lk-order span{color:#55637a}
+.phero-store .days-left{background:rgba(255,255,255,.75);border-color:rgba(15,25,40,.18);color:#0b1d33}
