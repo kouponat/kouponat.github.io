@@ -2865,3 +2865,8 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life3[data-store="noon"]{background:#f8f1cc}
 .ds-life3[data-store="namshi"]{background:#cdd0d7}
 .ds-life3[data-store="mumzworld"]{background:#f9c7da}
+/* three cards were shipping with no store colour at all and fell back to the
+   page default: give each the same colour its own page and slide already use */
+.cc-tfasel{--b:#631834;--b-soft:#f3ecef;--b-ink:#4f132a}
+.cc-qasralawani{--b:#b03c30;--b-soft:#f9efee;--b-ink:#963329}
+.cc-loca-beauty{--b:#2e4058;--b-soft:#eaedf1;--b-ink:#233247}
