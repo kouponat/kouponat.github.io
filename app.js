@@ -572,9 +572,10 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
 
   go(0); start();
   }
+
   initSliderRoot('top-deals', 'ds-track', 'ds-dots', '/data/offers.json');
   initSliderRoot('big-stores', 'bs-track', 'bs-dots', '/data/offers-big.json');
-}
+  }
 })();
 
 /* keep the published-code counter honest: it is derived from the cards, never typed by hand */
