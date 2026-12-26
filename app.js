@@ -662,8 +662,9 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     if(isNaN(end.getTime())) continue;
     var days=Math.round((end-today)/one);
     if(days<0||days>14) continue;
+    var dn = String(days).replace(/[0-9]/g, function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});
     var label = ar
-      ? (days===0?'باقي اليوم':'باقي '+days+' يوم')
+      ? (days===0?'باقي اليوم':'باقي '+dn+' يوم')
       : (days===0?'ends today':(days===1?'1 day left':days+' days left'));
     var span=document.createElement('span');
     span.className='cd-left';
