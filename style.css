@@ -2927,3 +2927,25 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .cc-dar-al-maratib{--b:#a8998a;--b-soft:#f5f2ee;--b-ink:#7d6e5f}
 .cc-qasralawani{--b:#b03c30;--b-soft:#f9efee;--b-ink:#963329}
 .cc-loca-beauty{--b:#2e4058;--b-soft:#eaedf1;--b-ink:#233247}
+
+/* verification badge + report link under every code */
+.cc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;font-size:11px;line-height:1.35}
+.cc-ver{color:var(--teal-deep,#0d5c52);font-weight:700}
+.cc-ver-plain{color:#5b6b7d;font-weight:600}
+.cc-report{color:#5b6b7d;text-decoration:underline;white-space:nowrap;font-size:10.5px}
+.cc-report:hover{color:var(--teal-deep,#0d5c52)}
+.report-code{display:inline-block;margin:8px 0 0;font-size:12.5px;color:#5b6b7d;text-decoration:underline}
+.report-code:hover{color:var(--teal-deep,#0d5c52)}
+.coupon-exp .cd-left{color:#8a4b00;font-weight:700}
+@media(max-width:520px){.cc-foot{font-size:10px;flex-wrap:wrap;gap:2px 6px}.cc-report{font-size:10px}}
+
+.report-prefill{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--teal,#0f6b5c);border-radius:10px;background:#f4faf8;font-weight:600}
+
+/* simple table for the updates page: scrolls sideways on a phone, never black */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{background:var(--cream);font-weight:700;font-size:12.5px;color:#3a4a5c}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td a{color:var(--teal-deep,#0d5c52);text-decoration:underline}
+@media(max-width:520px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:8px 10px}}

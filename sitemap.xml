@@ -47,6 +47,7 @@
   <url><loc>https://kouponat.pages.dev/category-jewellery</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/category-travel</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/clarks</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><image:image><image:loc>https://kouponat.pages.dev/img/hero-clarks-1.png</image:loc></image:image><image:image><image:loc>https://kouponat.pages.dev/img/hero-clarks-3.png</image:loc></image:image></url>
+  <url><loc>https://kouponat.pages.dev/commission-disclosure</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/contact</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/dar-al-maratib</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><image:image><image:loc>https://kouponat.pages.dev/img/hero-dar-al-maratib-2.png</image:loc></image:image><image:image><image:loc>https://kouponat.pages.dev/img/hero-dar-al-maratib-4.png</image:loc></image:image></url>
   <url><loc>https://kouponat.pages.dev/dermazon</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -99,6 +100,7 @@
   <url><loc>https://kouponat.pages.dev/en/category-jewellery</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/en/category-travel</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/en/clarks</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><image:image><image:loc>https://kouponat.pages.dev/img/hero-clarks-1.png</image:loc></image:image><image:image><image:loc>https://kouponat.pages.dev/img/hero-clarks-3.png</image:loc></image:image></url>
+  <url><loc>https://kouponat.pages.dev/en/commission-disclosure</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/en/contact</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/en/dar-al-maratib</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><image:image><image:loc>https://kouponat.pages.dev/img/hero-dar-al-maratib-2.png</image:loc></image:image><image:image><image:loc>https://kouponat.pages.dev/img/hero-dar-al-maratib-4.png</image:loc></image:image></url>
   <url><loc>https://kouponat.pages.dev/en/dermazon</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -139,6 +141,8 @@
   <url><loc>https://kouponat.pages.dev/en/terms</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/en/tfasel-stor</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><image:image><image:loc>https://kouponat.pages.dev/img/hero-tfasel-stor-1.png</image:loc></image:image><image:image><image:loc>https://kouponat.pages.dev/img/hero-tfasel-stor-3.png</image:loc></image:image></url>
   <url><loc>https://kouponat.pages.dev/en/the-luxury-closet</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kouponat.pages.dev/en/updates</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kouponat.pages.dev/en/verification-policy</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/eyewa</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://kouponat.pages.dev/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://kouponat.pages.dev/jashanmal</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -174,4 +178,6 @@
   <url><loc>https://kouponat.pages.dev/terms</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kouponat.pages.dev/tfasel-stor</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><image:image><image:loc>https://kouponat.pages.dev/img/hero-tfasel-stor-1.png</image:loc></image:image><image:image><image:loc>https://kouponat.pages.dev/img/hero-tfasel-stor-3.png</image:loc></image:image></url>
   <url><loc>https://kouponat.pages.dev/the-luxury-closet</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kouponat.pages.dev/updates</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kouponat.pages.dev/verification-policy</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

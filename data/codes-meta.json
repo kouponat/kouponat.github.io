@@ -1,0 +1,204 @@
+{
+ "_comment": "Single source for the verification badge, the JSON-LD dates and the updates page. verified_on is the date the code was tested in a real cart (or null where it was never tested); it must match the line in verification/VERIFICATION.md.",
+ "updated": "2026-12-26",
+ "codes": [
+  {
+   "slug": "qasralawani",
+   "code": "8AFR",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "قصر العواني",
+   "name_en": "Qasr Alawani"
+  },
+  {
+   "slug": "the-luxury-closet",
+   "code": "WELCOME10",
+   "verified_on": null,
+   "kind": "official",
+   "expires": null,
+   "name_ar": "ذا لاكشري كلوزيت",
+   "name_en": "The Luxury Closet"
+  },
+  {
+   "slug": "mumzworld",
+   "code": "MOTASUQ",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ممزورلد",
+   "name_en": "Mumzworld"
+  },
+  {
+   "slug": "namshi",
+   "code": "NMS330",
+   "verified_on": "2026-12-23",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي",
+   "name_en": "Namshi"
+  },
+  {
+   "slug": "reebok",
+   "code": "ADM77",
+   "verified_on": "2026-12-22",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ريبوك",
+   "name_en": "Reebok"
+  },
+  {
+   "slug": "dkny",
+   "code": "T17",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "دي كي إن واي",
+   "name_en": "DKNY"
+  },
+  {
+   "slug": "mamas-and-papas",
+   "code": "ADM45",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ماماز اند باباز",
+   "name_en": "Mamas & Papas"
+  },
+  {
+   "slug": "clarks",
+   "code": "OM520",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "كلاركس",
+   "name_en": "Clarks"
+  },
+  {
+   "slug": "perfume-co",
+   "code": "AD15",
+   "verified_on": "2026-12-22",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "برفيوم كو",
+   "name_en": "Perfume Co"
+  },
+  {
+   "slug": "miniso",
+   "code": "CM6AO",
+   "verified_on": "2026-12-22",
+   "kind": "cart",
+   "expires": "2027-06-12",
+   "name_ar": "ميني سو",
+   "name_en": "MINISO"
+  },
+  {
+   "slug": "noon",
+   "code": "ARWA2014",
+   "verified_on": null,
+   "kind": "programme",
+   "expires": null,
+   "name_ar": "نون",
+   "name_en": "noon"
+  },
+  {
+   "slug": "metro-brazil",
+   "code": "WALEED10",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "مترو برازيل",
+   "name_en": "Metro Brazil"
+  },
+  {
+   "slug": "nakeel-aljwa",
+   "code": "CM6L",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": "2027-12-18",
+   "name_ar": "نخيل العجوة",
+   "name_en": "Nakeel Aljwa"
+  },
+  {
+   "slug": "natural-touch",
+   "code": "CM6IF",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": "2027-12-20",
+   "name_ar": "ناتشورال تاتش",
+   "name_en": "Natural Touch"
+  },
+  {
+   "slug": "loca-beauty",
+   "code": "CM6HC",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "لوكا بيوتي",
+   "name_en": "Loca Beauty"
+  },
+  {
+   "slug": "sukkar-store",
+   "code": "LA11",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "السكر ستور",
+   "name_en": "Sukkar Store"
+  },
+  {
+   "slug": "lusha",
+   "code": "LA",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "لوشا",
+   "name_en": "Lusha"
+  },
+  {
+   "slug": "tfasel-stor",
+   "code": "CM6Y",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "expires": "2027-12-24",
+   "name_ar": "تفاصيل ستور",
+   "name_en": "Tfasel Store"
+  },
+  {
+   "slug": "dar-al-maratib",
+   "code": "CM6Q",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "expires": "2027-12-26",
+   "name_ar": "دار المراتب",
+   "name_en": "Dar Al Maratib"
+  },
+  {
+   "slug": "dermazon",
+   "code": "C55",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ديرمازون",
+   "name_en": "Dermazon"
+  },
+  {
+   "slug": "noon-egypt",
+   "code": "34MN8",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "نون مصر",
+   "name_en": "noon Egypt"
+  },
+  {
+   "slug": "airalo",
+   "code": "HAPPY50",
+   "verified_on": null,
+   "kind": "official",
+   "expires": "2026-12-28",
+   "name_ar": "إيرالو",
+   "name_en": "Airalo"
+  }
+ ]
+}

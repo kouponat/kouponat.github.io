@@ -647,3 +647,39 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
   for(var i=0;i<cards.length;i++) io.observe(cards[i]);
 })();
+
+/* expiry countdown: one small function, no library, nothing computed on the
+   server. Reads the date the page already shows and adds "2 days left" when
+   the end is close. Without JS the page keeps its plain expiry line. */
+(function(){
+  var nodes=document.querySelectorAll('[data-expires]'); if(!nodes.length) return;
+  var ar=/^ar/i.test(document.documentElement.lang||'');
+  var one=86400000;
+  var today=new Date(); today.setHours(0,0,0,0);
+  for(var i=0;i<nodes.length;i++){
+    var iso=nodes[i].getAttribute('data-expires');
+    var end=new Date(iso+'T00:00:00');
+    if(isNaN(end.getTime())) continue;
+    var days=Math.round((end-today)/one);
+    if(days<0||days>14) continue;
+    var label = ar
+      ? (days===0?'باقي اليوم':'باقي '+days+' يوم')
+      : (days===0?'ends today':(days===1?'1 day left':days+' days left'));
+    var span=document.createElement('span');
+    span.className='cd-left';
+    span.textContent=' · '+label;
+    nodes[i].appendChild(span);
+  }
+})();
+/* contact page: show what the visitor is reporting, from the link they came on */
+(function(){
+  var box=document.getElementById('report-prefill'); if(!box) return;
+  var q=new URLSearchParams(location.search);
+  var store=q.get('store'), code=q.get('code');
+  if(!store&&!code) return;
+  var ar=/^ar/i.test(document.documentElement.lang||'');
+  box.hidden=false;
+  box.textContent = ar
+    ? ('أنت تبلغ عن: '+(store||'')+(code?' — الكود '+code:'')+'. اكتب ده في رسالتك.')
+    : ('You are reporting: '+(store||'')+(code?' — code '+code:'')+'. Put that in your message.');
+})();
