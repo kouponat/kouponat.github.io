@@ -631,3 +631,19 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     apply(b.getAttribute('data-c'));
   });
 })();
+
+/* codes grid: reveal on scroll. No library: one IntersectionObserver, and if the
+   browser lacks it the cards simply stay visible (the class is never added). */
+(function(){
+  var grid=document.querySelector('.codes-grid'); if(!grid) return;
+  var cards=grid.querySelectorAll('.code-card'); if(!cards.length) return;
+  if(!('IntersectionObserver' in window)) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('codes-anim');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  for(var i=0;i<cards.length;i++) io.observe(cards[i]);
+})();
