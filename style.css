@@ -2724,3 +2724,36 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   #big-stores .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-big-hero.jpg)}
   #big-stores .ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-big-hero.jpg)}
 }
+
+/* ---------- light slides: the store's own colour washed to paper ----------
+   The photo is the same merchant shot, re-rendered on a pale wash of the
+   store's brand colour with a soft grey shadow under each product, so a white
+   product still reads. The copy is dark ink; the code box is white; the button
+   keeps the house gold. Every --scrim below is that store's light tint. */
+.ds-life3[data-store]{--scrim:226,228,232}
+.ds-life3[data-store="natural-touch"]{--scrim:223,224,226}
+.ds-life3[data-store="nakeel-aljwa"]{--scrim:247,242,230}
+.ds-life3[data-store="miniso"]{--scrim:249,226,227}
+.ds-life3[data-store="perfume-co"]{--scrim:226,228,232}
+.ds-life3[data-store="tfasel"]{--scrim:233,223,227}
+.ds-life3[data-store="dkny"]{--scrim:226,228,232}
+.ds-life3[data-store="reebok"]{--scrim:251,229,228}
+.ds-life3[data-store="clarks"]{--scrim:226,228,232}
+.ds-life3[data-store="mamas-and-papas"]{--scrim:226,228,232}
+.ds-life3[data-store="qasr-alawani"]{--scrim:239,216,214}
+.ds-life3[data-store="noon"]{--scrim:254,248,219}
+.ds-life3[data-store="namshi"]{--scrim:222,222,222}
+.ds-life3[data-store="mumzworld"]{--scrim:219,236,255}
+/* a soft tint at the bottom only: the picture keeps its own light, the words keep their ground */
+.ds-life3 .ds-shade{background:linear-gradient(to top,rgba(var(--scrim),.55) 0%,rgba(var(--scrim),.34) 34%,rgba(var(--scrim),.16) 62%,rgba(var(--scrim),.05) 84%,rgba(var(--scrim),0) 100%)}
+.ds-life3 .ds-copy3::before{background:linear-gradient(to left,rgba(255,255,255,.72) 0%,rgba(255,255,255,.58) 34%,rgba(255,255,255,.30) 62%,rgba(255,255,255,.08) 84%,rgba(255,255,255,0) 100%)}
+[dir="ltr"] .ds-life3 .ds-copy3::before{background:linear-gradient(to left,rgba(255,255,255,.72) 0%,rgba(255,255,255,.60) 52%,rgba(255,255,255,.40) 76%,rgba(255,255,255,.12) 90%,rgba(255,255,255,0) 100%)}
+.ds-life3 .ds-ar,.ds-life3 .ds-en,.ds-life3 .ds-offer3,.ds-life3 .ds-meta3,.ds-life3 .ds-val3{text-shadow:none}
+.ds-life3 .ds-ar{color:#121a28}
+.ds-life3 .ds-en{color:#39435a}
+.ds-life3 .ds-offer3{color:#1a2233}
+.ds-life3 .ds-meta3{color:#4c5669;opacity:1}
+.ds-life3 .ds-greet{color:#8a5a00;text-shadow:none}
+.ds-life3 .ds-val3{color:#0f1826;border-color:rgba(15,24,38,.40);background:rgba(255,255,255,.86)}
+.ds-life3 .ds-logo3{background:#fff;box-shadow:0 4px 14px rgba(20,30,50,.16)}
+.ds-life3 .ds-buy3{box-shadow:0 8px 20px rgba(20,30,50,.20)}
