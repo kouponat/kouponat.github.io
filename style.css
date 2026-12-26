@@ -2963,3 +2963,26 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
   .code-card .cc-logo{max-width:100%;margin-bottom:3px;padding:6px 7px;border-radius:9px}
   .code-card .cc-logo img{height:auto;max-height:100%;max-width:100%}
 }
+
+/* per-logo visual weight: the box is 2:1, each logo gets the height that makes
+   it read the same size as the others instead of the same physical height */
+.code-card.cc-qasralawani .cc-logo img{max-height:46%}
+.code-card.cc-the-luxury-closet .cc-logo img{max-height:46%}
+.code-card.cc-mumzworld .cc-logo img{max-height:46%}
+.code-card.cc-namshi .cc-logo img{max-height:54%}
+.code-card.cc-reebok .cc-logo img{max-height:54%}
+.code-card.cc-dkny .cc-logo img{max-height:62%}
+.code-card.cc-mamas-and-papas .cc-logo img{max-height:62%}
+.code-card.cc-clarks .cc-logo img{max-height:54%}
+.code-card.cc-perfume-co .cc-logo img{max-height:46%}
+.code-card.cc-miniso .cc-logo img{max-height:74%}
+.code-card.cc-noon .cc-logo img{max-height:62%}
+.code-card.cc-metro-brazil .cc-logo img{max-height:46%}
+.code-card.cc-nakeel-aljwa .cc-logo img{max-height:88%}
+.code-card.cc-natural-touch .cc-logo img{max-height:88%}
+.code-card.cc-loca-beauty .cc-logo img{max-height:62%}
+.code-card.cc-sukkar-store .cc-logo img{max-height:46%}
+.code-card.cc-lusha .cc-logo img{max-height:46%}
+.code-card.cc-tfasel .cc-logo img{max-height:54%}
+.code-card.cc-dar-al-maratib .cc-logo img{max-height:46%}
+.code-card.cc-dar-al-maratib .cc-logo,.code-card.cc-tfasel .cc-logo{padding:3px 5px}
