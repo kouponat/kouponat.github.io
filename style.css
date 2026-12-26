@@ -550,7 +550,8 @@ html.js .reveal.in{opacity:1;transform:none}
   .cat-bar-fw a{padding:8px 13px;font-size:14px}
 }
 @media(min-width:1200px){
-  .cat-bar-fw a{padding:8px 12px;font-size:13.5px}
+  .cat-bar-fw .cbf-inner{gap:4px}
+  .cat-bar-fw a{padding:8px 10px;font-size:13px}
 }
 
 /* v6.9: navy-and-amber palette carries into the category bar */
