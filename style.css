@@ -2964,3 +2964,11 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .two-codes-note{margin:0 0 12px;padding:12px 14px;background:#f4faf8;border:1px solid var(--line);border-inline-start:4px solid var(--teal,#0f6b5c);border-radius:12px;font-size:14px;line-height:1.6}
 
 .meta-ver2{margin:6px 0 0;font-size:13.5px;font-weight:700;color:var(--teal-deep,#0d5c52)}
+
+/* store page h1 on a phone: let it take two lines and keep the year off the code */
+.phero-head h1{overflow-wrap:anywhere;line-height:1.35}
+.phero-head h1 .h1-year{display:inline-block;white-space:nowrap}
+@media(max-width:560px){
+  .phero-head h1{font-size:clamp(20px,5.3vw,26px);line-height:1.45}
+  .phero-head h1 .h1-year{margin-inline-start:.25em}
+}
