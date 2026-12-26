@@ -32,7 +32,8 @@
      "href": "https://kouponat.pages.dev/en/noon",
      "text": "Full offer terms →"
     }
-   ]
+   ],
+   "layout": "photo"
   },
   {
    "id": "namshi",
@@ -65,7 +66,8 @@
      "href": "https://kouponat.pages.dev/en/namshi",
      "text": "Full offer terms →"
     }
-   ]
+   ],
+   "layout": "photo"
   },
   {
    "id": "mumzworld",
@@ -98,7 +100,8 @@
      "href": "https://kouponat.pages.dev/en/mumzworld",
      "text": "Full offer terms →"
     }
-   ]
+   ],
+   "layout": "photo"
   }
  ]
 }
