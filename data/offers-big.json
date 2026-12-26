@@ -1,0 +1,104 @@
+{
+ "what": "homepage slider for multi-department stores",
+ "offers": [
+  {
+   "id": "noon",
+   "name_ar": "نون",
+   "name_en": "noon",
+   "pct": "١٠٪",
+   "pct_en": "10%",
+   "cap": "كاش باك",
+   "cap_en": "cashback",
+   "disc_ar": "سقف الكاش باك حسب شروط برنامج نون",
+   "disc_en": "the cashback cap follows the noon programme terms",
+   "code": "ARWA2014",
+   "note_ar": "الإمارات · كاش باك حسب شروط برنامج نون",
+   "note_en": "UAE · cashback per the noon programme terms",
+   "open": "https://s.noon.com/43meSVy91Dc",
+   "page": "/noon",
+   "page_en": "/en/noon",
+   "logo": "/img/noon-logo.svg",
+   "verified": "2026-12-22",
+   "img": "/img/slide-noon-big-hero.jpg",
+   "img_m": "/img/slide-noon-big-hero-m.jpg",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/noon",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/noon",
+     "text": "Full offer terms →"
+    }
+   ]
+  },
+  {
+   "id": "namshi",
+   "name_ar": "نمشي",
+   "name_en": "namshi",
+   "pct": "٥٪",
+   "pct_en": "5%",
+   "cap": "كاش باك",
+   "cap_en": "cashback",
+   "disc_ar": "بحد أقصى ١٠ ريال أو درهم للطلب",
+   "disc_en": "capped at 10 riyals or dirhams per order",
+   "code": "nms330",
+   "note_ar": "السعودية والإمارات · متحقق في سلة حقيقية ٢٣ ديسمبر ٢٠٢٦",
+   "note_en": "Saudi Arabia and the UAE · tested in a real cart, 23 December 2026",
+   "open": "https://www.namshi.com/",
+   "page": "/namshi",
+   "page_en": "/en/namshi",
+   "logo": "/img/namshi-logo.svg",
+   "verified": "2026-12-23",
+   "img": "/img/slide-namshi-big-hero.jpg",
+   "img_m": "/img/slide-namshi-big-hero-m.jpg",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/namshi",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/namshi",
+     "text": "Full offer terms →"
+    }
+   ]
+  },
+  {
+   "id": "mumzworld",
+   "name_ar": "ممزورلد",
+   "name_en": "mumzworld",
+   "pct": "١٠٪",
+   "pct_en": "10%",
+   "cap": "خصم",
+   "cap_en": "off",
+   "disc_ar": "بحد أقصى ٤٠ ريال أو درهم",
+   "disc_en": "capped at 40 riyals or dirhams",
+   "code": "MOTASUQ",
+   "note_ar": "سبع بلاد · متحقق في سلة حقيقية ٢٤ ديسمبر ٢٠٢٦",
+   "note_en": "seven countries · tested in a real cart, 24 December 2026",
+   "open": "https://www.mumzworld.com/",
+   "page": "/mumzworld",
+   "page_en": "/en/mumzworld",
+   "logo": "/img/mumzworld-logo.svg",
+   "verified": "2026-12-24",
+   "img": "/img/slide-mumzworld-big-hero.jpg",
+   "img_m": "/img/slide-mumzworld-big-hero-m.jpg",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/mumzworld",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/mumzworld",
+     "text": "Full offer terms →"
+    }
+   ]
+  }
+ ]
+}

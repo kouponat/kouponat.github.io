@@ -379,10 +379,11 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
 
 /* ---------- homepage deals slider (v3) ---------- */
 (function(){
-  var root = document.getElementById('top-deals');
+  function initSliderRoot(rootId, trackId, dotsId, dataUrl){
+  var root = document.getElementById(rootId);
   if(!root) return;
-  var track = document.getElementById('ds-track');
-  var dotsBox = document.getElementById('ds-dots');
+  var track = document.getElementById(trackId);
+  var dotsBox = document.getElementById(dotsId);
   if(!track || !dotsBox) return;
 
   var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -464,7 +465,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   }
 
   if(window.fetch && window.Promise){
-    fetch('/data/offers.json', {cache:'no-cache'})
+    fetch(dataUrl, {cache:'no-cache'})
       .then(function(r){ if(!r.ok) throw new Error('offers ' + r.status); return r.json(); })
       .then(function(doc){ paint((doc && doc.offers) || []); })
       .catch(function(){ root.hidden = true; });
@@ -571,6 +572,9 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
 
   go(0); start();
   }
+  initSliderRoot('top-deals', 'ds-track', 'ds-dots', '/data/offers.json');
+  initSliderRoot('big-stores', 'bs-track', 'bs-dots', '/data/offers-big.json');
+}
 })();
 
 /* keep the published-code counter honest: it is derived from the cards, never typed by hand */
