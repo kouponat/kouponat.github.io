@@ -2991,3 +2991,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .code-card .cc-logo{width:100%;max-width:none;aspect-ratio:auto;height:auto;margin:0 auto 4px;justify-content:center}
 .code-card .cc-logo img{width:auto;height:auto;max-width:76%;max-height:64px;object-fit:contain;object-position:center;display:block}
 @media(max-width:520px){.code-card .cc-logo img{max-height:56px}}
+
+/* v9.1: the Natural Touch mark is white-on-transparent, so its strip plate needs the dark ground */
+.st-plate.plate-natural{background:radial-gradient(120% 120% at 32% 22%,#10233f 0%,#060f1f 72%);border-radius:10px}
