@@ -527,6 +527,28 @@ html.js .reveal.in{opacity:1;transform:none}
 .cat-bar a{display:inline-flex;align-items:center;gap:7px}
 .cat-ico{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
+
+/* homepage: store categories as one full-width bar, above the country filter */
+.cat-bar-fw{width:100%;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 4px}
+.cat-bar-fw .cbf-inner{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat-bar-fw .cbf-inner::-webkit-scrollbar{display:none}
+.cat-bar-fw a{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.cat-bar-fw a:hover{border-color:var(--teal);color:var(--teal-deep)}
+.cat-bar-fw .cat-n{font-size:11.5px;font-weight:700;background:rgba(0,0,0,.06);border-radius:999px;padding:1px 7px}
+.cat-bar-fw a[data-cat="fashion"]{background:#efeaf8;border-color:#ddd2ee;color:#4a3570}
+.cat-bar-fw a[data-cat="electronics"]{background:#e6eef9;border-color:#cfdcee;color:#17456f}
+.cat-bar-fw a[data-cat="beauty"]{background:#fbe9ef;border-color:#f0d3dd;color:#8a2f4d}
+.cat-bar-fw a[data-cat="grocery"]{background:#e8f2e7;border-color:#d2e6d0;color:#2c5c33}
+.cat-bar-fw a[data-cat="baby"]{background:#e3f1f1;border-color:#cce4e4;color:#17585c}
+.cat-bar-fw a[data-cat="jewellery"]{background:#fbf0da;border-color:#f0e0bd;color:#7a520f}
+.cat-bar-fw a[data-cat="dining"]{background:#f7ece3;border-color:#ecd9c9;color:#6d3a1c}
+.cat-bar-fw a[data-cat="home"]{background:#e9edf3;border-color:#d5dce6;color:#2f435f}
+.cat-bar-fw a[data-cat="travel"]{background:#e6f2f0;border-color:#cfe4e1;color:#155e58}
+@media(min-width:900px){
+  .cat-bar-fw .cbf-inner{flex-wrap:wrap;justify-content:center;overflow:visible;padding:14px 24px}
+}
+
 /* v6.9: navy-and-amber palette carries into the category bar */
 .cat-bar{display:block;overflow:hidden;padding:14px 0 4px;margin:0;position:relative}
 .cat-track{display:flex;gap:8px;width:max-content;padding:0 18px;will-change:transform;
