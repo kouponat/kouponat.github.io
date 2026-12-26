@@ -468,7 +468,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     fetch(dataUrl, {cache:'no-cache'})
       .then(function(r){ if(!r.ok) throw new Error('offers ' + r.status); return r.json(); })
       .then(function(doc){ paint((doc && doc.offers) || []); })
-      .catch(function(){ root.hidden = true; });
+      .catch(function(e){ try{ window.__sliderErr = String((e && e.stack) || e); }catch(_){} root.hidden = true; });
   } else { root.hidden = true; }
 
   function initSlider(){
