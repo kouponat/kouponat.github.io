@@ -318,6 +318,17 @@ def check_sitemap(rels, fetch):
                     add("FAIL", "8 sitemap", "sitemap.xml", "sitemap URL HTTP %s: %s" % (code, u))
 
 
+def check_dates(rels):
+    """A panel's default end date (2041, 2099, 1970) is not a real date."""
+    for rel in rels:
+        s = text_of(read(rel))
+        for m in re.finditer(r"(?<![\w=])(20[4-9]\d|1970)(?![\w])", s):
+            tok = m.group(0)
+            ctx = re.sub(r"\s+", " ", s[max(0, m.start() - 60):m.start() + 30])
+            add("FAIL", "10 dates", rel, "placeholder date %s: ...%s..." % (tok, ctx))
+            break
+
+
 # ----------------------------------------------------------------- 9 content
 def check_content(rels):
     for rel in rels:
@@ -396,6 +407,7 @@ def main():
         ("7", lambda: check_links(rels, fetcher)),
         ("8", lambda: check_sitemap(rels, fetcher)),
         ("9", lambda: check_content(rels)),
+        ("10", lambda: check_dates(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
