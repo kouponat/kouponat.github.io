@@ -3017,3 +3017,6 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .more-link a:hover{text-decoration:underline}
 .alert-code{display:block!important;background:#b3261e!important;color:#fff!important;font-weight:800!important;font-size:18px!important;padding:16px 18px!important;border-radius:10px!important;text-align:center!important;margin:14px 0!important;line-height:1.7!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important}
 .alert-code b{color:#fff!important}
+.brands-cross{margin:6px 0 18px;font-size:15px;line-height:2}
+.brands-cross a{color:var(--gold-dark,#8a6d1f);font-weight:700;text-decoration:none}
+.brands-cross a:hover{text-decoration:underline}
