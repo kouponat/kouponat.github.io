@@ -2433,7 +2433,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .ds-life3[data-store="noon"]{--scrim:12,12,12}
 [dir="rtl"] .ds-life3[data-store="noon"] .ds-copy3::before{inset:-40px -20px -40px 0;
   background:linear-gradient(to left, rgba(var(--scrim),.90) 0%, rgba(var(--scrim),.88) 44%, rgba(var(--scrim),.74) 66%, rgba(var(--scrim),.42) 82%, rgba(var(--scrim),.12) 93%, rgba(var(--scrim),0) 100%)}
-.ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero.jpg?v=20);background-position:left center}
+.ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero.jpg?v=22);background-position:left center}
 .ds-life3[data-store="noon"] .ds-buy3{background:linear-gradient(180deg,#feee00,#eeda00);color:#111}
 .ds-life3[data-store="noon"] .ds-buy3.is-copied{background:linear-gradient(180deg,#a8e6a3,#7fd47a);color:#0f1a2c}
 @media (min-width:860px){
@@ -2870,11 +2870,11 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 /* css re-published 2026-12-26 10:21 after a zero-filled blob; no rule changed */
 /* the three big stores in the one slider: their four-department art on both
    screens, so a phone never falls back to the wide desktop picture */
-.ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero.jpg?v=20);background-position:center}
+.ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero.jpg?v=22);background-position:center}
 .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero.jpg?v=20);background-position:center}
 .ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-hero.jpg?v=20);background-position:center}
 @media (max-width:859px){
-  .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero-m.jpg?v=20)}
+  .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero-m.jpg?v=22)}
   .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-m.jpg?v=20)}
   .ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-hero-m.jpg?v=20)}
 }
