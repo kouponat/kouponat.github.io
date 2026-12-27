@@ -3020,3 +3020,6 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .brands-cross{margin:6px 0 18px;font-size:15px;line-height:2}
 .brands-cross a{color:var(--gold-dark,#8a6d1f);font-weight:700;text-decoration:none}
 .brands-cross a:hover{text-decoration:underline}
+.brands-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;list-style:none!important;padding:0!important;margin:0!important}
+.brands-grid>li{width:auto!important;margin:0!important}
+@media(max-width:640px){.brands-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
