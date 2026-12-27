@@ -3053,3 +3053,32 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .ds-life3.ds-link .ds-copy3{padding-bottom:clamp(18px,2.4vw,34px)}
 .ds-life3.ds-link .ds-meta3{opacity:1;font-weight:600;color:#2e3947}
 @media (max-width:859px){.ds-life3.ds-link .ds-copy3{padding:0 16px 32px}}
+
+/* ---------- English pages, 2026-12-27: the slider copy ----------
+   The Arabic slide keeps its words on the right, over a light photo. On the
+   English page the copy column ran the full width of the slide, so the store
+   name sat at the far right and the offer line crossed the picture with nothing
+   behind it: on a busy photo the words vanished into the products. One column on
+   the left now, everything left-aligned, white words over the store's own colour. */
+@media (min-width:860px){
+  [dir="ltr"] .ds-life3 .ds-copy3{left:0;right:auto;width:min(620px,46%);
+    padding:0 0 0 clamp(26px,5.6vw,88px);align-items:flex-start;text-align:left}
+  [dir="ltr"] .ds-life3 .ds-copy3::before{display:block;content:"";position:absolute;
+    inset:-40px -150px -40px -40px;z-index:-1;
+    background:linear-gradient(to right,rgba(var(--scrim),.95) 0%,rgba(var(--scrim),.90) 48%,
+      rgba(var(--scrim),.66) 74%,rgba(var(--scrim),.28) 88%,rgba(var(--scrim),0) 100%)}
+}
+[dir="ltr"] .ds-life3 .ds-names{align-items:flex-start;text-align:left}
+[dir="ltr"] .ds-life3 .ds-ar,[dir="ltr"] .ds-life3 .ds-en,[dir="ltr"] .ds-life3 .ds-greet,
+[dir="ltr"] .ds-life3 .ds-offer3,[dir="ltr"] .ds-life3 .ds-meta3,[dir="ltr"] .ds-life3 .ds-val3{
+  color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.8)}
+[dir="ltr"] .ds-life3 .ds-logo3{align-self:flex-start}
+[dir="ltr"] .ds-life3 .ds-val3{border-color:rgba(255,255,255,.78);background:rgba(255,255,255,.12)}
+[dir="ltr"] .ds-life3 .ds-meta3{opacity:.95;color:#eef3f9}
+[dir="ltr"] .ds-life3.ds-link .ds-meta3{color:#eef3f9;font-weight:600}
+/* one dot style in both directions: the slide you are on is the long navy one.
+   The per-store brand colour used to paint the active dot, so on a slide whose
+   band carries that same colour the dot disappeared. */
+.deals-slider .ds-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;
+  background:rgba(15,26,44,.26);transition:width .2s ease,background .2s ease}
+.deals-slider .ds-dots button[aria-selected="true"]{width:24px;border-radius:6px;background:#0f1a2c}
