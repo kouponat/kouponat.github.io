@@ -160,7 +160,20 @@ def head_foot(lang):
     return s[:i], s[s.index('<footer'):]
 
 
+
+def _clip_desc(d, hi=160, lo=140):
+    """قاعدة السيو: الوصف بين ١٤٠ و١٦٠ حرف. الصفحات المولّدة هنا بتتكتب في كل نشر،
+    فأي قص لازم يحصل في السكربت نفسه مش في الـHTML."""
+    d = re.sub(r"\s+", " ", d).strip()
+    if len(d) <= hi:
+        return d
+    cut = d[:hi]
+    i = cut.rfind(" ")
+    return (cut[:i] if i >= lo else cut).rstrip(" —-،,:")
+
+
 def head(lang, title, desc, base, ld):
+    desc = _clip_desc(desc)
     h, f = head_foot(lang)
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, h, flags=re.S)
     old = re.search(r'<meta name="description" content="([^"]*)">', h).group(1)
@@ -241,7 +254,7 @@ def build_verified(items, today, lang):
         if len(title) > 60:
             title = 'أكواد شغالة النهاردة: متحقق منها في آخر ٧ أيام'
         desc = ('%d كود اتأكدنا منهم في سلة حقيقية في آخر ٧ أيام، بتاريخ كل واحد جنبه. '
-                'الصفحة بتتولد من سجل التحقق بتاعنا وبتتحدث مع كل نشر.' % n)
+                'الصفحة بتتولد من سجل التحقق بتاعنا وبتتحدث مع كل نشر، وكل سطر جنبه المتجر والكود وتاريخ التجربة.' % n)
         url, alt = SITE + '/verified', SITE + '/en/verified'
         h1 = 'أكواد شغالة النهاردة — كلها متحقق منها في آخر ٧ أيام'
         lead = ('الصفحة دي مش قايمة منسوخة: كل كود تحت <b>اتجرب في سلة حقيقية</b> وبنكتب تاريخ تجربته جنبه، '
