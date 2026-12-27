@@ -360,3 +360,17 @@ html.season-on .cf-btn,html.season-page .cf-btn{background:#fff8e8;border-color:
 .season-hero.has-bg .sh-kicker,.season-hero.has-bg h1,
 .season-hero.has-bg .sh-sub,.season-hero.has-bg .sh-facts{color:#0f1a2c}
 .season-hero.has-bg .sh-fact{border-color:rgba(15,26,44,.28);color:#0f1a2c}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — بابا نويل في بلوك رأس السنة التلجي: على الجناب، مش على النص
+   ولا الأزرار، وأصغر على الموبايل. الرسمة SVG محلية. */
+.season-hero.has-bg{position:relative}
+.season-hero.has-bg::before{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  inset-inline-start:max(10px,3vw);bottom:0;
+  width:clamp(120px,14vw,210px);height:clamp(142px,17vw,250px);
+  background:url(/img/santa.svg) no-repeat bottom center/contain;
+  filter:drop-shadow(0 10px 18px rgba(60,90,130,.28));
+}
+@media (max-width:859px){
+  .season-hero.has-bg::before{width:96px;height:114px;inset-inline-start:8px;bottom:6px;opacity:.96}
+}
