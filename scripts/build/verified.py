@@ -168,7 +168,8 @@ def card(it, lang):
         name = it['name_en'] or it['store']
         src = it['logo_en'] or it['logo']; alt = it['logo_alt_en'] or name
         w = it['w_en'] or it['w']; h = it['h_en'] or it['h']
-        price = '%s to %s' % (en_num(it['before']), en_num(it['after']))
+        b, a = en_num(it['before']), en_num(it['after'])
+        price = '%s to %s' % (b, a) if (b or a) else 'checked in a real cart'
         date = 'Verified %s' % it['date']
         cta = 'Page and code'
     logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async">'
