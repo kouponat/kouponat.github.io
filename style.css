@@ -3268,3 +3268,8 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .vcard-meta{font-size:13px;opacity:.7}
 .vcard-code{margin-inline-start:auto;font-weight:800;font-size:15px;white-space:nowrap}
 .vcard-note{grid-column:1/-1;font-size:12.5px;line-height:1.7;opacity:.8;margin:-4px 2px 2px;padding-inline-start:6px;border-inline-start:2px solid rgba(20,53,107,.18)}
+
+/* لوجو نون على الأصفر: الشريحة نفسها تبقى صفراء واللوجو يملأها بدل ما يبقى مربع صغير جوه بلاطة بيضاء (٢٧ ديسمبر ٢٠٢٦) */
+.logo-chip.plate-noon{padding:0;background:transparent;border-radius:8px;overflow:hidden}
+.logo-chip.plate-noon img{height:100%;max-height:100%;width:auto;max-width:100%;border-radius:8px}
+.cc-logo img[src*="noon-logo"],.st-plate img[src*="noon-logo"],.logo-plate img[src*="noon-logo"]{height:100%;max-height:100%;width:auto;border-radius:6px}
