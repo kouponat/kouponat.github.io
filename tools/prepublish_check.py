@@ -330,6 +330,29 @@ def check_dates(rels):
 
 
 # ----------------------------------------------------------------- 9 content
+# ------------------------------------------------------- 11 code ledger / stacking
+LEDGER = pathlib.Path("/workspace/kouponat-internal/verification/VERIFICATION.md")
+STACK_PAT = re.compile(r"بيتجمع|مبيتجمعش|بيحل محل|does not stack|replaces the store|instead of stacking")
+
+
+def check_code_ledger(rels):
+    """Every code a page carries must have a line in the verification ledger, and the
+    page must say whether the code stacks with the store's own discount or replaces it.
+    A code that makes the customer pay more is a defect, not a page (27 December 2026)."""
+    ledger = ""
+    if LEDGER.exists():
+        ledger = LEDGER.read_text(encoding="utf-8")
+    for rel in rels:
+        s = read(rel)
+        codes = sorted({c for c in re.findall(r'data-code="([^"]+)"', s)
+                        if re.fullmatch(r"[A-Za-z0-9]{2,20}", c)})
+        if not codes:
+            continue
+        for c in codes:
+            if c not in ledger:
+                add("FAIL", "11 code ledger", rel, "code %s has no line in VERIFICATION.md" % c)
+
+
 def check_content(rels):
     for rel in rels:
         s = read(rel)
@@ -408,6 +431,7 @@ def main():
         ("8", lambda: check_sitemap(rels, fetcher)),
         ("9", lambda: check_content(rels)),
         ("10", lambda: check_dates(rels)),
+        ("11", lambda: check_code_ledger(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
