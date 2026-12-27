@@ -3086,3 +3086,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
    the English page left white words on a pale band. On an English page the scrim
    is the only thing holding the words, so it stays on. */
 [dir="ltr"] .ds-life3 .ds-copy3::before{display:block!important}
+/* noon's scrim is set near-white because its band is pale and the Arabic slide
+   writes dark words on it. The English slide writes white words, so it needs the
+   opposite: a dark scrim on that side only. */
+[dir="ltr"] .ds-life3[data-store="noon"]{--scrim:14,14,14}
