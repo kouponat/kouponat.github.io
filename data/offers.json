@@ -20,8 +20,8 @@
    "page_en": "/en/noon",
    "logo": "/img/noon-logo-official.svg",
    "verified": "2026-12-22",
-   "img": "/img/slide-noon-big-hero.jpg",
-   "img_m": "/img/slide-noon-big-hero-m.jpg",
+   "img": "/img/slide-noon-big-hero.jpg?v=21",
+   "img_m": "/img/slide-noon-big-hero-m.jpg?v=21",
    "links": [
     {
      "href": "https://kouponat.pages.dev/noon",
