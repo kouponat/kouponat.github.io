@@ -383,10 +383,18 @@ def check_currency(rels):
         if not allowed:
             add("FAIL", "12 currency", rel, "unknown data-country %s" % cc)
             continue
-        bad = sorted(t for t in ALL_CUR - allowed if t in s)
+        bad = set()
+        for tok in ALL_CUR - allowed:
+            for m in re.finditer(re.escape(tok), s):
+                window = s[max(0, m.start() - 90):m.end() + 90]
+                if "معلن" in window or "published" in window.lower():
+                    continue  # the programme's own cap, named with its currency
+                bad.add(tok)
+                break
         if bad:
             add("FAIL", "12 currency", rel,
-                "country %s page carries %s" % (cc, ", ".join(bad)))
+                "country %s page carries %s outside a published-cap sentence"
+                % (cc, ", ".join(sorted(bad))))
         else:
             add("PASS", "12 currency", rel, "currency matches %s" % cc)
 
