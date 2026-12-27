@@ -1,5 +1,5 @@
 {
- "_comment": "Single source of truth for the home slider. Only stores with a real horizontal product photo from the store's own site appear here (layout: photo). A store without one stays off the slider until a photo is found; its code still lives on its own page. Change a row here and the slide follows.",
+ "_comment": "Single source of truth for the home slider: ten stores, in this order. layout=photo is a store with a real horizontal product photo from its own site and a code; layout=link is a store whose page carries no code at all (a commission link only) — its slide shows one button to the store and never claims a code. A store without a photo, or whose code is rejected, stays off the slider; its page still lives. Change a row here and the slide changes on both the Arabic and the English home page: the copy is name_ar/name_en, and every other field has an _ar and an _en form.",
  "updated": "2026-12-24",
  "offers": [
   {
