@@ -311,6 +311,28 @@
    "date_ar": "25 ديسمبر 2026"
   },
   {
+   "store": "نمشي",
+   "code": "C5M18",
+   "date": "2026-12-25",
+   "before": "٤٥٨٫٠٠ ر.س",
+   "after": "٤٥٨٫٠٠ ر.س",
+   "diff": "كاش باك ١٠٫٠٠ (السقف)",
+   "result": "ناجح",
+   "path": "/namshi",
+   "logo": "https://kouponat.pages.dev/img/namshi-logo.svg",
+   "logo_alt": "شعار نمشي",
+   "w": "240",
+   "h": "80",
+   "title": "كود خصم نمشي nms330 ٢٠٢٧ — كاش باك ٥٪",
+   "name_en": "Namshi",
+   "logo_en": "https://kouponat.pages.dev/img/namshi-logo.svg",
+   "logo_alt_en": "Namshi logo",
+   "w_en": "200",
+   "h_en": "96",
+   "iso": "2026-12-25",
+   "date_ar": "25 ديسمبر 2026"
+  },
+  {
    "store": "نون مصر",
    "code": "34MN8",
    "date": "2026-12-25",

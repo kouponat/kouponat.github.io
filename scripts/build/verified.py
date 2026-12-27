@@ -21,7 +21,7 @@ SITE = 'https://kouponat.pages.dev'
 LEDGER = '/workspace/kouponat-internal/verification/VERIFICATION.md'
 WINDOW_DAYS = 7
 # أكواد اتشالت من الموقع بقرار، فمش بتظهر في الصفحات المولّدة حتى لو ليها سطر ناجح
-EXCLUDE = {'C5M18': 'اتشال من صفحة نمشي السعودية؛ تسجيله على حساب كودماب مش مثبت'}
+EXCLUDE = {}  # C5M18 اتأكد إنه مسجّل على حساب كودماب (٢٧ ديسمبر) — مفيش استثناءات دلوقتي
 
 AR_D = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 AR_R = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -161,7 +161,9 @@ def card(it, lang):
     if lang == 'ar':
         name = it['store']
         src = it['logo']; alt = it['logo_alt'] or name; w = it['w']; h = it['h']
-        price = '%s ← %s' % (it['before'], it['after'])
+        price = ('%s ← %s' % (it['before'], it['after'])
+                 if re.search(r'\d', it['after'].translate(AR_D))
+                 else '%s · %s' % (it['before'], it['diff']))
         date = 'تحقق %s' % it['date_ar']
         cta = 'الصفحة والكود'
     else:
@@ -169,7 +171,8 @@ def card(it, lang):
         src = it['logo_en'] or it['logo']; alt = it['logo_alt_en'] or name
         w = it['w_en'] or it['w']; h = it['h_en'] or it['h']
         b, a = en_num(it['before']), en_num(it['after'])
-        price = '%s to %s' % (b, a) if (b or a) else 'checked in a real cart'
+        price = ('%s to %s' % (b, a) if (b and a) else
+                 '%s (%s)' % (b, en_num(it['diff'])) if b else 'checked in a real cart')
         date = 'Verified %s' % it['date']
         cta = 'Page and code'
     logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async">'

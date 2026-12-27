@@ -29,4 +29,6 @@ export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cq_deploy -o IdentitiesOnly=yes -o Str
 git fetch -q origin
 git rebase origin/main >/dev/null
 git push -q origin HEAD:main
+printf '%s\n' $files | python3 /workspace/kouponat-internal/scripts/submit_indexnow.py || true
+
 git log --oneline -1
