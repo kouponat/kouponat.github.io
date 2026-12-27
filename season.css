@@ -296,3 +296,36 @@ html.season-page .cf-btn{background:#fff8e8;border-color:rgba(176,122,36,.30);co
 }
 .season-hero.has-bg .sb-bg{background:#12100e}
 .season-hero.has-bg{border-bottom:1px solid rgba(214,164,74,.55)}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — قرار محمد النهائي: الهيدر وشريط المناسبة = تلج وشتاء (أبيض/
+   أزرق جليدي/فضي) واللوجو والنص كحلي غامق. مفيش دهبي هنا. وبلوك الموسم فحمي
+   بلمعة دهبي، والهيرو الرئيسي كحلي — تلات طبقات مختلفة. */
+html.season-on .season-strip,
+html.season-page .season-strip{
+  background:linear-gradient(90deg,#e3eefa 0%,#f4f9ff 50%,#e3eefa 100%);
+  color:#0f1a2c;border-bottom:1px solid #b9cde3;
+}
+html.season-on .season-strip *,
+html.season-page .season-strip *{color:#0f1a2c}
+html.season-on .season-strip .ss-link,
+html.season-page .season-strip .ss-link{color:#0f1a2c;border-bottom-color:rgba(15,26,44,.45)}
+html.season-on .site-head,
+html.season-page .site-head,
+html.season-on .site-head.scrolled,
+html.season-page .site-head.scrolled{
+  background:linear-gradient(180deg,#ffffff 0%,#e6f0fa 100%);
+  border-bottom:1px solid #b9cde3;
+  box-shadow:0 10px 22px -18px rgba(20,45,80,.55);
+}
+html.season-on .site-head .brand,
+html.season-page .site-head .brand,
+html.season-on .site-head .head-nav a,
+html.season-page .site-head .head-nav a{color:#0f1a2c}
+html.season-on .site-head .lang-switch,
+html.season-page .site-head .lang-switch{color:#0f1a2c;border-color:rgba(15,26,44,.22);background:#fff}
+html.season-on .cat-bar-fw,
+html.season-page .cat-bar-fw{background:#f4f9ff;border-bottom:1px solid rgba(185,205,227,.9)}
+html.season-on .country-filter,
+html.season-page .country-filter{background:#f4f9ff}
+html.season-on .cf-btn,
+html.season-page .cf-btn{background:#fff;border-color:rgba(185,205,227,.95);color:#0f1a2c}
