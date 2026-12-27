@@ -18,7 +18,7 @@
       "open": "https://s.noon.com/43meSVy91Dc",
       "page": "/noon",
       "page_en": "/en/noon",
-      "logo": "/img/noon-logo.svg",
+      "logo": "/img/noon-logo-official.svg",
       "verified": "2026-12-22",
       "img": "/img/slide-noon-big-hero.jpg",
       "img_m": "/img/slide-noon-big-hero-m.jpg",
@@ -176,7 +176,7 @@
       "open": "https://www.mumzworld.com/",
       "page": "/mumzworld",
       "page_en": "/en/mumzworld",
-      "logo": "/img/mumzworld-logo.svg",
+      "logo": "/img/mumzworld-logo-en.svg",
       "verified": "2026-12-24",
       "img": "/img/slide-mumzworld-big-hero.jpg",
       "img_m": "/img/slide-mumzworld-big-hero-m.jpg",
@@ -250,7 +250,7 @@
       "page_en": "/en/reebok",
       "img": "/img/slide-reebok-hero.jpg",
       "img_m": "/img/slide-reebok-hero-m.jpg",
-      "logo": "/img/reebok-logo.webp",
+      "logo": "/img/reebok-logo-official.png",
       "links": [
         {
           "href": "https://kouponat.pages.dev/reebok",
