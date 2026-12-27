@@ -32,7 +32,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-ROOT = pathlib.Path(os.environ.get("KOUPONAT_REPO", "/workspace/kouponat-fix"))
+ROOT = pathlib.Path(os.environ.get("KOUPONAT_REPO") or pathlib.Path(__file__).resolve().parent.parent)
 BASE = "https://kouponat.pages.dev"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 
@@ -353,6 +353,44 @@ def check_code_ledger(rels):
                 add("FAIL", "11 code ledger", rel, "code %s has no line in VERIFICATION.md" % c)
 
 
+# ------------------------------------------------------------- 12 currency
+COUNTRY_CUR = {
+    "qa": {"ر.ق", "QAR", "ريال قطري"},
+    "kw": {"د.ك", "KWD", "دينار كويتي"},
+    "sa": {"ر.س", "SAR", "ريال سعودي"},
+    "ae": {"د.إ", "AED", "درهم"},
+    "bh": {"د.ب", "BHD"},
+    "om": {"ر.ع", "OMR"},
+    "eg": {"ج.م", "EGP", "جنيه"},
+}
+ALL_CUR = {"درهم", "AED", "ر.ق", "QAR", "د.ك", "KWD", "ر.س", "SAR",
+           "د.ب", "BHD", "ر.ع", "OMR", "ج.م", "EGP"}
+
+
+def check_currency(rels):
+    """A country page must carry that country's currency and no other.
+
+    The page declares its country with data-country="xx" on the hero section;
+    a Qatar page that says "40 AED" tells the reader the wrong currency, which
+    is the kind of error a customer notices immediately (27 December 2026)."""
+    for rel in rels:
+        s = read(rel)
+        m = re.search(r'data-country="([a-z]{2})"', s)
+        if not m:
+            continue
+        cc = m.group(1)
+        allowed = COUNTRY_CUR.get(cc)
+        if not allowed:
+            add("FAIL", "12 currency", rel, "unknown data-country %s" % cc)
+            continue
+        bad = sorted(t for t in ALL_CUR - allowed if t in s)
+        if bad:
+            add("FAIL", "12 currency", rel,
+                "country %s page carries %s" % (cc, ", ".join(bad)))
+        else:
+            add("PASS", "12 currency", rel, "currency matches %s" % cc)
+
+
 def check_content(rels):
     for rel in rels:
         s = read(rel)
@@ -432,6 +470,7 @@ def main():
         ("9", lambda: check_content(rels)),
         ("10", lambda: check_dates(rels)),
         ("11", lambda: check_code_ledger(rels)),
+        ("12", lambda: check_currency(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
