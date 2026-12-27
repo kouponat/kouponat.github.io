@@ -105,6 +105,10 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
       var code=btn.getAttribute('data-code')||'';
       var url=btn.getAttribute('data-open')||'';
       var name=btn.getAttribute('data-name')||T('المتجر','the store');
+      /* a coupon button with no code is a plain "go to the store" button: open the
+         store and stop. Never say a code was copied, never open the empty code
+         modal (that empty box is what broke /temu on 2026-12-27). */
+      if(!code){ if(url){ try{ window.open(url,'_blank','noopener'); }catch(e){} } return; }
       var win=null;
       if(url){ try{ win=window.open(url,'_blank','noopener'); }catch(e){ win=null; } }
       copy(code).then(function(ok){
