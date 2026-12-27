@@ -3,6 +3,28 @@
  "window_days": 7,
  "codes": [
   {
+   "store": "عزران",
+   "code": "CM6C2",
+   "date": "2026-12-27",
+   "before": "٣٧٨٫٢٧ ر.س",
+   "after": "٣٤٠٫٤٤ ر.س",
+   "diff": "٣٧٫٨٣ (١٠٫٠٪)",
+   "result": "ناجح — بحساب مسجل (الكود مش بيشتغل للزائر). سلة ٤٣٥٫٠١ ← ملخص ٣٧٨٫٢٧ بعد خصم المتجر ٥٦٫٧٤ ← خصم الكود ٣٧٫٨٣ ← ٣٤٠٫٤٤، وضريبة ٥١٫٠٦ فالإجمالي ٣٩١٫٥٠",
+   "path": "/azran",
+   "logo": "https://kouponat.pages.dev/img/azran-logo.png",
+   "logo_alt": "شعار عسل عزران",
+   "w": "240",
+   "h": "251",
+   "title": "كود عزران CM6C2 ٢٠٢٧ — خصم ١٠٪ بحساب مسجل",
+   "name_en": "Azran honey",
+   "logo_en": "https://kouponat.pages.dev/img/azran-logo.png",
+   "logo_alt_en": "Azran honey logo",
+   "w_en": "240",
+   "h_en": "251",
+   "iso": "2026-12-27",
+   "date_ar": "27 ديسمبر 2026"
+  },
+  {
    "store": "آيستوريا iStoria",
    "code": "CM6AN",
    "date": "2026-12-27",
