@@ -3104,3 +3104,15 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 [dir="ltr"] .ds-life3 .ds-names .ds-ar{display:none}
 [dir="ltr"] .ds-life3 .ds-names .ds-en{font-size:clamp(28px,2.9vw,42px);font-weight:700;
   letter-spacing:-.01em;text-align:left;opacity:1}
+/* noon's own art is a pale cream band and the Arabic slide writes dark words on
+   it. On the English page the words were white, so the band had to be darkened
+   behind them and that dark block sat on the picture like a pasted rectangle.
+   noon's brand is black on cream, so the English slide now does what the Arabic
+   one does: dark words on the band as it is. */
+[dir="ltr"] .ds-life3[data-store="noon"]{--scrim:254,248,219}
+[dir="ltr"] .ds-life3[data-store="noon"] .ds-ar,
+[dir="ltr"] .ds-life3[data-store="noon"] .ds-en,
+[dir="ltr"] .ds-life3[data-store="noon"] .ds-offer3,
+[dir="ltr"] .ds-life3[data-store="noon"] .ds-meta3,
+[dir="ltr"] .ds-life3[data-store="noon"] .ds-val3{color:#0f1a2c;text-shadow:none}
+[dir="ltr"] .ds-life3[data-store="noon"] .ds-val3{border-color:rgba(15,26,44,.5);background:rgba(255,255,255,.6)}
