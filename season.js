@@ -18,7 +18,9 @@
   var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function dayMonth(d) {
-    return (EN ? MONTHS_EN[d.getMonth()] : MONTHS_AR[d.getMonth()]) + ' ' + num(d.getDate());
+    /* عربي: اليوم قبل الشهر («١ يناير»)، إنجليزي: الشهر قبل اليوم («1 January») */
+    return EN ? MONTHS_EN[d.getMonth()] + ' ' + d.getDate()
+              : num(d.getDate()) + ' ' + MONTHS_AR[d.getMonth()];
   }
   function el(tag, cls, html) {
     var e = document.createElement(tag);
@@ -48,7 +50,8 @@
     var range = occ.day_range && occ.day_range.length === 2 ? (dayMonth(parseDay(occ.day_range[0])) + ' – ' + dayMonth(parseDay(occ.day_range[1]))) : dayMonth(day);
     var diff = Math.round((day - today) / DAY);
     var left;
-    if (diff > 1) left = t('فاضل ' + num(diff) + ' أيام', num(diff) + ' days to go');
+    if (diff > 2) left = t('فاضل ' + num(diff) + ' أيام', num(diff) + ' days to go');
+    else if (diff === 2) left = t('فاضل يومين', '2 days to go');
     else if (diff === 1) left = t('فاضل يوم واحد', 'One day to go');
     else if (diff === 0) left = t('النهاردة', 'Today');
     else if (today <= end) left = t('العرض مستمر', 'Offers still on');
@@ -116,6 +119,38 @@
     else if (head && head.parentNode) head.parentNode.insertBefore(banner, head.nextSibling);
     else document.body.insertBefore(banner, strip.nextSibling);
   }
+
+  /* صفحة العروض الموسمية: هي نفسها الموسم، فمفيش بانر ولا شريط فوقها.
+     بس لو الموسم خلص: شريط «انتهى الموسم» + إخفاء أي كود منتهي. */
+  function seasonPage() {
+    var hero = document.querySelector('.season-hero[data-occasion]');
+    if (!hero) return false;
+    var id = hero.getAttribute('data-occasion');
+    fetch('/data/occasions.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('occasions'); return r.json(); })
+      .then(function (doc) {
+        var list = (doc && doc.occasions) || [], occ = null, i;
+        for (i = 0; i < list.length; i++) { if (list[i].id === id) { occ = list[i]; break; } }
+        if (!occ) return;
+        var today = startOfToday(), shown = 0;
+        var cards = document.querySelectorAll('.codes-grid .code-card');
+        Array.prototype.forEach.call(cards, function (card) {
+          var exp = card.getAttribute('data-expires');
+          if (exp && parseDay(exp) < today) { card.parentNode.removeChild(card); return; }
+          shown++;
+        });
+        var n = document.getElementById('codes-n');
+        if (n) n.textContent = EN ? shown + (shown === 1 ? ' code' : ' codes') : num(shown) + ' كودًا';
+        if (occ.window && today > parseDay(occ.window.end)) {
+          root.classList.add('season-over');
+          var bar = document.getElementById('season-over');
+          if (bar) bar.hidden = false;
+        }
+      })
+      .catch(function () {});
+    return true;
+  }
+  if (seasonPage()) return;
 
   if (!window.fetch || !window.Promise) return;
   fetch('/data/occasions.json', { cache: 'no-cache' })

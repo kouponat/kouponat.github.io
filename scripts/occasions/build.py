@@ -116,10 +116,25 @@ HEAD = """<!doctype html>
 """
 
 TAIL = """<script src="/app.js?v={jsv}" defer></script>
+<script src="/season.js?v={seasonv}" defer></script>
 <script data-goatcounter="https://kouponat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
+
+
+def over_bar(en, name, year):
+    """شريط «انتهى الموسم» — مخفي في الصفحة، وبيظهره season.js بعد نهاية النافذة."""
+    if en:
+        txt = (f'<strong>The {name} {year} season has ended.</strong> This page stays up as an archive: '
+               'only codes that are still valid are shown. ')
+        link = '<a href="https://kouponat.pages.dev/en/">The latest offers and codes →</a>'
+    else:
+        txt = (f'<strong>انتهى موسم {name} {year}.</strong> الصفحة باقية كأرشيف: '
+               'الأكواد الظاهرة هي اللي لسه صالحة بس. ')
+        link = '<a href="https://kouponat.pages.dev/">أحدث العروض والأكواد ←</a>'
+    return ('<div class="season-over-bar" id="season-over" role="status" hidden>'
+            f'<div class="sob-in">{txt}{link}</div></div>\n')
 
 
 def build_page(occ, cards, header, footer, cssv, jsv, seasonv, lang):
@@ -152,7 +167,7 @@ def build_page(occ, cards, header, footer, cssv, jsv, seasonv, lang):
                   '<span class="sh-fact">أكواد متحققة في سلة</span>',
                   f'<span class="sh-fact">{name} {year}</span>']
 
-    hero = f"""<section class="season-hero">
+    hero = f"""<section class="season-hero" data-occasion="{occ['id']}">
   <div class="wrap">
     <p class="sh-kicker">{name} {year} · {'Store offers' if en else 'عروض المتاجر'}</p>
     <h1>{title_txt}</h1>
@@ -200,11 +215,11 @@ def build_page(occ, cards, header, footer, cssv, jsv, seasonv, lang):
                         site_name='Al-Koud Al-Sahih' if en else 'الكود الصح',
                         locale='en_US' if en else 'ar_SA',
                         cssv=cssv, seasonv=seasonv)
-            + header + '\n' + hero
+            + header + '\n' + over_bar(en, name, year) + hero
             + '<div class="season-note"><div class="sn-in">' + warn_ico
             + f'<p>{note_html}</p></div></div>\n'
             + '<section class="codes-sec" id="codes" aria-labelledby="codes-h"><div class="wrap">'
-            + f'<div class="codes-head"><h2 id="codes-h">{("Verified codes" if en else "الأكواد المتحققة")}</h2><span class="codes-n">{nn} {("codes" if en else "كودًا")}</span></div>'
+            + f'<div class="codes-head"><h2 id="codes-h">{("Verified codes" if en else "الأكواد المتحققة")}</h2><span class="codes-n" id="codes-n">{nn} {("codes" if en else "كودًا")}</span></div>'
             + f'<p class="codes-sub">{sub}</p>'
             + '<div class="codes-grid">' + '\n'.join(c['html'] for c in cards) + '</div>'
             + '</div></section>\n'
@@ -261,20 +276,24 @@ def main():
         # وباقي الكروت شارة الخصم الموجودة أصلًا في الكارت كفاية (مفيش تكرار للشارة)
         h = html
         # سطر التحقق: بلوك مقروء بدل السطر الصغير المزنوق، والرابط لوحده تحتيه
-        m = re.search(r'<p class="cc-foot">(.*?)</p>', h, re.S)
-        if m:
-            foot = m.group(1)
+        fm = re.search(r'<p class="cc-foot">(.*?)</p>', h, re.S)
+        if fm:
+            foot = fm.group(1)
             report = re.search(r'<a class="cc-report".*?</a>', foot, re.S)
             report = report.group(0) if report else ''
             block = (f'<p class="cc-basis"><span class="cc-ok" aria-hidden="true">✓</span>'
                      f'<span>{basis}</span></p>')
             if report:
                 block += f'<p class="cc-foot">{report}</p>'
-            h = h[:m.start()] + block + h[m.end():]
+            h = h[:fm.start()] + block + h[fm.end():]
         if cash:
             note_txt = sel['cashback_note']['en' if en else 'ar']
             i = h.rfind('</div>')
             h = h[:i] + f'<p class="cc-cb">{note_txt}</p>' + h[i:]
+        exp = (m.get('expires') or '').strip()
+        if exp:
+            h = h.replace('class="code-card cc-' + slug + '"',
+                          f'class="code-card cc-{slug}" data-expires="{exp}"', 1)
         return {'slug': slug, 'html': h}
 
     built = []

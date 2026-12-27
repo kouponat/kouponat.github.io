@@ -132,3 +132,9 @@ html.season-on .code-card:hover{border-color:rgba(240,178,60,.55)}
   color:#46536b;background:rgba(20,53,107,.05);border-radius:8px;padding:6px 8px}
 .cc-basis .cc-ok{color:#1f7a4d;font-weight:700;line-height:1.4}
 .code-card .cc-foot{margin:0}
+
+/* شريط «انتهى الموسم» على صفحة العروض — مخفي، بيظهره season.js بعد نهاية النافذة */
+.season-over-bar{background:#3a2a12;color:#f7ead1;border-bottom:1px solid rgba(240,178,60,.45)}
+.season-over-bar .sob-in{max-width:1060px;margin:0 auto;padding:10px 18px;font-size:13.5px;line-height:1.6;text-align:center}
+.season-over-bar strong{color:#f0b23c}
+.season-over-bar a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap}
