@@ -530,6 +530,80 @@ def check_facts(rels):
                 % (sorted(page_caps)[:3], sorted(want)[:3], ",".join(sorted(codes))))
 
 
+
+# --------------------------------------------------- 16 article headings
+GEN_H2 = {
+    "معلومات", "نصائح", "الخلاصة", "خلاصة", "ملخص", "تفاصيل", "مقدمة", "المزيد",
+    "معلومات إضافية", "نصائح مهمة", "خطوات", "الحساب", "الشحن", "الإفصاح", "المصادر",
+    "information", "tips", "summary", "conclusion", "details", "overview",
+    "introduction", "more", "video", "faq", "steps", "shipping",
+}
+
+
+def _art_body(s):
+    start = s.find('<section class="phero')
+    end = s.find("<!-- site-articles:start -->")
+    if start < 0:
+        start = 0
+    return s[start:end] if end > start else s[start:]
+
+
+def _sections(body):
+    """(heading level, heading text, words under it, inside a read-more block)"""
+    out = []
+    for m in re.finditer(r"<h([1-3])[^>]*>(.*?)</h\1>", body, re.S):
+        lvl = int(m.group(1))
+        txt = re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", m.group(2))).strip()
+        rest = body[m.end():]
+        nxt = re.search(r"<h[1-3][^>]*>", rest)
+        chunk = rest[:nxt.start()] if nxt else rest
+        words = len(re.findall(r"[\w\u0600-\u06FF]+", text_of(chunk)))
+        before = body[:m.start()]
+        last_sec = max(before.rfind('class="read-more'), before.rfind('class="panel'))
+        in_rm = ('rm-key' in before[-400:]) or (last_sec > 0 and last_sec > before.rfind("</section>"))
+        out.append((lvl, txt, words, in_rm))
+    return out
+
+
+def check_article_headings(rels):
+    """قاعدة محمد ٢٧ ديسمبر ٢٠٢٦: كل مقال ٣ عناوين H2 على الأقل، وكل عنوان وصفي
+    (مش «معلومات» أو «الخلاصة» لوحده)، ومفيش عنوان مكرر جوه المقال ولا بين المقالات،
+    والتسلسل H1 ثم H2 والـH3 جوه الـH2 بس، وكل عنوان تحته محتوى حقيقي."""
+    seen = {}
+    for rel in rels:
+        if "/articles/" not in rel.replace("\\", "/"):
+            continue
+        body = _art_body(read(rel))
+        secs = _sections(body)
+        h2 = [t for lvl, t, w, rm in secs if lvl == 2]
+        h1n = sum(1 for lvl, t, w, rm in secs if lvl == 1)
+        if h1n != 1:
+            add("FAIL", "16 headings", rel, "%d <h1> in the article" % h1n)
+        if len(h2) < 3:
+            add("FAIL", "16 headings", rel, "only %d <h2>" % len(h2))
+        first_h2 = next((i for i, s in enumerate(secs) if s[0] == 2), None)
+        for i, (lvl, txt, words, rm) in enumerate(secs):
+            if lvl == 3 and first_h2 is not None and i < first_h2:
+                add("FAIL", "16 headings", rel, "h3 before the first h2: " + txt[:40])
+                break
+        for lvl, txt, words, rm in secs:
+            if lvl != 2:
+                continue
+            low = txt.strip().lower()
+            if txt.strip() in GEN_H2 or low in GEN_H2 or len(txt.strip()) < 8:
+                add("FAIL", "16 headings", rel, "generic heading: " + txt[:40])
+            if not rm and words < 15:
+                add("FAIL", "16 headings", rel, "thin section (%d words): %s" % (words, txt[:40]))
+            key = txt.strip()
+            if key in seen and seen[key] != rel:
+                add("FAIL", "16 headings", rel, "duplicate heading in %s: %s" % (seen[key], key[:40]))
+            elif key in seen:
+                add("FAIL", "16 headings", rel, "duplicate heading inside the page: " + key[:40])
+            else:
+                seen[key] = rel
+    if not [r for r in results if r[1] == "16 headings" and r[0] == "FAIL"]:
+        add("PASS", "16 headings", "articles", "headings descriptive and unique")
+
 # ------------------------------------------------------------------- network
 class Fetcher:
     def __init__(self, workers=12, timeout=15):
@@ -600,6 +674,7 @@ def main():
         ("13", lambda: check_parity(rels)),
         ("14", lambda: check_chrome(rels)),
         ("15", lambda: check_facts(rels)),
+        ("16", lambda: check_article_headings(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
