@@ -3142,3 +3142,56 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
    read as a solid band with a hard top line: drop it and let the words sit on
    the photo itself, the way the noon slide does */
 .ds-life3[data-store="dkny"] .ds-shade{background:none}
+
+/* ---------- v15 (2026-12-27): no line across a slide ----------
+   The copy scrim was a box with a flat top edge, so every slide carried a
+   horizontal line where the box began. It now fades out towards its top, which
+   keeps the same weight behind the words and leaves no edge on the picture. */
+.ds-life3 .ds-copy3::before{
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,1) 46%,rgba(0,0,0,.55) 74%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,1) 46%,rgba(0,0,0,.55) 74%,rgba(0,0,0,0) 100%)}
+
+/* the pale-wash stores are studio art, not photos: on the English pages they were
+   writing white words over a scrim tinted with their own pale colour, which read
+   as grey on grey. They now do what the Arabic slide does: dark ink on the art
+   itself, and no scrim box at all. */
+[dir="ltr"] .ds-life3[data-store="namshi"],
+[dir="ltr"] .ds-life3[data-store="mumzworld"],
+[dir="ltr"] .ds-life3[data-store="miniso"],
+[dir="ltr"] .ds-life3[data-store="reebok"],
+[dir="ltr"] .ds-life3[data-store="clarks"]{--scrim:226,228,232}
+[dir="ltr"] .ds-life3[data-store="namshi"] .ds-copy3::before,
+[dir="ltr"] .ds-life3[data-store="mumzworld"] .ds-copy3::before,
+[dir="ltr"] .ds-life3[data-store="miniso"] .ds-copy3::before,
+[dir="ltr"] .ds-life3[data-store="reebok"] .ds-copy3::before,
+[dir="ltr"] .ds-life3[data-store="clarks"] .ds-copy3::before{display:none}
+[dir="ltr"] .ds-life3[data-store="namshi"] .ds-ar,
+[dir="ltr"] .ds-life3[data-store="namshi"] .ds-en,
+[dir="ltr"] .ds-life3[data-store="namshi"] .ds-offer3,
+[dir="ltr"] .ds-life3[data-store="namshi"] .ds-meta3,
+[dir="ltr"] .ds-life3[data-store="namshi"] .ds-val3,
+[dir="ltr"] .ds-life3[data-store="mumzworld"] .ds-ar,
+[dir="ltr"] .ds-life3[data-store="mumzworld"] .ds-en,
+[dir="ltr"] .ds-life3[data-store="mumzworld"] .ds-offer3,
+[dir="ltr"] .ds-life3[data-store="mumzworld"] .ds-meta3,
+[dir="ltr"] .ds-life3[data-store="mumzworld"] .ds-val3,
+[dir="ltr"] .ds-life3[data-store="miniso"] .ds-ar,
+[dir="ltr"] .ds-life3[data-store="miniso"] .ds-en,
+[dir="ltr"] .ds-life3[data-store="miniso"] .ds-offer3,
+[dir="ltr"] .ds-life3[data-store="miniso"] .ds-meta3,
+[dir="ltr"] .ds-life3[data-store="miniso"] .ds-val3,
+[dir="ltr"] .ds-life3[data-store="reebok"] .ds-ar,
+[dir="ltr"] .ds-life3[data-store="reebok"] .ds-en,
+[dir="ltr"] .ds-life3[data-store="reebok"] .ds-offer3,
+[dir="ltr"] .ds-life3[data-store="reebok"] .ds-meta3,
+[dir="ltr"] .ds-life3[data-store="reebok"] .ds-val3,
+[dir="ltr"] .ds-life3[data-store="clarks"] .ds-ar,
+[dir="ltr"] .ds-life3[data-store="clarks"] .ds-en,
+[dir="ltr"] .ds-life3[data-store="clarks"] .ds-offer3,
+[dir="ltr"] .ds-life3[data-store="clarks"] .ds-meta3,
+[dir="ltr"] .ds-life3[data-store="clarks"] .ds-val3{color:#0f1a2c;text-shadow:none}
+[dir="ltr"] .ds-life3[data-store="namshi"] .ds-val3,
+[dir="ltr"] .ds-life3[data-store="mumzworld"] .ds-val3,
+[dir="ltr"] .ds-life3[data-store="miniso"] .ds-val3,
+[dir="ltr"] .ds-life3[data-store="reebok"] .ds-val3,
+[dir="ltr"] .ds-life3[data-store="clarks"] .ds-val3{border-color:rgba(15,26,44,.45);background:rgba(255,255,255,.72)}
