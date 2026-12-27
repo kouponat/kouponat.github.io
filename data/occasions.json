@@ -7,7 +7,8 @@
     "overlap": "لو أكتر من مناسبة داخل نافذتها في نفس اليوم، الأعلى priority هو اللي يظهر. المناسبات الوطنية priority 70 حتى تسبق رمضان، واللي بدايتها متأخرة تكسب التعادل.",
     "offers_page": "صفحة العروض تتحمل بس المتاجر اللي كودها متحقق في سلة فعلية (data/codes-meta.json: kind=cart و verified_on موجود). مفيش كود ولا خصم مخترع.",
     "build": "الأمر: python3 scripts/occasions/build.py (يقرأ الملف ده + data/codes-meta.json + index.html وen/index.html ويطلع offers/<id>.html و en/offers/<id>.html)",
-    "deco": "شكل الحركة في بانر الموسم: balloons / confetti / sparkles / lanterns / crescent. CSS transforms/opacity بس، والطبقة بتتشال بعد ٧ ثواني. prefers-reduced-motion معناها نسخة ساكنة بدون أي عنصر متحرك."
+    "deco": "شكل الحركة في بانر الموسم: snow / balloons / confetti / sparkles / lanterns / crescent. CSS transforms/opacity بس، والطبقة بتتشال بعد ٧ ثواني. prefers-reduced-motion معناها نسخة ساكنة بدون أي عنصر متحرك.",
+    "bg": "خلفية المناسبة: صورتين webp (desk للموبايل؟ لأ: desk للديسكتوب و mob للموبايل تحت ٧٢٠px) في img/occasions/. كل صورة أقل من ١٢٠ كيلوبايت، من غير أي نص أو حروف أو أرقام أو لوجو جوّاها (السنة والكلام HTML فوقها). بتتحوّل لـ <picture> + media، فصورة الموبايل مش بتتحمّل على الديسكتوب والعكس. pos/pos_mob = object-position. مفيش أي صورة = الموسم بيرجع للتدرّج اللوني القديم زي ما هو."
   },
   "occasions": [
     {
@@ -47,10 +48,21 @@
       "date_source": "رأس السنة الميلادية ١ يناير — يوم ثابت في التقويم الميلادي، ومذكور كعطلة رسمية في الإمارات على البوابة الرسمية u.ae",
       "date_source_url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays",
       "deco": [
+        "snow",
         "balloons",
         "confetti",
         "sparkles"
-      ]
+      ],
+      "bg": {
+        "desk": "/img/occasions/new-year-desk.webp",
+        "mob": "/img/occasions/new-year-mob.webp",
+        "dw": 1800,
+        "dh": 600,
+        "mw": 780,
+        "mh": 585,
+        "pos": "50% 42%",
+        "pos_mob": "50% 50%"
+      }
     },
     {
       "id": "ramadan",

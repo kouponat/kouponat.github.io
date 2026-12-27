@@ -136,6 +136,32 @@ def over_bar(en, name, year):
     return ('<div class="season-over-bar" id="season-over" role="status" hidden>'
             f'<div class="sob-in">{txt}{link}</div></div>\n')
 
+def bg_html(occ):
+    """خلفية المناسبة للهيرو الثابت: <picture> بمقاسين + الصورة الديسكتوب كـ img."""
+    bg = occ.get('bg') or {}
+    if not bg.get('desk'):
+        return ''
+    mob = ''
+    if bg.get('mob'):
+        mob = '<source media="(max-width:720px)" srcset="%s"' % bg['mob']
+        if bg.get('mw'):
+            mob += ' width="%s" height="%s"' % (bg['mw'], bg.get('mh', ''))
+        mob += '>'
+    return ('<div class="sb-bg" aria-hidden="true"><picture>' + mob
+            + '<img src="%s" alt="" width="%s" height="%s" fetchpriority="high" decoding="async">'
+              '</picture></div>\n' % (bg['desk'], bg.get('dw', ''), bg.get('dh', '')))
+
+
+def bg_style(occ):
+    """object-position لكل مقاس، على السكشن نفسه."""
+    bg = occ.get('bg') or {}
+    if not bg.get('pos'):
+        return ''
+    css = '--sb-pos:%s' % bg['pos']
+    if bg.get('pos_mob'):
+        css += ';--sb-pos-mob:%s' % bg['pos_mob']
+    return ' style="%s"' % css
+
 
 def build_page(occ, cards, header, footer, cssv, jsv, seasonv, lang):
     en = lang == 'en'
@@ -167,8 +193,8 @@ def build_page(occ, cards, header, footer, cssv, jsv, seasonv, lang):
                   '<span class="sh-fact">أكواد متحققة في سلة</span>',
                   f'<span class="sh-fact">{name} {year}</span>']
 
-    hero = f"""<section class="season-hero" data-occasion="{occ['id']}">
-  <div class="wrap">
+    hero = f"""<section class="season-hero{' has-bg' if bg_html(occ) else ''}" data-occasion="{occ['id']}"{bg_style(occ)}>
+{bg_html(occ)}  <div class="wrap">
     <p class="sh-kicker">{name} {year} · {'Store offers' if en else 'عروض المتاجر'}</p>
     <h1>{title_txt}</h1>
     <p class="sh-sub">{sub}</p>
