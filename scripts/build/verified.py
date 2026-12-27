@@ -237,7 +237,7 @@ def build_verified(items, today, lang):
     n = len(items)
     stores = len({i['code'] for i in items})
     if lang == 'ar':
-        title = 'أكواد شغالة النهاردة — تحديث %d %s %d' % (today.day, AR_MONTH[today.month], today.year)
+        title = 'أكواد شغالة النهاردة — تحديث %d %s %d ومتحققة في سلة' % (today.day, AR_MONTH[today.month], today.year)
         if len(title) > 60:
             title = 'أكواد شغالة النهاردة: متحقق منها في آخر ٧ أيام'
         desc = ('%d كود اتأكدنا منهم في سلة حقيقية في آخر ٧ أيام، بتاريخ كل واحد جنبه. '
@@ -255,7 +255,7 @@ def build_verified(items, today, lang):
                '<li>بنكتب السطر في سجل التحقق بالرقمين (قبل وبعد) والتاريخ، والصفحة دي بتقرا من السجل ده مباشرة.</li>'
                '</ol><p>كود من غير سطر في السجل مش بيتكتب على الموقع، حتى لو المتجر نفسه بيقول إنه شغال.</p>')
     else:
-        title = 'Codes Working Today: Verified in the Last 7 Days'
+        title = 'Codes Working Today 2027: Verified in the Last 7 Days'
         desc = ('%d codes checked in a real cart within the last 7 days, each with its verification date. '
                 'The page is generated from our verification ledger on every publish.' % n)
         url, alt = SITE + '/en/verified', SITE + '/verified'
@@ -301,13 +301,13 @@ def build_verified(items, today, lang):
 def build_first_order(items, today, lang):
     n = len(items)
     if lang == 'ar':
-        title = 'كود أول طلب: ليه بيدي خصم أكتر وأقوى الأكواد'
+        title = 'كود أول طلب ٢٠٢٧: ليه بيدي خصم أكتر من أي كود تاني'
         desc = ('كود أول طلب بيخصم أكتر من الكود العادي في أغلب المتاجر، لأن المتجر بيدفع عشان يكسب عميل جديد. '
                 'شرح الشرط، والأخطاء اللي بتخلي الكود يترفض، وقايمة أكواد متحقق منها في سلة حقيقية.')
         url, alt = SITE + '/articles/first-order', SITE + '/en/articles/first-order'
         h1 = 'كود أول طلب: ليه بيدي خصم أكتر، وإزاي تستخدمه صح'
     else:
-        title = 'First Order Codes: Why They Give More, and How to Use One'
+        title = 'First Order Codes 2027: why they give more, and how'
         desc = ("A first-order code usually beats the store's regular code, because the store is paying to win "
                 "a new customer. The condition, the mistakes that get it rejected, and verified codes.")
         url, alt = SITE + '/en/articles/first-order', SITE + '/articles/first-order'
