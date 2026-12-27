@@ -3256,3 +3256,14 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 /* شريط لينكات داخلية تحت شريط التصنيفات — اكتشاف الصفحات الجديدة (٢٧ ديسمبر ٢٠٢٦) */
 .chrome-links{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;font-size:14px;font-weight:700}
 .chrome-links a{text-decoration:underline;color:inherit}
+
+/* كروت صفحة «أكواد متحقق منها» — كلاسات بدل inline style لأن الـCSP بيمنع style-src inline (٢٧ ديسمبر ٢٠٢٦) */
+.vgrid{display:grid;gap:10px;margin:16px 0}
+.vcard{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid rgba(20,53,107,.14);border-radius:12px;text-decoration:none;color:inherit;background:#fff}
+.vcard:hover{border-color:rgba(20,53,107,.4)}
+.vcard img{width:44px;height:44px;max-width:44px;max-height:44px;object-fit:contain;flex:0 0 44px;border-radius:8px}
+.vcard-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vcard-txt b{font-size:16px}
+.vcard-price{font-size:14px;opacity:.85}
+.vcard-meta{font-size:13px;opacity:.7}
+.vcard-code{margin-inline-start:auto;font-weight:800;font-size:15px;white-space:nowrap}

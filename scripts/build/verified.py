@@ -150,13 +150,6 @@ def head(lang, title, desc, base, ld):
     return h, f
 
 
-CARD = ('display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid rgba(20,53,107,.14);'
-        'border-radius:12px;text-decoration:none;color:inherit;background:#fff')
-IMG = ('width:44px!important;height:44px!important;max-width:44px!important;object-fit:contain;'
-       'flex:0 0 44px;border-radius:8px')
-GRID = 'display:grid;gap:10px;margin:16px 0'
-
-
 def en_num(s):
     s = s.translate(AR_D).replace('\u066b', '.').replace('\u066c', '')
     s = re.sub(r'[\u0600-\u06FF]+', '', s)
@@ -178,15 +171,14 @@ def card(it, lang):
         price = '%s to %s' % (en_num(it['before']), en_num(it['after']))
         date = 'Verified %s' % it['date']
         cta = 'Page and code'
-    logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async" style="%s">'
-            % (src, alt, w, h, IMG)) if src else ''
-    return ('<a style="%s" href="%s%s">%s'
-            '<span style="display:flex;flex-direction:column;gap:3px;min-width:0">'
-            '<b style="font-size:16px">%s</b>'
-            '<span style="font-size:14px;opacity:.85">%s</span>'
-            '<span style="font-size:13px;opacity:.7">%s &middot; %s</span></span>'
-            '<span style="margin-inline-start:auto;font-weight:800;font-size:15px;white-space:nowrap">%s</span></a>'
-            % (CARD, SITE if lang == 'ar' else SITE + '/en', it['path'], logo,
+    logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async">'
+            % (src, alt, w, h)) if src else ''
+    return ('<a class="vcard" href="%s%s">%s'
+            '<span class="vcard-txt"><b>%s</b>'
+            '<span class="vcard-price">%s</span>'
+            '<span class="vcard-meta">%s &middot; %s</span></span>'
+            '<span class="vcard-code">%s</span></a>'
+            % (SITE if lang == 'ar' else SITE + '/en', it['path'], logo,
                name, price, date, cta, it['code']))
 
 
@@ -247,7 +239,7 @@ def build_verified(items, today, lang):
             '</div></section>\n<div class="wrap narrow">\n'
             % (SITE + ('/' if lang == 'ar' else '/en/'), 'الرئيسية' if lang == 'ar' else 'Home',
                'أكواد متحقق منها' if lang == 'ar' else 'Verified codes', h1, lead, stat))
-    body += ('<div style="%s">' % GRID + ''.join(card(i, lang) for i in items) + '</div>\n') if items else ('<p>%s</p>\n' % empty)
+    body += ('<div class="vgrid">' + ''.join(card(i, lang) for i in items) + '</div>\n') if items else ('<p>%s</p>\n' % empty)
     body += how
     body += '\n<p class="fine">%s</p>\n</div>\n' % ('بعض اللينكات على الموقع لينكات تابعة، والسعر اللي بتدفعه مش بيتغيّر.'
                                                     if lang == 'ar' else
@@ -310,7 +302,7 @@ AR_ARTICLE = """
   </ul>
   <h2>الأكواد اللي اتأكدنا منها في سلة حقيقية</h2>
   <p>القايمة دي بتتولد من سجل التحقق بتاعنا، وبتتحدث مع كل نشر. كل كود جنبه تاريخ تجربته، والكود اللي عدّى عليه أكتر من ٧ أيام بيختفي منها.</p>
-  <div style="display:grid;gap:10px;margin:16px 0">%s</div>
+  <div class="vgrid">%s</div>
   <h2>إزاي تتأكد إن الخصم اتطبق</h2>
   <ol class="steps">
     <li>قبل ما تدوس «تأكيد الطلب»، افتح ملخص الطلب وشوف سطر الخصم بالسالب.</li>
@@ -343,7 +335,7 @@ EN_ARTICLE = """
   </ul>
   <h2>Codes we checked in a real cart</h2>
   <p>This list is generated from our verification ledger and refreshed on every publish. Each code carries its test date, and anything older than 7 days drops off.</p>
-  <div style="display:grid;gap:10px;margin:16px 0">%s</div>
+  <div class="vgrid">%s</div>
   <h2>Confirming the discount landed</h2>
   <ol class="steps">
     <li>Before you confirm the order, open the order summary and look for the negative discount line.</li>
