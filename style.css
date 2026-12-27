@@ -3047,3 +3047,9 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   .ds-life3[data-store="hm"] .ds-photo{background-image:url(/img/slide-hm-hero-m.jpg?v=20261227)}
   .ds-life3.ds-link .ds-buy3{min-width:0;flex:1 1 auto}
 }
+/* the link slide carries one extra line the code slides do not need: "no code".
+   It was sitting flush on the band's bottom edge and the dots cut through it, so
+   the copy column on a link slide lifts a little. Code slides are untouched. */
+.ds-life3.ds-link .ds-copy3{padding-bottom:clamp(18px,2.4vw,34px)}
+.ds-life3.ds-link .ds-meta3{opacity:1;font-weight:600;color:#2e3947}
+@media (max-width:859px){.ds-life3.ds-link .ds-copy3{padding:0 16px 32px}}
