@@ -3137,3 +3137,8 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 [dir="ltr"] .ds-life3[data-store="dkny"] .ds-meta3,
 [dir="ltr"] .ds-life3[data-store="dkny"] .ds-val3{color:#0f1a2c;text-shadow:none}
 [dir="ltr"] .ds-life3[data-store="dkny"] .ds-val3{border-color:rgba(15,26,44,.5);background:rgba(255,255,255,.6)}
+
+/* dkny's photo is a uniform pale pink right down to its edge, so the pale shade
+   read as a solid band with a hard top line: drop it and let the words sit on
+   the photo itself, the way the noon slide does */
+.ds-life3[data-store="dkny"] .ds-shade{background:none}
