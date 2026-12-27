@@ -604,6 +604,44 @@ def check_article_headings(rels):
     if not [r for r in results if r[1] == "16 headings" and r[0] == "FAIL"]:
         add("PASS", "16 headings", "articles", "headings descriptive and unique")
 
+
+# ------------------------------------------------------------------ 17 video
+VID_REQ = ("name", "description", "thumbnailUrl", "uploadDate")
+
+
+def check_video(rels):
+    """قاعدة محمد ٢٧ ديسمبر ٢٠٢٦: أي صفحة فيها فيديو لازم VideoObject كامل
+    (name · description · thumbnailUrl · uploadDate · embedUrl/contentUrl)،
+    والفيديو مضمّن في الصفحة نفسها مش لينك خارجي، وتحته نص بيوصفه."""
+    for rel in rels:
+        s = read(rel)
+        if "<iframe" not in s:
+            continue
+        m = re.search(r'<iframe[^>]*src="https://www\.youtube-nocookie\.com/embed/([A-Za-z0-9_-]{6,})"', s)
+        if not m:
+            add("FAIL", "17 video", rel, "iframe that is not a YouTube embed")
+            continue
+        if "VideoObject" not in s:
+            add("FAIL", "17 video", rel, "embedded video without VideoObject")
+            continue
+        ok = True
+        for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+            try:
+                doc = json.loads(blk)
+            except Exception:
+                continue
+            nodes = doc.get("@graph", [doc]) if isinstance(doc, dict) else []
+            for n in nodes:
+                if isinstance(n, dict) and n.get("@type") == "VideoObject":
+                    miss = [k for k in VID_REQ if not n.get(k)]
+                    if not (n.get("embedUrl") or n.get("contentUrl")):
+                        miss.append("embedUrl/contentUrl")
+                    if miss:
+                        ok = False
+                        add("FAIL", "17 video", rel, "VideoObject missing: " + ",".join(miss))
+        if ok:
+            add("PASS", "17 video", rel, "VideoObject complete")
+
 # ------------------------------------------------------------------- network
 class Fetcher:
     def __init__(self, workers=12, timeout=15):
@@ -675,6 +713,7 @@ def main():
         ("14", lambda: check_chrome(rels)),
         ("15", lambda: check_facts(rels)),
         ("16", lambda: check_article_headings(rels)),
+        ("17", lambda: check_video(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
