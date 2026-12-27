@@ -402,3 +402,23 @@ html.season-on .cf-btn,html.season-page .cf-btn{background:#fff8e8;border-color:
   .season-banner.has-bg::before,.season-hero.has-bg::before{
     width:78px;height:92px;bottom:4px;inset-inline-start:auto;inset-inline-end:10px;opacity:.9}
 }
+
+/* ٢٧ ديسمبر ٢٠٢٦ — بابا نويل جوه طبقة المشهد نفسها (مش عنصر فوقها): يبان واضح
+   فوق الصورة والتبييض، وتحت النص دايمًا. واللطخة الرمادية كانت ظل الـ::before
+   القديم — اتشال. */
+.season-banner.has-bg::before,.season-hero.has-bg::before{content:none;background:none;display:none}
+.season-banner.has-bg .sb-bg img,.season-hero.has-bg .sb-bg img{
+  width:100%;height:100%;object-fit:cover;object-position:center}
+.season-banner.has-bg .sb-bg::after,.season-hero.has-bg .sb-bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    url(/img/santa.svg) no-repeat left 3vw bottom 0/ clamp(120px,13vw,200px) auto,
+    linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%);
+}
+@media (max-width:859px){
+  .season-banner.has-bg .sb-bg::after,.season-hero.has-bg .sb-bg::after{
+    background:
+      url(/img/santa.svg) no-repeat right 10px bottom 4px/ 84px auto,
+      linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%);
+  }
+}
