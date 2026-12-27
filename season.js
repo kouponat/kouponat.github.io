@@ -1,0 +1,125 @@
+/* ==========================================================================
+   المواسم والمناسبات — season.js
+   محرّك واحد بيقرأ data/occasions.json ويفعّل الموسم المفتوح في المفتاح "active".
+   لو المفتاح null، أو المناسبة مش "live"/"ready"، أو النهاردة برّه نافذتها
+   الزمنية (window) — مفيش أي حاجة بتترسم خالص، والموقع بيفضل زي ما هو.
+   عربي/إنجليزي حسب lang الصفحة، والأرقام عربية على الصفحات العربية.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var EN = (root.lang || 'ar').toLowerCase().indexOf('en') === 0;
+  var DAY = 86400000;
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function num(n) { return EN ? String(n) : String(n).replace(/[0-9]/g, function (c) { return AR_DIGITS[+c]; }); }
+  function t(ar, en) { return EN ? en : ar; }
+  function parseDay(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function startOfToday() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function dayMonth(d) {
+    return (EN ? MONTHS_EN[d.getMonth()] : MONTHS_AR[d.getMonth()]) + ' ' + num(d.getDate());
+  }
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  var SPARK = '<svg class="ss-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2l1.7 6.1 6.1 1.7-6.1 1.7L12 17.8l-1.7-6.1-6.1-1.7 6.1-1.7L12 2.2Z"/><path fill="currentColor" opacity=".65" d="M19.4 15.2l.8 2.6 2.6.8-2.6.8-.8 2.6-.8-2.6-2.6-.8 2.6-.8.8-2.6Z"/></svg>';
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></svg>';
+
+  function pick(doc) {
+    if (!doc || !doc.active) return null;
+    var list = doc.occasions || [], occ = null, i;
+    for (i = 0; i < list.length; i++) { if (list[i] && list[i].id === doc.active) { occ = list[i]; break; } }
+    if (!occ) return null;
+    if (occ.status !== 'live' && occ.status !== 'ready') return null;
+    if (!occ.window || !occ.window.start || !occ.window.end) return null;
+    var today = startOfToday(), from = parseDay(occ.window.start), to = parseDay(occ.window.end);
+    if (today < from || today > to) return null;
+    return occ;
+  }
+
+  function whenText(occ) {
+    var today = startOfToday();
+    var day = parseDay(occ.day);
+    var end = parseDay(occ.window.end);
+    var range = occ.day_range && occ.day_range.length === 2 ? (dayMonth(parseDay(occ.day_range[0])) + ' – ' + dayMonth(parseDay(occ.day_range[1]))) : dayMonth(day);
+    var diff = Math.round((day - today) / DAY);
+    var left;
+    if (diff > 1) left = t('فاضل ' + num(diff) + ' أيام', num(diff) + ' days to go');
+    else if (diff === 1) left = t('فاضل يوم واحد', 'One day to go');
+    else if (diff === 0) left = t('النهاردة', 'Today');
+    else if (today <= end) left = t('العرض مستمر', 'Offers still on');
+    else left = '';
+    return { date: range, left: left };
+  }
+
+  function render(occ) {
+    var theme = occ.theme || {};
+    if (theme.bg) root.style.setProperty('--season-bg', theme.bg);
+    if (theme.bg2) root.style.setProperty('--season-bg2', theme.bg2);
+    if (theme.accent) root.style.setProperty('--season-accent', theme.accent);
+    if (theme.accent_soft) root.style.setProperty('--season-accent-soft', theme.accent_soft);
+    if (theme.ink) root.style.setProperty('--season-ink', theme.ink);
+    root.classList.add('season-on');
+    root.classList.add('season-' + occ.id);
+
+    var name = t(occ.name_ar, occ.name_en);
+    var year = t(occ.year_ar, occ.year_en);
+    var title = t(occ.copy && occ.copy.title_ar, occ.copy && occ.copy.title_en) || name;
+    var sub = t(occ.copy && occ.copy.sub_ar, occ.copy && occ.copy.sub_en) || '';
+    var cta = t(occ.copy && occ.copy.cta_ar, occ.copy && occ.copy.cta_en) || name;
+    var href = t(occ.offers_ar, occ.offers_en) || '#';
+    var when = whenText(occ);
+
+    /* ١. الشريط الرفيع فوق الهيدر */
+    var strip = el('div', 'season-strip');
+    strip.setAttribute('role', 'region');
+    strip.setAttribute('aria-label', name);
+    var sIn = el('div', 'ss-in');
+    sIn.appendChild(el('span', null, SPARK));
+    sIn.appendChild(el('span', 'ss-txt', t('بمناسبة ', 'For ') + '<b>' + name + (year ? ' ' + year : '') + '</b>'));
+    var sLink = el('a', 'ss-link', cta + ' ' + ARROW);
+    sLink.href = href;
+    sIn.appendChild(sLink);
+    strip.appendChild(sIn);
+    document.body.insertBefore(strip, document.body.firstChild);
+
+    /* ٢. البانر فوق الهيرو (أو تحت الهيدر لو مفيش هيرو) */
+    var banner = el('section', 'season-banner');
+    banner.setAttribute('aria-label', title);
+    var bIn = el('div', 'sb-in');
+    var txt = el('div', 'sb-txt');
+    txt.appendChild(el('p', 'sb-kicker', '<span class="sb-line"></span>' + (year ? name + ' · ' + year : name)));
+    txt.appendChild(el('h2', null, title));
+    if (sub) txt.appendChild(el('p', null, sub));
+    var actions = el('div', 'sb-actions');
+    var a = el('a', 'sb-cta', cta + ' ' + ARROW);
+    a.href = href;
+    actions.appendChild(a);
+    var whenChip = el('span', 'sb-when', '<span class="dot"></span>' + when.date + (when.left ? ' · ' + when.left : ''));
+    actions.appendChild(whenChip);
+    txt.appendChild(actions);
+    bIn.appendChild(txt);
+    if (year) {
+      var yr = el('div', 'sb-year');
+      yr.setAttribute('aria-hidden', 'true');
+      yr.innerHTML = year + '<span>' + t('مناسبة', 'occasion') + '</span>';
+      bIn.appendChild(yr);
+    }
+    banner.appendChild(bIn);
+    var hero = document.querySelector('.hero');
+    var head = document.querySelector('.site-head');
+    if (hero && hero.parentNode) hero.parentNode.insertBefore(banner, hero);
+    else if (head && head.parentNode) head.parentNode.insertBefore(banner, head.nextSibling);
+    else document.body.insertBefore(banner, strip.nextSibling);
+  }
+
+  if (!window.fetch || !window.Promise) return;
+  fetch('/data/occasions.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('occasions ' + r.status); return r.json(); })
+    .then(function (doc) { var occ = pick(doc); if (occ) render(occ); })
+    .catch(function () { /* لا موسم = لا أثر */ });
+})();

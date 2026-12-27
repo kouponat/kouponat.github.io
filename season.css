@@ -1,0 +1,134 @@
+/* ==========================================================================
+   المواسم والمناسبات — season.css
+   ملف مستقل عن style.css: مفيش أي قاعدة هنا بتشتغل إلا لما <html> ياخد كلاس
+   .season-on (بيحطّه season.js لما يكون في مناسبة مفعّلة في data/occasions.json).
+   أول ما الموسم يتقفل، الكلاسات بتتشال والموقع بيرجع لشكله العادي بالكامل.
+   الألوان بتيجي من ملف البيانات عبر متغيرات CSS على <html>.
+   ========================================================================== */
+
+html{--season-bg:#0b2247;--season-bg2:#17376b;--season-accent:#f0b23c;--season-accent-soft:#fbe7bd;--season-ink:#fff}
+
+/* الشريط الرفيع فوق الهيدر */
+.season-strip{background:linear-gradient(90deg,var(--season-bg) 0%,var(--season-bg2) 55%,var(--season-bg) 100%);
+  color:var(--season-ink);border-bottom:1px solid rgba(255,255,255,.12);
+  position:relative;z-index:41;font-size:13.5px;line-height:1.4}
+.season-strip .ss-in{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  padding:8px 18px;max-width:1060px;margin:0 auto;text-align:center}
+.season-strip .ss-spark{width:15px;height:15px;flex:0 0 auto;color:var(--season-accent)}
+.season-strip .ss-txt{font-weight:700;letter-spacing:.1px}
+.season-strip .ss-txt b{color:var(--season-accent);font-weight:700}
+.season-strip .ss-link{display:inline-flex;align-items:center;gap:6px;color:var(--season-accent-soft);
+  font-weight:700;text-decoration:none;border-bottom:1px solid rgba(251,231,189,.45);padding-bottom:1px;white-space:nowrap}
+.season-strip .ss-link:hover{color:#fff;border-bottom-color:var(--season-accent);text-decoration:none}
+.season-strip .ss-link svg{width:13px;height:13px}
+html[dir="rtl"] .season-strip .ss-link svg{transform:scaleX(-1)}
+
+/* البانر */
+.season-banner{position:relative;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(120% 140% at 85% -20%,rgba(240,178,60,.22) 0%,rgba(240,178,60,0) 55%),
+    radial-gradient(90% 120% at 10% 120%,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 60%),
+    linear-gradient(135deg,var(--season-bg) 0%,var(--season-bg2) 100%);
+  color:var(--season-ink);border-bottom:1px solid rgba(240,178,60,.35)}
+.season-banner::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23f0b23c' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M42 8v68M8 42h68M20 20l44 44M64 20 20 64'/%3E%3Ccircle cx='42' cy='42' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:84px 84px;
+  mask-image:radial-gradient(120% 100% at 78% 40%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(120% 100% at 78% 40%,#000 0%,transparent 72%)}
+.season-banner .sb-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;
+  gap:18px 28px;align-items:center;max-width:1060px;margin:0 auto;padding:26px 18px}
+.season-banner .sb-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  letter-spacing:.6px;color:var(--season-accent);margin:0 0 8px;text-transform:uppercase}
+.season-banner .sb-kicker .sb-line{width:26px;height:1px;background:var(--season-accent);opacity:.75}
+.season-banner h2{margin:0 0 6px;color:#fff;font-size:clamp(21px,4.4vw,30px);letter-spacing:-.2px}
+.season-banner p{margin:0;color:rgba(255,255,255,.86);font-size:15.5px;line-height:1.7;max-width:56ch}
+.season-banner .sb-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.season-banner .sb-cta{display:inline-flex;align-items:center;gap:8px;background:var(--season-accent);
+  color:#0f1a2c;font-weight:700;font-size:15px;padding:11px 18px;border-radius:12px;text-decoration:none;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.7);transition:filter .18s ease,transform .18s ease}
+.season-banner .sb-cta:hover{filter:brightness(1.06);text-decoration:none;transform:translateY(-1px)}
+.season-banner .sb-cta svg{width:14px;height:14px}
+html[dir="rtl"] .season-banner .sb-cta svg{transform:scaleX(-1)}
+.season-banner .sb-when{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;
+  color:var(--season-accent-soft);background:rgba(255,255,255,.08);border:1px solid rgba(251,231,189,.3);
+  padding:7px 12px;border-radius:999px;white-space:nowrap}
+.season-banner .sb-when .dot{width:6px;height:6px;border-radius:50%;background:var(--season-accent);
+  box-shadow:0 0 0 3px rgba(240,178,60,.18)}
+/* السنة الكبيرة على الجنب */
+.season-banner .sb-year{font-family:'PlexAr',system-ui,sans-serif;font-weight:700;line-height:.85;
+  font-size:clamp(46px,9vw,92px);color:transparent;-webkit-text-stroke:1.5px rgba(240,178,60,.55);
+  letter-spacing:2px;user-select:none;white-space:nowrap;text-align:center}
+.season-banner .sb-year span{display:block;font-size:11px;letter-spacing:3px;color:rgba(251,231,189,.7);
+  -webkit-text-stroke:0;margin-top:10px;text-transform:uppercase;font-weight:700}
+
+/* ثيم خفيف على العناصر الأساسية — بس وقت الموسم */
+html.season-on .site-head{border-bottom-color:rgba(240,178,60,.45)}
+html.season-on .eyebrow{border-color:rgba(240,178,60,.5);color:var(--season-accent-soft)}
+html.season-on .code-card:hover{border-color:rgba(240,178,60,.55)}
+
+/* موبايل */
+@media (max-width:720px){
+  .season-strip{font-size:12.5px}
+  .season-strip .ss-in{padding:7px 14px;gap:7px}
+  .season-strip .ss-spark{display:none}
+  .season-banner .sb-in{grid-template-columns:1fr;padding:20px 16px 22px;gap:14px}
+  .season-banner .sb-year{display:none}
+  .season-banner p{font-size:14.5px}
+  .season-banner .sb-cta{width:100%;justify-content:center;padding:13px 16px}
+  .season-banner .sb-actions{gap:10px}
+  .season-banner .sb-when{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .season-banner .sb-cta{transition:none}
+}
+/* صفحة العروض: هيرو الموسم */
+.season-hero{position:relative;overflow:hidden;isolation:isolate;color:var(--season-ink);
+  background:
+    radial-gradient(120% 140% at 85% -20%,rgba(240,178,60,.22) 0%,rgba(240,178,60,0) 55%),
+    linear-gradient(135deg,var(--season-bg) 0%,var(--season-bg2) 100%);
+  border-bottom:1px solid rgba(240,178,60,.35)}
+.season-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23f0b23c' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M42 8v68M8 42h68M20 20l44 44M64 20 20 64'/%3E%3Ccircle cx='42' cy='42' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:84px 84px;
+  mask-image:radial-gradient(120% 100% at 78% 40%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(120% 100% at 78% 40%,#000 0%,transparent 72%)}
+.season-hero .wrap{position:relative;z-index:1;padding:34px 18px 30px}
+.season-hero .sh-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  letter-spacing:.6px;color:var(--season-accent);background:rgba(255,255,255,.07);
+  border:1px solid rgba(240,178,60,.35);padding:6px 12px;border-radius:999px;margin:0 0 14px}
+.season-hero h1{color:#fff;margin:0 0 10px;font-size:clamp(24px,5.6vw,38px)}
+.season-hero .sh-sub{color:rgba(255,255,255,.87);font-size:clamp(15px,3.6vw,18px);max-width:60ch;margin:0 0 16px}
+.season-hero .sh-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.season-hero .sh-fact{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;
+  color:var(--season-accent-soft);background:rgba(255,255,255,.08);border:1px solid rgba(251,231,189,.28);
+  padding:6px 11px;border-radius:999px}
+.season-hero .sh-fact b{color:#fff;font-weight:700}
+@media (max-width:720px){ .season-hero .wrap{padding:24px 16px 22px} }
+
+/* ملاحظة الدقة تحت الهيرو */
+.season-note{max-width:1060px;margin:18px auto 0;padding:0 18px}
+.season-note .sn-in{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-inline-start:4px solid var(--season-accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.season-note .sn-ico{width:22px;height:22px;flex:0 0 auto;color:var(--season-bg2);margin-top:2px}
+.season-note p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.75}
+.season-note strong{color:var(--ink)}
+
+/* كروت صفحة العروض الموسمية: شارة نوع العرض + أساس التحقق + تنبيه الكاش باك */
+.cc-type{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  letter-spacing:.2px;padding:3px 9px;border-radius:999px;background:rgba(20,53,107,.09);
+  color:var(--teal-deep);border:1px solid rgba(20,53,107,.16)}
+.cc-type.is-cash{background:rgba(217,154,43,.14);color:#7a4d06;border-color:rgba(217,154,43,.4)}
+.cc-cb{margin:2px 0 0;font-size:12px;line-height:1.6;color:#7a4d06;background:rgba(240,178,60,.12);
+  border:1px dashed rgba(217,154,43,.45);border-radius:10px;padding:6px 8px}
+.season-steps{list-style:none;margin:6px 0 0;padding:0;counter-reset:ss;display:grid;gap:10px}
+.season-steps li{position:relative;padding:10px 12px;background:var(--sand);border:1px solid var(--line);
+  border-radius:12px;counter-increment:ss;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.season-steps li::before{content:counter(ss);flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+  background:var(--teal);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;line-height:1}
+.season-steps li b{font-size:15px;color:var(--ink)}
+.season-steps li span{font-size:14px;color:var(--ink-2);line-height:1.7}
+/* سطر أساس التحقق داخل كارت الكود في صفحة العروض */
+.cc-basis{display:flex;gap:5px;align-items:flex-start;margin:2px 0 0;font-size:12px;line-height:1.6;
+  color:#46536b;background:rgba(20,53,107,.05);border-radius:8px;padding:6px 8px}
+.cc-basis .cc-ok{color:#1f7a4d;font-weight:700;line-height:1.4}
+.code-card .cc-foot{margin:0}

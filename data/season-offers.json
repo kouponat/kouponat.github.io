@@ -1,0 +1,32 @@
+{
+  "what": "قواعد اختيار المتاجر في صفحات العروض الموسمية + أساس التحقق لكل متجر. الملف ده بيتقرأ بواسطة scripts/occasions/build.py.",
+  "updated": "2026-12-27",
+  "include": {
+    "kinds": [
+      "cart"
+    ],
+    "also": [
+      "noon",
+      "namshi"
+    ],
+    "why": "kind=cart مع verified_on = الكود اتجرب في سلة حقيقية. noon و namshi داخلين بقرار من محمد (٢٧ ديسمبر): نون الكود من لوحة برنامج نون نفسه، ونمشي الكاش باك اتجرب في سلة."
+  },
+  "cashback": [
+    "noon",
+    "namshi"
+  ],
+  "cashback_note": {
+    "ar": "كاش باك: لا يُخصم من إجمالي السلة، ويعود إليك بعد الشراء حسب شروط المتجر.",
+    "en": "Cashback: not deducted from the cart total; it comes back after the purchase under the store's terms."
+  },
+  "basis": {
+    "noon": {
+      "ar": "الكود من لوحة برنامج نون نفسه · ١٠٪ كاش باك بسقف ٧٥ · ساري حتى ٣٠ أبريل ٢٠٢٧",
+      "en": "Code read from the noon affiliate dashboard · 10% cashback, capped at 75 · valid to 30 April 2027"
+    },
+    "namshi": {
+      "ar": "كاش باك متحقق في سلة حقيقية · ٢٣ ديسمبر ٢٠٢٦ (٥٪ بسقف ١٠) · الإجمالي لم يتغيّر",
+      "en": "Cashback verified in a real cart · 23 Dec 2026 (5%, cap 10) · cart total unchanged"
+    }
+  }
+}
