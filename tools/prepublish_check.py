@@ -410,8 +410,8 @@ def facts_numbers(s):
     if not m:
         return None
     out = set()
-    for x in re.findall(r"[0-9]+(?:[.,][0-9]+)*", norm_digits(m.group(1))):
-        x = x.replace(",", "") if re.fullmatch(r"[0-9]{1,3}(?:,[0-9]{3})+", x) else x
+    for x in re.findall(r"(?<![A-Za-z0-9])[0-9]+(?:[.,][0-9]+)*(?![A-Za-z0-9])", norm_digits(m.group(1))):
+        x = x.replace(",", "")
         if len(x) >= 2 and not re.fullmatch(r"(?:19|20)[0-9]{2}", x):
             out.add(x)
     return out
@@ -430,12 +430,12 @@ def check_parity(rels):
         ca = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', a))
         cb = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', b))
         if ca != cb:
-            add("WARN", "13 parity", rel + " vs " + twin,
+            add("FAIL", "13 parity", rel + " vs " + twin,
                 "codes differ: %s vs %s" % (sorted(ca), sorted(cb)))
             continue
         fa, fb = facts_numbers(a), facts_numbers(b)
         if fa and fb and fa != fb:
-            add("WARN", "13 parity", rel + " vs " + twin,
+            add("FAIL", "13 parity", rel + " vs " + twin,
                 "facts numbers differ: ar-only %s, en-only %s"
                 % (sorted(fa - fb)[:6], sorted(fb - fa)[:6]))
         else:
