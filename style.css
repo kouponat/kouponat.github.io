@@ -2752,11 +2752,11 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
    Same card, same copy position, same shade. The id outranks the older
    per-store photo rules, which still point at the v9 artwork for these three
    store keys. */
-#big-stores .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-big-hero-m.jpg);background-position:center}
+#big-stores .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-big-hero-m.jpg?v=21);background-position:center}
 #big-stores .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-big-hero-m.jpg);background-position:center}
 #big-stores .ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-big-hero-m.jpg);background-position:center}
 @media (min-width:860px){
-  #big-stores .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-big-hero.jpg)}
+  #big-stores .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-big-hero.jpg?v=21)}
   #big-stores .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-big-hero.jpg)}
   #big-stores .ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-big-hero.jpg)}
 }
