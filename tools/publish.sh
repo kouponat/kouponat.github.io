@@ -7,6 +7,10 @@ cd "$(dirname "$0")/.."
 msg="${1:-update}"
 export KOUPONAT_REPO="$PWD"
 
+echo "== regenerate verified pages from the ledger"
+python3 scripts/build/verified.py
+python3 scripts/build/chrome.py
+
 echo "== prepublish check"
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"

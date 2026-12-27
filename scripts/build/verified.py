@@ -1,0 +1,385 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""صفحة «أكواد متحقق منها النهاردة» + مقال «أول طلب» — مولّدين من سجل التحقق.
+
+المصدر الوحيد: verification/VERIFICATION.md في الريبو الداخلي. الصفحتين بيتولّدوا
+من نفس البيانات، فمستحيل رقم في الصفحة يختلف عن رقم في الجدول.
+
+  python3 scripts/build/verified.py            # يكتب الصفحات الأربع + data/verified.json
+  python3 scripts/build/verified.py --dry      # يعرض اللي هيتكتب من غير كتابة
+
+بيتنده من tools/publish.sh قبل الفحص، فالصفحة بتتحدث مع كل دفعة نشر.
+"""
+import datetime
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SITE = 'https://kouponat.pages.dev'
+LEDGER = '/workspace/kouponat-internal/verification/VERIFICATION.md'
+WINDOW_DAYS = 7
+# أكواد اتشالت من الموقع بقرار، فمش بتظهر في الصفحات المولّدة حتى لو ليها سطر ناجح
+EXCLUDE = {'C5M18': 'اتشال من صفحة نمشي السعودية؛ تسجيله على حساب كودماب مش مثبت'}
+
+AR_D = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+AR_R = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5,
+          'يونيو': 6, 'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10,
+          'نوفمبر': 11, 'ديسمبر': 12}
+AR_MONTH = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'مايو', 6: 'يونيو',
+            7: 'يوليو', 8: 'أغسطس', 9: 'سبتمبر', 10: 'أكتوبر', 11: 'نوفمبر', 12: 'ديسمبر'}
+
+
+def clean(s):
+    s = s.replace('**', '').replace('«', '').replace('»', '')
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def parse_date(cell):
+    s = cell.translate(AR_D)
+    m = re.search(r'(\d{4})-(\d{2})-(\d{2})', s)
+    if m:
+        return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.search(r'(\d{1,2})\s+([\u0600-\u06FF]+)\s+(\d{4})', s)
+    if m and m.group(2) in MONTHS:
+        return datetime.date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))
+    return None
+
+
+def load_rows():
+    rows = []
+    for line in open(LEDGER, encoding='utf-8'):
+        if not line.startswith('|'):
+            continue
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if len(cells) < 8 or set(cells[0]) <= set('-: '):
+            continue
+        code = clean(cells[1])
+        if not re.fullmatch(r'[A-Za-z0-9]{2,20}', code) or code in EXCLUDE:
+            continue
+        res = clean(cells[6])
+        if not res.startswith('ناجح'):
+            continue
+        d = parse_date(cells[2])
+        if not d:
+            continue
+        rows.append({'store': clean(cells[0]), 'code': code, 'date': d,
+                     'before': clean(cells[3]), 'after': clean(cells[4]),
+                     'diff': clean(cells[5]), 'result': res})
+    return rows
+
+
+def page_for(code):
+    """صفحة المتجر اللي شايلة الكود — اللينك بيتأخد من الصفحة نفسها، مش من قايمة مكتوبة."""
+    for name in sorted(os.listdir(ROOT)):
+        if not name.endswith('.html'):
+            continue
+        p = os.path.join(ROOT, name)
+        s = open(p, encoding='utf-8').read()
+        if 'class="phero phero-store"' not in s:
+            continue
+        if 'data-code="%s"' % code not in s:
+            continue
+        logo = re.search(r'<span class="logo-chip[^"]*"><img src="([^"]+)"[^>]*alt="([^"]*)"[^>]*width="(\d+)" height="(\d+)"', s)
+        h1 = re.search(r'<h1>(.*?)</h1>', s, re.S)
+        out = {'path': '/' + name[:-5], 'logo': logo.group(1) if logo else '',
+               'logo_alt': logo.group(2) if logo else '',
+               'w': logo.group(3) if logo else '', 'h': logo.group(4) if logo else '',
+               'title': clean(re.sub('<[^>]+>', '', h1.group(1))) if h1 else '',
+               'name_en': '', 'logo_en': '', 'logo_alt_en': '', 'w_en': '', 'h_en': ''}
+        en = os.path.join(ROOT, 'en', name)
+        if os.path.exists(en):
+            e = open(en, encoding='utf-8').read()
+            el = re.search(r'<span class="logo-chip[^"]*"><img src="([^"]+)"[^>]*alt="([^"]*)"[^>]*width="(\d+)" height="(\d+)"', e)
+            if el:
+                out.update({'logo_en': el.group(1), 'logo_alt_en': el.group(2),
+                            'w_en': el.group(3), 'h_en': el.group(4),
+                            'name_en': re.sub(r'\s+logo$', '', el.group(2)).strip()})
+        return out
+    return None
+
+
+def build(today):
+    rows = load_rows()
+    keep = {}
+    for r in rows:
+        if (today - r['date']).days > WINDOW_DAYS or r['date'] > today:
+            continue
+        cur = keep.get(r['code'])
+        if not cur or r['date'] >= cur['date']:
+            keep[r['code']] = r
+    items = []
+    for code, r in keep.items():
+        pg = page_for(code)
+        if not pg:
+            continue
+        r = dict(r)
+        r.update(pg)
+        if not r.get('name_en') or re.search(r'[\u0600-\u06FF]', r.get('name_en') or ''):
+            r['name_en'] = ' '.join(w.capitalize() for w in pg['path'].strip('/').split('-'))
+        r['iso'] = r['date'].isoformat()
+        r['date_ar'] = '%d %s %d' % (r['date'].day, AR_MONTH[r['date'].month], r['date'].year)
+        items.append(r)
+    items.sort(key=lambda x: (x['iso'], x['code']), reverse=True)
+    return items
+
+
+def ar_num(s):
+    return str(s).translate(AR_R)
+
+
+def head_foot(lang):
+    src = 'azran.html' if lang == 'ar' else 'en/azran.html'
+    s = open(os.path.join(ROOT, src), encoding='utf-8').read()
+    i = s.index('<!-- site-chrome:start -->')
+    return s[:i], s[s.index('<footer'):]
+
+
+def head(lang, title, desc, base, ld):
+    h, f = head_foot(lang)
+    h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, h, flags=re.S)
+    old = re.search(r'<meta name="description" content="([^"]*)">', h).group(1)
+    h = h.replace(old, desc)
+    h = h.replace('https://kouponat.pages.dev/en/azran', SITE + '/en/' + base)
+    h = h.replace('https://kouponat.pages.dev/azran', SITE + '/' + base)
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>',
+               '<script type="application/ld+json">%s</script>'
+               % json.dumps(ld, ensure_ascii=False, indent=1), h, flags=re.S)
+    return h, f
+
+
+CARD_CSS = ('display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;'
+            'text-decoration:none;color:inherit')
+
+
+def en_num(s):
+    s = s.translate(AR_D).replace('\u066b', '.').replace('\u066c', '')
+    s = re.sub(r'[\u0600-\u06FF]+', '', s)
+    s = re.sub(r'\(\s*\)', '', s)
+    return re.sub(r'\s+', ' ', s).strip(' ,')
+
+
+def card(it, lang):
+    if lang == 'ar':
+        name = it['store']
+        logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async" '
+                'style="width:44px;height:44px;object-fit:contain;flex:0 0 44px">'
+                % (it['logo'], it['logo_alt'] or name, it['w'], it['h'])) if it['logo'] else ''
+        before, after = it['before'], it['after']
+        price = '%s ← %s' % (before, after)
+        date = 'تحقق %s' % it['date_ar']
+        cta = 'الصفحة والكود'
+    else:
+        name = it['name_en'] or it['store']
+        logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async" '
+                'style="width:44px;height:44px;object-fit:contain;flex:0 0 44px">'
+                % (it['logo_en'] or it['logo'], it['logo_alt_en'] or name,
+                   it['w_en'] or it['w'], it['h_en'] or it['h'])) if (it['logo_en'] or it['logo']) else ''
+        before, after = en_num(it['before']), en_num(it['after'])
+        price = '%s to %s' % (before, after)
+        date = 'Verified %s' % it['date']
+        cta = 'Page and code'
+    return ('<a class="panel prod" style="%s" href="%s%s">%s'
+            '<span style="display:flex;flex-direction:column;gap:2px;text-align:start">'
+            '<b style="font-size:16px">%s</b>'
+            '<span style="font-size:14px;opacity:.85">%s</span>'
+            '<span style="font-size:13px;opacity:.7">%s · %s</span></span>'
+            '<span style="margin-inline-start:auto;font-weight:800;font-size:15px">%s</span></a>'
+            % (CARD_CSS, SITE if lang == 'ar' else SITE + '/en', it['path'], logo,
+               name, price, date, cta, it['code']))
+
+
+def build_verified(items, today, lang):
+    n = len(items)
+    stores = len({i['code'] for i in items})
+    if lang == 'ar':
+        title = 'أكواد شغالة النهاردة — تحديث %d %s %d' % (today.day, AR_MONTH[today.month], today.year)
+        if len(title) > 60:
+            title = 'أكواد شغالة النهاردة: متحقق منها في آخر ٧ أيام'
+        desc = ('%d كود اتأكدنا منهم في سلة حقيقية في آخر ٧ أيام، بتاريخ كل واحد جنبه. '
+                'الصفحة بتتولد من سجل التحقق بتاعنا وبتتحدث مع كل نشر.' % n)
+        url, alt = SITE + '/verified', SITE + '/en/verified'
+        h1 = 'أكواد شغالة النهاردة — كلها متحقق منها في آخر ٧ أيام'
+        lead = ('الصفحة دي مش قايمة منسوخة: كل كود تحت <b>اتجرب في سلة حقيقية</b> وبنكتب تاريخ تجربته جنبه، '
+                'والكود اللي عدّى عليه أكتر من ٧ أيام بيتشال من الصفحة تلقائيًا. آخر تحديث: <b>%s</b>.'
+                % ('%d %s %d' % (today.day, AR_MONTH[today.month], today.year)))
+        stat = 'دلوقتي: <b>%s كود</b> في <b>%s متجر</b>، وكل واحد فيهم بتاريخه.' % (ar_num(n), ar_num(stores))
+        empty = 'مفيش كود متحقق في آخر ٧ أيام. الصفحة بتتحدث مع أول تجربة جديدة.'
+        how = ('<h2>إزاي بتتحقق الأكواد عندنا</h2><ol class="steps">'
+               '<li>بنفتح المتجر وبنحط منتج في سلة حقيقية بسعر معروف.</li>'
+               '<li>بنكتب الكود وبنشوف الخصم ظهر ولا لأ، وبناخد صورة للشاشة.</li>'
+               '<li>بنكتب السطر في سجل التحقق بالرقمين (قبل وبعد) والتاريخ، والصفحة دي بتقرا من السجل ده مباشرة.</li>'
+               '</ol><p>كود من غير سطر في السجل مش بيتكتب على الموقع، حتى لو المتجر نفسه بيقول إنه شغال.</p>')
+    else:
+        title = 'Codes Working Today: Verified in the Last 7 Days'
+        desc = ('%d codes checked in a real cart within the last 7 days, each with its verification date. '
+                'The page is generated from our verification ledger on every publish.' % n)
+        url, alt = SITE + '/en/verified', SITE + '/verified'
+        h1 = 'Codes working today — every one checked in a real cart in the last 7 days'
+        lead = ('This page is not a copied list: every code below was <b>tested in a real cart</b> and carries '
+                'its test date, and anything older than 7 days drops off automatically. Last updated: <b>%s</b>.'
+                % today.isoformat())
+        stat = 'Right now: <b>%d codes</b> across <b>%d stores</b>, each with its date.' % (n, stores)
+        empty = 'No code has been verified in the last 7 days. The page updates with the next test.'
+        how = ('<h2>How we verify</h2><ol class="steps">'
+               '<li>We open the store and put a known-price item in a real cart.</li>'
+               '<li>We enter the code, watch whether the discount lands, and capture the screen.</li>'
+               '<li>We write the row in the verification ledger with both figures and the date, and this page reads that ledger directly.</li>'
+               '</ol><p>A code without a ledger row never appears on the site, even when the store itself says it works.</p>')
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', '@id': url, 'url': url, 'name': title,
+         'description': desc, 'inLanguage': lang, 'dateModified': today.isoformat(),
+         'mainEntity': {'@type': 'ItemList', 'numberOfItems': n,
+                        'itemListElement': [{'@type': 'ListItem', 'position': k + 1,
+                                             'name': (it['store'] if lang == 'ar' else (it['name_en'] or it['store'])),
+                                             'url': SITE + it['path']}
+                                            for k, it in enumerate(items)]}},
+        {'@type': 'BreadcrumbList', '@id': url + '#crumbs', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية' if lang == 'ar' else 'Home',
+             'item': SITE + ('/' if lang == 'ar' else '/en/')},
+            {'@type': 'ListItem', 'position': 2,
+             'name': 'أكواد متحقق منها' if lang == 'ar' else 'Verified codes', 'item': url}]}]}
+    h, f = head(lang, title, desc, 'verified', ld)
+    body = ('\n<section class="phero small"><div class="wrap narrow">\n'
+            '  <p class="crumbs"><a href="%s">%s</a> &larr; %s</p>\n'
+            '  <h1>%s</h1>\n  <p class="lead">%s</p>\n  <p class="meta-row"><span>%s</span></p>\n'
+            '</div></section>\n<div class="wrap narrow">\n'
+            % (SITE + ('/' if lang == 'ar' else '/en/'), 'الرئيسية' if lang == 'ar' else 'Home',
+               'أكواد متحقق منها' if lang == 'ar' else 'Verified codes', h1, lead, stat))
+    body += ('<div class="prod-grid">' + ''.join(card(i, lang) for i in items) + '</div>\n') if items else ('<p>%s</p>\n' % empty)
+    body += how
+    body += '\n<p class="fine">%s</p>\n</div>\n' % ('بعض اللينكات على الموقع لينكات تابعة، والسعر اللي بتدفعه مش بيتغيّر.'
+                                                    if lang == 'ar' else
+                                                    'Some links on this site are affiliate links. The price you pay does not change.')
+    return h + body + f
+
+
+def build_first_order(items, today, lang):
+    n = len(items)
+    if lang == 'ar':
+        title = 'كود أول طلب: ليه بيدي خصم أكتر وأقوى الأكواد'
+        desc = ('كود أول طلب بيخصم أكتر من الكود العادي في أغلب المتاجر، لأن المتجر بيدفع عشان يكسب عميل جديد. '
+                'شرح الشرط، والأخطاء اللي بتخلي الكود يترفض، وقايمة أكواد متحقق منها في سلة حقيقية.')
+        url, alt = SITE + '/articles/first-order', SITE + '/en/articles/first-order'
+        h1 = 'كود أول طلب: ليه بيدي خصم أكتر، وإزاي تستخدمه صح'
+    else:
+        title = 'First Order Codes: Why They Give More, and How to Use One'
+        desc = ("A first-order code usually beats the store's regular code, because the store is paying to win "
+                "a new customer. The condition, the mistakes that get it rejected, and verified codes.")
+        url, alt = SITE + '/en/articles/first-order', SITE + '/articles/first-order'
+        h1 = 'First-order codes: why they give more, and how to use one properly'
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Article', '@id': url, 'url': url, 'headline': title, 'description': desc,
+         'inLanguage': lang, 'datePublished': today.isoformat(), 'dateModified': today.isoformat(),
+         'author': {'@type': 'Organization', 'name': 'الكود الصح' if lang == 'ar' else 'Al-Koud Al-Sah'},
+         'publisher': {'@type': 'Organization', 'name': 'الكود الصح' if lang == 'ar' else 'Al-Koud Al-Sah'}},
+        {'@type': 'BreadcrumbList', '@id': url + '#crumbs', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية' if lang == 'ar' else 'Home',
+             'item': SITE + ('/' if lang == 'ar' else '/en/')},
+            {'@type': 'ListItem', 'position': 2, 'name': 'المقالات' if lang == 'ar' else 'Articles',
+             'item': SITE + ('/articles' if lang == 'ar' else '/en/articles')},
+            {'@type': 'ListItem', 'position': 3, 'name': 'أول طلب' if lang == 'ar' else 'First order', 'item': url}]}]}
+    h, f = head(lang, title, desc, 'articles/first-order', ld)
+    cards = ''.join(card(i, lang) for i in items)
+    if lang == 'ar':
+        body = AR_ARTICLE % (h1, today.isoformat(), ar_num(n), cards)
+    else:
+        body = EN_ARTICLE % (h1, today.isoformat(), n, cards)
+    return h + body + f
+
+
+AR_ARTICLE = """
+<section class="phero small"><div class="wrap narrow">
+  <p class="crumbs"><a href="https://kouponat.pages.dev/">الرئيسية</a> &larr; <a href="https://kouponat.pages.dev/articles">المقالات</a> &larr; أول طلب</p>
+  <h1>%s</h1>
+  <p class="lead">لو بتشتري من متجر لأول مرة، اكتب كود «أول طلب» قبل أي كود تاني. أغلب المتاجر بتدي العميل الجديد خصم أعلى من العميل القديم، لأنها بتدفع مرة واحدة عشان تكسبه. الفرق إن الكود مش دايمًا شغال: له شرط واحد واضح، وغلطة واحدة بتخليه يترفض.</p>
+  <p class="meta-row"><span>آخر تحديث <b>%s</b></span><span>%s كود متحقق</span></p>
+</div></section>
+<div class="wrap narrow">
+  <h2>يعني إيه «أول طلب» بالظبط</h2>
+  <p>أول طلب = أول عملية شراء مكتملة على حسابك في المتجر ده. مش أول زيارة، ومش أول حاجة تحطها في السلة — الشراء لازم يكتمل. ولو عندك حساب قديم في نفس المتجر، أو اشتريت منه قبل كده، فإنت مش عميل جديد عليه مهما عملت بحساب تاني بإيميل مختلف: المتجر بيربط العنوان أو رقم الموبايل أو الكارت.</p>
+  <h2>ليه الكود بيدي أكتر</h2>
+  <p>المتجر بيحسبها كده: عميل جديد = تكلفة اكتساب مرة واحدة، فبيسمح لنفسه يخصم أكثر. العميل اللي بيشتري للمرة الخامسة مش محتاج إغراء بنفس القوة. عشان كده تلاقي كود أول طلب ٢٠٪ أو ٣٠٪، والكود العادي ١٠٪. الرقمين مش دايمًا موجودين، واللي إحنا متأكدين منه هو اللي جربناه في سلة حقيقية — وده اللي في القايمة تحت.</p>
+  <h2>الغلطات اللي بتخلي الكود يترفض</h2>
+  <ul>
+    <li><b>حساب قديم.</b> الكود بيتفعّل على الحساب الجديد بس، وأول ما تدخل بحساب قديم بيرفضه أو بيختفي من الخانة.</li>
+    <li><b>الكود في المكان الغلط.</b> بعض المتاجر بتحط خانة الكود في صفحة السلة، وبعضها في خطوة الدفع، وبعضها في آخر خطوة قبل التأكيد.</li>
+    <li><b>كود تاني مفعّل.</b> لو حطيت كود قبل كده، الكود الجديد مش بيتجمع معاه في الغالب — بيتشال أو بيترفض.</li>
+    <li><b>منتجات مستثناة.</b> العروض والتخفيضات والباقات غالبًا بره حساب الكود.</li>
+  </ul>
+  <h2>الأكواد اللي اتأكدنا منها في سلة حقيقية</h2>
+  <p>القايمة دي بتتولد من سجل التحقق بتاعنا، وبتتحدث مع كل نشر. كل كود جنبه تاريخ تجربته، والكود اللي عدّى عليه أكتر من ٧ أيام بيختفي منها.</p>
+  <div class="prod-grid">%s</div>
+  <h2>إزاي تتأكد إن الخصم اتطبق</h2>
+  <ol class="steps">
+    <li>قبل ما تدوس «تأكيد الطلب»، افتح ملخص الطلب وشوف سطر الخصم بالسالب.</li>
+    <li>اتأكد إن الرقم اللي نزل هو نفس النسبة اللي مكتوبة على صفحة الكود.</li>
+    <li>لو الخصم مش ظاهر، متكملش. جرب تشيل كود تاني، أو شوف المنتج مستثنى، أو راجع إن الحساب جديد فعلًا.</li>
+  </ol>
+  <p class="more-link"><a href="https://kouponat.pages.dev/verified">كل الأكواد المتحقق منها في آخر ٧ أيام &larr;</a></p>
+  <p class="fine">بعض اللينكات على الموقع لينكات تابعة، والسعر اللي بتدفعه مش بيتغيّر.</p>
+</div>
+"""
+
+EN_ARTICLE = """
+<section class="phero small"><div class="wrap narrow">
+  <p class="crumbs"><a href="https://kouponat.pages.dev/en/">Home</a> &larr; <a href="https://kouponat.pages.dev/en/articles">Articles</a> &larr; First order</p>
+  <h1>%s</h1>
+  <p class="lead">If you are buying from a store for the first time, use the first-order code before any other. Most stores give a new customer a bigger discount than a returning one, because they pay once to win you. The catch is that the code is not always live: it has one clear condition, and one mistake gets it rejected.</p>
+  <p class="meta-row"><span>Last updated <b>%s</b></span><span>%d verified codes</span></p>
+</div></section>
+<div class="wrap narrow">
+  <h2>What "first order" actually means</h2>
+  <p>A first order is the first completed purchase on your account at that store. Not the first visit, and not the first item you drop in the cart — the purchase has to complete. If you already have an older account there, or you have bought before, you are not a new customer to that store however you register: stores link the address, the phone number or the card.</p>
+  <h2>Why the code gives more</h2>
+  <p>The store does the maths: a new customer is a one-off acquisition cost, so it can afford a deeper cut. Someone on their fifth order does not need the same incentive. That is why a first-order code shows 20%% or 30%% while the regular code sits at 10%%. Both figures are not always available; what we are sure of is what we tested in a real cart, and that is the list below.</p>
+  <h2>Mistakes that get the code rejected</h2>
+  <ul>
+    <li><b>An old account.</b> The code activates on a new account only; sign in with an old one and it is refused or vanishes from the field.</li>
+    <li><b>The code in the wrong place.</b> Some stores put the field in the cart, some at checkout, some at the last step before confirming.</li>
+    <li><b>Another code already applied.</b> If a code is already in, the new one usually will not stack — it is dropped or refused.</li>
+    <li><b>Excluded items.</b> Sale items, bundles and outlet lines usually sit outside the code.</li>
+  </ul>
+  <h2>Codes we checked in a real cart</h2>
+  <p>This list is generated from our verification ledger and refreshed on every publish. Each code carries its test date, and anything older than 7 days drops off.</p>
+  <div class="prod-grid">%s</div>
+  <h2>Confirming the discount landed</h2>
+  <ol class="steps">
+    <li>Before you confirm the order, open the order summary and look for the negative discount line.</li>
+    <li>Check that the amount matches the percentage written on the code page.</li>
+    <li>If no discount shows, do not continue. Remove any other code, check the item is not excluded, and confirm the account really is new.</li>
+  </ol>
+  <p class="more-link"><a href="https://kouponat.pages.dev/en/verified">Every code verified in the last 7 days &larr;</a></p>
+  <p class="fine">Some links on this site are affiliate links. The price you pay does not change.</p>
+</div>
+"""
+
+
+def main():
+    dry = '--dry' in sys.argv
+    today = datetime.date.today()
+    items = build(today)
+    print('verified in window: %d codes' % len(items))
+    if dry:
+        for i in items:
+            print(' ', i['code'], i['store'], i['iso'], i['path'])
+        return
+    out = [('verified.html', build_verified(items, today, 'ar')),
+           ('en/verified.html', build_verified(items, today, 'en')),
+           ('articles/first-order.html', build_first_order(items, today, 'ar')),
+           ('en/articles/first-order.html', build_first_order(items, today, 'en'))]
+    for rel, html in out:
+        open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(html)
+        print('wrote', rel)
+    json.dump({'generated': today.isoformat(), 'window_days': WINDOW_DAYS,
+               'codes': [{k: (v if k != 'date' else v.isoformat()) for k, v in i.items()}
+                         for i in items]},
+              open(os.path.join(ROOT, 'data/verified.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
+    print('wrote data/verified.json')
+
+
+if __name__ == '__main__':
+    main()

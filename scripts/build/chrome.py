@@ -101,11 +101,23 @@ def linkify_countries(cf, lang='ar'):
     return re.sub(r'<button([^>]*data-c="[a-z]+"[^>]*)>(.*?)</button>', rep, cf, flags=re.S)
 
 
+LINKS_STRIP = {
+    'ar': ('<div class="wrap"><p class="chrome-links">'
+           '<a href="https://kouponat.pages.dev/verified">أكواد متحقق منها النهاردة</a>'
+           '<a href="https://kouponat.pages.dev/articles/first-order">كود أول طلب: ليه بيدي أكتر</a>'
+           '</p></div>'),
+    'en': ('<div class="wrap"><p class="chrome-links">'
+           '<a href="https://kouponat.pages.dev/en/verified">Codes verified today</a>'
+           '<a href="https://kouponat.pages.dev/en/articles/first-order">First-order codes: why they give more</a>'
+           '</p></div>'),
+}
+
+
 def bar_html(lang='ar', link_countries=True):
     cat, cf, _ = chrome_blocks(lang)
     if link_countries:
         cf = linkify_countries(cf, lang)
-    return BAR_START + '\n' + cat + '\n' + cf + '\n' + BAR_END
+    return BAR_START + '\n' + cat + '\n' + cf + '\n' + LINKS_STRIP[lang] + '\n' + BAR_END
 
 
 def articles_html(lang='ar', compact=False):

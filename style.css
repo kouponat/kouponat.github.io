@@ -3252,3 +3252,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
    السطر اللاتيني كان مخفي على الصفحات العربية (لأن اللوجو فيه الاسم اللاتيني)،
    ومحمد طلب الاتنين ظاهرين. */
 [dir="rtl"] .ds-life3 .ds-names .ds-en{display:block}
+
+/* شريط لينكات داخلية تحت شريط التصنيفات — اكتشاف الصفحات الجديدة (٢٧ ديسمبر ٢٠٢٦) */
+.chrome-links{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;font-size:14px;font-weight:700}
+.chrome-links a{text-decoration:underline;color:inherit}
