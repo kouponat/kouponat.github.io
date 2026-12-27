@@ -3214,3 +3214,12 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-v4-m.jpg);background-position:center}
   .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-v4-m.jpg);background-position:center}
 }
+
+/* v17 (2026-12-27) — namshi, clarks and dkny get mobile art rebuilt from the
+   approved desktop product groups: three products, differing sizes, 45px clear
+   of every edge, and the logo band below the products left empty. */
+@media (max-width:859px){
+  .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-v5-m.jpg)}
+  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-v5-m.jpg)}
+  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-v5-m.jpg)}
+}
