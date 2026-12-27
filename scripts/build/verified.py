@@ -101,6 +101,29 @@ def page_for(code):
     return None
 
 
+CAP_DT = re.compile(r'(سقف|أقصى|الحد الأقصى|أعلى قيمة)')
+
+
+def page_terms(path):
+    """(السقف المعلن، الحد الأدنى) من جدول الحقائق في صفحة المتجر — مفيش رقم مكتوب في القالب."""
+    fn = os.path.join(ROOT, path.strip('/') + '.html')
+    if not os.path.exists(fn):
+        return '', ''
+    h = open(fn, encoding='utf-8').read()
+    m = re.search(r'<dl class="facts">(.*?)</dl>', h, re.S)
+    if not m:
+        return '', ''
+    pairs = re.findall(r'<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', m.group(1), re.S)
+    cap = mn = ''
+    for dt, dd in pairs:
+        dt = clean(re.sub('<[^>]+>', '', dt)); dd = clean(re.sub('<[^>]+>', '', dd))
+        if not cap and (CAP_DT.search(dt) or re.search(r'(سقف|أقصى)', dd)) and re.search(r'\d', dd.translate(AR_D)):
+            cap = dd
+        if not mn and 'أدنى' in dt and re.search(r'\d', dd.translate(AR_D)):
+            mn = dd
+    return cap[:110], mn[:80]
+
+
 def build(today):
     rows = load_rows()
     keep = {}
@@ -177,13 +200,37 @@ def card(it, lang):
         cta = 'Page and code'
     logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async">'
             % (src, alt, w, h)) if src else ''
+    cap, mn = page_terms(it['path'])
+    same_total = it['before'].translate(AR_D) == it['after'].translate(AR_D)
+    if lang == 'ar':
+        if same_total:
+            note = ('كاش باك مش خصم: إجمالي السلة ما بينزلش، والكاش باك بيرجع على الحساب'
+                    + (' — السقف المعلن: %s.' % cap if cap else ' — والشرط على صفحة المتجر.'))
+        elif cap:
+            note = 'السقف/الشرط المعلن: %s — والسلة الحقيقية أعطت %s.' % (cap, it['diff'])
+        elif mn:
+            note = 'الحد الأدنى المعلن: %s — والسلة أعطت %s.' % (mn, it['diff'])
+        else:
+            note = 'مفيش سقف أو حد أدنى معلن عندنا لهذا الكود — الشرط على صفحة المتجر.'
+    else:
+        c, m2 = en_num(cap), en_num(mn)
+        if same_total:
+            note = ('Cashback, not a discount: the cart total does not drop and the cashback returns to the account'
+                    + (' — declared cap %s.' % c if c else ' — the condition is on the store page.'))
+        elif c:
+            note = 'Declared cap or condition: %s — the real cart gave %s.' % (c, en_num(it['diff']))
+        elif m2:
+            note = 'Declared minimum: %s — the cart gave %s.' % (m2, en_num(it['diff']))
+        else:
+            note = 'No cap or minimum is published on our side for this code — the condition is on the store page.'
     return ('<a class="vcard" href="%s%s">%s'
             '<span class="vcard-txt"><b>%s</b>'
             '<span class="vcard-price">%s</span>'
             '<span class="vcard-meta">%s &middot; %s</span></span>'
             '<span class="vcard-code">%s</span></a>'
+            '<p class="vcard-note">%s</p>'
             % (SITE if lang == 'ar' else SITE + '/en', it['path'], logo,
-               name, price, date, cta, it['code']))
+               name, price, date, cta, it['code'], note))
 
 
 def build_verified(items, today, lang):

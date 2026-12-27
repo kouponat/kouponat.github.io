@@ -3267,3 +3267,4 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .vcard-price{font-size:14px;opacity:.85}
 .vcard-meta{font-size:13px;opacity:.7}
 .vcard-code{margin-inline-start:auto;font-weight:800;font-size:15px;white-space:nowrap}
+.vcard-note{grid-column:1/-1;font-size:12.5px;line-height:1.7;opacity:.8;margin:-4px 2px 2px;padding-inline-start:6px;border-inline-start:2px solid rgba(20,53,107,.18)}
