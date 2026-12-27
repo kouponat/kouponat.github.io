@@ -3082,3 +3082,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .deals-slider .ds-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;
   background:rgba(15,26,44,.26);transition:width .2s ease,background .2s ease}
 .deals-slider .ds-dots button[aria-selected="true"]{width:24px;border-radius:6px;background:#0f1a2c}
+/* the noon slide had the scrim switched off (its band is pale yellow), which on
+   the English page left white words on a pale band. On an English page the scrim
+   is the only thing holding the words, so it stays on. */
+[dir="ltr"] .ds-life3 .ds-copy3::before{display:block!important}
