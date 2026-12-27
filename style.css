@@ -3195,3 +3195,22 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 [dir="ltr"] .ds-life3[data-store="miniso"] .ds-val3,
 [dir="ltr"] .ds-life3[data-store="reebok"] .ds-val3,
 [dir="ltr"] .ds-life3[data-store="clarks"] .ds-val3{border-color:rgba(15,26,44,.45);background:rgba(255,255,255,.72)}
+
+/* v16 (2026-12-27) — products fill the slide, the logo gets empty space.
+   Six pale stores get re-composed art: the product group is enlarged and sits in
+   the right-hand column on desktop (copy + logo keep a clean left column) and
+   fills the top of the card on mobile. */
+.ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-v2.jpg);background-position:center}
+.ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-hero-v2.jpg);background-position:center}
+.ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-v2.jpg);background-position:center}
+.ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-v2.jpg);background-position:center}
+.ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-v2.jpg);background-position:center}
+.ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-v2.jpg);background-position:center}
+@media (max-width:859px){
+  .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-v2-m.jpg);background-position:center}
+  .ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-hero-v2-m.jpg);background-position:center}
+  .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-v2-m.jpg);background-position:center}
+  .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-v2-m.jpg);background-position:center}
+  .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-v2-m.jpg);background-position:center}
+  .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-v2-m.jpg);background-position:center}
+}
