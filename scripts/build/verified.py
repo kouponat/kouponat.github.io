@@ -150,8 +150,11 @@ def head(lang, title, desc, base, ld):
     return h, f
 
 
-CARD_CSS = ('display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;'
-            'text-decoration:none;color:inherit')
+CARD = ('display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid rgba(20,53,107,.14);'
+        'border-radius:12px;text-decoration:none;color:inherit;background:#fff')
+IMG = ('width:44px!important;height:44px!important;max-width:44px!important;object-fit:contain;'
+       'flex:0 0 44px;border-radius:8px')
+GRID = 'display:grid;gap:10px;margin:16px 0'
 
 
 def en_num(s):
@@ -164,30 +167,26 @@ def en_num(s):
 def card(it, lang):
     if lang == 'ar':
         name = it['store']
-        logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async" '
-                'style="width:44px;height:44px;object-fit:contain;flex:0 0 44px">'
-                % (it['logo'], it['logo_alt'] or name, it['w'], it['h'])) if it['logo'] else ''
-        before, after = it['before'], it['after']
-        price = '%s ← %s' % (before, after)
+        src = it['logo']; alt = it['logo_alt'] or name; w = it['w']; h = it['h']
+        price = '%s ← %s' % (it['before'], it['after'])
         date = 'تحقق %s' % it['date_ar']
         cta = 'الصفحة والكود'
     else:
         name = it['name_en'] or it['store']
-        logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async" '
-                'style="width:44px;height:44px;object-fit:contain;flex:0 0 44px">'
-                % (it['logo_en'] or it['logo'], it['logo_alt_en'] or name,
-                   it['w_en'] or it['w'], it['h_en'] or it['h'])) if (it['logo_en'] or it['logo']) else ''
-        before, after = en_num(it['before']), en_num(it['after'])
-        price = '%s to %s' % (before, after)
+        src = it['logo_en'] or it['logo']; alt = it['logo_alt_en'] or name
+        w = it['w_en'] or it['w']; h = it['h_en'] or it['h']
+        price = '%s to %s' % (en_num(it['before']), en_num(it['after']))
         date = 'Verified %s' % it['date']
         cta = 'Page and code'
-    return ('<a class="panel prod" style="%s" href="%s%s">%s'
-            '<span style="display:flex;flex-direction:column;gap:2px;text-align:start">'
+    logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async" style="%s">'
+            % (src, alt, w, h, IMG)) if src else ''
+    return ('<a style="%s" href="%s%s">%s'
+            '<span style="display:flex;flex-direction:column;gap:3px;min-width:0">'
             '<b style="font-size:16px">%s</b>'
             '<span style="font-size:14px;opacity:.85">%s</span>'
-            '<span style="font-size:13px;opacity:.7">%s · %s</span></span>'
-            '<span style="margin-inline-start:auto;font-weight:800;font-size:15px">%s</span></a>'
-            % (CARD_CSS, SITE if lang == 'ar' else SITE + '/en', it['path'], logo,
+            '<span style="font-size:13px;opacity:.7">%s &middot; %s</span></span>'
+            '<span style="margin-inline-start:auto;font-weight:800;font-size:15px;white-space:nowrap">%s</span></a>'
+            % (CARD, SITE if lang == 'ar' else SITE + '/en', it['path'], logo,
                name, price, date, cta, it['code']))
 
 
@@ -248,7 +247,7 @@ def build_verified(items, today, lang):
             '</div></section>\n<div class="wrap narrow">\n'
             % (SITE + ('/' if lang == 'ar' else '/en/'), 'الرئيسية' if lang == 'ar' else 'Home',
                'أكواد متحقق منها' if lang == 'ar' else 'Verified codes', h1, lead, stat))
-    body += ('<div class="prod-grid">' + ''.join(card(i, lang) for i in items) + '</div>\n') if items else ('<p>%s</p>\n' % empty)
+    body += ('<div style="%s">' % GRID + ''.join(card(i, lang) for i in items) + '</div>\n') if items else ('<p>%s</p>\n' % empty)
     body += how
     body += '\n<p class="fine">%s</p>\n</div>\n' % ('بعض اللينكات على الموقع لينكات تابعة، والسعر اللي بتدفعه مش بيتغيّر.'
                                                     if lang == 'ar' else
@@ -311,7 +310,7 @@ AR_ARTICLE = """
   </ul>
   <h2>الأكواد اللي اتأكدنا منها في سلة حقيقية</h2>
   <p>القايمة دي بتتولد من سجل التحقق بتاعنا، وبتتحدث مع كل نشر. كل كود جنبه تاريخ تجربته، والكود اللي عدّى عليه أكتر من ٧ أيام بيختفي منها.</p>
-  <div class="prod-grid">%s</div>
+  <div style="display:grid;gap:10px;margin:16px 0">%s</div>
   <h2>إزاي تتأكد إن الخصم اتطبق</h2>
   <ol class="steps">
     <li>قبل ما تدوس «تأكيد الطلب»، افتح ملخص الطلب وشوف سطر الخصم بالسالب.</li>
@@ -344,7 +343,7 @@ EN_ARTICLE = """
   </ul>
   <h2>Codes we checked in a real cart</h2>
   <p>This list is generated from our verification ledger and refreshed on every publish. Each code carries its test date, and anything older than 7 days drops off.</p>
-  <div class="prod-grid">%s</div>
+  <div style="display:grid;gap:10px;margin:16px 0">%s</div>
   <h2>Confirming the discount landed</h2>
   <ol class="steps">
     <li>Before you confirm the order, open the order summary and look for the negative discount line.</li>
