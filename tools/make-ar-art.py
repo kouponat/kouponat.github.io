@@ -1,4 +1,4 @@
-from PIL import Image
+from PIL import Image, ImageFilter
 import numpy as np, sys, os
 
 IMG = "/workspace/kp2/img"
@@ -15,11 +15,48 @@ def bbox_of_group(im, thr=10):
         return None
     return cols[0], rows[0], cols[-1] + 1, rows[-1] + 1, tuple(int(v) for v in bg)
 
-def rebuild(name, out, band, anchor_right=None, top=None):
+def clean_edges(im, bg, min_area=400):
+    """Erase small stray leftovers (specks and thin slivers from an earlier erase
+    step) by keeping only foreground connected components of at least min_area
+    pixels, then repainting the rest with the background colour."""
+    from collections import deque
+    a = np.asarray(im.convert("RGB")).astype(int)
+    diff = np.abs(a - np.array(bg)).max(axis=2)
+    mask = diff > 10
+    h, w = mask.shape
+    seen = np.zeros_like(mask)
+    drop = np.zeros_like(mask)
+    for sy in range(h):
+        row = mask[sy]
+        for sx in np.nonzero(row & ~seen[sy])[0]:
+            if seen[sy, sx]:
+                continue
+            comp = []
+            q = deque([(sy, sx)])
+            seen[sy, sx] = True
+            while q:
+                y, x = q.popleft()
+                comp.append((y, x))
+                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    ny, nx = y + dy, x + dx
+                    if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        q.append((ny, nx))
+            if len(comp) < min_area:
+                for y, x in comp:
+                    drop[y, x] = True
+    out = a.copy()
+    out[drop] = np.array(bg)
+    return Image.fromarray(out.astype(np.uint8))
+
+
+def rebuild(name, out, band, anchor_right=None, top=None, clean=False):
     """band = (xmin, xmax, ymin, ymax) allowed box for the product group."""
     im = Image.open(os.path.join(IMG, name)).convert("RGB")
     box = bbox_of_group(im)
     x0, y0, x1, y1, bg = box
+    if clean:
+        im = clean_edges(im, bg)
     grp = im.crop((x0, y0, x1, y1))
     bw, bh = grp.size
     xmin, xmax, ymin, ymax = band
@@ -45,7 +82,7 @@ TARGET = {"namshi": 1019, "mumzworld": 1035, "miniso": 1067,
           "reebok": 1075, "clarks": 1067, "dkny": 1109}
 for store, tgt in TARGET.items():
     rebuild("slide-%s-hero-v4.jpg" % store, "slide-%s-hero-v4-ar.jpg" % store,
-            band=(41, tgt, 20, 620), anchor_right=tgt)
+            band=(41, tgt, 20, 620), anchor_right=tgt, clean=(store == "mumzworld"))
 
 # mobile: 780x1040, logo chip starts at y=546 -> group must end by y=516
 for store in ["namshi", "clarks", "dkny"]:

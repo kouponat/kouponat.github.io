@@ -3234,7 +3234,16 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 [dir="rtl"] .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-v4-ar.jpg)}
 [dir="rtl"] .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-v4-ar.jpg)}
 @media (max-width:859px){
+  /* the v18 desktop rules above would otherwise win on phones too; restate the
+     tall 780x1040 art for every slide so nothing shows the wide desktop file */
+  [dir="rtl"] .ds-life3[data-store="noon"] .ds-photo{background-image:url(/img/slide-noon-hero-m.jpg?v=22)}
+  [dir="rtl"] .ds-life3[data-store="amazon-ae"] .ds-photo{background-image:url(/img/slide-amazon-hero-m.jpg?v=20261227)}
+  [dir="rtl"] .ds-life3[data-store="temu"] .ds-photo{background-image:url(/img/slide-temu-hero-m.jpg?v=20261227)}
+  [dir="rtl"] .ds-life3[data-store="hm"] .ds-photo{background-image:url(/img/slide-hm-hero-m.jpg?v=20261227)}
   [dir="rtl"] .ds-life3[data-store="namshi"] .ds-photo{background-image:url(/img/slide-namshi-hero-v5-m-ar.jpg)}
+  [dir="rtl"] .ds-life3[data-store="mumzworld"] .ds-photo{background-image:url(/img/slide-mumzworld-hero-m.jpg?v=20)}
+  [dir="rtl"] .ds-life3[data-store="miniso"] .ds-photo{background-image:url(/img/slide-miniso-hero-m.jpg?v=20)}
+  [dir="rtl"] .ds-life3[data-store="reebok"] .ds-photo{background-image:url(/img/slide-reebok-hero-m.jpg?v=20)}
   [dir="rtl"] .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-v5-m-ar.jpg)}
   [dir="rtl"] .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-v5-m-ar.jpg)}
 }
