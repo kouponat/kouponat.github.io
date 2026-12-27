@@ -1,5 +1,5 @@
 {
- "_comment": "Single source for the verification badge, the JSON-LD dates and the updates page. verified_on is the date the code was tested in a real cart (or null where it was never tested); it must match the line in verification/VERIFICATION.md.",
+ "_comment": "Single source for the verification badge, the JSON-LD dates and the updates page. verified_on is the date the code was tested in a real cart (or null where it was never tested); it must match the line in verification/VERIFICATION.md. cap = أقصى خصم/كاش باك بالعملة الأساسية للمتجر؛ البوابة (فحص ١٥) بتقارن بيه جدول الحقائق في الصفحة.",
  "updated": "2026-12-26",
  "codes": [
   {
@@ -9,7 +9,8 @@
    "kind": "cart",
    "expires": null,
    "name_ar": "قصر الأواني",
-   "name_en": "Qasr Alawani"
+   "name_en": "Qasr Alawani",
+   "cap": 15.0
   },
   {
    "slug": "the-luxury-closet",
@@ -27,7 +28,8 @@
    "kind": "cart",
    "expires": null,
    "name_ar": "ممزورلد",
-   "name_en": "Mumzworld"
+   "name_en": "Mumzworld",
+   "cap": 40.0
   },
   {
    "slug": "namshi",
@@ -90,7 +92,8 @@
    "kind": "cart",
    "expires": "2027-06-12",
    "name_ar": "ميني سو",
-   "name_en": "MINISO"
+   "name_en": "MINISO",
+   "cap": 100.0
   },
   {
    "slug": "noon",
@@ -99,7 +102,8 @@
    "kind": "programme",
    "expires": null,
    "name_ar": "نون",
-   "name_en": "noon"
+   "name_en": "noon",
+   "cap": 75.0
   },
   {
    "slug": "metro-brazil",
@@ -117,7 +121,8 @@
    "kind": "cart",
    "expires": "2027-12-18",
    "name_ar": "نخيل العجوة",
-   "name_en": "Nakeel Aljwa"
+   "name_en": "Nakeel Aljwa",
+   "cap": 200.0
   },
   {
    "slug": "natural-touch",
@@ -171,7 +176,8 @@
    "kind": "cart",
    "expires": "2027-12-26",
    "name_ar": "دار المراتب",
-   "name_en": "Dar Al Maratib"
+   "name_en": "Dar Al Maratib",
+   "cap": 50.0
   },
   {
    "slug": "dermazon",
@@ -198,7 +204,8 @@
    "kind": "cart",
    "expires": "2027-12-27",
    "name_ar": "عسل عزران",
-   "name_en": "Azran Honey"
+   "name_en": "Azran Honey",
+   "cap": 100.0
   }
  ]
 }

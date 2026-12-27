@@ -471,6 +471,65 @@ def check_content(rels):
             add("WARN", "9 content", rel, "store page has %d words" % words)
 
 
+# ------------------------------------------------- 15 facts vs ledger
+def _numset(txt):
+    t = norm_digits(txt).replace(",", "")
+    out = set()
+    for m in re.findall(r"(?<![\w.])(\d{1,6}\.\d{2})(?![\w])", t):
+        out.add("%.2f" % float(m))
+    for m in re.findall(r"(?<![\w.])(\d{2,6})(?![\w.])", t):
+        out.add("%.2f" % float(m))
+    return out
+
+
+def meta_caps():
+    """السقف المعتمد من data/codes-meta.json — مصدر واحد، زي شارة التحقق وتواريخ JSON-LD."""
+    caps = {}
+    f = ROOT / "data" / "codes-meta.json"
+    if not f.exists():
+        return caps
+    try:
+        doc = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        return caps
+    for c in doc.get("codes", []):
+        if c.get("cap") is not None and c.get("code"):
+            caps.setdefault(c["code"], "%.2f" % float(c["cap"]))
+    return caps
+
+
+def check_facts(rels):
+    """سقف الخصم في جدول حقائق الصفحة لازم يطابق السقف المعتمد في data/codes-meta.json.
+    السقف اللي على الصفحة بيوصل للعميل في فيلم أو كابشن، فلو اتأخر عن السجل يبقى رقم غلط.
+    (٢٧ ديسمبر ٢٠٢٦: صفحة قصر الأواني كانت بتقول ١٠ والسجل حسمها ١٥.)"""
+    caps = meta_caps()
+    if not caps:
+        return
+    CAP = re.compile(r"(سقف|أقصى|الحد الأقصى|cap|ceiling)", re.I)
+    for rel in rels:
+        s = read(rel)
+        codes = [c for c in set(re.findall(r'data-code="([^"]+)"', s)) if c in caps]
+        if not codes:
+            continue
+        m = re.search(r'<dl class="facts">(.*?)</dl>', s, re.S)
+        if not m:
+            continue
+        page_caps = set()
+        for dt, dd in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", m.group(1), re.S):
+            if CAP.search(re.sub("<[^>]+>", " ", dt)):
+                page_caps |= {n for n in _numset(re.sub("<[^>]+>", " ", dd)) if float(n) >= 1}
+        if not page_caps:
+            add("PASS", "15 facts", rel, "no cap claimed")
+            continue
+        want = {caps[c] for c in codes}
+        if page_caps & want:
+            add("PASS", "15 facts", rel, "cap matches codes-meta (%s)" % sorted(want))
+        else:
+            add("FAIL", "15 facts", rel,
+                "cap %s does not match codes-meta cap %s for %s"
+                % (sorted(page_caps)[:3], sorted(want)[:3], ",".join(sorted(codes))))
+
+
 # ------------------------------------------------------------------- network
 class Fetcher:
     def __init__(self, workers=12, timeout=15):
@@ -540,6 +599,7 @@ def main():
         ("12", lambda: check_currency(rels)),
         ("13", lambda: check_parity(rels)),
         ("14", lambda: check_chrome(rels)),
+        ("15", lambda: check_facts(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
