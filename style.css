@@ -3124,3 +3124,8 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 /* the noon art has the products on the right and no text in it, so the Arabic
    pages mirror it to keep the right-hand copy column clear */
 [dir="rtl"] .ds-life3[data-store="noon"] .ds-photo{transform:scaleX(-1)}
+
+/* the big name line is only there to carry the name in the page's language
+   when the logo is in the other one; every store logo here is Latin, so the
+   English pages show the logo alone and the Arabic pages keep the Arabic name */
+[dir="ltr"] .ds-life3 .ds-names{display:none}
