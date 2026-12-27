@@ -159,6 +159,12 @@
     if (theme.accent_soft) root.style.setProperty('--season-accent-soft', theme.accent_soft);
     if (theme.ink) root.style.setProperty('--season-ink', theme.ink);
     root.classList.add('season-on');
+    /* الموسم شغال: الهيدر بقى دهبي، فاللوجو الأبيض مش بيقرأ — بنبدّله بالنسخة
+       الغامقة (نفس اللوجو، نفس المقاس). النسخة الإنجليزية على الصفحات الإنجليزية. */
+    var lock = EN ? '/img/lockup-en-light.svg' : '/img/lockup-light.svg';
+    [].forEach.call(document.querySelectorAll('img.brand-lockup'), function(img){
+      if(img.getAttribute('src').indexOf('on-navy') > -1) img.setAttribute('src', lock);
+    });
     root.classList.add('season-' + occ.id);
 
     var name = t(occ.name_ar, occ.name_en);
