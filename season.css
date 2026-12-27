@@ -422,3 +422,20 @@ html.season-on .cf-btn,html.season-page .cf-btn{background:#fff8e8;border-color:
       linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%);
   }
 }
+
+/* ٢٧ ديسمبر ٢٠٢٦ — تصحيحين من مراجعة اللايف: (١) بابا نويل بخط أغمق عشان يبان
+   على الثلج الأبيض، (٢) اللطخة الرمادية على اليمين كانت القمر في الصورة المقلوبة. */
+.season-banner.has-bg .sb-bg::after,.season-hero.has-bg .sb-bg::after{
+  background:
+    url(/img/santa.svg) no-repeat left 3vw bottom 0/ clamp(130px,13vw,205px) auto,
+    radial-gradient(circle at 90% 44%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.55) 22%, rgba(255,255,255,0) 46%),
+    linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%);
+}
+@media (max-width:859px){
+  .season-banner.has-bg .sb-bg::after,.season-hero.has-bg .sb-bg::after{
+    background:
+      url(/img/santa.svg) no-repeat right 10px bottom 4px/ 86px auto,
+      radial-gradient(circle at 92% 40%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.5) 24%, rgba(255,255,255,0) 48%),
+      linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%);
+  }
+}
