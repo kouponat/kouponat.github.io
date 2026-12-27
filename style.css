@@ -3247,3 +3247,8 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   [dir="rtl"] .ds-life3[data-store="clarks"] .ds-photo{background-image:url(/img/slide-clarks-hero-v5-m-ar.jpg)}
   [dir="rtl"] .ds-life3[data-store="dkny"] .ds-photo{background-image:url(/img/slide-dkny-hero-v5-m-ar.jpg)}
 }
+
+/* ٢٧ ديسمبر ٢٠٢٦ — أمر المالك: على السلايد الاسم عربي وإنجليزي مع بعض.
+   السطر اللاتيني كان مخفي على الصفحات العربية (لأن اللوجو فيه الاسم اللاتيني)،
+   ومحمد طلب الاتنين ظاهرين. */
+[dir="rtl"] .ds-life3 .ds-names .ds-en{display:block}
