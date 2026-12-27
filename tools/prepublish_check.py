@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""Pre-publish gate for kouponat.pages.dev.
+
+Run this before every push. Any FAIL blocks the publish; warnings do not.
+
+    python3 tools/prepublish_check.py            # offline + network checks
+    python3 tools/prepublish_check.py --offline  # skip anything that needs HTTP
+    python3 tools/prepublish_check.py --only 1,3 # run selected checks
+
+Exit code 0 = every check passed (warnings allowed), 1 = at least one FAIL.
+
+Every rule here exists because the same mistake already shipped once:
+ 1 language   Arabic text or Arabic-Indic digits leaking into an English page
+ 2 images     broken file, missing width/height (broke the aspect ratio), no alt
+ 3 titles     outside 15-60 characters, or two pages with the same title
+ 4 head       canonical not self, hreflang missing a language or the self tag
+ 5 schema     store page without valid JSON-LD, FAQPage != visible questions
+ 6 commercial a commission rate on a page, a copy-code button with no real code
+ 7 links      an internal link that does not resolve, a tracking link that 404s
+ 8 sitemap    a page missing from sitemap.xml, a sitemap URL that 404s
+ 9 content    a store page under 400 words (warning only)
+"""
+import argparse
+import concurrent.futures
+import html as htmllib
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(os.environ.get("KOUPONAT_REPO", "/workspace/kouponat-fix"))
+BASE = "https://kouponat.pages.dev"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+
+ARABIC = re.compile("[\u0600-\u06FF]")
+ARABIC_DIGITS = re.compile("[\u0660-\u0669]")
+TITLE_MIN, TITLE_MAX = 15, 60
+STORE_MIN_WORDS = 400
+
+results = []  # (level, check, page, message)
+
+
+def add(level, check, page, message):
+    results.append((level, check, page, message))
+
+
+def page_url(rel):
+    if rel == "index.html":
+        return BASE + "/"
+    if rel == "en/index.html":
+        return BASE + "/en/"
+    return BASE + "/" + rel[:-5]
+
+
+def pages():
+    out = []
+    for p in sorted(ROOT.rglob("*.html")):
+        rel = p.relative_to(ROOT).as_posix()
+        name = p.name
+        if name.startswith("_") or name.startswith("google") or name == "404.html":
+            continue
+        out.append(rel)
+    return out
+
+
+def read(rel):
+    return (ROOT / rel).read_text(encoding="utf-8")
+
+
+def text_of(fragment):
+    t = re.sub(r"<(script|style)\b.*?</\1>", " ", fragment, flags=re.S | re.I)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", htmllib.unescape(t)).strip()
+
+
+# ---------------------------------------------------------------- 1 language
+def check_language(rels):
+    for rel in rels:
+        if not rel.startswith("en/"):
+            continue
+        s = read(rel)
+        # the language switch and hreflang attributes are the only places Arabic belongs
+        s = re.sub(r'<a[^>]*class="lang-switch".*?</a>', " ", s, flags=re.S)
+        s = re.sub(r'<link[^>]*hreflang[^>]*>', " ", s)
+        s = re.sub(r'<[^>]*\blang="ar"[^>]*>', " ", s)
+        for m in ARABIC.finditer(s):
+            ctx = re.sub(r"\s+", " ", s[max(0, m.start() - 60):m.start() + 40])
+            add("FAIL", "1 language", rel, "Arabic text: ...%s..." % ctx)
+            break
+        d = ARABIC_DIGITS.search(s)
+        if d:
+            ctx = re.sub(r"\s+", " ", s[max(0, d.start() - 60):d.start() + 40])
+            add("FAIL", "1 language", rel, "Arabic-Indic digits: ...%s..." % ctx)
+
+
+# ------------------------------------------------------------------ 2 images
+IMG_RE = re.compile(r"<img\b[^>]*>", re.I)
+
+
+def check_images(rels, fetch):
+    urls = {}
+    for rel in rels:
+        s = read(rel)
+        for tag in IMG_RE.findall(s):
+            src = re.search(r'src="([^"]*)"', tag)
+            if not src:
+                add("FAIL", "2 images", rel, "img without src")
+                continue
+            src = htmllib.unescape(src.group(1))
+            if src == "":
+                add("WARN", "2 images", rel, "empty src placeholder (filled by script)")
+                continue
+            if "width=" not in tag:
+                add("FAIL", "2 images", rel, "img without width: " + src)
+            if "height=" not in tag:
+                add("FAIL", "2 images", rel, "img without height: " + src)
+            if "alt=" not in tag:
+                add("FAIL", "2 images", rel, "img without alt: " + src)
+            urls.setdefault(src, []).append(rel)
+    for src, owners in urls.items():
+        if src.startswith("data:"):
+            continue
+        local = src.replace(BASE + "/", "").split("?")[0]
+        if src.startswith("/"):
+            local = src.lstrip("/").split("?")[0]
+        if src.startswith(BASE + "/") or src.startswith("/"):
+            path = ROOT / local
+            if not path.exists():
+                for o in owners:
+                    add("FAIL", "2 images", o, "missing file: " + local)
+            elif path.stat().st_size == 0:
+                for o in owners:
+                    add("FAIL", "2 images", o, "zero-byte file: " + local)
+        elif fetch is not None:
+            code, size = fetch(src)
+            if code != 200 or size == 0:
+                for o in owners:
+                    add("FAIL", "2 images", o, "HTTP %s for %s" % (code, src))
+
+
+# ------------------------------------------------------------------ 3 titles
+def check_titles(rels):
+    seen = {}
+    for rel in rels:
+        s = read(rel)
+        m = re.search(r"<title>(.*?)</title>", s, re.S)
+        if not m:
+            add("FAIL", "3 titles", rel, "no <title>")
+            continue
+        title = re.sub(r"\s+", " ", htmllib.unescape(m.group(1))).strip()
+        if not (TITLE_MIN <= len(title) <= TITLE_MAX):
+            add("FAIL", "3 titles", rel, "title is %d chars: %s" % (len(title), title))
+        seen.setdefault(title, []).append(rel)
+    for title, owners in seen.items():
+        if len(owners) > 1:
+            add("FAIL", "3 titles", ", ".join(owners), "duplicate title: " + title)
+
+
+# -------------------------------------------------------------------- 4 head
+def check_head(rels):
+    for rel in rels:
+        s = read(rel)
+        self_url = page_url(rel)
+        canon = re.findall(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', s)
+        if len(canon) != 1:
+            add("FAIL", "4 head", rel, "%d canonical tags" % len(canon))
+        elif canon[0] != self_url:
+            add("FAIL", "4 head", rel, "canonical %s != %s" % (canon[0], self_url))
+        alts = re.findall(r'<link[^>]*rel="alternate"[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"', s)
+        if len(alts) != len(set(a[0] for a in alts)):
+            add("FAIL", "4 head", rel, "duplicate hreflang blocks")
+        d = dict(alts)
+        for lang in ("ar", "en", "x-default"):
+            if lang not in d:
+                add("FAIL", "4 head", rel, "hreflang missing %s" % lang)
+        own = "en" if rel.startswith("en/") else "ar"
+        if d.get(own) != self_url:
+            add("FAIL", "4 head", rel, "self hreflang points at %s" % d.get(own))
+
+
+# ------------------------------------------------------------------ 5 schema
+def check_schema(rels):
+    for rel in rels:
+        s = read(rel)
+        if 'class="phero phero-store"' not in s:
+            continue
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+        if not blocks:
+            add("FAIL", "5 schema", rel, "store page without JSON-LD")
+            continue
+        ok = True
+        nodes = []
+        for b in blocks:
+            try:
+                data = json.loads(b)
+            except Exception as e:
+                add("FAIL", "5 schema", rel, "invalid JSON: %s" % e)
+                ok = False
+                continue
+            nodes.extend(data.get("@graph", [data]))
+        types = [n.get("@type") for n in nodes]
+        for need in ("BreadcrumbList",):
+            if need not in types:
+                add("FAIL", "5 schema", rel, "missing %s" % need)
+                ok = False
+        if not set(types) & {"WebPage", "Article", "CollectionPage", "Product", "ItemPage"}:
+            add("FAIL", "5 schema", rel, "no page-level type (WebPage/Article/CollectionPage)")
+            ok = False
+        faq = [n for n in nodes if n.get("@type") == "FAQPage"]
+        visible = len(re.findall(r"<details\b", s))
+        if faq:
+            n_q = len(faq[0].get("mainEntity", []))
+            if n_q != visible:
+                add("FAIL", "5 schema", rel, "FAQPage has %d questions, page shows %d" % (n_q, visible))
+                ok = False
+        elif visible:
+            add("FAIL", "5 schema", rel, "%d visible questions but no FAQPage" % visible)
+            ok = False
+        if ok:
+            add("PASS", "5 schema", rel, "JSON-LD ok")
+
+
+# -------------------------------------------------------------- 6 commercial
+COMMISSION_PAT = re.compile(r"(?:commission|عمولة|payout)[^.<\n]{0,30}\d+(?:\.\d+)?\s?%|\d+(?:\.\d+)?\s?%[^.<\n]{0,30}(?:commission|عمولة)", re.I)
+COPY_PAT = re.compile(r"copycode|انسخ الكود|Copy code", re.I)
+
+
+def check_commercial(rels):
+    for rel in rels:
+        s = read(rel)
+        # the copy modal is a shared template: it only opens from a card that carries a code
+        s = re.sub(r'<div class="modal".*?id="toast"', " ", s, flags=re.S)
+        s = re.sub(r'<div class="modal"(?:(?!id="toast").)*$', " ", s, flags=re.S)
+        m = COMMISSION_PAT.search(s)
+        if m:
+            add("FAIL", "6 commercial", rel, "commission rate on page: " + re.sub(r"\s+", " ", m.group(0))[:80])
+        if COPY_PAT.search(s):
+            # a copy button is only allowed when the page actually carries a code
+            codes = [c for c in re.findall(r'data-code="([^"]+)"', s) if re.fullmatch(r'[A-Za-z0-9]{2,20}', c)]
+            if not codes:
+                add("FAIL", "6 commercial", rel, "copy-code button with no real code")
+
+
+# ------------------------------------------------------------------- 7 links
+def check_links(rels, fetch):
+    internal = {}
+    external = {}
+    for rel in rels:
+        s = read(rel)
+        for href in re.findall(r'href="([^"]+)"', s):
+            href = htmllib.unescape(href)
+            if href.startswith("#") or href.startswith("mailto:") or href.startswith("tel:"):
+                continue
+            if href.startswith(BASE) or href.startswith("/"):
+                path = href[len(BASE):] if href.startswith(BASE) else href
+                path = path.split("#")[0].split("?")[0]
+                if path in ("", "/"):
+                    path = "/index.html"
+                if path.endswith("/"):
+                    path += "index.html"
+                if not path.endswith(".html") and not path.endswith(".xml") and not path.endswith(".svg"):
+                    continue
+                internal.setdefault(path, set()).add(rel)
+            elif href.startswith("http"):
+                external.setdefault(href, set()).add(rel)
+    for path, owners in internal.items():
+        target = ROOT / path.lstrip("/")
+        if not target.exists():
+            for o in owners:
+                add("FAIL", "7 links", o, "internal link 404: " + path)
+    if fetch is None:
+        return
+    social = ("instagram.com", "facebook.com", "tiktok.com", "youtube.com", "linkedin.com", "x.com", "twitter.com")
+    _ = social  # kept for readability of the rule above
+    bad = {}
+    for href, owners in external.items():
+        code, _ = fetch(href)
+        if 200 <= code < 400:
+            continue
+        host = urllib.parse.urlparse(href).netloc.replace("www.", "")
+        # a server-side fetch cannot tell a dead link from a bot block: only 404/410/5xx fail
+        if code in (404, 410) or code >= 500:
+            bad.setdefault((host, "FAIL", code), set()).update(owners)
+        else:
+            bad.setdefault((host, "WARN", code), set()).update(owners)
+    for (host, level, code), owners in sorted(bad.items(), key=lambda kv: -len(kv[1])):
+        add(level, "7 links", "%d pages" % len(owners), "%s returns %s (%s)" % (host, code, sorted(owners)[0]))
+
+
+# ----------------------------------------------------------------- 8 sitemap
+def check_sitemap(rels, fetch):
+    sm = ROOT / "sitemap.xml"
+    if not sm.exists():
+        add("FAIL", "8 sitemap", "sitemap.xml", "missing")
+        return
+    locs = re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8"))
+    listed = set(locs)
+    for rel in rels:
+        u = page_url(rel)
+        if u not in listed:
+            add("FAIL", "8 sitemap", rel, "not in sitemap.xml")
+    for u in locs:
+        if u.startswith(BASE):
+            path = u[len(BASE):] or "/"
+            if path.endswith("/"):
+                path += "index.html"
+            if path.endswith(".html") and not (ROOT / path.lstrip("/")).exists():
+                add("FAIL", "8 sitemap", "sitemap.xml", "listed page missing: " + u)
+    if fetch is not None:
+        for u in locs:
+            if not u.startswith(BASE):
+                code, _ = fetch(u)
+                if code not in (200, 301, 302):
+                    add("FAIL", "8 sitemap", "sitemap.xml", "sitemap URL HTTP %s: %s" % (code, u))
+
+
+# ----------------------------------------------------------------- 9 content
+def check_content(rels):
+    for rel in rels:
+        s = read(rel)
+        if 'class="phero phero-store"' not in s:
+            continue
+        body = re.search(r'<div class="wrap narrow article-body">(.*?)<footer', s, re.S)
+        words = len(re.findall(r"[\w\u0600-\u06FF]+", text_of(body.group(1) if body else s)))
+        if words < STORE_MIN_WORDS:
+            add("WARN", "9 content", rel, "store page has %d words" % words)
+
+
+# ------------------------------------------------------------------- network
+class Fetcher:
+    def __init__(self, workers=12, timeout=15):
+        self.cache = {}
+        self.workers = workers
+        self.timeout = timeout
+
+    def _one(self, url):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                data = r.read(1024)
+                return r.status, len(data)
+        except urllib.error.HTTPError as e:
+            return e.code, 0
+        except Exception:
+            return 0, 0
+
+    def warm(self, urls):
+        todo = [u for u in dict.fromkeys(urls) if u not in self.cache]
+        if not todo:
+            return
+        with concurrent.futures.ThreadPoolExecutor(max_workers=self.workers) as ex:
+            for u, res in zip(todo, ex.map(self._one, todo)):
+                self.cache[u] = res
+
+    def __call__(self, url):
+        if url not in self.cache:
+            self.cache[url] = self._one(url)
+        return self.cache[url]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--offline", action="store_true", help="skip every HTTP check")
+    ap.add_argument("--only", default="", help="comma separated check numbers, e.g. 1,3,4")
+    args = ap.parse_args()
+    only = set(x.strip() for x in args.only.split(",") if x.strip())
+
+    rels = pages()
+    fetcher = None if args.offline else Fetcher()
+    if fetcher is not None:
+        # warm the cache once so every check reuses the same results
+        urls = set()
+        for rel in rels:
+            s = read(rel)
+            for tag in IMG_RE.findall(s):
+                m = re.search(r'src="([^"]+)"', tag)
+                if m:
+                    urls.add(htmllib.unescape(m.group(1)))
+            for href in re.findall(r'href="(https?://[^"]+)"', s):
+                urls.add(htmllib.unescape(href))
+        fetcher.warm(sorted(u for u in urls if u.startswith("http")))
+
+    checks = [
+        ("1", lambda: check_language(rels)),
+        ("2", lambda: check_images(rels, fetcher)),
+        ("3", lambda: check_titles(rels)),
+        ("4", lambda: check_head(rels)),
+        ("5", lambda: check_schema(rels)),
+        ("6", lambda: check_commercial(rels)),
+        ("7", lambda: check_links(rels, fetcher)),
+        ("8", lambda: check_sitemap(rels, fetcher)),
+        ("9", lambda: check_content(rels)),
+    ]
+    for num, fn in checks:
+        if only and num not in only:
+            continue
+        fn()
+
+    fails = [r for r in results if r[0] == "FAIL"]
+    warns = [r for r in results if r[0] == "WARN"]
+    passes = [r for r in results if r[0] == "PASS"]
+
+    print("prepublish check — %d pages" % len(rels))
+    by_check = {}
+    for level, check, page, msg in fails + warns:
+        by_check.setdefault(check, []).append((level, page, msg))
+    for check in sorted(by_check):
+        rows = by_check[check]
+        print("\n%s  (%d)" % (check, len(rows)))
+        for level, page, msg in rows[:40]:
+            print("  [%s] %-38s %s" % (level, page, msg))
+        if len(rows) > 40:
+            print("  ... %d more" % (len(rows) - 40))
+    print("\n%d FAIL · %d WARN · %d checks passed" % (len(fails), len(warns), len(passes)))
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
