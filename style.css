@@ -3129,3 +3129,11 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
    when the logo is in the other one; every store logo here is Latin, so the
    English pages show the logo alone and the Arabic pages keep the Arabic name */
 [dir="ltr"] .ds-life3 .ds-names{display:none}
+
+/* dkny's band is pale pink on the English pages too, so its words go dark there
+   as they already do on the Arabic ones */
+[dir="ltr"] .ds-life3[data-store="dkny"]{--scrim:246,226,228}
+[dir="ltr"] .ds-life3[data-store="dkny"] .ds-offer3,
+[dir="ltr"] .ds-life3[data-store="dkny"] .ds-meta3,
+[dir="ltr"] .ds-life3[data-store="dkny"] .ds-val3{color:#0f1a2c;text-shadow:none}
+[dir="ltr"] .ds-life3[data-store="dkny"] .ds-val3{border-color:rgba(15,26,44,.5);background:rgba(255,255,255,.6)}
