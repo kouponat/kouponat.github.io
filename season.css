@@ -138,3 +138,73 @@ html.season-on .code-card:hover{border-color:rgba(240,178,60,.55)}
 .season-over-bar .sob-in{max-width:1060px;margin:0 auto;padding:10px 18px;font-size:13.5px;line-height:1.6;text-align:center}
 .season-over-bar strong{color:#f0b23c}
 .season-over-bar a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap}
+
+/* ==========================================================================
+   حركة البانر — CSS transforms/opacity بس، جوه البانر وحده، وبتقف بعد ~٧ ثواني
+   (season.js بيشيل الطبقة من الصفحة، فمفيش أي حركة بعدها).
+   ========================================================================== */
+.sb-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+  transition:opacity .8s ease;contain:strict}
+.sb-deco.is-out{opacity:0}
+.sb-deco span{position:absolute;display:block;will-change:transform,opacity}
+
+.sb-balloon{left:var(--x);bottom:-12px;width:24px;height:30px;border-radius:52% 52% 48% 48%;
+  background:
+    radial-gradient(circle at 30% 24%,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 36%),
+    var(--col);
+  box-shadow:inset -3px -4px 7px rgba(0,0,0,.22),0 4px 10px -6px rgba(0,0,0,.5);
+  opacity:0;transform-origin:50% 100%;
+  animation:sb-rise var(--dur) cubic-bezier(.35,.06,.5,.95) var(--delay) forwards}
+.sb-balloon::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));transform:translateX(-50%)}
+@keyframes sb-rise{
+  0%{transform:translate3d(0,10px,0) rotate(-5deg) scale(var(--sz));opacity:0}
+  12%{opacity:.92}
+  55%{transform:translate3d(10px,calc(var(--rise) * -.5),0) rotate(6deg) scale(var(--sz))}
+  100%{transform:translate3d(-8px,calc(var(--rise) * -1),0) rotate(-4deg) scale(var(--sz));opacity:0}
+}
+
+.sb-confetti{left:var(--x);top:-14px;width:5px;height:9px;border-radius:1px;
+  background:var(--col);opacity:0;
+  animation:sb-fall var(--dur) linear var(--delay) forwards}
+@keyframes sb-fall{
+  0%{transform:translate3d(0,-8px,0) rotate(0deg);opacity:0}
+  10%{opacity:.95}
+  90%{opacity:.75}
+  100%{transform:translate3d(var(--drift),330px,0) rotate(560deg);opacity:0}
+}
+
+.sb-sparkles{left:var(--x);top:var(--y);width:10px;height:10px;background:var(--col);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  opacity:0;animation:sb-twinkle 2.6s ease-in-out var(--delay) 3}
+@keyframes sb-twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.9;transform:scale(1)}}
+
+.sb-lantern{left:var(--x);top:-8px;width:16px;height:24px;border-radius:5px/8px;
+  background:linear-gradient(180deg,var(--col),rgba(0,0,0,.25));
+  box-shadow:0 0 12px rgba(240,178,60,.4);opacity:0;transform-origin:50% -8px;
+  animation:sb-lantern-in .7s ease-out var(--delay) forwards,
+            sb-swing 3.6s ease-in-out var(--delay) infinite alternate}
+.sb-lantern::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:10px;
+  background:rgba(255,255,255,.4);transform:translateX(-50%)}
+@keyframes sb-lantern-in{to{opacity:.95}}
+@keyframes sb-swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+.sb-crescent{left:var(--x);top:16%;width:30px;height:30px;
+  background:radial-gradient(circle at 66% 50%,transparent 42%,var(--col) 44%);
+  opacity:0;animation:sb-crescent-in .9s ease-out var(--delay) forwards,
+            sb-float 6s ease-in-out var(--delay) infinite alternate}
+@keyframes sb-crescent-in{to{opacity:.9}}
+@keyframes sb-float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+
+.season-banner .sb-year{animation:sb-year-in .95s cubic-bezier(.2,.85,.2,1) both}
+@keyframes sb-year-in{
+  0%{opacity:0;transform:scale(.72)}
+  62%{opacity:1}
+  100%{opacity:1;transform:scale(1)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sb-deco{display:none!important}
+  .season-banner .sb-year{animation:none!important}
+  .season-banner .sb-cta{transition:none!important}
+}

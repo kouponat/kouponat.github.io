@@ -59,6 +59,42 @@
     return { date: range, left: left };
   }
 
+
+  /* الحركة: بالونات/كونفيتي/نجوم/فوانيس/هلال — CSS transforms/opacity بس.
+     العناصر بتتبني هنا وتتشال من الصفحة بعد ٧ ثواني، فمفيش حركة بعدها. */
+  var DECO_COLORS = ['#f0b23c', '#e8a33d', '#5b8ff9', '#e05a6a', '#4fc3a1', '#fbe7bd'];
+  function buildDeco(occ, banner) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var types = (occ.deco && occ.deco.length) ? occ.deco : ['sparkles'];
+    var counts = { balloons: 9, confetti: 20, sparkles: 7, lanterns: 4, crescent: 1 };
+    var wrap = el('div', 'sb-deco');
+    wrap.setAttribute('aria-hidden', 'true');
+    var seed = 20270101;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    types.forEach(function (type) {
+      var n = counts[type] || 1, i;
+      for (i = 0; i < n; i++) {
+        /* اسم الكلاس مفرد: balloons→balloon، lanterns→lantern */
+        var cls = type === 'balloons' ? 'balloon' : (type === 'lanterns' ? 'lantern' : type);
+        var s = el('span', 'sb-' + cls);
+        s.style.setProperty('--x', (3 + rnd() * 94).toFixed(2) + '%');
+        s.style.setProperty('--y', (8 + rnd() * 70).toFixed(1) + '%');
+        s.style.setProperty('--dur', (3.8 + rnd() * 2.2).toFixed(2) + 's');
+        s.style.setProperty('--delay', (rnd() * 0.9).toFixed(2) + 's');
+        s.style.setProperty('--drift', ((rnd() * 2 - 1) * 70).toFixed(0) + 'px');
+        s.style.setProperty('--rise', (190 + rnd() * 90).toFixed(0) + 'px');
+        s.style.setProperty('--sz', (1 + rnd() * 0.5).toFixed(2));
+        s.style.setProperty('--col', DECO_COLORS[Math.floor(rnd() * DECO_COLORS.length)]);
+        wrap.appendChild(s);
+      }
+    });
+    banner.appendChild(wrap);
+    setTimeout(function () {
+      wrap.classList.add('is-out');
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 900);
+    }, 7000);
+  }
+
   function render(occ) {
     var theme = occ.theme || {};
     if (theme.bg) root.style.setProperty('--season-bg', theme.bg);
@@ -115,6 +151,7 @@
     banner.appendChild(bIn);
     var hero = document.querySelector('.hero');
     var head = document.querySelector('.site-head');
+    buildDeco(occ, banner);
     if (hero && hero.parentNode) hero.parentNode.insertBefore(banner, hero);
     else if (head && head.parentNode) head.parentNode.insertBefore(banner, head.nextSibling);
     else document.body.insertBefore(banner, strip.nextSibling);

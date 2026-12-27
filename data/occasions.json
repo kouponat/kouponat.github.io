@@ -6,7 +6,8 @@
     "window": "الموسم يظهر من window.start لـ window.end (يوم ميلادي محلي للزائر، شامل الطرفين).",
     "overlap": "لو أكتر من مناسبة داخل نافذتها في نفس اليوم، الأعلى priority هو اللي يظهر. المناسبات الوطنية priority 70 حتى تسبق رمضان، واللي بدايتها متأخرة تكسب التعادل.",
     "offers_page": "صفحة العروض تتحمل بس المتاجر اللي كودها متحقق في سلة فعلية (data/codes-meta.json: kind=cart و verified_on موجود). مفيش كود ولا خصم مخترع.",
-    "build": "الأمر: python3 scripts/occasions/build.py (يقرأ الملف ده + data/codes-meta.json + index.html وen/index.html ويطلع offers/<id>.html و en/offers/<id>.html)"
+    "build": "الأمر: python3 scripts/occasions/build.py (يقرأ الملف ده + data/codes-meta.json + index.html وen/index.html ويطلع offers/<id>.html و en/offers/<id>.html)",
+    "deco": "شكل الحركة في بانر الموسم: balloons / confetti / sparkles / lanterns / crescent. CSS transforms/opacity بس، والطبقة بتتشال بعد ٧ ثواني. prefers-reduced-motion معناها نسخة ساكنة بدون أي عنصر متحرك."
   },
   "occasions": [
     {
@@ -44,7 +45,12 @@
       "offers_ar": "/offers/new-year",
       "offers_en": "/en/offers/new-year",
       "date_source": "رأس السنة الميلادية ١ يناير — يوم ثابت في التقويم الميلادي، ومذكور كعطلة رسمية في الإمارات على البوابة الرسمية u.ae",
-      "date_source_url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays"
+      "date_source_url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays",
+      "deco": [
+        "balloons",
+        "confetti",
+        "sparkles"
+      ]
     },
     {
       "id": "ramadan",
@@ -86,7 +92,11 @@
       "offers_en": "/en/offers/ramadan",
       "date_source": "أول رمضان ١٤٤٨ = الاثنين ٨ فبراير ٢٠٢٧ حسب تقويم أم القرى الرسمي (بدايات الشهور الهجرية ١٤٤٨)",
       "date_source_url": "https://www.ummulqura.org.sa/ar/annual-reference",
-      "date_note": "الرؤية ممكن تفرق يوم، فالنطاق ٨–٩ فبراير ٢٠٢٧."
+      "date_note": "الرؤية ممكن تفرق يوم، فالنطاق ٨–٩ فبراير ٢٠٢٧.",
+      "deco": [
+        "lanterns",
+        "sparkles"
+      ]
     },
     {
       "id": "founding-day",
@@ -123,7 +133,11 @@
       "offers_ar": "/offers/founding-day",
       "offers_en": "/en/offers/founding-day",
       "date_source": "يوم التأسيس ٢٢ فبراير من كل عام بأمر ملكي (المصدر: وزارة الخارجية السعودية وموقع يوم التأسيس الرسمي)",
-      "date_source_url": "https://www.mofa.gov.sa/en/ksa/Pages/foundingday.aspx"
+      "date_source_url": "https://www.mofa.gov.sa/en/ksa/Pages/foundingday.aspx",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
     },
     {
       "id": "kuwait-national",
@@ -160,7 +174,11 @@
       "offers_ar": "/offers/kuwait-national",
       "offers_en": "/en/offers/kuwait-national",
       "date_source": "العيد الوطني الكويتي ٢٥ فبراير (الديوان الأميري: الذكرى ٦٥ في ٢٦ فبراير ٢٠٢٦ = ٢٥ فبراير ٢٠٢٦)",
-      "date_source_url": "https://www.da.gov.kw/en/news/1914-26_02_2026/"
+      "date_source_url": "https://www.da.gov.kw/en/news/1914-26_02_2026/",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
     },
     {
       "id": "eid-fitr",
@@ -202,7 +220,12 @@
       "offers_en": "/en/offers/eid-fitr",
       "date_source": "أول شوال ١٤٤٨ = الثلاثاء ٩ مارس ٢٠٢٧ حسب تقويم أم القرى الرسمي، وعيد الفطر يوم ١ شوال",
       "date_source_url": "https://www.ummulqura.org.sa/ar/annual-reference",
-      "date_note": "الرؤية ممكن تفرق يوم، فالنطاق ٩–١٠ مارس ٢٠٢٧."
+      "date_note": "الرؤية ممكن تفرق يوم، فالنطاق ٩–١٠ مارس ٢٠٢٧.",
+      "deco": [
+        "confetti",
+        "crescent",
+        "sparkles"
+      ]
     },
     {
       "id": "eid-adha",
@@ -244,7 +267,12 @@
       "offers_en": "/en/offers/eid-adha",
       "date_source": "أول ذو الحجة ١٤٤٨ = الجمعة ٧ مايو ٢٠٢٧ حسب تقويم أم القرى، وعيد الأضحى ١٠ ذو الحجة = الأحد ١٦ مايو ٢٠٢٧",
       "date_source_url": "https://www.ummulqura.org.sa/ar/annual-reference",
-      "date_note": "الرؤية ممكن تفرق يوم، فالنطاق ١٦–١٧ مايو ٢٠٢٧."
+      "date_note": "الرؤية ممكن تفرق يوم، فالنطاق ١٦–١٧ مايو ٢٠٢٧.",
+      "deco": [
+        "confetti",
+        "crescent",
+        "sparkles"
+      ]
     },
     {
       "id": "saudi-national",
@@ -281,7 +309,11 @@
       "offers_ar": "/offers/saudi-national",
       "offers_en": "/en/offers/saudi-national",
       "date_source": "اليوم الوطني السعودي ٢٣ سبتمبر من كل عام (وزارة الخارجية السعودية، ووكالة الأنباء السعودية)",
-      "date_source_url": "https://www.mofa.gov.sa/ar/ksa/Pages/nationalday.aspx"
+      "date_source_url": "https://www.mofa.gov.sa/ar/ksa/Pages/nationalday.aspx",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
     },
     {
       "id": "oman-national",
@@ -318,7 +350,11 @@
       "offers_ar": "/offers/oman-national",
       "offers_en": "/en/offers/oman-national",
       "date_source": "اليوم الوطني العماني ٢٠–٢١ نوفمبر حسب المرسوم السلطاني ١٥/٢٠٢٥ اللي عدّل المرسوم ٨٨/٢٠٢٢ (بوابة عُمان الرسمية + الجريدة الرسمية)",
-      "date_source_url": "https://www.omaninfo.om/en/pages/178/show/939"
+      "date_source_url": "https://www.omaninfo.om/en/pages/178/show/939",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
     },
     {
       "id": "uae-national",
@@ -355,7 +391,11 @@
       "offers_ar": "/offers/uae-national",
       "offers_en": "/en/offers/uae-national",
       "date_source": "اليوم الوطني الإماراتي ٢–٣ ديسمبر (البوابة الرسمية لحكومة الإمارات u.ae)",
-      "date_source_url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays"
+      "date_source_url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
     },
     {
       "id": "bahrain-national",
@@ -392,7 +432,11 @@
       "offers_ar": "/offers/bahrain-national",
       "offers_en": "/en/offers/bahrain-national",
       "date_source": "العيد الوطني البحريني ١٦–١٧ ديسمبر (تقويم البحرين الرسمي الصادر عن هيئة المعلومات والحكومة الإلكترونية)",
-      "date_source_url": "https://www.ncc.gov.bh/Media/Pdf/20260909093956452_fxyr0cpt_eaj.pdf"
+      "date_source_url": "https://www.ncc.gov.bh/Media/Pdf/20260909093956452_fxyr0cpt_eaj.pdf",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
     },
     {
       "id": "qatar-national",
@@ -429,7 +473,11 @@
       "offers_ar": "/offers/qatar-national",
       "offers_en": "/en/offers/qatar-national",
       "date_source": "اليوم الوطني القطري ١٨ ديسمبر من كل عام (بوابة حكومة قطر hukoomi)",
-      "date_source_url": "https://hukoomi.gov.qa/en/qatar-national-day"
+      "date_source_url": "https://hukoomi.gov.qa/en/qatar-national-day",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
     }
   ]
 }
