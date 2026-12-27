@@ -63,10 +63,14 @@
   /* الحركة: بالونات/كونفيتي/نجوم/فوانيس/هلال — CSS transforms/opacity بس.
      العناصر بتتبني هنا وتتشال من الصفحة بعد ٧ ثواني، فمفيش حركة بعدها. */
   var DECO_COLORS = ['#f0b23c', '#e8a33d', '#5b8ff9', '#e05a6a', '#4fc3a1', '#fbe7bd'];
-  function buildDeco(occ, banner) {
+  function buildDeco(occ, host, opts) {
+    opts = opts || {};
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var types = (occ.deco && occ.deco.length) ? occ.deco : ['sparkles'];
-    var counts = { balloons: 9, confetti: 20, sparkles: 7, lanterns: 4, crescent: 1 };
+    /* الوضع الخفيف لصفحة العروض: الصفحة فيها ١٩ كارت، فالديكور أقل */
+    var counts = opts.light
+      ? { balloons: 4, confetti: 10, sparkles: 4, lanterns: 2, crescent: 1 }
+      : { balloons: 9, confetti: 20, sparkles: 7, lanterns: 4, crescent: 1 };
     var wrap = el('div', 'sb-deco');
     wrap.setAttribute('aria-hidden', 'true');
     var seed = 20270101;
@@ -88,7 +92,7 @@
         wrap.appendChild(s);
       }
     });
-    banner.appendChild(wrap);
+    host.appendChild(wrap);
     setTimeout(function () {
       wrap.classList.add('is-out');
       setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 900);
@@ -170,6 +174,8 @@
         for (i = 0; i < list.length; i++) { if (list[i].id === id) { occ = list[i]; break; } }
         if (!occ) return;
         var today = startOfToday(), shown = 0;
+        /* نفس جو البانر على صفحة العروض، بس أخف — وبيتقفل مع نهاية الموسم */
+        if (occ.window && today <= parseDay(occ.window.end)) buildDeco(occ, hero, { light: true });
         var cards = document.querySelectorAll('.codes-grid .code-card');
         Array.prototype.forEach.call(cards, function (card) {
           var exp = card.getAttribute('data-expires');
