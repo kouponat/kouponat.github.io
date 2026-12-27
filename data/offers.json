@@ -453,6 +453,37 @@
     }
    ],
    "layout": "photo"
+  },
+  {
+   "id": "azran",
+   "name_ar": "عسل عزران",
+   "name_en": "Azran Honey",
+   "pct": "١٠٪",
+   "pct_en": "10%",
+   "cap": "خصم",
+   "cap_en": "off",
+   "disc_ar": "بحد أقصى ١٠٠٫٠٠ ر.س + شحن مجاني",
+   "disc_en": "capped at SAR 100.00 + free shipping",
+   "code": "CM6C2",
+   "note_ar": "السعودية · بيتطلب حساب على المتجر ومرة واحدة لكل عميل",
+   "note_en": "Saudi Arabia · needs a store account, one use per customer",
+   "open": "https://azranz39.com/ar",
+   "page": "/azran",
+   "page_en": "/en/azran",
+   "logo": "/img/azran-logo.png",
+   "verified": null,
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/azran",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/azran",
+     "text": "All the offer terms"
+    }
+   ]
   }
  ]
 }

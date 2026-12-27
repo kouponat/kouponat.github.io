@@ -190,6 +190,15 @@
    "expires": "2026-12-28",
    "name_ar": "إيرالو",
    "name_en": "Airalo"
+  },
+  {
+   "slug": "azran",
+   "code": "CM6C2",
+   "verified_on": null,
+   "kind": "cart",
+   "expires": "2027-12-27",
+   "name_ar": "عسل عزران",
+   "name_en": "Azran Honey"
   }
  ]
 }
