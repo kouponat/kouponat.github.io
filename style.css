@@ -3120,3 +3120,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 /* the official logo already carries the Latin name, so the small Latin line
    under the Arabic name is a duplicate (removed on the Arabic pages) */
 [dir="rtl"] .ds-life3 .ds-names .ds-en{display:none}
+
+/* the noon art has the products on the right and no text in it, so the Arabic
+   pages mirror it to keep the right-hand copy column clear */
+[dir="rtl"] .ds-life3[data-store="noon"] .ds-photo{transform:scaleX(-1)}
