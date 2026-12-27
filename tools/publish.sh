@@ -10,6 +10,7 @@ export KOUPONAT_REPO="$PWD"
 echo "== regenerate verified pages from the ledger"
 python3 scripts/build/verified.py
 python3 scripts/build/chrome.py
+python3 scripts/build/code_links.py
 
 echo "== prepublish check"
 python3 tools/prepublish_check.py
