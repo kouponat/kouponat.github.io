@@ -3,76 +3,196 @@
  "updated": "2026-12-24",
  "offers": [
   {
-   "id": "natural-touch",
-   "layout": "photo",
-   "name_ar": "ناتشورال تاتش",
-   "name_en": "natural touch",
+   "id": "noon",
+   "name_ar": "نون",
+   "name_en": "noon",
    "pct": "١٠٪",
-   "cap": "خصم",
-   "disc_ar": "على طلبك من المتجر",
-   "code": "CM6IF",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
-   "country": "SA",
+   "pct_en": "10%",
+   "cap": "كاش باك",
+   "cap_en": "cashback",
+   "disc_ar": "سقف الكاش باك حسب شروط برنامج نون",
+   "disc_en": "the cashback cap follows the noon programme terms",
+   "code": "ARWA2014",
+   "note_ar": "الإمارات · كاش باك حسب شروط برنامج نون",
+   "note_en": "UAE · cashback per the noon programme terms",
+   "open": "https://s.noon.com/43meSVy91Dc",
+   "page": "/noon",
+   "page_en": "/en/noon",
+   "logo": "/img/noon-logo.svg",
    "verified": "2026-12-22",
-   "open": "https://ntshop.sa/",
-   "page": "/natural-touch",
-   "img": "/img/slide-nt-hero.jpg",
-   "img_m": "/img/slide-nt-hero-m.jpg",
-   "logo": "/img/nt-logo.webp",
+   "img": "/img/slide-noon-big-hero.jpg",
+   "img_m": "/img/slide-noon-big-hero-m.jpg",
    "links": [
     {
-     "href": "https://kouponat.pages.dev/natural-touch",
+     "href": "https://kouponat.pages.dev/noon",
      "text": "كل شروط العرض ←"
     }
    ],
-   "pct_en": "10%",
-   "cap_en": "off",
-   "disc_en": "on your order",
-   "note_en": "Saudi Arabia · tested in a real cart, 22 December",
    "links_en": [
     {
-     "href": "https://kouponat.pages.dev/en/natural-touch",
-     "text": "All the offer terms"
+     "href": "https://kouponat.pages.dev/en/noon",
+     "text": "Full offer terms →"
     }
    ],
-   "page_en": "/en/natural-touch",
-   "greet_ar": "كل سنة وأنت طيب",
-   "greet_en": "Happy New Year"
+   "layout": "photo"
   },
   {
-   "id": "nakeel-aljwa",
-   "layout": "photo",
-   "name_ar": "نخيل العجوة",
-   "name_en": "NAKHEEL AL AJWA",
-   "pct": "١٠٪",
-   "cap": "خصم",
-   "disc_ar": "على طلبك",
-   "disc_en": "on your order",
-   "pct_en": "10%",
-   "cap_en": "off",
-   "code": "CM6L",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٢ ديسمبر",
-   "note_en": "Saudi Arabia · tested in a real cart, 22 December",
-   "country": "SA",
-   "verified": "2026-12-22",
-   "open": "https://ajwa.com.sa/",
-   "page": "/nakeel-aljwa",
-   "page_en": "/en/nakeel-aljwa",
-   "logo": "/img/nakeel-logo.webp",
+   "id": "amazon-ae",
+   "layout": "link",
+   "name_ar": "أمازون الإمارات",
+   "name_en": "Amazon UAE",
+   "head_ar": "٣١ منتجًا مختارًا",
+   "head_en": "31 picked products",
+   "disc_ar": "بروابط شراء خاصة بنا، والسعر دائمًا على أمازون",
+   "disc_en": "each with our own buying link, and the price stays on Amazon",
+   "cta_ar": "اذهب إلى المتجر",
+   "cta_en": "Go to the store",
+   "note_ar": "الإمارات · أمازون أسوشيتس · بدون كود",
+   "note_en": "UAE · Amazon Associates · no code",
+   "open": "https://www.amazon.ae/?tag=103e52-21",
+   "page": "/amazon-ae",
+   "page_en": "/en/amazon-ae",
+   "logo": "/img/amazon-ae-logo.png",
    "links": [
     {
-     "href": "https://kouponat.pages.dev/nakeel-aljwa",
+     "href": "https://kouponat.pages.dev/amazon-ae",
+     "text": "المنتجات المختارة ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/amazon-ae",
+     "text": "The picked products →"
+    }
+   ]
+  },
+  {
+   "id": "temu",
+   "layout": "link",
+   "name_ar": "تيمو",
+   "name_en": "Temu",
+   "head_ar": "عرض المستخدمين الجدد",
+   "head_en": "New-customer offer",
+   "disc_ar": "في السعودية، والعرض بيتفعّل بعد تنزيل التطبيق",
+   "disc_en": "in Saudi Arabia, and it activates after you install the app",
+   "cta_ar": "نزّل التطبيق",
+   "cta_en": "Download the app",
+   "note_ar": "السعودية · بدون كود",
+   "note_en": "Saudi Arabia · no code",
+   "open": "https://temu.to/k/pko4przvi3",
+   "page": "/temu",
+   "page_en": "/en/temu",
+   "logo": "/img/temu-logo.png",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/temu",
+     "text": "تفاصيل العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/temu",
+     "text": "Offer details →"
+    }
+   ]
+  },
+  {
+   "id": "hm",
+   "layout": "link",
+   "name_ar": "اتش اند ام",
+   "name_en": "H&M",
+   "head_ar": "كل التشكيلة",
+   "head_en": "The whole range",
+   "disc_ar": "رجالي ونسائي وأطفال، من المتجر الرسمي",
+   "disc_en": "women's, men's and kids', from the official store",
+   "cta_ar": "اذهب إلى المتجر",
+   "cta_en": "Go to the store",
+   "note_ar": "الإمارات والخليج · بدون كود",
+   "note_en": "UAE and the Gulf · no code",
+   "open": "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men",
+   "page": "/hm",
+   "page_en": "/en/hm",
+   "logo": "/img/hm-logo.svg",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/hm",
+     "text": "كل الأقسام ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/hm",
+     "text": "All the sections →"
+    }
+   ]
+  },
+  {
+   "id": "namshi",
+   "name_ar": "نمشي",
+   "name_en": "namshi",
+   "pct": "٥٪",
+   "pct_en": "5%",
+   "cap": "كاش باك",
+   "cap_en": "cashback",
+   "disc_ar": "بحد أقصى ١٠ ريال أو درهم للطلب",
+   "disc_en": "capped at 10 riyals or dirhams per order",
+   "code": "nms330",
+   "note_ar": "السعودية والإمارات · متحقق في سلة حقيقية ٢٣ ديسمبر ٢٠٢٦",
+   "note_en": "Saudi Arabia and the UAE · tested in a real cart, 23 December 2026",
+   "open": "https://www.namshi.com/",
+   "page": "/namshi",
+   "page_en": "/en/namshi",
+   "logo": "/img/namshi-logo.svg",
+   "verified": "2026-12-23",
+   "img": "/img/slide-namshi-big-hero.jpg",
+   "img_m": "/img/slide-namshi-big-hero-m.jpg",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/namshi",
      "text": "كل شروط العرض ←"
     }
    ],
    "links_en": [
     {
-     "href": "https://kouponat.pages.dev/en/nakeel-aljwa",
-     "text": "All the offer terms"
+     "href": "https://kouponat.pages.dev/en/namshi",
+     "text": "Full offer terms →"
     }
    ],
-   "img": "/img/slide-ajwa-hero.jpg",
-   "img_m": "/img/slide-ajwa-hero-m.jpg"
+   "layout": "photo"
+  },
+  {
+   "id": "mumzworld",
+   "name_ar": "ممزورلد",
+   "name_en": "mumzworld",
+   "pct": "١٠٪",
+   "pct_en": "10%",
+   "cap": "خصم",
+   "cap_en": "off",
+   "disc_ar": "بحد أقصى ٤٠ ريال أو درهم",
+   "disc_en": "capped at 40 riyals or dirhams",
+   "code": "MOTASUQ",
+   "note_ar": "سبع بلاد · متحقق في سلة حقيقية ٢٤ ديسمبر ٢٠٢٦",
+   "note_en": "seven countries · tested in a real cart, 24 December 2026",
+   "open": "https://www.mumzworld.com/",
+   "page": "/mumzworld",
+   "page_en": "/en/mumzworld",
+   "logo": "/img/mumzworld-logo.svg",
+   "verified": "2026-12-24",
+   "img": "/img/slide-mumzworld-big-hero.jpg",
+   "img_m": "/img/slide-mumzworld-big-hero-m.jpg",
+   "links": [
+    {
+     "href": "https://kouponat.pages.dev/mumzworld",
+     "text": "كل شروط العرض ←"
+    }
+   ],
+   "links_en": [
+    {
+     "href": "https://kouponat.pages.dev/en/mumzworld",
+     "text": "Full offer terms →"
+    }
+   ],
+   "layout": "photo"
   },
   {
    "id": "miniso",
@@ -108,109 +228,6 @@
     }
    ],
    "page_en": "/en/miniso"
-  },
-  {
-   "id": "perfume-co",
-   "layout": "photo",
-   "name_ar": "برفيوم كو",
-   "name_en": "PERFUME CO.",
-   "pct": "١٠٪",
-   "cap": "خصم",
-   "disc_ar": "على طلبك",
-   "pct_en": "10%",
-   "cap_en": "off",
-   "disc_en": "on your order",
-   "code": "AD15",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٧ ديسمبر",
-   "note_en": "Saudi Arabia · tested in a real cart, 27 December",
-   "country": "SA",
-   "verified": "2026-12-27",
-   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4",
-   "page": "/perfume-co",
-   "page_en": "/en/perfume-co",
-   "logo": "/img/perfume-co-logo.webp",
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/perfume-co",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "links_en": [
-    {
-     "href": "https://kouponat.pages.dev/en/perfume-co",
-     "text": "All the offer terms"
-    }
-   ]
-  },
-  {
-   "id": "tfasel",
-   "layout": "photo",
-   "name_ar": "تفاصيل ستور",
-   "name_en": "TFASEL STOR",
-   "pct": "٥٪",
-   "cap": "خصم",
-   "disc_ar": "على طلبك من المتجر",
-   "code": "CM6Y",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٤ ديسمبر",
-   "country": "SA",
-   "verified": "2026-12-24",
-   "open": "https://tfaselstor.com/",
-   "page": "/tfasel-stor",
-   "img": "/img/slide-tfasel-hero.jpg",
-   "img_m": "/img/slide-tfasel-hero-m.jpg",
-   "logo": "/img/tfasel-logo.webp",
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/tfasel-stor",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "pct_en": "5%",
-   "cap_en": "off",
-   "disc_en": "on your order",
-   "note_en": "Saudi Arabia · tested in a real cart, 24 December",
-   "links_en": [
-    {
-     "href": "https://kouponat.pages.dev/tfasel-stor",
-     "text": "All the offer terms"
-    }
-   ],
-   "page_en": "/tfasel-stor"
-  },
-  {
-   "id": "dkny",
-   "layout": "photo",
-   "name_ar": "دي كي إن واي",
-   "name_en": "DKNY",
-   "pct": "٢٠٪",
-   "cap": "خصم",
-   "disc_ar": "على طلبك من المتجر",
-   "disc_en": "on your order",
-   "pct_en": "20%",
-   "cap_en": "off",
-   "code": "T17",
-   "note_ar": "الإمارات · متحقق في سلة حقيقية ٢٢ ديسمبر",
-   "note_en": "UAE · tested in a real cart, 22 December",
-   "country": "AE",
-   "verified": "2026-12-22",
-   "open": "https://dkny.ae",
-   "page": "/dkny",
-   "page_en": "/en/dkny",
-   "img": "/img/slide-dkny-hero.jpg",
-   "img_m": "/img/slide-dkny-hero-m.jpg",
-   "logo": "/img/dkny-logo.webp",
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/dkny",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "links_en": [
-    {
-     "href": "https://kouponat.pages.dev/en/dkny",
-     "text": "All the offer terms"
-    }
-   ]
   },
   {
    "id": "reebok",
@@ -283,207 +300,40 @@
    ]
   },
   {
-   "id": "mamas-and-papas",
+   "id": "dkny",
    "layout": "photo",
-   "name_ar": "ماماز اند باباز",
-   "name_en": "mamas & papas",
-   "pct": "١٥٪",
+   "name_ar": "دي كي إن واي",
+   "name_en": "DKNY",
+   "pct": "٢٠٪",
    "cap": "خصم",
-   "disc_ar": "على الأسعار الكاملة · ١٠٪ على المخفّضة",
-   "pct_en": "15%",
+   "disc_ar": "على طلبك من المتجر",
+   "disc_en": "on your order",
+   "pct_en": "20%",
    "cap_en": "off",
-   "disc_en": "on full-price items · 10% on discounted",
-   "code": "ADM45",
-   "note_ar": "السعودية والإمارات · متحقق في سلة حقيقية ٢٤ ديسمبر",
-   "note_en": "Saudi Arabia and the UAE · tested in a real cart, 24 December",
-   "country": "SA,AE",
-   "verified": "2026-12-24",
-   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=59166026",
-   "page": "/mamas-and-papas",
-   "page_en": "/en/mamas-and-papas",
-   "logo": "/img/mamas-and-papas-logo.svg",
-   "img": "/img/slide-mamas-hero.jpg",
-   "img_m": "/img/slide-mamas-hero-m.jpg",
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/mamas-and-papas",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "links_en": [
-    {
-     "href": "https://kouponat.pages.dev/en/mamas-and-papas",
-     "text": "All the offer terms"
-    }
-   ]
-  },
-  {
-   "id": "qasr-alawani",
-   "layout": "photo",
-   "name_ar": "قصر الأواني",
-   "name_en": "qasr alawani",
-   "pct": "١٠٪",
-   "cap": "خصم",
-   "disc_ar": "بحد أقصى ١٠٫٠٠ ريال",
-   "pct_en": "10%",
-   "cap_en": "off",
-   "disc_en": "capped at SAR 10",
-   "code": "8AFR",
-   "note_ar": "السعودية · متحقق في سلة حقيقية ٢٤ ديسمبر",
-   "note_en": "Saudi Arabia · tested in a real cart, 24 December",
-   "country": "SA",
-   "verified": "2026-12-24",
-   "open": "https://qasralawani.com/",
-   "page": "/qasralawani",
-   "page_en": "/en/qasralawani",
-   "logo": "",
-   "img": "/img/slide-qasr-hero.jpg",
-   "img_m": "/img/slide-qasr-hero-m.jpg",
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/qasralawani",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "links_en": [
-    {
-     "href": "https://kouponat.pages.dev/en/qasralawani",
-     "text": "All the offer terms"
-    }
-   ]
-  },
-  {
-   "id": "noon",
-   "name_ar": "نون",
-   "name_en": "noon",
-   "pct": "١٠٪",
-   "pct_en": "10%",
-   "cap": "كاش باك",
-   "cap_en": "cashback",
-   "disc_ar": "سقف الكاش باك حسب شروط برنامج نون",
-   "disc_en": "the cashback cap follows the noon programme terms",
-   "code": "ARWA2014",
-   "note_ar": "الإمارات · كاش باك حسب شروط برنامج نون",
-   "note_en": "UAE · cashback per the noon programme terms",
-   "open": "https://s.noon.com/43meSVy91Dc",
-   "page": "/noon",
-   "page_en": "/en/noon",
-   "logo": "/img/noon-logo.svg",
+   "code": "T17",
+   "note_ar": "الإمارات · متحقق في سلة حقيقية ٢٢ ديسمبر",
+   "note_en": "UAE · tested in a real cart, 22 December",
+   "country": "AE",
    "verified": "2026-12-22",
-   "img": "/img/slide-noon-big-hero.jpg",
-   "img_m": "/img/slide-noon-big-hero-m.jpg",
+   "open": "https://dkny.ae",
+   "page": "/dkny",
+   "page_en": "/en/dkny",
+   "img": "/img/slide-dkny-hero.jpg",
+   "img_m": "/img/slide-dkny-hero-m.jpg",
+   "logo": "/img/dkny-logo.webp",
    "links": [
     {
-     "href": "https://kouponat.pages.dev/noon",
+     "href": "https://kouponat.pages.dev/dkny",
      "text": "كل شروط العرض ←"
     }
    ],
    "links_en": [
     {
-     "href": "https://kouponat.pages.dev/en/noon",
-     "text": "Full offer terms →"
-    }
-   ],
-   "layout": "photo"
-  },
-  {
-   "id": "namshi",
-   "name_ar": "نمشي",
-   "name_en": "namshi",
-   "pct": "٥٪",
-   "pct_en": "5%",
-   "cap": "كاش باك",
-   "cap_en": "cashback",
-   "disc_ar": "بحد أقصى ١٠ ريال أو درهم للطلب",
-   "disc_en": "capped at 10 riyals or dirhams per order",
-   "code": "nms330",
-   "note_ar": "السعودية والإمارات · متحقق في سلة حقيقية ٢٣ ديسمبر ٢٠٢٦",
-   "note_en": "Saudi Arabia and the UAE · tested in a real cart, 23 December 2026",
-   "open": "https://www.namshi.com/",
-   "page": "/namshi",
-   "page_en": "/en/namshi",
-   "logo": "/img/namshi-logo.svg",
-   "verified": "2026-12-23",
-   "img": "/img/slide-namshi-big-hero.jpg",
-   "img_m": "/img/slide-namshi-big-hero-m.jpg",
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/namshi",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "links_en": [
-    {
-     "href": "https://kouponat.pages.dev/en/namshi",
-     "text": "Full offer terms →"
-    }
-   ],
-   "layout": "photo"
-  },
-  {
-   "id": "mumzworld",
-   "name_ar": "ممزورلد",
-   "name_en": "mumzworld",
-   "pct": "١٠٪",
-   "pct_en": "10%",
-   "cap": "خصم",
-   "cap_en": "off",
-   "disc_ar": "بحد أقصى ٤٠ ريال أو درهم",
-   "disc_en": "capped at 40 riyals or dirhams",
-   "code": "MOTASUQ",
-   "note_ar": "سبع بلاد · متحقق في سلة حقيقية ٢٤ ديسمبر ٢٠٢٦",
-   "note_en": "seven countries · tested in a real cart, 24 December 2026",
-   "open": "https://www.mumzworld.com/",
-   "page": "/mumzworld",
-   "page_en": "/en/mumzworld",
-   "logo": "/img/mumzworld-logo.svg",
-   "verified": "2026-12-24",
-   "img": "/img/slide-mumzworld-big-hero.jpg",
-   "img_m": "/img/slide-mumzworld-big-hero-m.jpg",
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/mumzworld",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "links_en": [
-    {
-     "href": "https://kouponat.pages.dev/en/mumzworld",
-     "text": "Full offer terms →"
-    }
-   ],
-   "layout": "photo"
-  },
-  {
-   "id": "azran",
-   "name_ar": "عسل عزران",
-   "name_en": "Azran Honey",
-   "pct": "١٠٪",
-   "pct_en": "10%",
-   "cap": "خصم",
-   "cap_en": "off",
-   "disc_ar": "بحد أقصى ١٠٠٫٠٠ ر.س + شحن مجاني",
-   "disc_en": "capped at SAR 100.00 + free shipping",
-   "code": "CM6C2",
-   "note_ar": "السعودية · الكود متوقف حاليًا — بنتحقق منه",
-   "note_en": "Saudi Arabia · code paused right now, we are checking it",
-   "open": "https://azranz39.com/ar",
-   "page": "/azran",
-   "page_en": "/en/azran",
-   "logo": "/img/azran-logo.png",
-   "verified": null,
-   "links": [
-    {
-     "href": "https://kouponat.pages.dev/azran",
-     "text": "كل شروط العرض ←"
-    }
-   ],
-   "links_en": [
-    {
-     "href": "https://kouponat.pages.dev/en/azran",
+     "href": "https://kouponat.pages.dev/en/dkny",
      "text": "All the offer terms"
     }
    ]
   }
- ]
+ ],
+ "what": "homepage slider: ten stores, photo band, code slide or link slide"
 }

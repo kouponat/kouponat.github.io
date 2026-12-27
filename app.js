@@ -458,9 +458,26 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
       '</div></article>';
   }
 
+  /* the link slide: a store whose page carries no code at all, only a
+     commission link. Same photo band and the same copy column as the photo
+     slide; where a code would sit there is one button that opens the store's
+     own link in a new tab. Nothing is copied, and the slide never says there
+     is a code. */
+  function linkSlide(o, i){
+    return '<article class="ds-slide ds-life3 ds-link" data-i="' + i + '" aria-roledescription="slide" aria-label="' + esc(o.name_ar) + '" data-store="' + esc(o.id) + '">' +
+      '<div class="ds-photo"></div><div class="ds-shade"></div>' +
+      '<div class="ds-copy3">' +
+        (o.logo ? '<img class="ds-logo3" src="' + esc(o.logo) + '" alt="' + esc(o.name_en) + '" width="248" height="153" loading="lazy" decoding="async">' : '') +
+        '<div class="ds-names"><span class="ds-ar">' + esc(o.name_ar) + '</span><span class="ds-en" dir="ltr">' + esc(o.name_en) + '</span></div>' +
+        '<p class="ds-offer3"><b>' + esc(lf(o,'head')) + '</b> ' + esc(lf(o,'disc')) + '</p>' +
+        '<div class="ds-row3"><a class="ds-buy3" href="' + esc(o.open||'') + '" target="_blank" rel="sponsored noopener">' + esc(lf(o,'cta')) + '</a></div>' +
+        '<p class="ds-meta3">' + esc(lf(o,'note')) + '</p>' +
+      '</div></article>';
+  }
+
   function paint(list){
     if(!list || !list.length){ root.hidden = true; return; }
-    track.innerHTML = list.map(function(o, i){ return o.layout === 'product' ? productSlide(o, i) : (o.layout === 'photo' ? photoSlide(o, i) : bandSlide(o, i)); }).join('');
+    track.innerHTML = list.map(function(o, i){ return o.layout === 'link' ? linkSlide(o, i) : (o.layout === 'product' ? productSlide(o, i) : (o.layout === 'photo' ? photoSlide(o, i) : bandSlide(o, i))); }).join('');
     if(window.__bindOneTap) window.__bindOneTap(track);
     root.hidden = false;
     initSlider();

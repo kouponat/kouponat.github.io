@@ -3023,3 +3023,27 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .brands-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;list-style:none!important;padding:0!important;margin:0!important}
 .brands-grid>li{width:auto!important;margin:0!important}
 @media(max-width:640px){.brands-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+
+/* ---------- slider, 2026-12-27: three more stores and the link-only slide ----------
+   Amazon UAE, Temu and H&M carry no code on their pages (a commission link
+   only), so their slide has one button that opens the store instead of a code
+   box. Everything else on the slide is the photo slide unchanged: same band,
+   same copy column, same logo chip, same scrim. */
+.ds-life3 .ds-buy3{text-decoration:none}
+.ds-life3.ds-link .ds-row3{flex-wrap:nowrap}
+.ds-life3.ds-link .ds-buy3{min-width:clamp(190px,19vw,280px)}
+/* amazon: their navy behind the words, so the copy reads over the pale table */
+.ds-life3[data-store="amazon-ae"]{--scrim:19,25,33}
+.ds-life3[data-store="amazon-ae"] .ds-photo{background-image:url(/img/slide-amazon-hero.jpg?v=20261227)}
+/* temu: a deep warm brown from their orange, dark enough for white text */
+.ds-life3[data-store="temu"]{--scrim:74,32,4}
+.ds-life3[data-store="temu"] .ds-photo{background-image:url(/img/slide-temu-hero.jpg?v=20261227)}
+/* h&m: their red, deepened for the scrim, over their bright studio */
+.ds-life3[data-store="hm"]{--scrim:120,8,18}
+.ds-life3[data-store="hm"] .ds-photo{background-image:url(/img/slide-hm-hero.jpg?v=20261227)}
+@media (max-width:859px){
+  .ds-life3[data-store="amazon-ae"] .ds-photo{background-image:url(/img/slide-amazon-hero-m.jpg?v=20261227)}
+  .ds-life3[data-store="temu"] .ds-photo{background-image:url(/img/slide-temu-hero-m.jpg?v=20261227)}
+  .ds-life3[data-store="hm"] .ds-photo{background-image:url(/img/slide-hm-hero-m.jpg?v=20261227)}
+  .ds-life3.ds-link .ds-buy3{min-width:0;flex:1 1 auto}
+}
