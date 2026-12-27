@@ -3116,3 +3116,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 [dir="ltr"] .ds-life3[data-store="noon"] .ds-meta3,
 [dir="ltr"] .ds-life3[data-store="noon"] .ds-val3{color:#0f1a2c;text-shadow:none}
 [dir="ltr"] .ds-life3[data-store="noon"] .ds-val3{border-color:rgba(15,26,44,.5);background:rgba(255,255,255,.6)}
+
+/* the official logo already carries the Latin name, so the small Latin line
+   under the Arabic name is a duplicate (removed on the Arabic pages) */
+[dir="rtl"] .ds-life3 .ds-names .ds-en{display:none}
