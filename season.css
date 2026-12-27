@@ -268,3 +268,17 @@ html.season-on .site-head .brand,html.season-page .site-head .brand,
 html.season-on .site-head .head-nav a,html.season-page .site-head .head-nav a{color:#2a1c05}
 html.season-on .site-head .lang-switch,html.season-page .site-head .lang-switch{color:#2a1c05;border-color:rgba(42,28,5,.28);background:rgba(255,255,255,.35)}
 html.season-on .cat-bar-fw,html.season-page .cat-bar-fw{background:#fdf3dd;border-bottom:1px solid rgba(176,122,36,.35)}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — تصحيح تباين (ملاحظة المالك على الصور): نص شريط المناسبة
+   والأيقونة والرابط كحلي غامق على الدهبي، مش دهبي على دهبي. #0f1a2c على
+   #f2cf85 = ١٠٫٤:١. والشرائط اللي تحت الهيدر على كريمي دافي من عيلة الموسم. */
+html.season-on .season-strip,
+html.season-page .season-strip{color:#0f1a2c}
+html.season-on .season-strip *,
+html.season-page .season-strip *{color:#0f1a2c}
+html.season-on .season-strip .ss-link,
+html.season-page .season-strip .ss-link{color:#0f1a2c;border-bottom-color:rgba(15,26,44,.45)}
+html.season-on .country-filter,
+html.season-page .country-filter{background:#fdf3dd}
+html.season-on .cf-btn,
+html.season-page .cf-btn{background:#fff8e8;border-color:rgba(176,122,36,.30);color:#2a1c05}
