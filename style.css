@@ -3116,3 +3116,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 [dir="ltr"] .ds-life3[data-store="noon"] .ds-meta3,
 [dir="ltr"] .ds-life3[data-store="noon"] .ds-val3{color:#0f1a2c;text-shadow:none}
 [dir="ltr"] .ds-life3[data-store="noon"] .ds-val3{border-color:rgba(15,26,44,.5);background:rgba(255,255,255,.6)}
+/* noon's band art is products on the left and open cream on the right, so on an
+   English slide (words on the left) the picture read as half full. Mirroring the
+   art puts the products where the words are not. */
+[dir="ltr"] .ds-life3[data-store="noon"] .ds-photo{transform:scaleX(-1)}
