@@ -251,20 +251,20 @@ html[dir="rtl"] .sb-bg::after{background:
 /* ٢٧ ديسمبر ٢٠٢٦ — أمر المالك: لما الموسم شغال، شريط المناسبة والهيدر ياخدوا لون
    المناسبة — دهبي/شمبانيا دافي من عيلة البرتقالي المحروق — عشان مايدوبوش في كحلي
    الهيرو اللي تحتهم والفاصل يبان. النص الغامق #2a1c05 على #e5b45c تباينه ٨٫١:١. */
-html.season-on .season-strip{
+html.season-on .season-strip,html.season-page .season-strip{
   background:linear-gradient(90deg,#e8bd68 0%,#f2cf85 50%,#e8bd68 100%);
   color:#2a1c05;border-bottom:1px solid #c08f30;
   padding-top:env(safe-area-inset-top);
 }
 html.season-on .season-strip .ss-link{color:#6d3f05;border-bottom-color:rgba(109,63,5,.45)}
 html.season-on .season-strip .ss-spark{color:#a3611a}
-html.season-on .site-head,
-html.season-on .site-head.scrolled{
+html.season-on .site-head,html.season-page .site-head,
+html.season-on .site-head.scrolled,html.season-page .site-head.scrolled{
   background:linear-gradient(180deg,#f2cf85 0%,#e5b45c 100%);
   border-bottom:1px solid #b07a24;
   box-shadow:0 10px 22px -16px rgba(70,44,8,.75);
 }
-html.season-on .site-head .brand,
-html.season-on .site-head .head-nav a{color:#2a1c05}
-html.season-on .site-head .lang-switch{color:#2a1c05;border-color:rgba(42,28,5,.28);background:rgba(255,255,255,.35)}
-html.season-on .cat-bar-fw{background:#fdf3dd;border-bottom:1px solid rgba(176,122,36,.35)}
+html.season-on .site-head .brand,html.season-page .site-head .brand,
+html.season-on .site-head .head-nav a,html.season-page .site-head .head-nav a{color:#2a1c05}
+html.season-on .site-head .lang-switch,html.season-page .site-head .lang-switch{color:#2a1c05;border-color:rgba(42,28,5,.28);background:rgba(255,255,255,.35)}
+html.season-on .cat-bar-fw,html.season-page .cat-bar-fw{background:#fdf3dd;border-bottom:1px solid rgba(176,122,36,.35)}

@@ -92,7 +92,7 @@ def set_span(block, cls, new_inner):
 
 
 HEAD = """<!doctype html>
-<html lang="{lang}" dir="{dir}">
+<html lang="{lang}" dir="{dir}" class="season-page">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
