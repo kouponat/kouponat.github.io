@@ -282,3 +282,17 @@ html.season-on .country-filter,
 html.season-page .country-filter{background:#fdf3dd}
 html.season-on .cf-btn,
 html.season-page .cf-btn{background:#fff8e8;border-color:rgba(176,122,36,.30);color:#2a1c05}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — طلب المالك: بلوك الموسم (٢٠٢٧ + العربية + الغزال) يبقى ألوان
+   رأس السنة: فحمي/أونيكس بلمعة دهبي، ومنفصل تمامًا عن الكحلي اللي تحته. */
+.season-hero.has-bg .sb-bg img,
+.season-hero.has-bg .sb-bg source{filter:grayscale(.85) sepia(.55) saturate(1.7) hue-rotate(-12deg) brightness(.92) contrast(1.12)}
+.season-hero.has-bg .sb-bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 78% 42%, rgba(214,164,74,.26) 0%, rgba(214,164,74,0) 58%),
+    linear-gradient(165deg, rgba(14,13,12,.72) 0%, rgba(26,22,18,.62) 46%, rgba(10,9,8,.80) 100%);
+  mix-blend-mode:multiply;
+}
+.season-hero.has-bg .sb-bg{background:#12100e}
+.season-hero.has-bg{border-bottom:1px solid rgba(214,164,74,.55)}
