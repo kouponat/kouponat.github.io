@@ -3012,3 +3012,6 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .table-wrap table.cmp tr:last-child td{background:#fff8e6}
 html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp td{text-align:left}
 @media (max-width:720px){.table-wrap table.cmp{font-size:13px}.table-wrap table.cmp th,.table-wrap table.cmp td{padding:8px 9px}}
+.more-link{margin:18px 0 6px;font-size:15px}
+.more-link a{color:var(--gold-dark,#8a6d1f);font-weight:700;text-decoration:none}
+.more-link a:hover{text-decoration:underline}
