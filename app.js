@@ -661,7 +661,20 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     var end=new Date(iso+'T00:00:00');
     if(isNaN(end.getTime())) continue;
     var days=Math.round((end-today)/one);
-    if(days<0||days>14) continue;
+    if(days<0){
+      /* code expired: stop promising it. Disable the copy button and say so. */
+      var box=nodes[i].closest('.coupon')||nodes[i].parentNode;
+      var btn=box.querySelector('.btn-coupon');
+      if(btn){btn.disabled=true;btn.setAttribute('aria-disabled','true');}
+      var warn=document.createElement('div');
+      warn.className='alert-code';
+      warn.innerHTML = ar
+        ? '<b>العرض انتهى</b> — الكود كان لحد '+nodes[i].getAttribute('data-expires')+'. متشتريش على أساسه دلوقتي.'
+        : '<b>This offer has ended</b> — the code ran to '+nodes[i].getAttribute('data-expires')+'. Do not buy on the basis of it.';
+      box.insertBefore(warn, box.firstChild);
+      continue;
+    }
+    if(days>14) continue;
     var dn = String(days).replace(/[0-9]/g, function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});
     var label = ar
       ? (days===0?'باقي اليوم':'باقي '+dn+' يوم')
