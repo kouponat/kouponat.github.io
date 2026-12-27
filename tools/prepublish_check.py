@@ -399,6 +399,49 @@ def check_currency(rels):
             add("PASS", "12 currency", rel, "currency matches %s" % cc)
 
 
+# --------------------------------------------------------------- 13 parity
+def norm_digits(s):
+    return (s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+            .replace("٫", ".").replace("٬", ""))
+
+
+def facts_numbers(s):
+    m = re.search(r'<dl class="facts">(.*?)</dl>', s, re.S)
+    if not m:
+        return None
+    out = set()
+    for x in re.findall(r"[0-9]+(?:[.,][0-9]+)*", norm_digits(m.group(1))):
+        x = x.replace(",", "") if re.fullmatch(r"[0-9]{1,3}(?:,[0-9]{3})+", x) else x
+        if len(x) >= 2 and not re.fullmatch(r"(?:19|20)[0-9]{2}", x):
+            out.add(x)
+    return out
+
+
+def check_parity(rels):
+    """The Arabic page and its English twin must carry the same code and the same
+    figures in the facts block: one page, one promise (27 December 2026)."""
+    for rel in rels:
+        if rel.startswith("en/"):
+            continue
+        twin = "en/" + rel
+        if not (ROOT / twin).exists():
+            continue
+        a, b = read(rel), read(twin)
+        ca = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', a))
+        cb = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', b))
+        if ca != cb:
+            add("WARN", "13 parity", rel + " vs " + twin,
+                "codes differ: %s vs %s" % (sorted(ca), sorted(cb)))
+            continue
+        fa, fb = facts_numbers(a), facts_numbers(b)
+        if fa and fb and fa != fb:
+            add("WARN", "13 parity", rel + " vs " + twin,
+                "facts numbers differ: ar-only %s, en-only %s"
+                % (sorted(fa - fb)[:6], sorted(fb - fa)[:6]))
+        else:
+            add("PASS", "13 parity", rel, "ar/en facts match")
+
+
 def check_content(rels):
     for rel in rels:
         s = read(rel)
@@ -479,6 +522,7 @@ def main():
         ("10", lambda: check_dates(rels)),
         ("11", lambda: check_code_ledger(rels)),
         ("12", lambda: check_currency(rels)),
+        ("13", lambda: check_parity(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
