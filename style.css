@@ -3090,3 +3090,17 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
    writes dark words on it. The English slide writes white words, so it needs the
    opposite: a dark scrim on that side only. */
 [dir="ltr"] .ds-life3[data-store="noon"]{--scrim:14,14,14}
+/* the English column sits on the left, so its scrim has to darken the left edge
+   and fade away to the right. It was written the other way round: the fade ran
+   leftwards, which left the words on the pale part of the band and put a hard
+   dark block in the middle of the picture. */
+@media (min-width:860px){
+  [dir="ltr"] .ds-life3 .ds-copy3::before{inset:-40px -260px -40px -40px;
+    background:linear-gradient(to right,rgba(var(--scrim),.93) 0%,rgba(var(--scrim),.89) 36%,
+      rgba(var(--scrim),.64) 64%,rgba(var(--scrim),.28) 84%,rgba(var(--scrim),0) 100%)}
+}
+/* an English page should not lead with the Arabic name: the Latin name takes the
+   big line there, the Arabic one steps aside. */
+[dir="ltr"] .ds-life3 .ds-names .ds-ar{display:none}
+[dir="ltr"] .ds-life3 .ds-names .ds-en{font-size:clamp(28px,2.9vw,42px);font-weight:700;
+  letter-spacing:-.01em;text-align:left;opacity:1}
