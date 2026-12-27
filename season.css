@@ -374,3 +374,24 @@ html.season-on .cf-btn,html.season-page .cf-btn{background:#fff8e8;border-color:
 @media (max-width:859px){
   .season-hero.has-bg::before{width:96px;height:114px;inset-inline-start:8px;bottom:6px;opacity:.96}
 }
+
+/* نفس المعالجة التلجية على بلوك الرئيسية (season-banner) — نفس الصورة ونفس النص */
+.season-banner.has-bg{position:relative;background:#eaf4fd;border-bottom:1px solid #b9cde3}
+.season-banner.has-bg .sb-bg{background:#eaf4fd}
+.season-banner.has-bg .sb-bg img{filter:invert(1) hue-rotate(178deg) saturate(.42) brightness(1.08) contrast(.88)}
+.season-banner.has-bg .sb-bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%)}
+.season-banner.has-bg .sb-kicker,.season-banner.has-bg h2,
+.season-banner.has-bg p,.season-banner.has-bg .sb-when{color:#0f1a2c}
+.season-banner.has-bg .sb-cta{background:linear-gradient(180deg,#f7c463,#f0b23c);color:#2a1c05}
+.season-banner.has-bg::before{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  inset-inline-start:max(10px,3vw);bottom:0;
+  width:clamp(120px,14vw,210px);height:clamp(142px,17vw,250px);
+  background:url(/img/santa.svg) no-repeat bottom center/contain;
+  filter:drop-shadow(0 10px 18px rgba(60,90,130,.28));
+}
+@media (max-width:859px){
+  .season-banner.has-bg::before{width:96px;height:114px;inset-inline-start:8px;bottom:6px;opacity:.96}
+}
