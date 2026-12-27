@@ -484,7 +484,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   }
 
   if(window.fetch && window.Promise){
-    fetch('/data/offers.json', {cache:'no-cache'})
+    fetch(root.getAttribute('data-src') || '/data/offers.json', {cache:'no-cache'})
       .then(function(r){ if(!r.ok) throw new Error('offers ' + r.status); return r.json(); })
       .then(function(doc){ paint((doc && doc.offers) || []); })
       .catch(function(){ root.hidden = true; });

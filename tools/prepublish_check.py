@@ -442,6 +442,22 @@ def check_parity(rels):
             add("PASS", "13 parity", rel, "ar/en facts match")
 
 
+# ---------------------------------------------------------------- 14 chrome
+def check_chrome(rels):
+    """كل صفحة على الموقع لازم تلبس هيكل الموقع: شريط التصنيفات بالعدادات،
+    شريط الدول بالأعلام، ورابط المقالات. القاعدة من محمد ٢٧ ديسمبر ٢٠٢٦ بعد ما
+    صفحة رأس السنة طلعت من غير الهيكل وبانت كأنها موقع تاني."""
+    need = (("cat-bar-fw", "cat-bar-fw"), ("country-filter", "country-filter"),
+            ("/articles", "articles link"))
+    for rel in rels:
+        s = read(rel)
+        missing = [label for token, label in need if token not in s]
+        if missing:
+            add("FAIL", "14 chrome", rel, "missing: " + ", ".join(missing))
+        else:
+            add("PASS", "14 chrome", rel, "site chrome present")
+
+
 def check_content(rels):
     for rel in rels:
         s = read(rel)
@@ -523,6 +539,7 @@ def main():
         ("11", lambda: check_code_ledger(rels)),
         ("12", lambda: check_currency(rels)),
         ("13", lambda: check_parity(rels)),
+        ("14", lambda: check_chrome(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:

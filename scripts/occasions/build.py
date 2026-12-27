@@ -14,7 +14,11 @@
   python3 scripts/occasions/build.py            # يبني كل مناسبة حالتها live أو ready
   python3 scripts/occasions/build.py new-year   # مناسبة واحدة بس
 """
+import html as htmllib
 import json, os, re, sys, datetime
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'build')))
+import chrome  # مكوّن الهيكل: شريط التصنيفات + شريط الدول + قسم المقالات
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SITE = 'https://kouponat.pages.dev'
@@ -163,6 +167,102 @@ def bg_style(occ):
     return ' style="%s"' % css
 
 
+
+# ---------- السلايدر: نفس مكوّن الرئيسية (app.js + style.css) ببيانات الموسم ----------
+# السلايد بياخد صورة المتجر من قواعد .ds-life3 في style.css، فمفيش سلايد لمتجر
+# مالوش صورة عندنا. الأرقام كلها من كارت الصفحة نفسه، مش مكتوبة هنا.
+SLUG_KEY = {'qasralawani': 'qasr-alawani'}
+
+
+def text_of(fragment):
+    t = re.sub(r'<[^>]+>', ' ', fragment)
+    return re.sub(r'\s+', ' ', htmllib.unescape(t)).strip()
+
+
+def card_parts(block):
+    def one(pat):
+        m = re.search(pat, block, re.S)
+        return text_of(m.group(1)) if m else ''
+    logo = re.search(r'<span class="cc-logo"><img src="([^"]+)"', block)
+    op = re.search(r'data-open="([^"]*)"', block)
+    return {
+        'name': one(r'<p class="cc-name"[^>]*>(.*?)</p>'),
+        'code': one(r'<p class="cc-code"[^>]*>(.*?)</p>'),
+        'badge': one(r'<span class="cc-badge-sm"[^>]*>(.*?)</span>'),
+        'chips': [text_of(c) for c in re.findall(r'<span class="cc-chip"[^>]*>(.*?)</span>', block, re.S)],
+        'logo': htmllib.unescape(logo.group(1)) if logo else '',
+        'open': htmllib.unescape(op.group(1)) if op else '',
+        'basis': one(r'<p class="cc-basis">.*?<span>(.*?)</span>'),
+    }
+
+
+def offer_text(p, en):
+    """سطر العرض على السلايد = شارة الكارت + شرائحه. لو العرض كاش باك (شارة بس
+    من غير رقم)، الرقم والسقف بيتاخدوا من سطر التحقق نفسه — نفس أرقام الكارت."""
+    chips = []
+    for c in p['chips']:
+        if c and c not in chips:
+            chips.append(c)
+    if chips and chips[0] == p['badge']:
+        chips = chips[1:]
+    bits = (chips if any('%' in c for c in chips) else [p['badge']] + chips)
+    s = ' · '.join([b for b in bits if b])
+    cash = ('cashback' in p['badge'].lower()) or ('كاش باك' in p['badge'])
+    if cash and not any('%' in c for c in p['chips']):
+        m = re.search(r'\(([^)]*%[^)]*)\)', p['basis'])
+        if m:
+            s += ' · ' + m.group(1)
+        else:
+            for seg in p['basis'].split('·'):
+                if '%' in seg:
+                    s += ' · ' + seg.strip()
+                    break
+    return s
+
+
+def photo_keys():
+    css = read('style.css')
+    return set(re.findall(r'ds-life3\[data-store="([\w-]+)"\]\s*\.ds-photo', css))
+
+
+def build_slides(ar_sel, en_sel):
+    keys = photo_keys()
+    en_by = {c['slug']: c for c in en_sel}
+    out = []
+    for c in ar_sel:
+        slug = c['slug']
+        key = SLUG_KEY.get(slug, slug)
+        if key not in keys:
+            continue
+        a = card_parts(c['html'])
+        e = card_parts(en_by[slug]['html']) if slug in en_by else a
+        out.append({
+            'id': key,
+            'layout': 'photo',
+            'name_ar': a['name'], 'name_en': e['name'] or a['name'],
+            'logo': a['logo'],
+            'code': a['code'],
+            'pct_ar': offer_text(a, False), 'pct_en': offer_text(e, True),
+            'note_ar': a['basis'], 'note_en': e['basis'] or a['basis'],
+            'open': a['open'],
+        })
+    return out
+
+
+def slider_html(occ_id, en):
+    label = 'Top deals' if en else 'أقوى العروض'
+    prev = 'Previous offer' if en else 'العرض السابق'
+    nxt = 'Next offer' if en else 'العرض التالي'
+    pick = 'Choose an offer' if en else 'اختيار العرض'
+    return ('<section class="deals-slider is-v2" id="top-deals" data-src="/data/offers-%s.json" hidden '
+            'aria-roledescription="carousel" aria-label="%s">\n'
+            ' <div class="ds-track" id="ds-track"></div>\n'
+            ' <button class="ds-arrow ds-prev" type="button" aria-label="%s">\u2039</button>\n'
+            ' <button class="ds-arrow ds-next" type="button" aria-label="%s">\u203a</button>\n'
+            ' <div class="ds-dots" id="ds-dots" role="tablist" aria-label="%s"></div>\n'
+            '</section>\n') % (occ_id, label, prev, nxt, pick)
+
+
 def build_page(occ, cards, header, footer, cssv, jsv, seasonv, lang):
     en = lang == 'en'
     name = occ['name_en'] if en else occ['name_ar']
@@ -241,7 +341,9 @@ def build_page(occ, cards, header, footer, cssv, jsv, seasonv, lang):
                         site_name='Al-Koud Al-Sahih' if en else 'الكود الصح',
                         locale='en_US' if en else 'ar_SA',
                         cssv=cssv, seasonv=seasonv)
-            + header + '\n' + over_bar(en, name, year) + hero
+            + header + '\n' + chrome.bar_html('en' if en else 'ar') + '\n'
+            + over_bar(en, name, year) + hero
+            + slider_html(occ['id'], en)
             + '<div class="season-note"><div class="sn-in">' + warn_ico
             + f'<p>{note_html}</p></div></div>\n'
             + '<section class="codes-sec" id="codes" aria-labelledby="codes-h"><div class="wrap">'
@@ -252,6 +354,7 @@ def build_page(occ, cards, header, footer, cssv, jsv, seasonv, lang):
             + f'<section class="wrap"><div class="panel reveal"><h2 class="mt0">{how_title}</h2>'
               f'<ol class="season-steps">{steps_html}</ol><p class="codes-note">{how_extra}</p></div>'
             + f'<p class="codes-note">{back}</p></div>\n'
+            + chrome.articles_html('en' if en else 'ar') + '\n'
             + footer + '\n'
             + TAIL.format(jsv=jsv, seasonv=seasonv))
 
@@ -331,6 +434,10 @@ def main():
         ar_sel = [annotate(c['slug'], c['html'], False, c['code']) for c in selected]
         en_sel = [annotate(s, en_cards[s]['html'], True, en_cards[s]['code'])
                   for s in (c['slug'] for c in selected) if s in en_cards]
+        slides = build_slides(ar_sel, en_sel)
+        write(f"data/offers-{occ['id']}.json",
+              json.dumps({'offers': slides}, ensure_ascii=False, indent=1) + '\n')
+        print('  سلايدات:', len(slides), [x['id'] for x in slides])
         write(f"offers/{occ['id']}.html",
               build_page(occ, ar_sel, header_ar, footer_ar, cssv, jsv, seasonv, 'ar'))
         write(f"en/offers/{occ['id']}.html",
