@@ -324,8 +324,10 @@ def check_content(rels):
         s = read(rel)
         if 'class="phero phero-store"' not in s:
             continue
-        body = re.search(r'<div class="wrap narrow article-body">(.*?)<footer', s, re.S)
-        words = len(re.findall(r"[\w\u0600-\u06FF]+", text_of(body.group(1) if body else s)))
+        start = s.find('<section class="phero')
+        end = s.find("<footer")
+        body = s[start:end] if start >= 0 and end > start else s
+        words = len(re.findall(r"[\w\u0600-\u06FF]+", text_of(body)))
         if words < STORE_MIN_WORDS:
             add("WARN", "9 content", rel, "store page has %d words" % words)
 
