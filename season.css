@@ -329,3 +329,34 @@ html.season-on .country-filter,
 html.season-page .country-filter{background:#f4f9ff}
 html.season-on .cf-btn,
 html.season-page .cf-btn{background:#fff;border-color:rgba(185,205,227,.95);color:#0f1a2c}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — القرار النهائي: الهيدر يرجع دهبي زي ما كان، وبلوك رأس السنة
+   تلج وشتاء (أبيض/أزرق جليدي/فضي) والنص كحلي غامق. الهيرو الرئيسي كحلي. */
+html.season-on .site-head,html.season-page .site-head,
+html.season-on .site-head.scrolled,html.season-page .site-head.scrolled{
+  background:linear-gradient(180deg,#f2cf85 0%,#e5b45c 100%);
+  border-bottom:1px solid #b07a24;box-shadow:0 10px 22px -16px rgba(70,44,8,.75);
+}
+html.season-on .site-head .brand,html.season-page .site-head .brand,
+html.season-on .site-head .head-nav a,html.season-page .site-head .head-nav a{color:#2a1c05}
+html.season-on .site-head .lang-switch,html.season-page .site-head .lang-switch{
+  color:#2a1c05;border-color:rgba(42,28,5,.28);background:rgba(255,255,255,.35)}
+html.season-on .season-strip,html.season-page .season-strip{
+  background:linear-gradient(90deg,#e8bd68 0%,#f2cf85 50%,#e8bd68 100%);
+  color:#0f1a2c;border-bottom:1px solid #c08f30}
+html.season-on .season-strip *,html.season-page .season-strip *{color:#0f1a2c}
+html.season-on .cat-bar-fw,html.season-page .cat-bar-fw{background:#fdf3dd;border-bottom:1px solid rgba(176,122,36,.35)}
+html.season-on .country-filter,html.season-page .country-filter{background:#fdf3dd}
+html.season-on .cf-btn,html.season-page .cf-btn{background:#fff8e8;border-color:rgba(176,122,36,.30);color:#2a1c05}
+
+/* بلوك الموسم: تلج وشتاء — المشهد الليلي بيتحوّل لنهار تلجي، والنص كحلي */
+.season-hero.has-bg{background:#eaf4fd;border-bottom:1px solid #b9cde3}
+.season-hero.has-bg .sb-bg{background:#eaf4fd}
+.season-hero.has-bg .sb-bg img{
+  filter:invert(1) hue-rotate(178deg) saturate(.42) brightness(1.08) contrast(.88)}
+.season-hero.has-bg .sb-bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%)}
+.season-hero.has-bg .sh-kicker,.season-hero.has-bg h1,
+.season-hero.has-bg .sh-sub,.season-hero.has-bg .sh-facts{color:#0f1a2c}
+.season-hero.has-bg .sh-fact{border-color:rgba(15,26,44,.28);color:#0f1a2c}
