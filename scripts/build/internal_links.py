@@ -34,13 +34,13 @@ TEMU_CARD_EN = (
 )
 TEMU_RAIL_AR = (
     '<!-- internal-links:temu --><div class="rail-card"><a class="rc-link" href="%s/temu">'
-    '<div class="thumb"><span class="logo-plate"><img src="%s" alt="شعار تيمو" width="236" height="68" loading="lazy" decoding="async"></span></div>'
+    '<div class="thumb"><span class="logo-plate"><img src="%s" alt="شعار تيمو" width="68" height="68" loading="lazy" decoding="async"></span></div>'
     '<div class="rail-body"><h3>تيمو</h3><p class="rail-line">رابط شراء بدون كود — عرض المستخدمين الجدد</p>'
     '<span class="rail-note">تسوّق</span></div></a></div>' % (BASE, LOGO)
 )
 TEMU_RAIL_EN = (
     '<!-- internal-links:temu --><div class="rail-card"><a class="rc-link" href="%s/en/temu">'
-    '<div class="thumb"><span class="logo-plate"><img src="%s" alt="Temu logo" width="236" height="68" loading="lazy" decoding="async"></span></div>'
+    '<div class="thumb"><span class="logo-plate"><img src="%s" alt="Temu logo" width="68" height="68" loading="lazy" decoding="async"></span></div>'
     '<div class="rail-body"><h3>Temu</h3><p class="rail-line">Buying link, no code — new-customer offer</p>'
     '<span class="rail-note">Shopping</span></div></a></div>' % (BASE, LOGO)
 )
