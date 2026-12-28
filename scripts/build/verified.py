@@ -251,7 +251,7 @@ def build_verified(items, today, lang):
     n = len(items)
     stores = len({i['code'] for i in items})
     if lang == 'ar':
-        title = 'أكواد شغالة النهاردة — تحديث %d %s %d ومتحققة في سلة' % (today.day, AR_MONTH[today.month], today.year)
+        title = 'أكواد شغالة النهاردة ٢٠٢٧ — متحقق منها في سلة حقيقية'
         if len(title) > 60:
             title = 'أكواد شغالة النهاردة: متحقق منها في آخر ٧ أيام'
         desc = ('%d كود اتأكدنا منهم في سلة حقيقية في آخر ٧ أيام، بتاريخ كل واحد جنبه. '
