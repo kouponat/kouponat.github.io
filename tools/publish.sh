@@ -14,6 +14,10 @@ python3 scripts/build/chrome.py
 python3 scripts/build/code_links.py
 python3 scripts/build/internal_links.py
 
+echo "== claims gate (rules-registry بند ١٣)"
+echo "   مفيش رقم ولا ادعاء يتبعت لمحمد قبل ما الوكيل المسؤول يتأكد منه بنفسه من المصدر."
+echo "   تقرير وكيل تاني مش مصدر — دليل مبدئي بس. لو التأكد مش ممكن: قول إنه غير متأكد أو متقولوش."
+
 echo "== prepublish check"
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
