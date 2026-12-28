@@ -106,6 +106,16 @@
    "cap": 75.0
   },
   {
+   "slug": "noon-saudi",
+   "code": "ARWA2014",
+   "verified_on": null,
+   "kind": "programme",
+   "expires": null,
+   "name_ar": "نون السعودية",
+   "name_en": "noon Saudi Arabia",
+   "cap": 75.0
+  },
+  {
    "slug": "metro-brazil",
    "code": "WALEED10",
    "verified_on": "2026-12-25",
