@@ -1,22 +1,21 @@
 {
- "generated_at": "2026-12-28T13:35:29+00:00",
+ "generated_at": "2026-12-28T21:21:07+00:00",
  "count": 55,
  "ok": 44,
- "blocked": [
+ "unverified": [
   "adidas",
-  "hm",
-  "next",
-  "the-luxury-closet",
-  "victorias-secret"
- ],
- "broken": [
   "asos",
+  "hm",
   "namshi",
   "namshi-saudi",
   "namshi-uae",
+  "next",
   "noon",
-  "noon-egypt"
+  "noon-egypt",
+  "the-luxury-closet",
+  "victorias-secret"
  ],
+ "broken": [],
  "stores": [
   {
    "status": "ok",
@@ -33,10 +32,10 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "blocked",
+   "status": "unverified",
    "slug": "adidas",
    "name": null,
    "langs": [
@@ -50,7 +49,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -67,7 +66,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -84,7 +83,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -101,7 +100,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -113,15 +112,15 @@
    ],
    "link": "https://www.amazon.ae/?tag=103e52-21",
    "attribution": "tracked",
-   "http": 200,
+   "http": 202,
    "ok": true,
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "error",
+   "status": "unverified",
    "slug": "asos",
    "name": null,
    "langs": [
@@ -135,7 +134,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -152,7 +151,7 @@
    "error": null,
    "code": "CM6C2",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -169,7 +168,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -186,7 +185,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -203,7 +202,7 @@
    "error": null,
    "code": "CF25",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -219,7 +218,7 @@
    "error": null,
    "code": "OM520",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -235,7 +234,7 @@
    "error": null,
    "code": "CM6Q",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -251,7 +250,7 @@
    "error": null,
    "code": "C55",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -267,7 +266,7 @@
    "error": null,
    "code": "T17",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -284,7 +283,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -301,10 +300,10 @@
    "error": null,
    "code": "CM62",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "blocked",
+   "status": "unverified",
    "slug": "hm",
    "name": null,
    "langs": [
@@ -318,7 +317,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -335,7 +334,7 @@
    "error": null,
    "code": "CM6AN",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -352,7 +351,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -369,7 +368,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -386,7 +385,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -402,7 +401,7 @@
    "error": null,
    "code": "CM6HC",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -419,7 +418,7 @@
    "error": null,
    "code": "LA",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -435,7 +434,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -452,7 +451,7 @@
    "error": null,
    "code": "ADM45",
    "verified_on": "2026-12-22",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -468,7 +467,7 @@
    "error": null,
    "code": "WALEED10",
    "verified_on": "2026-12-22",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -484,7 +483,7 @@
    "error": null,
    "code": "CM6AO",
    "verified_on": "2026-12-28",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -500,7 +499,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -517,7 +516,7 @@
    "error": null,
    "code": "MOTASUQ",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -534,7 +533,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -551,7 +550,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -568,7 +567,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -585,10 +584,10 @@
    "error": null,
    "code": "CM6L",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "error",
+   "status": "unverified",
    "slug": "namshi",
    "name": "نمشي",
    "langs": [
@@ -601,10 +600,10 @@
    "error": "TimeoutError",
    "code": "C5M18",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "error",
+   "status": "unverified",
    "slug": "namshi-saudi",
    "name": null,
    "langs": [
@@ -618,10 +617,10 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "error",
+   "status": "unverified",
    "slug": "namshi-uae",
    "name": null,
    "langs": [
@@ -635,7 +634,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -651,7 +650,7 @@
    "error": null,
    "code": "CM6IF",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -668,10 +667,10 @@
    "error": null,
    "code": "na20",
    "verified_on": "2026-12-28",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "blocked",
+   "status": "unverified",
    "slug": "next",
    "name": null,
    "langs": [
@@ -685,7 +684,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -702,10 +701,10 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "error",
+   "status": "unverified",
    "slug": "noon",
    "name": null,
    "langs": [
@@ -718,10 +717,10 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "error",
+   "status": "unverified",
    "slug": "noon-egypt",
    "name": "نون مصر",
    "langs": [
@@ -735,7 +734,7 @@
    "error": "TimeoutError",
    "code": "34MN8",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -751,7 +750,7 @@
    "error": null,
    "code": "AD15",
    "verified_on": "2026-12-22",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -767,7 +766,7 @@
    "error": null,
    "code": "8AFR",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -783,7 +782,7 @@
    "error": null,
    "code": "ADM77",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -800,7 +799,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -817,7 +816,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -834,7 +833,7 @@
    "error": null,
    "code": "LA11",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -851,7 +850,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -868,7 +867,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -885,10 +884,10 @@
    "error": null,
    "code": "CM6Y",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "blocked",
+   "status": "unverified",
    "slug": "the-luxury-closet",
    "name": null,
    "langs": [
@@ -901,7 +900,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
    "status": "ok",
@@ -918,10 +917,10 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   },
   {
-   "status": "blocked",
+   "status": "unverified",
    "slug": "victorias-secret",
    "name": null,
    "langs": [
@@ -935,7 +934,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-28T13:35:29+00:00"
+   "checked_at": "2026-12-28T21:21:07+00:00"
   }
  ]
 }

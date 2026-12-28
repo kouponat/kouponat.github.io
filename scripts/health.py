@@ -106,11 +106,16 @@ def main():
             else 'unknown'
         )
         if http is None:
-            status = 'error'
+            status = 'unverified'
         elif http < 400:
             status = 'ok'
         elif http in (401, 403, 429, 503):
-            status = 'blocked'
+            # حجب من CDN أو حدّ معدل: مش دليل إن اللينك باظ
+            status = 'unverified'
+        elif http in (404, 410):
+            status = 'broken'
+        elif http >= 500:
+            status = 'unverified'
         else:
             status = 'broken'
         stores.append({
@@ -132,16 +137,16 @@ def main():
         'generated_at': now,
         'count': len(stores),
         'ok': sum(1 for s in stores if s['ok']),
-        'blocked': [s['slug'] for s in stores if s['status'] == 'blocked'],
-        'broken': [s['slug'] for s in stores if s['status'] in ('broken', 'error', 'no_link')],
+        'unverified': [s['slug'] for s in stores if s['status'] == 'unverified'],
+        'broken': [s['slug'] for s in stores if s['status'] in ('broken', 'no_link')],
         'stores': stores,
     }
     dest = os.path.join(ROOT, 'data', 'health.json')
     with open(dest, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1, sort_keys=False)
         fh.write('\n')
-    print('health: %d stores, %d ok, blocked: %s, broken: %s' % (
-        out['count'], out['ok'], ', '.join(out['blocked']) or 'none', ', '.join(out['broken']) or 'none'))
+    print('health: %d stores, %d ok, unverified: %s, broken: %s' % (
+        out['count'], out['ok'], ', '.join(out['unverified']) or 'none', ', '.join(out['broken']) or 'none'))
 
 
 if __name__ == '__main__':
