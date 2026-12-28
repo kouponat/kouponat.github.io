@@ -854,7 +854,7 @@ def check_affiliate_tracking(rels):
 
 
 # ------------------------------------------------- 22 article completeness
-ARTICLE_MIN_WORDS = 600
+ARTICLE_MIN_WORDS = 1500
 ARTICLE_MIN_IMAGES = 3
 
 
@@ -908,8 +908,10 @@ def check_articles(rels):
         if len(prod) < ARTICLE_MIN_IMAGES:
             add(lvl, "22 articles", rel,
                 "%d product images, need %d" % (len(prod), ARTICLE_MIN_IMAGES))
-        # 3) long enough
-        words = len(text_of(s).split())
+        # 3) long enough — نص المقال نفسه من غير الهيدر والفوتر وقوايم المقالات
+        art = re.search(r"<article[^>]*>(.*?)</article>", s, re.S)
+        art_html = art.group(1) if art else s
+        words = len(text_of(art_html).split())
         if words < ARTICLE_MIN_WORDS:
             add(lvl, "22 articles", rel, "%d words, need %d" % (words, ARTICLE_MIN_WORDS))
         # 4) the code is on the page, with a working CTA and a tracked link
@@ -918,10 +920,20 @@ def check_articles(rels):
             add(lvl, "22 articles", rel, "no code on the page")
         if not re.search(r'data-open="https?://', s):
             add(lvl, "22 articles", rel, "no store link on the code CTA")
-        # 5) the other language exists
+        # 5) the other language exists, is long enough, and is close in length
         twin = rel[3:] if rel.startswith("en/") else "en/" + rel
         if not (ROOT / twin).exists():
             add(lvl, "22 articles", rel, "missing the other language: " + twin)
+        else:
+            ts = read(twin)
+            tart = re.search(r"<article[^>]*>(.*?)</article>", ts, re.S)
+            twords = len(text_of(tart.group(1) if tart else ts).split())
+            if twords < ARTICLE_MIN_WORDS:
+                add(lvl, "22 articles", twin, "%d words, need %d" % (twords, ARTICLE_MIN_WORDS))
+            if max(words, twords) and abs(words - twords) / max(words, twords) > 0.30:
+                add(lvl, "22 articles", rel,
+                    "language lengths differ by %.0f%% (%d vs %d)" % (
+                        100.0 * abs(words - twords) / max(words, twords), words, twords))
         # 6) the store has a published film, so the article needs it too
         store = _store_for(stem, store_stems)
         has_video = ("vid-block" in s) or ("<video" in s)
