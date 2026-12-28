@@ -677,10 +677,23 @@ def check_video(rels):
         if ok:
             add("PASS", "17 video", rel, "VideoObject complete")
         # قاعدة ٢١ (٢٨ ديسمبر ٢٠٢٦): أي فيلم بيخص بلد لازم العلم يظهر مع الاسم.
-        # WARN لحد ما الـ31 صفحة اللي ناقصة تتظبط، وبعدها يتحوّل FAIL.
+        # الاستثناء بقاعدة مش باستثناء يدوي: بلوك الفيديو معفي لو الصفحة مش بتسمّي
+        # بلد واحد (بتسمّي أكتر من بلد، أو العالم كله، أو مش بتسمّي بلد خالص)،
+        # لأن الفيلم ساعتها مش بيخص بلد واحد.
+        mcty = re.search(r'<dt>(?:البلد|Country)</dt><dd>([^<]*)</dd>', s)
+        field = (mcty.group(1) if mcty else '')
+        low = field.lower()
+        names = ['السعودية', 'الإمارات', 'الكويت', 'قطر', 'البحرين', 'عمان', 'مصر',
+                 'saudi', 'emirates', 'uae', 'kuwait', 'qatar', 'bahrain', 'oman', 'egypt']
+        hits = [n for n in names if n in low or n in field]
+        single = len(hits) == 1 and 'العالم' not in field and 'world' not in low
         for blk in re.findall(r'<div class="vid-block">.*?</div>\s*</div>', s, re.S):
-            if "cf-flag" not in blk and not re.search(r"flag-[a-z]{2}", blk):
-                add("WARN", "21 video flag", rel, "video block without a country flag")
+            if 'cf-flag' in blk or re.search(r'flag-[a-z]{2}', blk):
+                continue
+            if single:
+                add("FAIL", "21 video flag", rel, "video block names one country (%s) with no flag" % hits[0])
+            else:
+                add("PASS", "21 video flag", rel, "video block exempt: page names no single country")
 
 
 # ------------------------------------------------- 18 orphans + duplicate h1
