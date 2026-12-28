@@ -132,8 +132,9 @@ def build(rows, art):
                     name = x['en'] if lang == 'en' else x['n']
                     cnt = x['cnt']
                     meta = ('%d codes' % cnt if lang == 'en' else '%d كود' % cnt) if cnt else ''
-                    cards.append('<a class="sb-store" href="%s/%s%s"><img src="%s" alt="" loading="lazy" width="34" height="34"><b>%s</b><span>%s</span></a>'
-                                 % (SITE, pre, x['u'].strip('/').replace('.html', ''), x['l'], name, meta))
+                    cards.append('<a class="sb-store" href="%s/%s%s"><img src="%s" alt="%s" loading="lazy" width="34" height="34"><b>%s</b><span>%s</span></a>'
+                                 % (SITE, pre, x['u'].strip('/').replace('.html', ''), x['l'],
+                                    ('%s logo' % name) if lang == 'en' else ('شعار %s' % name), name, meta))
                 h.append('<h2>%s</h2><div class="sb-stores">%s</div>'
                          % ('Similar offers' if lang == 'en' else 'عروض مشابهة', ''.join(cards)))
             h.append('</section>')
