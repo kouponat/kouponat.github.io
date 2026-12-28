@@ -169,7 +169,8 @@ def _clip_desc(d, hi=160, lo=140):
         return d
     cut = d[:hi]
     i = cut.rfind(" ")
-    return (cut[:i] if i >= lo else cut).rstrip(" —-،,:")
+    out = (cut[:i] if i >= lo else cut).rstrip(" —-،,:")
+    return out if out and out[-1] in ".!?؟…" else out + "."
 
 
 def head(lang, title, desc, base, ld):

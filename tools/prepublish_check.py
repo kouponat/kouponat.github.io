@@ -282,9 +282,13 @@ def check_links(rels, fetch):
         if 200 <= code < 400:
             continue
         host = urllib.parse.urlparse(href).netloc.replace("www.", "")
-        # a server-side fetch cannot tell a dead link from a bot block: only 404/410/5xx fail
-        if code in (404, 410) or code >= 500:
+        # a server-side fetch cannot tell a dead link from a bot block: only 404/410 fail.
+        # ٥xx = المتجر نفسه واقع دلوقتي، مش لينك غلط — WARN بيتسجل وما يمنعش النشر
+        # (قرار ٢٨ ديسمبر ٢٠٢٦ بعد ما نزيه رد ٥٠٣ ومنع نشر ١٢١ إصلاح).
+        if code in (404, 410):
             bad.setdefault((host, "FAIL", code), set()).update(owners)
+        elif code >= 500:
+            bad.setdefault((host, "WARN", code), set()).update(owners)
         else:
             bad.setdefault((host, "WARN", code), set()).update(owners)
     for (host, level, code), owners in sorted(bad.items(), key=lambda kv: -len(kv[1])):
@@ -722,6 +726,38 @@ class Fetcher:
         return self.cache[url]
 
 
+# ------------------------------------------- 19 meta description sanity
+def check_descriptions(rels):
+    """قاعدة ٢٨ ديسمبر ٢٠٢٦: وصف الميتا لازم يكون جملة كاملة تنتهي بعلامة وقف،
+    ومش أطول من ١٦٠ حرف، ومش لازق الـH1 في نص الوصف من غير فاصل — الوصف
+    المقصوص بيبان في نتائج جوجل كلام مقطوع."""
+    END_OK = ".!?؟…"
+    SEP = " :،,.!?؟—-"
+    ok = 0
+    for rel in rels:
+        h = read(rel)
+        m = re.search(r'<meta name="description" content="(.*?)"', h, re.S)
+        if not m:
+            add("FAIL", "19 descriptions", rel, "no meta description")
+            continue
+        d = re.sub(r"\s+", " ", htmllib.unescape(m.group(1))).strip()
+        t = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+        h1 = text_of(t.group(1)) if t else ""
+        bad = []
+        if len(d) > 160:
+            bad.append("long (%d)" % len(d))
+        if d and d[-1] not in END_OK:
+            bad.append("cut: ...%s" % d[-25:])
+        if h1 and d.startswith(h1) and len(d) > len(h1) and d[len(h1)] not in SEP:
+            bad.append("h1 glued: ...%s" % d[len(h1):len(h1) + 25])
+        if bad:
+            add("FAIL", "19 descriptions", rel, " · ".join(bad))
+        else:
+            ok += 1
+    if ok:
+        add("PASS", "19 descriptions", "site", "%d clean meta descriptions" % ok)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="skip every HTTP check")
@@ -763,6 +799,7 @@ def main():
         ("16", lambda: check_article_headings(rels)),
         ("17", lambda: check_video(rels)),
         ("18", lambda: check_orphans_h1(rels)),
+        ("19", lambda: check_descriptions(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
