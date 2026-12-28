@@ -1,0 +1,941 @@
+{
+ "generated_at": "2026-12-28T13:35:29+00:00",
+ "count": 55,
+ "ok": 44,
+ "blocked": [
+  "adidas",
+  "hm",
+  "next",
+  "the-luxury-closet",
+  "victorias-secret"
+ ],
+ "broken": [
+  "asos",
+  "namshi",
+  "namshi-saudi",
+  "namshi-uae",
+  "noon",
+  "noon-egypt"
+ ],
+ "stores": [
+  {
+   "status": "ok",
+   "slug": "6th-street",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=2020&aff_id=170265&url=https%3A%2F%2Fwww.aivi.com%2F&sub_id1=6th-street-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "blocked",
+   "slug": "adidas",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men%2Fbrands%2Fadidas&sub_id1=adidas-ar",
+   "attribution": "tracked",
+   "http": 403,
+   "ok": false,
+   "error": "http error",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "agoda",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&sub_id1=agoda-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "airalo",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://airalo.tpo.lv/N3zRopNy",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "alarbash",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=2e2f8972&chan=alarbash-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "amazon-ae",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.amazon.ae/?tag=103e52-21",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "error",
+   "slug": "asos",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1903&aff_id=170265&url=https%3A%2F%2Fwww.asos.com%2Fwomen%2F&sub_id1=asos-ar",
+   "attribution": "tracked",
+   "http": null,
+   "ok": false,
+   "error": "TimeoutError",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "azran",
+   "name": "عزران",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://azranz39.com/ar",
+   "attribution": "unknown",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CM6C2",
+   "verified_on": "2026-12-27",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "blends",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=0f1bff5d&chan=blends-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "bshti",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://bshti.com/?a_aid=664d0203263e9&a_cid=8b95f0eb",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "cafe-britt",
+   "name": "كوفي بريت",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=72e8e68a&chan=cafe-britt-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CF25",
+   "verified_on": "2026-12-26",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "clarks",
+   "name": "كلاركس",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1d2a5e80&chan=clarks-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "OM520",
+   "verified_on": "2026-12-26",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "dar-al-maratib",
+   "name": "دار المراتب",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://mattreshouse.com/",
+   "attribution": "code",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CM6Q",
+   "verified_on": "2026-12-26",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "dermazon",
+   "name": "ديرمازون",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://www.dermazonestore.com/?a_aid=664d0203263e9&a_cid=6afaa00a&chan=dermazon-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "C55",
+   "verified_on": "2026-12-24",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "dkny",
+   "name": "دي كي إن واي",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://plrvq.com/g/o8vhdobxgsbe88013d42414deb9469/?ulp=https%3A%2F%2Fdkny.sa%2F&subid=kouponat-dkny-sa",
+   "attribution": "unknown",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "T17",
+   "verified_on": "2026-12-25",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "eyewa",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2F&subid=kouponat-eyewa",
+   "attribution": "unknown",
+   "http": 308,
+   "ok": true,
+   "error": "http error",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "flat-foot",
+   "name": "فلات فوت",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://flat-foot.com/",
+   "attribution": "code",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CM62",
+   "verified_on": "2026-12-27",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "blocked",
+   "slug": "hm",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men&sub_id1=hm-ar",
+   "attribution": "tracked",
+   "http": 403,
+   "ok": false,
+   "error": "http error",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "istoria",
+   "name": "آيستوريا iStoria",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://pay.istoria.app/",
+   "attribution": "unknown",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CM6AN",
+   "verified_on": "2026-12-27",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "jashanmal",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://codeaven.com/g/pdanpp6uu2a4d1f33c5262651c44e1/",
+   "attribution": "unknown",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "khedab",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://khedab.com/",
+   "attribution": "code",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "lg",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=dbdf89ec&chan=lg-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "loca-beauty",
+   "name": "لوكا بيوتي",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://locabeautysa.com/",
+   "attribution": "code",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CM6HC",
+   "verified_on": "2026-12-26",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "lusha",
+   "name": "لوشا",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://lusha1.com/?a_aid=664d0203263e9&chan=lusha-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "LA",
+   "verified_on": "2026-12-25",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "mamas-and-papas",
+   "name": null,
+   "langs": [
+    "ar"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265&sub_id1=mamas-and-papas-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "mamas-and-papas-uae",
+   "name": "ماماز اند باباز",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265&sub_id1=mamas-and-papas-uae-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "ADM45",
+   "verified_on": "2026-12-22",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "metro-brazil",
+   "name": "مترو برازيل",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1a251d80&chan=metro-brazil-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "WALEED10",
+   "verified_on": "2026-12-22",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "miniso",
+   "name": "ميني سو",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://miniso.sa/?a_aid=664d0203263e9&a_cid=4f8d865e&chan=miniso-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CM6AO",
+   "verified_on": "2026-12-28",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "mumzworld",
+   "name": null,
+   "langs": [
+    "ar"
+   ],
+   "link": "https://www.mumzworld.com/sa-en",
+   "attribution": "none",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "mumzworld-bahrain",
+   "name": "ممزورلد",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.mumzworld.com/bh-en",
+   "attribution": "none",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "MOTASUQ",
+   "verified_on": "2026-12-26",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "mumzworld-kuwait",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.mumzworld.com/kw-en",
+   "attribution": "none",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "mumzworld-oman",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.mumzworld.com/om-en",
+   "attribution": "none",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "mumzworld-qatar",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.mumzworld.com/qa-en",
+   "attribution": "none",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "nakeel-aljwa",
+   "name": "نخيل العجوة",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://ajwa.com.sa/",
+   "attribution": "code",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CM6L",
+   "verified_on": "2026-12-25",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "error",
+   "slug": "namshi",
+   "name": "نمشي",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://www.namshi.com/",
+   "attribution": "none",
+   "http": null,
+   "ok": false,
+   "error": "TimeoutError",
+   "code": "C5M18",
+   "verified_on": "2026-12-25",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "error",
+   "slug": "namshi-saudi",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.namshi.com/saudi-en/",
+   "attribution": "none",
+   "http": null,
+   "ok": false,
+   "error": "TimeoutError",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "error",
+   "slug": "namshi-uae",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.namshi.com/uae-en/",
+   "attribution": "none",
+   "http": null,
+   "ok": false,
+   "error": "TimeoutError",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "natural-touch",
+   "name": "ناتشورال تاتش",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://ntshop.sa/",
+   "attribution": "code",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CM6IF",
+   "verified_on": "2026-12-25",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "natvita",
+   "name": "ناتفيتا",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=932d1d10&chan=natvita-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "na20",
+   "verified_on": "2026-12-28",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "blocked",
+   "slug": "next",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=2010&aff_id=170265&url=https%3A%2F%2Fwww.next.ae%2Fen%2Fwomen&sub_id1=next-ar",
+   "attribution": "tracked",
+   "http": 403,
+   "ok": false,
+   "error": "http error",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "nike",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1907&aff_id=170265&url=https%3A%2F%2Fwww.nike.ae%2Fen%2Fmen.html&sub_id1=nike-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "error",
+   "slug": "noon",
+   "name": null,
+   "langs": [
+    "ar"
+   ],
+   "link": "https://s.noon.com/43meSVy91Dc",
+   "attribution": "tracked",
+   "http": null,
+   "ok": false,
+   "error": "TimeoutError",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "error",
+   "slug": "noon-egypt",
+   "name": "نون مصر",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.noon.com/egypt-en/",
+   "attribution": "none",
+   "http": null,
+   "ok": false,
+   "error": "TimeoutError",
+   "code": "34MN8",
+   "verified_on": "2026-12-25",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "perfume-co",
+   "name": "برفيوم كو",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4&chan=perfume-co-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "AD15",
+   "verified_on": "2026-12-22",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "qasralawani",
+   "name": "قصر الأواني",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://qasralawani.com/",
+   "attribution": "code",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "8AFR",
+   "verified_on": "2026-12-26",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "reebok",
+   "name": "ريبوك",
+   "langs": [
+    "ar"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d1e8d7b5&chan=reebok-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "ADM77",
+   "verified_on": "2026-12-26",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "shein",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=2037&aff_id=170265&url=https%3A%2F%2Far.shein.com%2F%3Fclick_id%3D{transaction_id}&sub_id1=shein-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "smart-hub",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=58e97758&chan=smart-hub-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "sukkar-store",
+   "name": "متجر السكر",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d6f3ec7e&chan=sukkar-store-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "LA11",
+   "verified_on": "2026-12-24",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "sun-and-sand",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1579&aff_id=170265&sub_id1=sun-and-sand-ar",
+   "attribution": "tracked",
+   "http": 302,
+   "ok": true,
+   "error": "http error",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "temu",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://temu.to/k/p8k4fffl8lm",
+   "attribution": "unknown",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "tfasel-stor",
+   "name": "تفاصيل ستور",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://tfaselstor.com/",
+   "attribution": "code",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": "CM6Y",
+   "verified_on": "2026-12-24",
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "blocked",
+   "slug": "the-luxury-closet",
+   "name": null,
+   "langs": [
+    "ar"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1913&aff_id=170265&sub_id1=the-luxury-closet-ar",
+   "attribution": "tracked",
+   "http": 403,
+   "ok": false,
+   "error": "http error",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "under-armour",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1580&aff_id=170265&url=https%3A%2F%2Fwww.underarmour.ae%2Fen%2Fmen&sub_id1=under-armour-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  },
+  {
+   "status": "blocked",
+   "slug": "victorias-secret",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1648&aff_id=170265&url=https%3A%2F%2Fwww.victoriassecret.ae%2Fen%2Fvictorias-secret%2Fshop-bras&sub_id1=victorias-secret-ar",
+   "attribution": "tracked",
+   "http": 403,
+   "ok": false,
+   "error": "http error",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-28T13:35:29+00:00"
+  }
+ ]
+}
