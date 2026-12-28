@@ -676,6 +676,11 @@ def check_video(rels):
                         add("FAIL", "17 video", rel, "VideoObject missing: " + ",".join(miss))
         if ok:
             add("PASS", "17 video", rel, "VideoObject complete")
+        # قاعدة ٢١ (٢٨ ديسمبر ٢٠٢٦): أي فيلم بيخص بلد لازم العلم يظهر مع الاسم.
+        # WARN لحد ما الـ31 صفحة اللي ناقصة تتظبط، وبعدها يتحوّل FAIL.
+        for blk in re.findall(r'<div class="vid-block">.*?</div>\s*</div>', s, re.S):
+            if "cf-flag" not in blk and not re.search(r"flag-[a-z]{2}", blk):
+                add("WARN", "21 video flag", rel, "video block without a country flag")
 
 
 # ------------------------------------------------- 18 orphans + duplicate h1
