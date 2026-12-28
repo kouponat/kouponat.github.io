@@ -27,6 +27,7 @@ import json
 import os
 import pathlib
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -852,6 +853,85 @@ def check_affiliate_tracking(rels):
         "%d external links checked, %d without tracking id" % (checked, fails))
 
 
+# ------------------------------------------------- 22 article completeness
+ARTICLE_MIN_WORDS = 600
+ARTICLE_MIN_IMAGES = 3
+
+
+def _changed_paths():
+    """Files touched in this publish (git status), so the article rules bite on
+    new and edited pages without freezing the whole backlog in one go."""
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"],
+                             capture_output=True, text=True, timeout=30).stdout
+    except Exception:
+        return set()
+    changed = set()
+    for line in out.splitlines():
+        parts = line[3:].split(" -> ")
+        for p in parts:
+            p = p.strip().strip('"')
+            if p:
+                changed.add(p)
+    return changed
+
+
+def _store_for(stem, store_stems):
+    best = None
+    for st in store_stems:
+        if stem == st or stem.startswith(st + "-"):
+            if best is None or len(st) > len(best):
+                best = st
+    return best
+
+
+def check_articles(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: المقال فيه لوجو المتجر وصور منتجاته وفيديو
+    المتجر، ومش قصير. الصفحات اللي بتتغيّر النهاردة = FAIL لو ناقصة؛
+    المقالات القديمة = WARN لحد ما تتصلّح."""
+    changed = _changed_paths()
+    store_stems = [r[:-5] for r in rels
+                   if not r.startswith("en/") and not r.startswith("articles/")
+                   and "/" not in r and r != "index.html"]
+    for rel in rels:
+        if not re.match(r"^(en/)?articles/[^/]+\.html$", rel):
+            continue
+        s = read(rel)
+        lvl = "FAIL" if rel in changed else "WARN"
+        stem = rel.split("/")[-1][:-5]
+        # 1) store logo present
+        if not re.search(r'<img[^>]+src="[^"]*(?:logo|lockup)[^"]*"', s):
+            add(lvl, "22 articles", rel, "no store logo image")
+        # 2) at least three real product images
+        imgs = re.findall(r'<img[^>]*src="([^"]+)"', s)
+        prod = [i for i in imgs if "logo" not in i and "lockup" not in i]
+        if len(prod) < ARTICLE_MIN_IMAGES:
+            add(lvl, "22 articles", rel,
+                "%d product images, need %d" % (len(prod), ARTICLE_MIN_IMAGES))
+        # 3) long enough
+        words = len(text_of(s).split())
+        if words < ARTICLE_MIN_WORDS:
+            add(lvl, "22 articles", rel, "%d words, need %d" % (words, ARTICLE_MIN_WORDS))
+        # 4) the code is on the page, with a working CTA and a tracked link
+        codes = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', s))
+        if not codes:
+            add(lvl, "22 articles", rel, "no code on the page")
+        if not re.search(r'data-open="https?://', s):
+            add(lvl, "22 articles", rel, "no store link on the code CTA")
+        # 5) the other language exists
+        twin = rel[3:] if rel.startswith("en/") else "en/" + rel
+        if not (ROOT / twin).exists():
+            add(lvl, "22 articles", rel, "missing the other language: " + twin)
+        # 6) the store has a published film, so the article needs it too
+        store = _store_for(stem, store_stems)
+        if store and (ROOT / (store + ".html")).exists():
+            if "vid-block" in read(store + ".html") and "vid-block" not in s:
+                add(lvl, "22 articles", rel, "store %s has a video, article has none" % store)
+        else:
+            add("PASS", "22 articles", rel, "no store film expected")
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="skip every HTTP check")
@@ -896,6 +976,7 @@ def main():
         ("19", lambda: check_descriptions(rels)),
         ("20", lambda: check_affiliate_tracking(rels)),
         ("21", lambda: check_meta_condition(rels)),
+        ("22", lambda: check_articles(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
