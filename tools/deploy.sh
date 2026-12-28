@@ -22,6 +22,9 @@ changed=$(git diff --name-only origin/main..HEAD)
 
 echo "== refresh sitemap lastmod for the whole batch"
 python3 /workspace/kouponat-internal/scripts/build_sitemap.py || true
+python3 scripts/build/home_articles.py
+python3 scripts/build/store_article_cta.py
+python3 scripts/build/sitemap_priority.py
 python3 scripts/build/sitemap_plain.py
 if ! git diff --quiet sitemap.xml; then
   git add sitemap.xml

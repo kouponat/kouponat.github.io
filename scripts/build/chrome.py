@@ -172,7 +172,10 @@ def apply_page(rel, write=True):
     lang = 'en' if rel.startswith('en/') or rel.startswith('en\\') else 'ar'
     new = _put_after_header(html, bar_html(lang))
     compact = 'data-country=' in html
-    new = _put_before_footer(new, articles_html(lang, compact))
+    # الرئيسية بقى فيها قسم مقالات فوق المتاجر (home_articles.py)، فمش محتاجة
+    # تكرار القسم تاني قبل الفوتر.
+    if rel not in ('index.html', 'en/index.html', 'index.html'):
+        new = _put_before_footer(new, articles_html(lang, compact))
     if 'app.js' not in new:
         # الشرائط محتاجة app.js (فلتر البلد، العدادات، السلايدر)
         m = re.search(r'</body>', new, re.I)

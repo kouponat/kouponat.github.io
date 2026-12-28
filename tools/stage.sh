@@ -20,6 +20,9 @@ python3 scripts/build/updates.py
 python3 scripts/build/chrome.py
 python3 scripts/build/code_links.py
 python3 scripts/build/internal_links.py
+python3 scripts/build/home_articles.py
+python3 scripts/build/store_article_cta.py
+python3 scripts/build/sitemap_priority.py
 python3 scripts/build/sitemap_plain.py
 
 echo "== claims gate (rules-registry بند ١٣)"
