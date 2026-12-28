@@ -79,6 +79,15 @@ def build(rows, art):
             pre = 'en/' if lang == 'en' else ''
             h = [START]
             h.append('<section class="wrap store-blocks">')
+            codes = list(r.get('c') or [])
+            stat = []
+            if codes:
+                stat.append(('%d كود' % len(codes)) if lang == 'ar' else ('%d codes' % len(codes)))
+            if r.get('d'):
+                d_en = (r['d'] or '').translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')).replace('٪', '%')
+                stat.append((('أفضل خصم %s' % r['d']) if lang == 'ar' else ('Best discount %s' % d_en)))
+            if stat:
+                h.append('<div class="sbox">%s</div>' % ''.join('<span>%s</span>' % x for x in stat))
             h.append('<div class="sb-grid">')
             # أحدث مقال
             if art:
@@ -146,7 +155,48 @@ def build(rows, art):
     print('store blocks injected into %d pages' % n)
 
 
+def build_changelog():
+    out = subprocess.run(['git', 'log', '--date=short', '--pretty=%ad|%s', '-n', '60'],
+                         cwd=ROOT, capture_output=True, text=True, timeout=30)
+    rows = [l.split('|', 1) for l in out.stdout.strip().split('\n') if '|' in l]
+    sh = subprocess.run(['git', 'log', '--date=short', '--pretty=%ad|%h', '-n', '60'],
+                        cwd=ROOT, capture_output=True, text=True, timeout=30)
+    shas = [l.split('|', 1) for l in sh.stdout.strip().split('\n') if '|' in l]
+    for lang, rel in (('ar', 'changelog.html'), ('en', 'en/changelog.html')):
+        src = 'noon.html' if lang == 'ar' else 'en/noon.html'
+        s = read(os.path.join(ROOT, src))
+        head = s[:s.index('<!-- site-chrome:end -->') + len('<!-- site-chrome:end -->')]
+        tail = s[s.index('<footer class="site-foot">'):]
+        url = SITE + ('/changelog' if lang == 'ar' else '/en/changelog')
+        alt = SITE + ('/en/changelog' if lang == 'ar' else '/changelog')
+        title = ('سجل التغييرات — الكود الصح' if lang == 'ar' else 'Changelog — Al-Koud Al-Sahih')
+        head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, head, flags=re.S)
+        head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url, head, count=1)
+        head = re.sub(r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', head)
+        hl = ('<link rel="alternate" hreflang="%s" href="%s">\n<link rel="alternate" hreflang="%s" href="%s">\n'
+              '<link rel="alternate" hreflang="x-default" href="%s">\n'
+              % ('ar' if lang == 'ar' else 'en', url, 'en' if lang == 'ar' else 'ar', alt, SITE + '/changelog'))
+        head = head.replace('<link rel="canonical"', hl + '<link rel="canonical"', 1)
+        head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
+        if lang == 'ar':
+            items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, t.replace('|', ' ')) for d, t in rows)
+        else:
+            items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, sha) for d, sha in shas)
+        if lang == 'ar':
+            body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/">الرئيسية</a> ← سجل التغييرات</p>'
+                    '<h1>سجل التغييرات</h1><p class="lead">كل تغيير على الموقع بتاريخه، من سجل النشر نفسه — مفيش سطر مكتوب بالإيد.</p></div></section>'
+                    '<div class="wrap narrow"><div class="cl-wrap"><table class="cl"><thead><tr><th>التاريخ</th><th>التغيير</th></tr></thead><tbody>%s</tbody></table></div></div>\n' % items)
+        else:
+            body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/en/">Home</a> ← Changelog</p>'
+                    '<h1>Changelog</h1><p class="lead">Every change on the site with its date, straight from the publish log — none of it typed by hand.</p></div></section>'
+                    '<div class="wrap narrow"><div class="cl-wrap"><table class="cl"><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>%s</tbody></table></div></div>\n' % items)
+        with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
+            f.write(head + body + tail)
+        print('wrote', rel)
+
+
 if __name__ == '__main__':
     rows = json.load(open(os.path.join(ROOT, 'data', 'search.json'), encoding='utf-8'))
     art = latest_article()
     build(rows, art)
+    build_changelog()

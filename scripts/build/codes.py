@@ -338,7 +338,66 @@ def build_stats(counts):
         print('wrote', rel)
 
 
+COUNTRIES_AR = {'sa': 'السعودية', 'ae': 'الإمارات', 'kuwait': 'الكويت', 'qatar': 'قطر',
+                'bahrain': 'البحرين', 'oman': 'عمان', 'egypt': 'مصر'}
+
+
+def coupon_bar(rows, lang, meta_row, store):
+    if not rows:
+        return ''
+    r = rows[0]
+    lab = (BADGE_AR if lang == 'ar' else BADGE_EN)[r['badge']]
+    if r['status'] == 'expired':
+        lab = 'منتهي' if lang == 'ar' else 'Expired'
+    d = r.get('verified_on') or ''
+    cls = 'cb-cart' if r['badge'] == 'cart' else 'cb-store' if r['badge'] == 'store' else 'cb-none'
+    bits = []
+    if meta_row.get('expires'):
+        bits.append(('ينتهي: %s' % meta_row['expires']) if lang == 'ar' else ('Ends: %s' % meta_row['expires']))
+    else:
+        bits.append('مفيش تاريخ انتهاء معلن' if lang == 'ar' else 'No published end date')
+    if meta_row.get('cap'):
+        bits.append(('أقصى خصم: %s' % (ar(int(meta_row['cap'])) if lang == 'ar' else int(meta_row['cap'])))
+                    if lang == 'ar' else ('Max discount: %s' % int(meta_row['cap'])))
+    if store.get('co'):
+        names = [COUNTRIES_AR.get(c, c) if lang == 'ar' else c.upper() for c in store['co']]
+        bits.append(('الدول: ' + ' · '.join(names)) if lang == 'ar' else ('Countries: ' + ' · '.join(names)))
+    if d:
+        bits.append(('آخر تحقق: %s' % d) if lang == 'ar' else ('Last verified: %s' % d))
+    return ('<div class="cbar"><span class="cb %s">%s%s</span>%s'
+            '<span class="ci" tabindex="0" role="button" aria-label="%s">i'
+            '<span class="ci-body">%s</span></span></div>'
+            % (cls, lab, (' · ' + d) if d else '', score_html(r, lang),
+               'شروط العرض' if lang == 'ar' else 'Offer terms', '<br>'.join(bits)))
+
+
+def inject_bars(rows_by_slug, search_rows, meta_map):
+    n = 0
+    for slug, rows in rows_by_slug.items():
+        store = next((x for x in search_rows if x['u'] == '/%s.html' % slug), {})
+        for lang, rel in (('ar', slug + '.html'), ('en', 'en/' + slug + '.html')):
+            p = os.path.join(ROOT, rel)
+            if not os.path.exists(p):
+                continue
+            s = read(p)
+            s = re.sub(r'<div class="cbar">.*?(?:</details></div>|</span></span></div>)', '', s, flags=re.S)
+            m = re.search(r'<div class="coupon-code">([^<]+)</div>', s)
+            if not m:
+                continue
+            code = m.group(1).strip()
+            row = next((x for x in rows if x['code'] == code), rows[0])
+            bar = coupon_bar([row], lang, meta_map.get((slug, code), {}), store)
+            s = s[:m.end()] + bar + s[m.end():]
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(s)
+            n += 1
+    print('coupon bars injected into %d pages' % n)
+
+
 if __name__ == '__main__':
     st, counts = main()
     inject(st)
+    inject_bars({x['slug']: x['rows'] for x in st},
+                json.load(open(os.path.join(ROOT, 'data', 'search.json'), encoding='utf-8')),
+                meta())
     build_stats(counts)
