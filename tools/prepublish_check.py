@@ -924,11 +924,115 @@ def check_articles(rels):
             add(lvl, "22 articles", rel, "missing the other language: " + twin)
         # 6) the store has a published film, so the article needs it too
         store = _store_for(stem, store_stems)
+        has_video = ("vid-block" in s) or ("<video" in s)
+        for src in re.findall(r'<source src="(/video/[^"]+)"', s):
+            if not (ROOT / src.lstrip("/")).exists():
+                add(lvl, "22 articles", rel, "hosted video file missing: " + src)
         if store and (ROOT / (store + ".html")).exists():
-            if "vid-block" in read(store + ".html") and "vid-block" not in s:
+            if "vid-block" in read(store + ".html") and not has_video:
                 add(lvl, "22 articles", rel, "store %s has a video, article has none" % store)
         else:
             add("PASS", "22 articles", rel, "no store film expected")
+
+
+
+# ------------------------------------------------- 23 the year claim
+YEAR_BAD = ("٢٠٢٦", "2026")
+
+
+def check_year(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: سنة العرض ٢٠٢٧ مش ٢٠٢٦. العنوان أو الـH1 اللي
+    بيدّعي سنة قديمة بيوعد العميل بعرض مش بتاع السنة. التواريخ (آخر تحديث،
+    تاريخ التحقق) مش جزء من الفحص — دي وقائع."""
+    changed = _changed_paths()
+    for rel in rels:
+        s = read(rel)
+        lvl = "FAIL" if rel in changed else "WARN"
+        claim = []
+        m = re.search(r"<title>(.*?)</title>", s, re.S)
+        if m:
+            claim.append(("title", m.group(1)))
+        for h in re.findall(r"<h1[^>]*>(.*?)</h1>", s, re.S):
+            claim.append(("h1", h))
+        for where, txt in claim:
+            for bad in YEAR_BAD:
+                if bad in txt:
+                    add(lvl, "23 year", rel, "%s claims %s: %s" % (where, bad, text_of(txt)[:60]))
+                    break
+
+
+# ------------------------------------------------- 24 % inside Arabic prose
+PCT_AR = re.compile(r"(?:[\u0600-\u06FF]\s?%|%\s?[\u0600-\u06FF])")
+
+
+def check_arabic_percent(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: مفيش علامة % جوه نص عربي — العربي بيكتب ٪
+    أو الرقم بالعربي. علامة لاتينية وسط جملة عربية بتكسر السطر وبتطلع غلط."""
+    changed = _changed_paths()
+    for rel in rels:
+        if rel.startswith("en/"):
+            continue
+        s = read(rel)
+        lvl = "FAIL" if rel in changed else "WARN"
+        body = re.sub(r"<script.*?</script>", " ", s, flags=re.S)
+        body = re.sub(r"<style.*?</style>", " ", body, flags=re.S)
+        body = re.sub(r"<[^>]+>", " ", body)
+        for m in PCT_AR.finditer(body):
+            ctx = re.sub(r"\s+", " ", body[max(0, m.start() - 30):m.end() + 30])
+            add(lvl, "24 arabic percent", rel, "%% inside Arabic text: ...%s..." % ctx.strip())
+            break
+
+
+# ------------------------------------------------- 25 figures have an origin
+def _verified_numbers():
+    path = ROOT / "data" / "verified.json"
+    if not path.exists():
+        return None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    out = {}
+    for row in doc.get("codes", []):
+        nums = set()
+        for key in ("before", "after", "diff", "result"):
+            nums |= {n for n in _numset(str(row.get(key, ""))) if float(n) >= 1}
+        for c in row.get("code", "").split(","):
+            out[c.strip()] = nums
+    return out
+
+
+def check_figure_origin(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: كل رقم على الصفحة له أصل في سجل التحقق.
+    بيفحص أرقام جدول الحقائق على صفحة المتجر مقابل مدخل الكود في
+    data/verified.json — الرقم اللي مفيش له سجل = ادعاء مش متأكد."""
+    ledger = _verified_numbers()
+    if not ledger:
+        return
+    changed = _changed_paths()
+    for rel in rels:
+        s = read(rel)
+        codes = [c for c in set(re.findall(r'data-code="([^"]+)"', s)) if c in ledger]
+        if not codes:
+            continue
+        m = re.search(r'<dl class="facts">(.*?)</dl>', s, re.S)
+        if not m:
+            continue
+        lvl = "FAIL" if rel in changed else "WARN"
+        known = set()
+        for c in codes:
+            known |= ledger[c]
+        flat = re.sub("<[^>]+>", " ", m.group(1))
+        # بس المبالغ المالية — مش التواريخ ولا النسب ولا السنوات
+        page_nums = set()
+        for amt in re.findall(r"([0-9][0-9.,]*)\s*(?:ر\.س|ر\.ق|د\.إ|د\.ك|د\.ب|ر\.ع|جنيه|ريال|درهم|دينار|SAR|AED|QAR|KWD|BHD|OMR|EGP)", flat):
+            page_nums |= {n for n in _numset(amt) if float(n) >= 1}
+        orphan = {n for n in page_nums if n not in known}
+        if orphan:
+            add(lvl, "25 figure origin", rel,
+                "figures with no line in verified.json: %s" % sorted(orphan)[:6])
+        else:
+            add("PASS", "25 figure origin", rel, "facts figures traced to the ledger")
 
 
 
@@ -977,6 +1081,9 @@ def main():
         ("20", lambda: check_affiliate_tracking(rels)),
         ("21", lambda: check_meta_condition(rels)),
         ("22", lambda: check_articles(rels)),
+        ("23", lambda: check_year(rels)),
+        ("24", lambda: check_arabic_percent(rels)),
+        ("25", lambda: check_figure_origin(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
