@@ -768,9 +768,12 @@ SOCIAL_HOSTS = ('youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com', 'faceb
 # استثناءات موثّقة: لينكات متاجر عادية مش أفلييت (قرار ٢٨ ديسمبر ٢٠٢٦)
 PLAIN_STORES = ('namshi.com', 'mumzworld.com', 'noon.com', 'naturaltouch', 'ajwa.com.sa',
                 'tfasel', 'locabeauty', 'qasralawani', 'shein.com')
-# متاجر معروفة عندنا بلينك من غير معرّف تتبّع، مستنية قرار main (٢٨ ديسمبر ٢٠٢٦).
-# دول WARN مؤقتًا عشان ميمنعوش النشر؛ أي متجر جديد من غير معرّف = FAIL.
-KNOWN_UNTAGGED = ('azranz39.com', 'flat-foot.com', 'pay.istoria.app', 'khedab.com')
+# «CodeMap code-attributed» — قرار main ٢٨ ديسمبر ٢٠٢٦: كودماب بيحسب بالكود اللي
+# بيتكتب في السلة مش بالكليك، والكود ظاهر على الصفحة، فاللينك العادي صح ومفيش
+# لينك تتبّع في اللوحة أصلًا. الاستثناء ده للمتاجر التلاتة دي بس.
+CODEMAP_CODE_STORES = ('azranz39.com', 'flat-foot.com', 'pay.istoria.app')
+# أي متجر تاني بلينك من غير معرّف تتبّع = FAIL.
+KNOWN_UNTAGGED = ()
 
 
 def _has_tracking(href):
@@ -805,6 +808,8 @@ def check_affiliate_tracking(rels):
             if any(host.endswith(x) for x in SOCIAL_HOSTS):
                 continue
             if any(x in host or x in href for x in PLAIN_STORES):
+                continue
+            if any(x in host for x in CODEMAP_CODE_STORES):
                 continue
             checked += 1
             if not _has_tracking(href):
