@@ -3281,3 +3281,25 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .cc-logo img[src*="noon-logo"],.st-plate img[src*="noon-logo"],.logo-plate img[src*="noon-logo"]{height:100%;max-height:100%;width:auto;border-radius:6px}
 
 .excl-note{background:#fff4e5;border:1px solid #e6c9a3;border-inline-start:4px solid #d97706;color:#3d2b12;font-weight:700;padding:12px 14px;border-radius:8px;margin:14px 0;font-size:15px;line-height:1.75}
+
+/* ---- بحث الهيدر (٢٨ ديسمبر ٢٠٢٦) ---- */
+.hs{position:relative;display:flex;align-items:center;margin-inline-start:auto}
+.hs-in{width:180px;max-width:38vw;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:inherit;font:inherit;font-size:.9rem;outline:none}
+.hs-in::placeholder{color:rgba(255,255,255,.62)}
+.hs-in:focus{background:#fff;color:#0b1f3a;border-color:#fff;width:240px;max-width:56vw}
+.hs-in:focus::placeholder{color:#8a94a6}
+.hs-res{position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:300px;max-width:92vw;z-index:60;background:#fff;color:#0b1f3a;border-radius:14px;box-shadow:0 18px 44px rgba(9,20,40,.28);overflow:hidden}
+.hs-r{display:flex;align-items:center;gap:10px;padding:10px 14px;text-decoration:none;color:inherit;border-bottom:1px solid #eef1f6}
+.hs-r:last-child{border-bottom:0}
+.hs-r:hover,.hs-r:focus{background:#f3f6fb}
+.hs-logo{width:34px;height:34px;object-fit:contain;border-radius:8px;background:#f6f8fc;padding:3px;flex:none}
+.hs-t{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.hs-t b{font-size:.95rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-t span{font-size:.78rem;color:#6b7788}
+.hs-empty{padding:14px;font-size:.9rem;color:#4a5568}
+.hs-all{display:block;padding:11px 14px;background:#f7f9fc;font-size:.85rem;font-weight:700;color:#12386b;text-decoration:none}
+
+.sr-line{margin:18px 0 10px;color:#4a5568}
+.sr-list{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.sr-list .hs-r{border:1px solid #e6ebf3;border-radius:12px;background:#fff}
+.sr-help{font-size:.9rem;color:#4a5568}

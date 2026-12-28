@@ -718,3 +718,96 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     ? ('أنت تبلغ عن: '+(store||'')+(code?' — الكود '+code:'')+'. اكتب ده في رسالتك.')
     : ('You are reporting: '+(store||'')+(code?' — code '+code:'')+'. Put that in your message.');
 })();
+
+/* ---- بحث فوري (٢٨ ديسمبر ٢٠٢٦): data/search.json بيتحمّل عند أول تركيز بس ---- */
+(function(){
+  var SEARCH_PAGE = IS_EN ? '/en/search.html' : '/search.html';
+  function norm(s){
+    return (s||'').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+      .replace(/\u0629/g,'\u0647')
+      .replace(/\u0649/g,'\u064A')
+      .replace(/\s+/g,' ').trim();
+  }
+  var _data=null,_loading=false;
+  function loadData(cb){
+    if(_data){cb(_data);return;}
+    if(_loading){setTimeout(function(){loadData(cb);},60);return;}
+    _loading=true;
+    fetch('/data/search.json',{credentials:'omit'}).then(function(r){return r.json();})
+      .then(function(j){_data=j;_loading=false;cb(j);})
+      .catch(function(){_loading=false;});
+  }
+  function match(list,q){
+    var nq=norm(q); if(!nq) return [];
+    var out=[];
+    for(var i=0;i<list.length;i++){
+      var s=list[i], hay=norm(s.n)+' '+norm(s.en)+' '+norm(s.u)+' '+(s.c||[]).join(' ').toLowerCase();
+      if(hay.indexOf(nq)>-1) out.push(s);
+    }
+    return out;
+  }
+  function row(s){
+    var a=document.createElement('a'); a.className='hs-r'; a.href=s.u;
+    if(s.l){var im=document.createElement('img');im.className='hs-logo';im.src=s.l;im.alt='';im.loading='lazy';a.appendChild(im);}
+    var t=document.createElement('div'); t.className='hs-t';
+    var b=document.createElement('b'); b.textContent = IS_EN ? (s.en||s.n) : s.n; t.appendChild(b);
+    var meta=[];
+    if(s.cnt) meta.push(num(s.cnt)+T(' كود',' codes'));
+    if(s.d) meta.push(s.d);
+    var sp=document.createElement('span'); sp.textContent=meta.join(' · '); t.appendChild(sp);
+    a.appendChild(t); return a;
+  }
+  var inp=document.getElementById('hs-in'), box=document.getElementById('hs-res');
+  if(inp&&box){
+    var loaded=false;
+    inp.addEventListener('focus',function(){ if(!loaded){loaded=true;loadData(function(){});} });
+    inp.addEventListener('input',function(){
+      var q=inp.value;
+      if(norm(q).length<1){box.hidden=true;box.textContent='';return;}
+      loadData(function(list){
+        var hits=match(list,q);
+        box.textContent='';
+        if(!hits.length){
+          var e=document.createElement('div'); e.className='hs-empty';
+          e.textContent=T('مفيش متجر بالاسم ده — جرّب اسم تاني','No store by that name. Try another one.');
+          box.appendChild(e);
+          var d=document.createElement('a'); d.className='hs-all'; d.href=IS_EN?'/en/articles':'/articles';
+          d.textContent=T('دليل المتاجر والمقالات ←','The stores and articles guide →'); box.appendChild(d);
+        }else{
+          hits.slice(0,6).forEach(function(s){box.appendChild(row(s));});
+          var all=document.createElement('a'); all.className='hs-all';
+          all.href=SEARCH_PAGE+'?q='+encodeURIComponent(q);
+          all.textContent=T('كل النتائج ←','All results →');
+          box.appendChild(all);
+        }
+        box.hidden=false;
+      });
+    });
+    inp.addEventListener('keydown',function(ev){
+      if(ev.key==='Enter'&&inp.value.trim()){location.href=SEARCH_PAGE+'?q='+encodeURIComponent(inp.value.trim());}
+      if(ev.key==='Escape'){box.hidden=true;inp.blur();}
+    });
+    document.addEventListener('click',function(ev){
+      if(!box.hidden && !box.contains(ev.target) && ev.target!==inp){box.hidden=true;}
+    });
+  }
+  var host=document.getElementById('sr-list');
+  if(host){
+    var q=new URLSearchParams(location.search).get('q')||'';
+    var qEl=document.getElementById('sr-q'); if(qEl) qEl.textContent=q;
+    if(q.trim()){
+      loadData(function(list){
+        var hits=match(list,q);
+        host.textContent='';
+        if(!hits.length){
+          var e=document.createElement('p'); e.className='hs-empty';
+          e.textContent=T('مفيش متجر بالاسم ده — جرّب اسم تاني','No store by that name. Try another one.');
+          host.appendChild(e); return;
+        }
+        hits.forEach(function(s){host.appendChild(row(s));});
+      });
+    }
+  }
+})();
