@@ -342,6 +342,26 @@ COUNTRIES_AR = {'sa': 'السعودية', 'ae': 'الإمارات', 'kuwait': '�
                 'bahrain': 'البحرين', 'oman': 'عمان', 'egypt': 'مصر'}
 
 
+def fresh_chip(r, meta_row, lang):
+    """شارة حداثة من بيانات حقيقية بس: تاريخ الإضافة أو تاريخ الانتهاء المعلن."""
+    import datetime as _dt
+    AR2 = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+    today = _dt.date.today()
+    def days(v):
+        try:
+            y, m, d = [int(x) for x in str(v).translate(AR2).split('-')[:3]]
+            return (today - _dt.date(y, m, d)).days
+        except Exception:
+            return None
+    a = days(r.get('added_on'))
+    if a is not None and 0 <= a <= 7:
+        return '<span class="cs cs-new">%s</span>' % ('جديد' if lang == 'ar' else 'New')
+    e = days(meta_row.get('expires'))
+    if e is not None and -7 <= e <= 0:
+        return '<span class="cs cs-end">%s</span>' % ('ينتهي قريبًا' if lang == 'ar' else 'Ending soon')
+    return ''
+
+
 def coupon_bar(rows, lang, meta_row, store):
     if not rows:
         return ''
@@ -367,7 +387,7 @@ def coupon_bar(rows, lang, meta_row, store):
     return ('<div class="cbar"><span class="cb %s">%s%s</span>%s'
             '<span class="ci" tabindex="0" role="button" aria-label="%s">i'
             '<span class="ci-body">%s</span></span></div>'
-            % (cls, lab, (' · ' + d) if d else '', score_html(r, lang),
+            % (cls, lab, (' · ' + d) if d else '', score_html(r, lang) + fresh_chip(r, meta_row, lang),
                'شروط العرض' if lang == 'ar' else 'Offer terms', '<br>'.join(bits)))
 
 
