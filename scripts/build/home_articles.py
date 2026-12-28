@@ -18,6 +18,8 @@ LIMIT = 6
 
 def article_meta(path):
     s = open(path, encoding='utf-8').read()
+    slug = os.path.basename(path)[:-5]
+    lang = 'en' if '/en/' in path else 'ar'
     h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
     title = re.sub(r'<[^>]+>', '', h1.group(1)).strip() if h1 else ''
     date = None
@@ -34,6 +36,29 @@ def article_meta(path):
                     title = n.get('headline', '')
     fig = re.search(r'<figure class="store-photo"><img[^>]*src="([^"]+)"[^>]*alt="([^"]*)"', s)
     img, alt = (fig.group(1), fig.group(2)) if fig else (None, '')
+    if not img:
+        # مفيش صورة منتج في المقال: ناخد صورة منتج من صفحة المتجر نفسها،
+        # مش اللوجو (اللوجو صورة رمزية والطلب كان صورة منتج).
+        sp = ROOT + '/' + ('en/' if lang == 'en' else '') + slug + '.html'
+        if os.path.exists(sp):
+            store = re.search(r'<figure class="store-photo"><img[^>]*src="([^"]+)"[^>]*alt="([^"]*)"',
+                              open(sp, encoding='utf-8').read())
+            if store:
+                img, alt = store.group(1), store.group(2)
+    if not img:
+        # آخر حل: أي صورة منتج في img/ بتخص المتجر (مش اللوجو)
+        import glob as _glob
+        cands = []
+        for prefix in (slug, slug.split('-')[0]):
+            cands = [p for p in _glob.glob(ROOT + '/img/' + prefix + '-*')
+                     if 'logo' not in os.path.basename(p).lower()
+                     and 'band-' not in os.path.basename(p).lower()
+                     and 'favicon' not in os.path.basename(p).lower()]
+            if cands:
+                break
+        if cands:
+            img = SITE + '/img/' + os.path.basename(sorted(cands)[0])
+            alt = title
     if not img:
         logo = re.search(r'<span class="logo-chip[^"]*"><img src="([^"]+)"[^>]*alt="([^"]*)"', s)
         if logo:
