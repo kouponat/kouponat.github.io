@@ -3386,3 +3386,9 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .store-art .btn-ghost:hover{background:#eef3fa;border-color:#9fb6d6}
 .store-art a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid #c9d6ea;border-radius:10px;background:#fff;color:#0b2040;font-weight:600;text-decoration:none;font-size:14px}
 .store-art a:hover{background:#eef3fa;border-color:#9fb6d6}
+.art-related{margin:26px 0 8px;padding:16px 18px;border:1px solid #e3e9f3;border-radius:14px;background:#f8fafd}
+.art-related h2{margin:0 0 8px;font-size:17px}
+.art-related ul{margin:0;padding-inline-start:18px;display:grid;gap:6px}
+.art-related a{color:#1a5fb4;text-decoration:none}
+.art-related a:hover{text-decoration:underline}
+.art-related-h{font-weight:700;font-size:17px;margin:0 0 8px}
