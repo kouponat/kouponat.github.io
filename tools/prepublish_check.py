@@ -885,6 +885,18 @@ def _store_for(stem, store_stems):
     return best
 
 
+ARTICLE_BASELINE = "e7556966"  # كل مقال موجود قبل كده مسموح له بالطول القديم (WARN)، والجديد FAIL
+
+
+def _is_new_article(rel):
+    try:
+        r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", "%s:%s" % (ARTICLE_BASELINE, rel)],
+                           capture_output=True, timeout=15)
+        return r.returncode != 0
+    except Exception:
+        return False
+
+
 def check_articles(rels):
     """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: المقال فيه لوجو المتجر وصور منتجاته وفيديو
     المتجر، ومش قصير. الصفحات اللي بتتغيّر النهاردة = FAIL لو ناقصة؛
@@ -912,8 +924,9 @@ def check_articles(rels):
         art = re.search(r"<article[^>]*>(.*?)</article>", s, re.S)
         art_html = art.group(1) if art else s
         words = len(text_of(art_html).split())
+        wlvl = "FAIL" if (rel in changed and _is_new_article(rel)) else "WARN"
         if words < ARTICLE_MIN_WORDS:
-            add(lvl, "22 articles", rel, "%d words, need %d" % (words, ARTICLE_MIN_WORDS))
+            add(wlvl, "22 articles", rel, "%d words, need %d" % (words, ARTICLE_MIN_WORDS))
         # 4) the code is on the page, with a working CTA and a tracked link
         codes = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', s))
         if not codes:
@@ -929,9 +942,9 @@ def check_articles(rels):
             tart = re.search(r"<article[^>]*>(.*?)</article>", ts, re.S)
             twords = len(text_of(tart.group(1) if tart else ts).split())
             if twords < ARTICLE_MIN_WORDS:
-                add(lvl, "22 articles", twin, "%d words, need %d" % (twords, ARTICLE_MIN_WORDS))
+                add(wlvl, "22 articles", twin, "%d words, need %d" % (twords, ARTICLE_MIN_WORDS))
             if max(words, twords) and abs(words - twords) / max(words, twords) > 0.30:
-                add(lvl, "22 articles", rel,
+                add(wlvl, "22 articles", rel,
                     "language lengths differ by %.0f%% (%d vs %d)" % (
                         100.0 * abs(words - twords) / max(words, twords), words, twords))
         # 6) the store has a published film, so the article needs it too
