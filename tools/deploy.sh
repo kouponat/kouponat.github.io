@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Deploy batch: push everything staged today in one go, so the live site changes
+# once a day instead of on every commit (Google delays crawling sites that churn).
+#
+#   tools/deploy.sh            push + ping IndexNow + refresh the sitemap
+#
+# Urgent fixes still go through tools/publish.sh, which pushes immediately.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export KOUPONAT_REPO="$PWD"
+
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cq_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
+
+git fetch -q origin
+ahead=$(git rev-list --count origin/main..HEAD)
+if [ "$ahead" = "0" ]; then
+  echo "nothing staged — live site already up to date"
+  exit 0
+fi
+
+changed=$(git diff --name-only origin/main..HEAD)
+
+echo "== refresh sitemap lastmod for the whole batch"
+python3 /workspace/kouponat-internal/scripts/build_sitemap.py || true
+if ! git diff --quiet sitemap.xml; then
+  git add sitemap.xml
+  git commit -q -m "خريطة الموقع: تحديث lastmod مع دفعة النشر"
+  changed="$changed"$'\n'"sitemap.xml"
+fi
+
+echo "== rebuild once more so every page carries the same batch state"
+python3 scripts/build/verified.py
+python3 scripts/build/search.py
+python3 scripts/build/codes.py
+python3 scripts/build/blocks.py
+python3 scripts/build/updates.py
+python3 scripts/build/chrome.py
+python3 scripts/build/code_links.py
+python3 scripts/build/internal_links.py
+python3 /workspace/kouponat-internal/scripts/cachebust.py
+
+if ! git diff --quiet; then
+  git add -A
+  git commit -q -m "دفعة النشر: إعادة بناء الصفحات"
+  changed="$changed"$'\n'"$(git diff --name-only HEAD~1..HEAD)"
+fi
+
+echo "== prepublish check"
+python3 tools/prepublish_check.py
+
+echo "== push"
+git rebase origin/main >/dev/null
+git push -q origin HEAD:main
+
+printf '%s\n' $changed | grep -v -E '(^|/)404\.html$' | python3 /workspace/kouponat-internal/scripts/submit_indexnow.py || true
+
+git log --oneline -1
+echo "deployed $ahead commit(s)"
