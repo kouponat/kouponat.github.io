@@ -3303,3 +3303,20 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .sr-list{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
 .sr-list .hs-r{border:1px solid #e6ebf3;border-radius:12px;background:#fff}
 .sr-help{font-size:.9rem;color:#4a5568}
+
+.cl-wrap{overflow-x:auto;margin:14px 0}
+.cl{width:100%;border-collapse:collapse;font-size:.88rem}
+.cl th,.cl td{padding:9px 10px;text-align:start;border-bottom:1px solid #e8edf4;white-space:nowrap}
+.cl th{background:#f5f8fc;font-weight:700;color:#20334d}
+.cl tbody tr:hover{background:#fafcff}
+.cb{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700}
+.cb-cart{background:#e6f6ec;color:#146b34}
+.cb-store{background:#e9f1fd;color:#1b4b8f}
+.cb-none{background:#f1f3f7;color:#5a6472}
+.cb-exp{background:#fdeaea;color:#96231f}
+.cs{display:inline-block;min-width:38px;text-align:center;padding:2px 8px;border-radius:8px;font-weight:700;font-size:.8rem}
+.cs-hi{background:#e6f6ec;color:#146b34}
+.cs-mid{background:#fdf5e3;color:#8a5a09}
+.cs-lo{background:#f1f3f7;color:#5a6472}
+.cs-na{color:#98a2b3}
+.cl-note{font-size:.84rem;color:#4a5568;margin:8px 0 0}

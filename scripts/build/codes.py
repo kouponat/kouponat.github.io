@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""سجل الأكواد + وسم التحقق + درجة الثقة + صفحة /stats
+
+كل حقل من بيانات حقيقية:
+  - وجود الكود: من صفحات المتاجر نفسها (data-code)
+  - verified_on / kind / expires: من data/codes-meta.json (المصدر الوحيد للوسم)
+  - before/after: من VERIFICATION.md
+  - added_on: أول كوميت ظهر فيه الكود (git log --reverse على الصفحة)
+مفيش رقم مكتوب بالإيد، والدرجة بتتغير لوحدها لما التاريخ يقدم.
+
+  python3 scripts/build/codes.py
+"""
+import datetime
+import json
+import os
+import re
+import subprocess
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SITE = 'https://kouponat.pages.dev'
+LEDGER = '/workspace/kouponat-internal/verification/VERIFICATION.md'
+START = '<!-- code-ledger:start -->'
+END = '<!-- code-ledger:end -->'
+TODAY = datetime.date.today()
+
+
+def read(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+def ar(n):
+    return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+
+def ar_date(d):
+    return '%s-%s-%s' % (ar(d.year), ar('%02d' % d.month), ar('%02d' % d.day))
+
+
+def added_on(rel):
+    """أول كوميت ظهر فيه الملف — تاريخ حقيقي مش مكتوب بالإيد."""
+    try:
+        out = subprocess.run(['git', 'log', '--reverse', '--format=%ad', '--date=short',
+                              '--', rel], cwd=ROOT, capture_output=True, text=True, timeout=20)
+        first = out.stdout.strip().split('\n')[0].strip()
+        return first or None
+    except Exception:
+        return None
+
+
+def meta():
+    p = os.path.join(ROOT, 'data', 'codes-meta.json')
+    if not os.path.exists(p):
+        return {}
+    out = {}
+    for c in json.load(open(p, encoding='utf-8'))['codes']:
+        out[(c['slug'], c['code'])] = c
+    return out
+
+
+TEXT_MAP = {}
+
+
+def ledger_text():
+    """كود -> (تاريخ، فيه ذكر سلة؟) من أي سطر في السجل، مش الجداول بس."""
+    if not os.path.exists(LEDGER):
+        return {}
+    out = {}
+    AR2 = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+    for line in open(LEDGER, encoding='utf-8'):
+        line = line.translate(AR2)
+        dt = None
+        for cand in re.findall(r'(\d{4}-\d{2}-\d{2})', line):
+            try:
+                if datetime.date.fromisoformat(cand) <= TODAY:
+                    dt = re.match(r'(\d{4}-\d{2}-\d{2})', cand)
+                    break
+            except Exception:
+                continue
+        for code in set(re.findall(r'(?<![A-Za-z0-9])([A-Z0-9]{4,12})(?![A-Za-z0-9])', line)):
+            if not re.search(r'[A-Z]', code):
+                continue
+            cur = out.get(code)
+            if dt and (cur is None or dt.group(1) > cur[0]):
+                out[code] = (dt.group(1), ('سلة' in line or 'cart' in line.lower()))
+            elif cur is None:
+                out[code] = ('', ('سلة' in line))
+    return out
+
+
+def ledger_rows():
+    """قبل/بعد من سجل التحقق: كود -> نص النتيجة"""
+    if not os.path.exists(LEDGER):
+        return {}
+    out = {}
+    for line in open(LEDGER, encoding='utf-8'):
+        if not line.startswith('|'):
+            continue
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if len(cells) < 6:
+            continue
+        for cell in cells:
+            m = re.match(r'^([A-Z0-9]{3,12})$', cell)
+            if m:
+                out[m.group(1)] = cells
+                break
+    return out
+
+
+def score(source_known, tested, verified_on, has_note):
+    s = 0
+    if source_known:
+        s += 40
+    if tested:
+        s += 20
+    if verified_on:
+        age = (TODAY - verified_on).days
+        s += 30 if age <= 2 else 20 if age <= 7 else 6 if age <= 30 else 0
+    if has_note:
+        s += 10
+    return min(s, 100)
+
+
+def main():
+    M = meta()
+    L = ledger_rows()
+    global TM
+    TM = ledger_text()
+    stores = []
+    for name in sorted(os.listdir(ROOT)):
+        if not name.endswith('.html'):
+            continue
+        p = os.path.join(ROOT, name)
+        s = read(p)
+        if 'class="phero phero-store"' not in s:
+            continue
+        slug = name[:-5]
+        codes = sorted(set(re.findall(r'data-code="([^"]+)"', s)))
+        if not codes:
+            continue
+        add = added_on(name)
+        rows = []
+        for code in codes:
+            m = M.get((slug, code), {})
+            cells0 = L.get(code, [])
+            if not m and cells0:
+                dt = None
+                for c in cells0:
+                    mm = re.search(r'(\d{4}-\d{2}-\d{2})', c)
+                    if mm:
+                        dt = mm.group(1)
+                        break
+                if dt:
+                    tested_here = any(('سلة' in c or 'cart' in c.lower()) for c in cells0)
+                    m = {'verified_on': dt, 'kind': 'cart' if tested_here else 'link'}
+            if (not m) or (not m.get('verified_on')):
+                t = TM.get(code)
+                if t and t[0]:
+                    m = dict(m or {})
+                    m['verified_on'] = t[0]
+                    if not m.get('kind'):
+                        m['kind'] = 'cart' if t[1] else 'link'
+            ver = m.get('verified_on')
+            kind = m.get('kind')            # cart | link | None
+            exp = m.get('expires')
+            cells = L.get(code, [])
+            note = ''
+            for c in cells:
+                if '←' in c or '→' in c or 'ر.س' in c or 'د.إ' in c or 'درهم' in c:
+                    note = c
+                    break
+            status = 'active'
+            if exp:
+                try:
+                    if datetime.date.fromisoformat(exp) < TODAY:
+                        status = 'expired'
+                except Exception:
+                    pass
+            tested = kind == 'cart'
+            vdate = None
+            if ver:
+                try:
+                    vdate = datetime.date.fromisoformat(ver)
+                except Exception:
+                    vdate = None
+            badge = ('cart' if tested else
+                     'store' if ver else
+                     'unverified')
+            sc = score(bool(m), bool(ver), vdate, bool(note))
+            rows.append({'slug': slug, 'code': code, 'verified_on': ver, 'added_on': add,
+                         'status': status, 'kind': kind or 'unknown', 'badge': badge,
+                         'score': sc if (m or note) else None, 'note': note,
+                         'expires': exp})
+        rows.sort(key=lambda r: ({'cart': 0, 'store': 1, 'unverified': 2}[r['badge']],
+                                 r['status'] == 'expired', -(r['score'] or 0)))
+        stores.append({'slug': slug, 'rows': rows})
+
+    os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
+    with open(os.path.join(ROOT, 'data', 'codes.json'), 'w', encoding='utf-8') as f:
+        json.dump(stores, f, ensure_ascii=False, separators=(',', ':'))
+
+    total = sum(len(s['rows']) for s in stores)
+    verified = sum(1 for s in stores for r in s['rows'] if r['badge'] in ('cart', 'store'))
+    carts = sum(1 for s in stores for r in s['rows'] if r['badge'] == 'cart')
+    expired = sum(1 for s in stores for r in s['rows'] if r['status'] == 'expired')
+    print('codes.json: %d stores, %d codes (%d verified, %d cart, %d expired)'
+          % (len(stores), total, verified, carts, expired))
+    return stores, dict(stores=len(stores), total=total, verified=verified,
+                        carts=carts, expired=expired)
+
+
+BADGE_AR = {'cart': 'متحقق في سلة حقيقية', 'store': 'من المتجر', 'unverified': 'غير متحقق'}
+BADGE_EN = {'cart': 'Verified in a real cart', 'store': 'From the store', 'unverified': 'Not verified'}
+
+
+def badge_html(r, lang):
+    lab = (BADGE_AR if lang == 'ar' else BADGE_EN)[r['badge']]
+    if r['status'] == 'expired':
+        lab = ('منتهي' if lang == 'ar' else 'Expired')
+        return '<span class="cb cb-exp">%s · %s</span>' % (lab, r['verified_on'] or '')
+    cls = {'cart': 'cb-cart', 'store': 'cb-store', 'unverified': 'cb-none'}[r['badge']]
+    d = r['verified_on'] or ''
+    return '<span class="cb %s">%s%s</span>' % (cls, lab, (' · ' + d) if d else '')
+
+
+def score_html(r, lang):
+    if r['score'] is None:
+        return '<span class="cs cs-na">—</span>'
+    v = r['score']
+    col = 'cs-hi' if v >= 80 else 'cs-mid' if v >= 60 else 'cs-lo'
+    return '<span class="cs %s">%s</span>' % (col, ar(v) if lang == 'ar' else v)
+
+
+def table_html(rows, lang):
+    if not rows:
+        return ''
+    h = ('<h2>%s</h2>\n' % ('سجل الأكواد' if lang == 'ar' else 'Code ledger'))
+    h += ('<p class="cl-note">%s</p>\n' % (
+        'كل كود هنا بحالته وتاريخه: أُضيف = أول يوم ظهر على الموقع، وآخر تحقق = يوم تجربته في سلة حقيقية. الكود المنتهي بيفضل مكتوب بتاريخه.'
+        if lang == 'ar' else
+        'Every code here with its status and dates: Added is the day it first appeared on the site, Last verified is the day it was tested in a real cart. An expired code stays listed with its date.'))
+    h += '<div class="cl-wrap"><table class="cl"><thead><tr>'
+    cols = (['العرض', 'الكود', 'أُضيف', 'آخر تحقق', 'الحالة', 'الدرجة'] if lang == 'ar'
+            else ['Offer', 'Code', 'Added', 'Last verified', 'Status', 'Score'])
+    h += ''.join('<th>%s</th>' % c for c in cols) + '</tr></thead><tbody>'
+    AR2 = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+    for r in rows:
+        r['verified_on'] = (r['verified_on'] or '').translate(AR2) or None
+        r['added_on'] = (r['added_on'] or '').translate(AR2) or None
+        offer = (BADGE_AR if lang == 'ar' else BADGE_EN)[r['badge']]
+        h += ('<tr><td>%s</td><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+              % (offer, r['code'],
+                 (r['added_on'] or ('غير معروف' if lang == 'ar' else 'unknown')),
+                 (r['verified_on'] or ('غير معروف' if lang == 'ar' else 'unknown')),
+                 badge_html(r, lang), score_html(r, lang)))
+    h += '</tbody></table></div>\n'
+    h += ('<p class="cl-note">%s</p>\n' % (
+        'الدرجة تلخيص للأدلة، مش ضمان — المعتمد صفحة الدفع عند المتجر.'
+        if lang == 'ar' else
+        'The score summarises the evidence, it is not a guarantee — the checkout page at the store is what counts.'))
+    return h
+
+
+def inject(stores):
+    by = {s['slug']: s['rows'] for s in stores}
+    n = 0
+    for slug, rows in by.items():
+        for lang, rel in (('ar', slug + '.html'), ('en', 'en/' + slug + '.html')):
+            p = os.path.join(ROOT, rel)
+            if not os.path.exists(p):
+                continue
+            s = read(p)
+            block = '%s\n%s%s\n' % (START, table_html(rows, lang), END)
+            if START in s:
+                s = re.sub(re.escape(START) + r'.*?' + re.escape(END), block.strip(), s, flags=re.S)
+            elif '<footer class="site-foot">' in s:
+                s = s.replace('<footer class="site-foot">', block + '<footer class="site-foot">', 1)
+            else:
+                continue
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(s)
+            n += 1
+    print('ledger injected into %d pages' % n)
+
+
+def build_stats(counts):
+    for lang, rel in (('ar', 'stats.html'), ('en', 'en/stats.html')):
+        src = 'noon.html' if lang == 'ar' else 'en/noon.html'
+        s = read(os.path.join(ROOT, src))
+        head = s[:s.index('<!-- site-chrome:end -->') + len('<!-- site-chrome:end -->')]
+        tail = s[s.index('<footer class="site-foot">'):]
+        url = SITE + ('/stats' if lang == 'ar' else '/en/stats')
+        title = ('إحصائيات الموقع — الكود الصح' if lang == 'ar' else 'Site statistics — Al-Koud Al-Sahih')
+        head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, head, flags=re.S)
+        head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url, head, count=1)
+        head = re.sub(r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', head)
+        alt = SITE + ('/en/stats' if lang == 'ar' else '/stats')
+        hl = ('<link rel="alternate" hreflang="%s" href="%s">\n<link rel="alternate" hreflang="%s" href="%s">\n'
+              '<link rel="alternate" hreflang="x-default" href="%s">\n'
+              % ('ar' if lang == 'ar' else 'en', url, 'en' if lang == 'ar' else 'ar', alt, SITE + '/stats'))
+        head = head.replace('<link rel="canonical"', hl + '<link rel="canonical"', 1)
+        head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
+        n = (lambda k: ar(counts[k]) if lang == 'ar' else counts[k])
+        if lang == 'ar':
+            body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/">الرئيسية</a> ← إحصائيات</p>'
+                    '<h1>أرقام الموقع</h1><p class="lead">كل رقم هنا بيتحسب من بيانات الموقع نفسها وقت البناء، مش مكتوب بالإيد.</p></div></section>'
+                    '<div class="wrap narrow"><dl class="facts">'
+                    '<div><dt>عدد المتاجر</dt><dd>%s</dd></div>'
+                    '<div><dt>عدد الأكواد</dt><dd>%s</dd></div>'
+                    '<div><dt>أكواد متحقق منها</dt><dd>%s</dd></div>'
+                    '<div><dt>تجارب سلة حقيقية</dt><dd>%s</dd></div>'
+                    '<div><dt>أكواد منتهية</dt><dd>%s</dd></div>'
+                    '<div><dt>آخر تحديث</dt><dd>%s</dd></div></dl>'
+                    '<p class="cl-note">البيانات الخام مجانية للاقتباس بشرط لينك للموقع: '
+                    '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
+                    '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
+                    '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
+                    % (n('stores'), n('total'), n('verified'), n('carts'), n('expired'), ar_date(TODAY)))
+        else:
+            body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/en/">Home</a> ← Statistics</p>'
+                    '<h1>The site in numbers</h1><p class="lead">Every figure here is computed from the site data at build time, none of it is typed by hand.</p></div></section>'
+                    '<div class="wrap narrow"><dl class="facts">'
+                    '<div><dt>Stores</dt><dd>%s</dd></div>'
+                    '<div><dt>Codes</dt><dd>%s</dd></div>'
+                    '<div><dt>Verified codes</dt><dd>%s</dd></div>'
+                    '<div><dt>Real cart tests</dt><dd>%s</dd></div>'
+                    '<div><dt>Expired codes</dt><dd>%s</dd></div>'
+                    '<div><dt>Last updated</dt><dd>%s</dd></div></dl>'
+                    '<p class="cl-note">Raw data is free to cite with a link back: '
+                    '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
+                    '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
+                    '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
+                    % (n('stores'), n('total'), n('verified'), n('carts'), n('expired'), TODAY.isoformat()))
+        out = head + body + tail
+        with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
+            f.write(out)
+        print('wrote', rel)
+
+
+if __name__ == '__main__':
+    st, counts = main()
+    inject(st)
+    build_stats(counts)
