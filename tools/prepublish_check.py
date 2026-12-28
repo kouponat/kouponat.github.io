@@ -1129,6 +1129,103 @@ def _range_ok(url):
 
 
 
+# ------------------------------------------------- 27 block ownership (store vs block)
+def check_block_ownership(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦ (بند ١٧): أي بلوك كود على صفحة لازم يكون بتاع
+    نفس متجر الصفحة — الكود واللينك والاسم. بلوك متجر تاني جوه صفحة = FAIL.
+    اتعملت بعد ما بلوك «دار المراتب» (CM6Q + mattreshouse) اتسرّب على مقالات
+    قصر الأواني وديرمازون وعدّى من البوابة."""
+    AGG = re.compile(r'^(index|verified|articles|sitemap|about|contact|privacy|terms|'
+                     r'updates|smart-hub|commission-disclosure|verification-policy|'
+                     r'shipping-gulf|makkah-madinah-hotels|sa|ae|kw|qa|bh|om|eg|'
+                     r'kuwait|qatar|bahrain|oman|egypt|category-.+|offers/.+)$')
+
+    def split_head(rel):
+        s = read(rel)
+        return s.split("<!-- site-articles:start -->")[0]
+
+    def blocks(head):
+        codes = set(re.findall(r'data-code="([^"]+)"', head))
+        hosts = set()
+        for u in re.findall(r'data-open="([^"]+)"', head):
+            m = re.match(r'https?://([^/]+)', htmllib.unescape(u))
+            if m:
+                hosts.add(m.group(1).lower())
+        return codes, hosts
+
+    # خريطة المتجر -> (أكواده، دوميناته) من صفحات المتاجر المفردة بس
+    store, owner = {}, {}
+    for rel in rels:
+        m = re.match(r'(?:en/)?([a-z0-9-]+)\.html$', rel)
+        if not m:
+            continue
+        slug = m.group(1)
+        if AGG.match(slug):
+            continue
+        codes, hosts = blocks(split_head(rel))
+        if not codes or len(codes) > 3:
+            continue
+        e = store.setdefault(slug, [set(), set()])
+        e[0] |= codes
+        e[1] |= hosts
+    for slug, (codes, _h) in store.items():
+        for c in codes:
+            owner.setdefault(c, set()).add(slug)
+
+    for rel in rels:
+        m = re.match(r'(?:en/)?articles/([a-z0-9-]+)\.html$', rel)
+        if not m:
+            continue
+        slug = m.group(1)
+        head = split_head(rel)
+        codes, hosts = blocks(head)
+        allowed_codes, allowed_hosts = store.get(slug, (set(), set()))
+        if not allowed_codes:
+            continue
+
+        for c in sorted(codes):
+            if c not in allowed_codes:
+                add("FAIL", "27 block ownership", rel,
+                    "block code %s does not belong to /%s (its codes: %s)"
+                    % (c, slug, ",".join(sorted(allowed_codes))))
+        for h in sorted(hosts):
+            if h not in allowed_hosts:
+                add("FAIL", "27 block ownership", rel,
+                    "block link goes to %s, not the store of /%s (%s)"
+                    % (h, slug, ",".join(sorted(allowed_hosts))))
+
+        # الأماكن اللي بتحكي عن الكود نفسه: صف الميتا + الليد + السكيما
+        spots = []
+        mm = re.search(r'<span>[^<]*(?:الكود|Code): <b>([^<]+)</b></span>', head)
+        if mm:
+            spots.append(("meta row", mm.group(1)))
+        lead = re.search(r'<p class="lead">(.*?)</p>', head, re.S)
+        if lead:
+            spots.append(("lead", lead.group(1)))
+        for js in re.findall(r'<script type="application/ld\+json">(.*?)</script>', head, re.S):
+            spots.append(("schema", js))
+        for where, text in spots:
+            for c, slugs in owner.items():
+                if len(c) < 3 or slug in slugs:
+                    continue
+                if re.search(r'(?<![A-Za-z0-9])' + re.escape(c) + r'(?![A-Za-z0-9])', text):
+                    add("FAIL", "27 block ownership", rel,
+                        "%s carries code %s, which belongs to another store (%s)"
+                        % (where, c, ",".join(sorted(slugs))))
+
+        # اسم المتجر على أول زرار لازم يطابق اسمه على صفحة المتجر
+        mm2 = re.search(r'data-code="([^"]+)"[^>]*data-open="[^"]+"[^>]*data-name="([^"]+)"', head)
+        if mm2 and mm2.group(1) in allowed_codes:
+            store_page = ("en/" if rel.startswith("en/") else "") + slug + ".html"
+            if (ROOT / store_page).exists():
+                sname = re.search(r'data-code="%s"[^>]*data-name="([^"]+)"' % re.escape(mm2.group(1)),
+                                  read(store_page))
+                if sname and sname.group(1) != mm2.group(2):
+                    add("FAIL", "27 block ownership", rel,
+                        "block name %r differs from the store page name %r"
+                        % (mm2.group(2), sname.group(1)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="skip every HTTP check")
@@ -1178,6 +1275,7 @@ def main():
         ("24", lambda: check_arabic_percent(rels)),
         ("25", lambda: check_figure_origin(rels)),
         ("26", lambda: check_video_range(rels, fetcher)),
+        ("27", lambda: check_block_ownership(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
