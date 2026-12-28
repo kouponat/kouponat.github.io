@@ -88,9 +88,9 @@
   {
    "slug": "miniso",
    "code": "CM6AO",
-   "verified_on": "2026-12-22",
+   "verified_on": "2026-12-28",
    "kind": "cart",
-   "expires": "2027-06-12",
+   "expires": null,
    "name_ar": "ميني سو",
    "name_en": "MINISO",
    "cap": 100.0
