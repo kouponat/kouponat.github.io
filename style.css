@@ -3358,3 +3358,6 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .cs-list{position:absolute;inset-inline-start:0;top:calc(100% + 6px);z-index:60;min-width:190px;background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(11,32,64,.22);padding:6px;display:grid;gap:2px}
 .cs-list a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;color:#0b2040;text-decoration:none;font-size:14px}
 .cs-list a:hover{background:#f1f5fb}
+.cswitch>summary{background:#fff;color:#0b2040;border:1px solid #dbe3ef;font-weight:600;padding:7px 12px}
+.cswitch>summary::after{content:"";display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #0b2040;margin-inline-start:2px}
+.cswitch[open]>summary{background:#eef3fa}
