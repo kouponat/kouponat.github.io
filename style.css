@@ -3351,3 +3351,10 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 
 .cs-new{background:#0f766e;color:#fff}
 .cs-end{background:#b45309;color:#fff}
+.cswitch{position:relative;margin-inline-start:8px}
+.cswitch>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px}
+.cswitch>summary::-webkit-details-marker{display:none}
+.cswitch[open]>summary{background:rgba(255,255,255,.12)}
+.cs-list{position:absolute;inset-inline-start:0;top:calc(100% + 6px);z-index:60;min-width:190px;background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(11,32,64,.22);padding:6px;display:grid;gap:2px}
+.cs-list a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;color:#0b2040;text-decoration:none;font-size:14px}
+.cs-list a:hover{background:#f1f5fb}

@@ -212,7 +212,9 @@ def check_schema(rels):
             add("FAIL", "5 schema", rel, "no page-level type (WebPage/Article/CollectionPage)")
             ok = False
         faq = [n for n in nodes if n.get("@type") == "FAQPage"]
-        visible = len(re.findall(r"<details\b", s))
+        # <details> بتاع سويتشر الدولة في الهيدر مش سؤال FAQ — بيتشال قبل العد
+        body_for_faq = re.sub(r'<details class="cswitch">.*?</details>', '', s, flags=re.S)
+        visible = len(re.findall(r"<details\b", body_for_faq))
         if faq:
             n_q = len(faq[0].get("mainEntity", []))
             if n_q != visible:
