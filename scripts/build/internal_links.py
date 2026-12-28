@@ -54,12 +54,6 @@ OFFER_STRIP_EN = (
     '<a href="%s/en/offers/new-year">New Year offers 2027 — the stores and the deals</a>'
     '<a href="%s/en/updates">Latest updates</a></p></div>' % (BASE, BASE)
 )
-ROW_AR = ('<tr><!-- internal-links:newyear --><td>٢٧ ديسمبر</td>'
-          '<td><a href="%s/offers/new-year">عروض رأس السنة ٢٠٢٧</a></td><td dir="ltr">—</td>'
-          '<td>صفحة العروض اتنشرت: ١٩ متجرًا بعروضهم وشروطهم</td></tr>' % BASE)
-ROW_EN = ('<tr><!-- internal-links:newyear --><td>27 Dec</td>'
-          '<td><a href="%s/en/offers/new-year">New Year offers 2027</a></td><td dir="ltr">—</td>'
-          '<td>Offers page published: 19 stores with their terms</td></tr>' % BASE)
 
 
 def read(p):
@@ -111,17 +105,7 @@ for path, strip in (("index.html", OFFER_STRIP_AR), ("en/index.html", OFFER_STRI
         write(path, s2)
         changed.append(path)
 
-# 3) updates row
-for path, row, anchor in (("updates.html", ROW_AR, r'<tbody>\s*'),
-                          ("en/updates.html", ROW_EN, r'<tbody>\s*')):
-    s = read(path)
-    if "internal-links:newyear" in s:
-        continue
-    m = re.search(anchor, s)
-    if not m:
-        continue
-    s = s[:m.end()] + row + s[m.end():]
-    write(path, s)
-    changed.append(path)
+# 3) صف /updates: بقى مسؤولية scripts/build/updates.py (بيتولّد من سجل التحقق
+#    كل نشر) — السكربت ده ما بيحطش الصف تاني عشان ما يتكرّرش.
 
 print("internal-links: %d ملف اتغيّر %s" % (len(changed), changed))

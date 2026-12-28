@@ -34,6 +34,13 @@ DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 OFFER_DATE = datetime.date(2026, 12, 27)
 
+# وصف الصفحتين: الجملة المولّدة القديمة كانت بتلزق الـH1 في أول الوصف
+# («آخر التحديثات الأكواد اللي…») وتتقص في نص كلمة. النسخة دي جملة واحدة كاملة.
+DESC = {
+    "ar": "آخر التحديثات: الأكواد اللي اتأكدت أو اتغيّرت في آخر ٣٠ يوم، الأحدث الأول، والصفحة بتتولّد من سجل التحقق.",
+    "en": "Latest updates: the codes confirmed or changed in the last 30 days, newest first, generated from the verification record.",
+}
+
 
 def ar(n):
     return str(n).translate(DIGITS)
@@ -88,7 +95,7 @@ def patch_page(path, lang):
     new = re.sub(r"(<tbody>).*?(</tbody>)", lambda m: m.group(1) + body + m.group(2), h, count=1, flags=re.S)
     today = datetime.date.today()
     if lang == "ar":
-        stamp = "%s-%s-%s" % (ar(today.year), ar(today.month).zfill(2) if False else ("%02d" % today.month).translate(DIGITS),
+        stamp = "%s-%s-%s" % (ar(today.year), ("%02d" % today.month).translate(DIGITS),
                               ("%02d" % today.day).translate(DIGITS))
         new = re.sub(r'<p class="meta-row">.*?</p>', '<p class="meta-row"><span>آخر تحديث: %s</span></p>' % stamp,
                      new, count=1, flags=re.S)
@@ -96,6 +103,21 @@ def patch_page(path, lang):
                      '<p class="fine">آخر تحديث للصفحة: %s</p>' % stamp, new, count=1)
     else:
         stamp = today.isoformat()
+        # سطر التاريخ الظاهر: النسخة الإنجليزية مفيهاش meta-row، فبيتضاف جوّه الـhero
+        line = '<p class="meta-row"><span>Last updated: %s</span></p>' % stamp
+        if 'class="meta-row"' in new:
+            new = re.sub(r'<p class="meta-row">.*?</p>', line, new, count=1, flags=re.S)
+        else:
+            new = re.sub(r'(<p class="hero-sub">.*?</p>)', lambda m: m.group(1) + '\n  ' + line, new, count=1, flags=re.S)
+        # dateModified في JSON-LD الإنجليزي (الوصف العربي فيه السطر ده أصلًا)
+        if '"dateModified"' not in new:
+            new = new.replace('"inLanguage": "en"', '"inLanguage": "en", "dateModified": "%s"' % stamp, 1)
+    # الوصف: جملة كاملة بدل H1 ملزوق في نص الوصف
+    d = DESC[lang]
+    new = re.sub(r'<meta name="description" content=".*?"',
+                 '<meta name="description" content="%s"' % d, new, count=1)
+    new = re.sub(r'<meta property="og:description" content=".*?"',
+                 '<meta property="og:description" content="%s"' % d, new, count=1)
     new = re.sub(r'"dateModified": "\d{4}-\d{2}-\d{2}"', '"dateModified": "%s"' % today.isoformat(), new)
     if new != h:
         p.write_text(new, encoding="utf-8")
