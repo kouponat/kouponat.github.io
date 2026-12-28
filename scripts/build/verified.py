@@ -365,6 +365,13 @@ AR_ARTICLE = """
     <li><b>كود تاني مفعّل.</b> لو حطيت كود قبل كده، الكود الجديد مش بيتجمع معاه في الغالب — بيتشال أو بيترفض.</li>
     <li><b>منتجات مستثناة.</b> العروض والتخفيضات والباقات غالبًا بره حساب الكود.</li>
   </ul>
+<div class="mk-grid">
+  <div class="mk-shot"><img src="https://kouponat.pages.dev/img/mamas-and-papas-lyft1.jpg" alt="عربة أطفال من كتالوج ماماز اند باباز" width="600" height="800" loading="lazy" decoding="async"></div>
+  <div class="mk-shot"><img src="https://kouponat.pages.dev/img/noon-airfryer.webp" alt="قلاية هوائية من كتالوج نون" width="660" height="900" loading="lazy" decoding="async"></div>
+  <div class="mk-shot"><img src="https://kouponat.pages.dev/img/dermazon-p1.jpg" alt="واقي شمس من كتالوج ديرمازون" width="1080" height="1080" loading="lazy" decoding="async"></div>
+</div>
+<p class="vid-cap">منتجات من كتالوجات المتاجر اللي جرّبنا فيها أكواد أول طلب — من غير أي سعر.</p>
+
   <h2>الأكواد اللي اتأكدنا منها في سلة حقيقية</h2>
   <p>القايمة دي بتتولد من سجل التحقق بتاعنا، وبتتحدث مع كل نشر. كل كود جنبه تاريخ تجربته، والكود اللي عدّى عليه أكتر من ٧ أيام بيختفي منها.</p>
   <div class="vgrid">%s</div>
@@ -398,6 +405,13 @@ EN_ARTICLE = """
     <li><b>Another code already applied.</b> If a code is already in, the new one usually will not stack — it is dropped or refused.</li>
     <li><b>Excluded items.</b> Sale items, bundles and outlet lines usually sit outside the code.</li>
   </ul>
+<div class="mk-grid">
+  <div class="mk-shot"><img src="https://kouponat.pages.dev/img/mamas-and-papas-lyft1.jpg" alt="A stroller from the Mamas &amp; Papas catalogue" width="600" height="800" loading="lazy" decoding="async"></div>
+  <div class="mk-shot"><img src="https://kouponat.pages.dev/img/noon-airfryer.webp" alt="An air fryer from the noon catalogue" width="660" height="900" loading="lazy" decoding="async"></div>
+  <div class="mk-shot"><img src="https://kouponat.pages.dev/img/dermazon-p1.jpg" alt="A sunscreen from the Dermazon catalogue" width="1080" height="1080" loading="lazy" decoding="async"></div>
+</div>
+<p class="vid-cap">Products from the catalogues of stores where we tested first-order codes — no prices shown.</p>
+
   <h2>Codes we checked in a real cart</h2>
   <p>This list is generated from our verification ledger and refreshed on every publish. Each code carries its test date, and anything older than 7 days drops off.</p>
   <div class="vgrid">%s</div>
