@@ -322,6 +322,36 @@ def check_sitemap(rels, fetch):
                     add("FAIL", "8 sitemap", "sitemap.xml", "sitemap URL HTTP %s: %s" % (code, u))
 
 
+def check_meta_condition(rels):
+    """بند ١١ (٢٨ ديسمبر ٢٠٢٦): أي شرط في العنوان لازم يظهر في الوصف والميتا الاجتماعية.
+    العنوان هو اللي بيظهر في جوجل، والميتا هي اللي بتظهر في النتيجة وفي اللينك اللي بيتشارك —
+    فلو العنوان فيه شرط والميتا لأ، الزائر بيقرأ وعد من غير شرطه."""
+    COND = [
+        "بسعرها الكامل", "بسعره الكامل", "المخفّضة", "المخفّض", "بعد خصومات المتجر",
+        "مش على كل", "على الأصناف",
+        "full price", "full-price", "after the store discounts", "not sitewide", "discounted items",
+    ]
+    for rel in rels:
+        if not rel.endswith(".html"):
+            continue
+        s = text_of(read(rel))
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        title = re.search(r"<title>(.*?)</title>", s, re.S)
+        if not h1 or not title:
+            continue
+        head = re.sub(r"<[^>]+>", "", h1.group(1)) + " " + title.group(1)
+        conds = [c for c in COND if c.lower() in head.lower()]
+        if not conds:
+            continue
+        desc = re.search(r'<meta name="description" content="([^"]*)"', s)
+        og = re.search(r'<meta property="og:description" content="([^"]*)"', s)
+        if not desc:
+            continue
+        blob = (desc.group(1) + " " + (og.group(1) if og else "")).lower()
+        if not any(c.lower() in blob for c in COND):
+            add("FAIL", "21 meta condition", rel, "العنوان فيه شرط (%s) والميتا مفيهاش" % conds[0])
+
+
 def check_dates(rels):
     """A panel's default end date (2041, 2099, 1970) is not a real date."""
     for rel in rels:
@@ -865,6 +895,7 @@ def main():
         ("18", lambda: check_orphans_h1(rels)),
         ("19", lambda: check_descriptions(rels)),
         ("20", lambda: check_affiliate_tracking(rels)),
+        ("21", lambda: check_meta_condition(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
