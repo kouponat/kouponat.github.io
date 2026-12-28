@@ -642,6 +642,54 @@ def check_video(rels):
         if ok:
             add("PASS", "17 video", rel, "VideoObject complete")
 
+
+# ------------------------------------------------- 18 orphans + duplicate h1
+def check_orphans_h1(rels):
+    """قاعدة ٢٨ ديسمبر ٢٠٢٦: صفحة في الخريطة مفيش لينك داخلي بيوصلها = صفحة ميتة
+    (جوجل بيكتشفها بالزحف مش بالخريطة)، وعنوان H1 متكرر بين صفحتين = محتوى متشابه.
+    الاتنين FAIL يمنعوا النشر. الحل دايمًا في المولّد: `scripts/build/internal_links.py`."""
+    sm = ROOT / "sitemap.xml"
+    if not sm.exists():
+        add("FAIL", "18 orphans", "sitemap.xml", "missing")
+        return
+    xml = sm.read_text(encoding="utf-8")
+    listed = set()
+    for u in re.findall(r"<loc>([^<]+)</loc>", xml):
+        u = u.replace("https://kouponat.pages.dev", "") or "/"
+        u = re.sub(r"(^|/)index\.html$", "\1", u).rstrip("/") or "/"
+        u = re.sub(r"\.html$", "", u)
+        listed.add(u)
+    incoming = {}
+    h1s = {}
+    for rel in rels:
+        txt = read(rel)
+        page = "/" + rel.replace("\\", "/")
+        page = re.sub(r"(^|/)index\.html$", "\1", page).rstrip("/") or "/"
+        page = re.sub(r"\.html$", "", page)
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", txt, re.S)
+        if m:
+            h1 = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", m.group(1))).strip()
+            if h1:
+                h1s.setdefault(h1, []).append(page)
+        for href in re.findall(r'href="([^"]+)"', txt):
+            href = htmllib.unescape(href).split("#")[0].split("?")[0]
+            if href.startswith("https://kouponat.pages.dev"):
+                href = href.replace("https://kouponat.pages.dev", "") or "/"
+            if not href.startswith("/"):
+                continue
+            href = re.sub(r"(^|/)index\.html$", "\1", href).rstrip("/") or "/"
+            href = re.sub(r"\.html$", "", href)
+            if href != page:
+                incoming.setdefault(href, set()).add(page)
+    orphans = sorted(u for u in listed if u not in incoming and u != "/")
+    for u in orphans:
+        add("FAIL", "18 orphans", u, "no internal link points here")
+    dups = {h: pages for h, pages in h1s.items() if len(pages) > 1}
+    for h, pages in sorted(dups.items()):
+        add("FAIL", "18 orphans", ", ".join(pages[:3]), "duplicate h1: " + h[:60])
+    if not orphans and not dups:
+        add("PASS", "18 orphans", "site", "every sitemap page is linked, h1s unique")
+
 # ------------------------------------------------------------------- network
 class Fetcher:
     def __init__(self, workers=12, timeout=15):
@@ -714,6 +762,7 @@ def main():
         ("15", lambda: check_facts(rels)),
         ("16", lambda: check_article_headings(rels)),
         ("17", lambda: check_video(rels)),
+        ("18", lambda: check_orphans_h1(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
