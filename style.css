@@ -3273,3 +3273,5 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .logo-chip.plate-noon{padding:0;background:transparent;border-radius:8px;overflow:hidden}
 .logo-chip.plate-noon img{height:100%;max-height:100%;width:auto;max-width:100%;border-radius:8px}
 .cc-logo img[src*="noon-logo"],.st-plate img[src*="noon-logo"],.logo-plate img[src*="noon-logo"]{height:100%;max-height:100%;width:auto;border-radius:6px}
+
+.excl-note{background:#fff4e5;border:1px solid #e6c9a3;border-inline-start:4px solid #d97706;color:#3d2b12;font-weight:700;padding:12px 14px;border-radius:8px;margin:14px 0;font-size:15px;line-height:1.75}
