@@ -3379,3 +3379,8 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   .ah-grid{grid-template-columns:1fr;gap:12px}
   .ah-thumb{aspect-ratio:16/9}
 }
+
+/* لينك المقال على صفحة المتجر - على خلفية فاتحة */
+.store-art{margin:16px 0 0}
+.store-art .btn-ghost{color:#0b2040;border-color:#c9d6ea;background:#fff}
+.store-art .btn-ghost:hover{background:#eef3fa;border-color:#9fb6d6}
