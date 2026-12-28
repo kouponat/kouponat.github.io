@@ -30,7 +30,10 @@ if [ -n "$html" ]; then
   python3 /workspace/kouponat-internal/scripts/bump_dates.py --date "$(date +%F)" $html >/dev/null
 fi
 rm -f .git/HEAD.lock
-git add $files
+# الملفات المحذوفة بتتحط في الـindex لوحدها (git rm)؛ الـadd بيتخطاها
+add_files=""
+for f in $files; do [ -e "$f" ] && add_files="$add_files $f"; done
+[ -n "$add_files" ] && git add -A -- $add_files
 git commit -q -m "$msg"
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cq_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 git fetch -q origin

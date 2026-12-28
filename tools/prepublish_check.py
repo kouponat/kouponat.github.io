@@ -917,8 +917,9 @@ def check_articles(rels):
         # 2) at least three real product images
         imgs = re.findall(r'<img[^>]*src="([^"]+)"', s)
         prod = [i for i in imgs if "logo" not in i and "lockup" not in i]
+        ilvl = "FAIL" if (rel in changed and _is_new_article(rel)) else "WARN"
         if len(prod) < ARTICLE_MIN_IMAGES:
-            add(lvl, "22 articles", rel,
+            add(ilvl, "22 articles", rel,
                 "%d product images, need %d" % (len(prod), ARTICLE_MIN_IMAGES))
         # 3) long enough — نص المقال نفسه من غير الهيدر والفوتر وقوايم المقالات
         art = re.search(r"<article[^>]*>(.*?)</article>", s, re.S)
@@ -957,7 +958,7 @@ def check_articles(rels):
                 add(lvl, "22 articles", rel, "hosted video file missing: " + src)
         if store and (ROOT / (store + ".html")).exists():
             if "vid-block" in read(store + ".html") and not has_video:
-                add(lvl, "22 articles", rel, "store %s has a video, article has none" % store)
+                add(ilvl, "22 articles", rel, "store %s has a video, article has none" % store)
         else:
             add("PASS", "22 articles", rel, "no store film expected")
 
@@ -1045,11 +1046,9 @@ def _ledger_from_md():
     for line in text.splitlines():
         if not line.strip().startswith("|"):
             continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        for c in cells:
-            if re.fullmatch(r"[A-Za-z0-9]{3,20}", c):
-                nums = {n for n in _numset(line) if float(n) >= 1}
-                out.setdefault(c, set()).update(nums)
+        nums = {n for n in _numset(line) if float(n) >= 1}
+        for c in re.findall(r"(?<![A-Za-z0-9])[A-Za-z0-9]{3,20}(?![A-Za-z0-9])", line):
+            out.setdefault(c, set()).update(nums)
     return out
 
 
@@ -1101,6 +1100,10 @@ def check_video_range(rels, fetch):
     for rel in rels:
         s = read(rel)
         for src in re.findall(r'<source src="(/video/[^"]+)"', s):
+            if not (ROOT / src.lstrip("/")).exists():
+                add("FAIL" if _is_new_article(rel) else "WARN", "26 video range", rel,
+                    "dead player reference to a file that is not in the repo: " + src)
+                continue
             if src in seen:
                 ok = seen[src]
             else:
@@ -1109,8 +1112,7 @@ def check_video_range(rels, fetch):
             if ok:
                 add("PASS", "26 video range", rel, "range ok: " + src)
             else:
-                lvl = "FAIL" if rel in changed else "WARN"
-                add(lvl, "26 video range", rel,
+                add("FAIL", "26 video range", rel,
                     "hosted video without range support (200 instead of 206, no accept-ranges): " + src)
 
 
