@@ -3392,3 +3392,18 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .art-related a{color:#1a5fb4;text-decoration:none}
 .art-related a:hover{text-decoration:underline}
 .art-related-h{font-weight:700;font-size:17px;margin:0 0 8px}
+
+/* ٢٩ ديسمبر ٢٠٢٦ — تصحيح: الهيدر على الموبايل كان صف واحد بعرض ٥٧٢px جوه شاشة ٣٩٠px
+   (براند + بحث + سويتشر الدول + النافيجيشن + مبدّل اللغة)، فالصفحة كلها كانت بتعمل
+   تمرير أفقي والهيدر بيتقطع. الحل: الصف يلتف، والبحث ياخد سطر كامل تحته، ومبدّل اللغة
+   يبقى مضغوط (الأيقونة + اللغة الحالية بس). ولما الزائر ينزل، البحث يختفي والهيدر يرجع
+   صف واحد قصير — عشان ماياكلش مساحة الشاشة وهو بيقرأ. مفيش أي حاجة اتشالت من الصفحة. */
+@media(max-width:560px){
+  .site-head .wrap{flex-wrap:wrap;row-gap:6px;padding:6px 12px}
+  .site-head .hs{order:5;flex:1 1 100%;margin-inline-start:0}
+  .hs-in,.hs-in:focus{width:100%;max-width:none}
+  .hs-res{width:100%;min-width:0}
+  .lang-switch .ls-sep,.lang-switch .ls-alt{display:none}
+  .head-nav{gap:9px;font-size:13px}
+  .site-head.scrolled .hs{display:none}
+}
