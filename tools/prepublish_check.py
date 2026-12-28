@@ -758,6 +758,65 @@ def check_descriptions(rels):
         add("PASS", "19 descriptions", "site", "%d clean meta descriptions" % ok)
 
 
+# ------------------------------------------- 20 affiliate tracking id
+TRACK_PARAMS = ('x_cid', 'tag', 'a_aid', 'a_cid', 'a_bid', 'offer_id', 'subid',
+                'clickid', 'click_id', 'irclickid')
+# معرّف ثابت في المسار: /k/<token> تيمو · /g/<token> شبكات · /scripts/<token> لينك عربي
+TRACK_PATH = re.compile(r'/(k|g|scripts|aff_c|click|link)/[A-Za-z0-9_\-]{6,}')
+SOCIAL_HOSTS = ('youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com', 'facebook.com',
+                'x.com', 'twitter.com', 'linkedin.com', 'snapchat.com')
+# استثناءات موثّقة: لينكات متاجر عادية مش أفلييت (قرار ٢٨ ديسمبر ٢٠٢٦)
+PLAIN_STORES = ('namshi.com', 'mumzworld.com', 'noon.com', 'naturaltouch', 'ajwa.com.sa',
+                'tfasel', 'locabeauty', 'qasralawani', 'shein.com')
+# متاجر معروفة عندنا بلينك من غير معرّف تتبّع، مستنية قرار main (٢٨ ديسمبر ٢٠٢٦).
+# دول WARN مؤقتًا عشان ميمنعوش النشر؛ أي متجر جديد من غير معرّف = FAIL.
+KNOWN_UNTAGGED = ('azranz39.com', 'flat-foot.com', 'pay.istoria.app', 'khedab.com')
+
+
+def _has_tracking(href):
+    u = urllib.parse.urlparse(href)
+    q = u.query.lower()
+    for prm in TRACK_PARAMS:
+        if re.search(r'(^|&)' + prm + r'=[^&]+', q):
+            return True
+    if 'utm_source=' in q and 'utm_campaign=' in q:
+        return True
+    if TRACK_PATH.search(u.path):
+        return True
+    return False
+
+
+def check_affiliate_tracking(rels):
+    """قاعدة ٢٨ ديسمبر ٢٠٢٦: أي لينك خارجي لازم يحمل معرّف تتبّع ثابت — x_cid ·
+    tag · a_aid · a_cid · a_bid · offer_id · subid · clickid/click_id · irclickid ·
+    utm_source+utm_campaign · أو توكن ثابت في المسار (/k/ /g/ /scripts/).
+    بارامتر بيتولّد لكل ضغطة (_x_ns_adg_stid) مش معرّف أفلييت.
+    استثناءات: لينكات متاجر عادية مش أفلييت، وحساباتنا على السوشيال."""
+    checked = 0
+    fails = 0
+    for rel in rels:
+        h = read(rel)
+        for href in set(re.findall(r'href="([^"]+)"', h)):
+            href = htmllib.unescape(href)
+            if not href.startswith('http') or BASE in href:
+                continue
+            u = urllib.parse.urlparse(href)
+            host = u.netloc.replace('www.', '')
+            if any(host.endswith(x) for x in SOCIAL_HOSTS):
+                continue
+            if any(x in host or x in href for x in PLAIN_STORES):
+                continue
+            checked += 1
+            if not _has_tracking(href):
+                if any(x in host for x in KNOWN_UNTAGGED):
+                    add("WARN", "20 affiliate", rel, "known store, no tracking id: " + href[:90])
+                else:
+                    fails += 1
+                    add("FAIL", "20 affiliate", rel, "no tracking id: " + href[:95])
+    add("PASS" if not fails else "WARN", "20 affiliate", "site",
+        "%d external links checked, %d without tracking id" % (checked, fails))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="skip every HTTP check")
@@ -800,6 +859,7 @@ def main():
         ("17", lambda: check_video(rels)),
         ("18", lambda: check_orphans_h1(rels)),
         ("19", lambda: check_descriptions(rels)),
+        ("20", lambda: check_affiliate_tracking(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
