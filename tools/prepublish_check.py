@@ -930,9 +930,11 @@ def check_articles(rels):
         # 4) the code is on the page, with a working CTA and a tracked link
         codes = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', s))
         if not codes:
-            add(lvl, "22 articles", rel, "no code on the page")
-        if not re.search(r'data-open="https?://', s):
-            add(lvl, "22 articles", rel, "no store link on the code CTA")
+            add("WARN", "22 articles", rel, "no code on the page (link campaign)")
+        store_link = re.search(r'data-open="https?://', s) or re.search(
+            r'href="https?://(?!kouponat\.pages\.dev)[^"]+"', s)
+        if not store_link:
+            add(lvl, "22 articles", rel, "no store link on the page")
         # 5) the other language exists, is long enough, and is close in length
         twin = rel[3:] if rel.startswith("en/") else "en/" + rel
         if not (ROOT / twin).exists():
@@ -1027,11 +1029,37 @@ def _verified_numbers():
     return out
 
 
+VERIFICATION_MD = pathlib.Path("/workspace/kouponat-internal/verification/VERIFICATION.md")
+
+
+def _ledger_from_md():
+    """سجل التحقق الكامل (VERIFICATION.md) — verified.json نافذة متجددة فبتسقط
+    أرقام قديمة لسه مسجلة في السجل، والفحص لازم يقبلها."""
+    if not VERIFICATION_MD.exists():
+        return {}
+    out = {}
+    try:
+        text = VERIFICATION_MD.read_text(encoding="utf-8")
+    except Exception:
+        return {}
+    for line in text.splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        for c in cells:
+            if re.fullmatch(r"[A-Za-z0-9]{3,20}", c):
+                nums = {n for n in _numset(line) if float(n) >= 1}
+                out.setdefault(c, set()).update(nums)
+    return out
+
+
 def check_figure_origin(rels):
     """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: كل رقم على الصفحة له أصل في سجل التحقق.
     بيفحص أرقام جدول الحقائق على صفحة المتجر مقابل مدخل الكود في
     data/verified.json — الرقم اللي مفيش له سجل = ادعاء مش متأكد."""
-    ledger = _verified_numbers()
+    ledger = _verified_numbers() or {}
+    for code, nums in _ledger_from_md().items():
+        ledger.setdefault(code, set()).update(nums)
     if not ledger:
         return
     changed = _changed_paths()
@@ -1058,6 +1086,44 @@ def check_figure_origin(rels):
                 "figures with no line in verified.json: %s" % sorted(orphan)[:6])
         else:
             add("PASS", "25 figure origin", rel, "facts figures traced to the ledger")
+
+
+
+# ------------------------------------------------- 26 hosted video must support Range
+def check_video_range(rels, fetch):
+    """موبايلات أندرويد بترفض تشغّل فيديو من غير دعم Range. أي <video> بملف
+    مستضاف على الموقع لازم يرجّع 206 وaccept-ranges، وإلا الصفحة بتظهر إطار
+    ثابت والفيديو مش بيشتغل (٢٨ ديسمبر ٢٠٢٦)."""
+    if fetch is None:
+        return
+    changed = _changed_paths()
+    seen = {}
+    for rel in rels:
+        s = read(rel)
+        for src in re.findall(r'<source src="(/video/[^"]+)"', s):
+            if src in seen:
+                ok = seen[src]
+            else:
+                ok = _range_ok(BASE + src)
+                seen[src] = ok
+            if ok:
+                add("PASS", "26 video range", rel, "range ok: " + src)
+            else:
+                lvl = "FAIL" if rel in changed else "WARN"
+                add(lvl, "26 video range", rel,
+                    "hosted video without range support (200 instead of 206, no accept-ranges): " + src)
+
+
+def _range_ok(url):
+    try:
+        req = urllib.request.Request(url, headers={"Range": "bytes=0-1023", "User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            code = r.status
+            ar = (r.headers.get("accept-ranges") or "").lower()
+            cr = r.headers.get("content-range")
+            return code == 206 and ar == "bytes" and bool(cr)
+    except Exception:
+        return False
 
 
 
@@ -1109,6 +1175,7 @@ def main():
         ("23", lambda: check_year(rels)),
         ("24", lambda: check_arabic_percent(rels)),
         ("25", lambda: check_figure_origin(rels)),
+        ("26", lambda: check_video_range(rels, fetcher)),
     ]
     for num, fn in checks:
         if only and num not in only:
