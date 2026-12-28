@@ -93,10 +93,15 @@ def main():
             t = t.replace('&amp;', '&').strip()
             t = re.sub(r'^شعار\s+', '', t)
             t = re.sub(r'\s+logo$', '', t, flags=re.I)
+            t = re.split(r'\s*[:：|]\s*|\s+[A-Z0-9]{4,}\b|\s+—\s+', t)[0]
             return t.strip()
         n_ar = clean_name(logo.group(2)) if logo and logo.group(2) else name_ar(slug, ar)
         logo_en = re.search(r'<span class="logo-chip[^"]*"><img src="([^"]+)"[^>]*alt="([^"]*)"', en) if en else None
         n_en = clean_name(logo_en.group(2)) if logo_en and logo_en.group(2) else (name_en(slug, en) if en else slug)
+        def final(t):
+            t = re.split(r'\s*[:：|]\s*|\s+[A-Z0-9]{4,}\b|\s+—\s+|\s+لعام', t)[0]
+            return re.sub(r'\s+', ' ', t).strip()
+        n_ar, n_en = final(n_ar), final(n_en)
         rows.append({
             'n': n_ar,
             'en': n_en,
