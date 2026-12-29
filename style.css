@@ -3411,3 +3411,6 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 /* ٢٩ ديسمبر ٢٠٢٦ — لوحة البحث الفوري: الصف النشط بالكيبورد ووسم «متجر مشابه» */
 .hs-r.is-active{background:#eef3fa}
 .hs-sim{font-style:normal;font-size:.72rem;font-weight:600;color:#8a6d1f;background:#fdf3d6;border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle}
+
+/* ٢٩ ديسمبر ٢٠٢٦ — سطر «نُسخ من الموقع» تحت الكود */
+.copy-count{margin:8px 0 0;font-size:12.5px;color:#5b6b82;text-align:center}

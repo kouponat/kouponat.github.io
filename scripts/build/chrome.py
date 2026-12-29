@@ -113,11 +113,49 @@ LINKS_STRIP = {
 }
 
 
+
+# ٢٩ ديسمبر ٢٠٢٦ — كيان الموقع نفسه: Organization + WebSite + sameAs.
+# جوجل محتاج يعرف إن الموقع كيان واحد مرتبط بحساباته، مش صفحات متفرقة.
+# (طلب main من مواصفات الموافير — البند ٤.)
+SITE_LD = {
+    'ar': (
+        '<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
+        '{"@type":"Organization","@id":"https://kouponat.pages.dev/#org",'
+        '"name":"الكود الصح","url":"https://kouponat.pages.dev/",'
+        '"logo":"https://kouponat.pages.dev/img/favicon-180.png",'
+        '"sameAs":["https://www.youtube.com/@couponatalkhaleej",'
+        '"https://www.tiktok.com/@lqatat_khasm",'
+        '"https://www.instagram.com/couponatalkhaleej"]},'
+        '{"@type":"WebSite","@id":"https://kouponat.pages.dev/#site",'
+        '"url":"https://kouponat.pages.dev/","name":"الكود الصح",'
+        '"inLanguage":"ar","publisher":{"@id":"https://kouponat.pages.dev/#org"},'
+        '"potentialAction":{"@type":"SearchAction",'
+        '"target":"https://kouponat.pages.dev/search?q={search_term_string}",'
+        '"query-input":"required name=search_term_string"}}]}</script>'
+    ),
+    'en': (
+        '<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
+        '{"@type":"Organization","@id":"https://kouponat.pages.dev/#org",'
+        '"name":"Al-Koud Al-Sahih","url":"https://kouponat.pages.dev/en/",'
+        '"logo":"https://kouponat.pages.dev/img/favicon-180.png",'
+        '"sameAs":["https://www.youtube.com/@couponatalkhaleej",'
+        '"https://www.tiktok.com/@lqatat_khasm",'
+        '"https://www.instagram.com/couponatalkhaleej"]},'
+        '{"@type":"WebSite","@id":"https://kouponat.pages.dev/#site",'
+        '"url":"https://kouponat.pages.dev/en/","name":"Al-Koud Al-Sahih",'
+        '"inLanguage":"en","publisher":{"@id":"https://kouponat.pages.dev/#org"},'
+        '"potentialAction":{"@type":"SearchAction",'
+        '"target":"https://kouponat.pages.dev/en/search?q={search_term_string}",'
+        '"query-input":"required name=search_term_string"}}]}</script>'
+    ),
+}
+
+
 def bar_html(lang='ar', link_countries=True):
     cat, cf, _ = chrome_blocks(lang)
     if link_countries:
         cf = linkify_countries(cf, lang)
-    return BAR_START + '\n' + cat + '\n' + cf + '\n' + LINKS_STRIP[lang] + '\n' + BAR_END
+    return BAR_START + '\n' + SITE_LD.get(lang, SITE_LD['ar']) + '\n' + cat + '\n' + cf + '\n' + LINKS_STRIP[lang] + '\n' + BAR_END
 
 
 def articles_html(lang='ar', compact=False):
