@@ -1,3 +1,4 @@
+@font-face{font-family:'KouponMono';src:url('fonts/koupon-mono-700.woff2') format('woff2');font-weight:700;font-display:swap;font-style:normal}
 @font-face{font-family:'PlexAr';src:url('fonts/plex-ar-400.woff2') format('woff2');font-weight:400;font-display:swap;font-style:normal}
 @font-face{font-family:'PlexAr';src:url('fonts/plex-ar-700.woff2') format('woff2');font-weight:700;font-display:swap;font-style:normal}
 *,*::before,*::after{box-sizing:border-box}
@@ -109,7 +110,7 @@ p{margin:0 0 1em}
 .coupon{background:var(--cream);border-radius:22px;padding:18px;box-shadow:0 20px 40px -24px rgba(0,0,0,.75);
   color:var(--ink);max-width:520px}
 .coupon-lbl{margin:0 0 6px;font-size:13px;font-weight:700;color:#5c6a80;letter-spacing:.3px}
-.coupon-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:center;
+.coupon-code{font-family:'KouponMono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-feature-settings:'zero' 1;direction:ltr;text-align:center;
   font-size:clamp(26px,8vw,36px);font-weight:700;letter-spacing:3px;color:var(--teal-2);
   background:#f2f5fa;border:1px dashed #c9d4e3;border-radius:14px;padding:12px 8px;margin:0 0 12px;
   user-select:all;-webkit-user-select:all}
@@ -1141,7 +1142,7 @@ p{margin:0 0 1em}
 .coupon{background:var(--cream);border-radius:22px;padding:18px;box-shadow:0 20px 40px -24px rgba(0,0,0,.75);
   color:var(--ink);max-width:520px}
 .coupon-lbl{margin:0 0 6px;font-size:13px;font-weight:700;color:#5c6a80;letter-spacing:.3px}
-.coupon-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:center;
+.coupon-code{font-family:'KouponMono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-feature-settings:'zero' 1;direction:ltr;text-align:center;
   font-size:clamp(26px,8vw,36px);font-weight:700;letter-spacing:3px;color:var(--teal-2);
   background:#f2f5fa;border:1px dashed #c9d4e3;border-radius:14px;padding:12px 8px;margin:0 0 12px;
   user-select:all;-webkit-user-select:all}
@@ -3421,3 +3422,6 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .st-new{background:#e6f6ec;color:#1d6b3a;border:1px solid #bde5cb}
 .st-best{background:linear-gradient(180deg,#f7c463,var(--gold));color:#0f1a2c;border:1px solid var(--gold-2)}
 .st-soon{background:#fdeaea;color:#8f2222;border:1px solid #f2c3c3}
+
+/* ٢٩ ديسمبر ٢٠٢٦ — عمود الكود في السجل بنفس خط الصفر المنقّط */
+.cl td b{font-family:'KouponMono',ui-monospace,Menlo,Consolas,monospace;font-feature-settings:'zero' 1;direction:ltr;display:inline-block}
