@@ -41,6 +41,11 @@ python3 scripts/build/blocks.py
 python3 scripts/build/updates.py
 python3 scripts/build/chrome.py
 python3 scripts/build/code_links.py
+# ٢٩ ديسمبر ٢٠٢٦ — فحص صحة المتاجر في الدفعة نفسها. الـGitHub Action
+# (health.yml) اتعمل ٢٨ ديسمبر ولسه ماتشغّلش ولا مرة، فالصفحة كانت بتفضل
+# على نتيجة قديمة. الفحص هنا مضمون إنه بيحصل، و|| true عشان فشل الشبكة
+# ما يوقفش النشر.
+python3 scripts/health.py || true
 python3 scripts/build/internal_links.py
 python3 /workspace/kouponat-internal/scripts/cachebust.py
 
