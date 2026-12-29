@@ -822,26 +822,33 @@ TRACK_PARAMS = ('x_cid', 'tag', 'a_aid', 'a_cid', 'a_bid', 'offer_id', 'subid',
                 'clickid', 'click_id', 'irclickid')
 # معرّف ثابت في المسار: /k/<token> تيمو · /g/<token> شبكات · /scripts/<token> لينك عربي
 TRACK_PATH = re.compile(r'/(k|g|scripts|aff_c|click|link)/[A-Za-z0-9_\-]{6,}')
-SOCIAL_HOSTS = ('youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com', 'facebook.com',
-                'x.com', 'twitter.com', 'linkedin.com', 'snapchat.com')
-# استثناءات موثّقة: لينكات متاجر عادية مش أفلييت (قرار ٢٨ ديسمبر ٢٠٢٦)
-PLAIN_STORES = ('namshi.com', 'mumzworld.com', 'noon.com', 'naturaltouch', 'ajwa.com.sa',
-                'tfasel', 'locabeauty', 'qasralawani')
-# «CodeMap code-attributed» — قرار main ٢٨ ديسمبر ٢٠٢٦: كودماب بيحسب بالكود اللي
-# بيتكتب في السلة مش بالكليك، والكود ظاهر على الصفحة، فاللينك العادي صح ومفيش
-# لينك تتبّع في اللوحة أصلًا. الاستثناء ده للمتاجر التلاتة دي بس.
-CODEMAP_CODE_STORES = ('azranz39.com', 'flat-foot.com', 'pay.istoria.app', 'istoria.app',
-                       'sculorawear.com', 'laafii.com',
-                       # ٢٩ ديسمبر: متاجر كودماب التانية عندنا (الكود هو معرّف التتبّع)
-                       'alnjmahsa.com', 'mattreshouse.com', 'ntshop.sa')
-# أي متجر تاني بلينك من غير معرّف تتبّع = FAIL.
-KNOWN_UNTAGGED = ('eyewa.com',)
+# ------------------------------------------------- 20a استثناءات اللينكات
+# ٢٩ ديسمبر ٢٠٢٦ (قرار main): الاستثناءات كلها في ملف واحد بسبب مكتوب لكل واحد.
+# أي استثناء جديد لازم موافقة صريحة من main — مفيش إضافة «عشان الفحص يعدّي».
+EXC_PATH = pathlib.Path(__file__).with_name("affiliate_exceptions.json")
+
+
+def _exceptions():
+    try:
+        data = json.loads(EXC_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return {k: tuple(v.get("hosts", ())) for k, v in data.items() if isinstance(v, dict)}
+
+
+_EXC = _exceptions()
+SOCIAL_HOSTS = _EXC.get("social", ())
+PLAIN_STORES = _EXC.get("plain_stores", ())
+CODEMAP_CODE_STORES = _EXC.get("codemap_code_stores", ())
+KNOWN_UNTAGGED = _EXC.get("known_untagged", ())
+SHORT_TRACKING_HOSTS = _EXC.get("short_tracking_hosts", ())
 
 
 def _has_tracking(href):
     # روابط تتبع قصيرة: المعرّف في المسار نفسه مش في بارامتر
-    if re.search(r'//[a-z0-9.-]*tpo\.lv/[A-Za-z0-9]{4,}', href):
-        return True
+    for h in SHORT_TRACKING_HOSTS:
+        if h in href and re.search(r'//[a-z0-9.-]*' + re.escape(h) + r'/[A-Za-z0-9]{4,}', href):
+            return True
     u = urllib.parse.urlparse(href)
     q = u.query.lower()
     for prm in TRACK_PARAMS:
@@ -867,6 +874,39 @@ def check_raw_tracking_text(rels):
             add("FAIL", "20b raw tracking", rel, "tracking URL shown as text: " + m.group(0)[:80])
     add("PASS" if not bad else "WARN", "20b raw tracking", "site",
         "%d tracking URLs shown as text" % bad)
+
+
+# ------------------------------------------------- 20c country path match
+COUNTRY_OF_PAGE = {'egypt': 'eg', 'sa': 'sa', 'ae': 'ae', 'kuwait': 'kw',
+                   'qatar': 'qa', 'bahrain': 'bh', 'oman': 'om'}
+COUNTRY_MARK = re.compile(r'(?:^|[/_.-])(sa|ae|kw|qa|bh|om|eg)(?=[/_.-]|$)')
+
+
+def check_country_links(rels):
+    """٢٩ ديسمبر ٢٠٢٦ (قرار main): صفحة بلد ممنوع زرارها يودّي على مسار بلد تاني
+    (مثال: /egypt زراره على مسار فيه `sa-`). ده بلد غلط للزائر = FAIL."""
+    bad = 0
+    for rel in rels:
+        slug = rel.split('/')[-1][:-5]
+        want = COUNTRY_OF_PAGE.get(slug)
+        if not want:
+            continue
+        h = read(rel)
+        links = set(re.findall(r'href="([^"]+)"', h)) | set(re.findall(r'data-open="([^"]+)"', h))
+        for href in links:
+            href = htmllib.unescape(href)
+            if not href.startswith('http') or BASE in href:
+                continue
+            u = urllib.parse.urlparse(href)
+            hay = u.path + '?' + u.query
+            found = {m.group(1) for m in COUNTRY_MARK.finditer(hay)}
+            found.discard(want)
+            if found:
+                bad += 1
+                add("FAIL", "20c country path", rel,
+                    "page is %s but link carries %s: %s" % (want, ','.join(sorted(found)), href[:80]))
+    add("PASS" if not bad else "WARN", "20c country path", "site",
+        "%d country mismatches" % bad)
 
 
 def check_affiliate_tracking(rels):
@@ -1319,6 +1359,7 @@ def main():
         ("19", lambda: check_descriptions(rels)),
         ("20", lambda: check_affiliate_tracking(rels)),
         ("20b", lambda: check_raw_tracking_text(rels)),
+        ("20c", lambda: check_country_links(rels)),
         ("21", lambda: check_meta_condition(rels)),
         ("22", lambda: check_articles(rels)),
         ("23", lambda: check_year(rels)),
