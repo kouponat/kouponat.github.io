@@ -30,6 +30,7 @@ STORES = [
             ('/img/sculora-prod-1.png', 'SCULORA high-waist daily shapewear from the store catalogue'),
             ('/img/sculora-prod-2.png', 'SCULORA high-waist shapewear from the store catalogue'),
         ],
+        'cart': ('١٢٩٫٠٠', '١١٦٫١٠', '١٢٫٩٠', '129.00', '116.10', '12.90'),
     },
     {
         'slug': 'laafii',
@@ -44,6 +45,22 @@ STORES = [
         'cat_ar': 'أزياء ومجوهرات وإكسسوارات', 'cat_en': 'fashion, jewellery and accessories',
         'video': '/video/laafii-ar.mp4',
         'prods': [],
+        'cart': ('٤٢١٫٣٦', '٣٥٨٫١٦', '٦٣٫٢٠', '421.36', '358.16', '63.20'),
+    },
+    {
+        'slug': 'alnjmah',
+        'code': 'CM6O',
+        'pct': 10,
+        'ar_name': 'عبايات النجمة',
+        'en_name': 'Alnijmah Abayas',
+        'site': 'https://alnjmahsa.com/',
+        'logo': '/img/alnjmah-logo.png', 'logo_w': 240, 'logo_h': 140,
+        'logo_alt_ar': 'شعار عبايات النجمة',
+        'logo_alt_en': 'Alnijmah Abayas logo',
+        'cat_ar': 'عبايات وأزياء نسائية', 'cat_en': 'abayas and women fashion',
+        'video': '',
+        'prods': [],
+        'cart': ('٢٩٦٫٠٠', '٢٦٦٫٤٠', '٢٩٫٦٠', '296.00', '266.40', '29.60'),
     },
 ]
 
@@ -159,8 +176,9 @@ def coupon(st, lang):
         btn = 'انسخ الكود واشتري من %s' % name
         btn2 = 'ضغطة واحدة: نسخ + فتح المتجر في تبويب جديد'
         lbl = 'كود الخصم'
-        bar = '<span class="cb">مفعّل على حسابنا · كودماب · 2026-12-29</span><span class="cs cs-hi">%s</span><span class="ci" tabindex="0" role="button" aria-label="شروط العرض">i<span class="ci-body">مفيش تاريخ انتهاء معلن<br>آخر تحقق: 2026-12-29</span></span>' % pct
-        exp = '<p class="coupon-hint coupon-exp"><b>تاريخ الانتهاء:</b> مفيش تاريخ انتهاء معلن — لو العرض اتوقف هنشيل الكود في نفس اليوم.</p>'
+        bar = '<span class="cb cb-cart">متحقق في سلة حقيقية · 2026-12-29</span><span class="cs cs-hi">%s</span><span class="ci" tabindex="0" role="button" aria-label="شروط العرض">i<span class="ci-body">مفيش تاريخ انتهاء معلن<br>السلة: %s ← %s<br>آخر تحقق: 2026-12-29</span></span>' % (pct, st['cart'][0], st['cart'][1])
+        exp = ('<p class="coupon-hint coupon-exp"><b>تاريخ الانتهاء:</b> مفيش تاريخ انتهاء معلن — لو العرض اتوقف هنشيل الكود في نفس اليوم.</p>'
+               '<p class="coupon-hint coupon-exp"><b>متحقق في سلة حقيقية ٢٩ ديسمبر ٢٠٢٦:</b> %s ← %s، خصم %s.</p>' % (st['cart'][0], st['cart'][1], st['cart'][2]))
         rep = 'الكود مش شغال؟ أبلغنا'
         hint = '<p class="coupon-hint">يُنسخ الكود بمجرد الضغط، ويُفتح المتجر في تبويب جديد.</p>'
     else:
@@ -168,8 +186,9 @@ def coupon(st, lang):
         btn = 'Copy the code and shop at %s' % name
         btn2 = 'One tap: the code is copied and the store opens in a new tab'
         lbl = 'Discount code'
-        bar = '<span class="cb">Active on our account · CodeMap · 2026-12-29</span><span class="cs cs-hi">%s</span><span class="ci" tabindex="0" role="button" aria-label="Offer terms">i<span class="ci-body">No announced end date<br>Last checked: 2026-12-29</span></span>' % pct
-        exp = '<p class="coupon-hint coupon-exp"><b>End date:</b> none announced — if the offer stops, the code comes off this page the same day.</p>'
+        bar = '<span class="cb cb-cart">Verified in a real cart · 2026-12-29</span><span class="cs cs-hi">%s</span><span class="ci" tabindex="0" role="button" aria-label="Offer terms">i<span class="ci-body">No announced end date<br>Cart: %s to %s<br>Last checked: 2026-12-29</span></span>' % (pct, st['cart'][3], st['cart'][4])
+        exp = ('<p class="coupon-hint coupon-exp"><b>End date:</b> none announced — if the offer stops, the code comes off this page the same day.</p>'
+               '<p class="coupon-hint coupon-exp"><b>Checked in a real cart on 29 December 2026:</b> %s to %s, a %s discount.</p>' % (st['cart'][3], st['cart'][4], st['cart'][5]))
         rep = 'Code not working? Tell us'
         hint = '<p class="coupon-hint">The code is copied as soon as you tap, and the store opens in a new tab.</p>'
     from urllib.parse import quote_plus
@@ -252,6 +271,8 @@ def body(st, lang):
                 'No. The campaign is registered for Saudi Arabia. Even if the store ships elsewhere, the discount itself is not guaranteed outside Saudi Arabia.'),
                ('The discount does not apply — what now?',
                 'Check that you typed <b>%s</b> exactly, with no spaces, and that you are on the checkout page. If it still fails, message us from the contact page.' % code)]
+    videoblock = ('<h2>%s</h2>\n  <video controls preload="metadata" poster="%s%s" width="960" height="540" playsinline>\n'
+                  '    <source src="%s%s" type="video/mp4">\n  </video>\n  %s' % (vlabel, SITE, st['logo'], SITE, st['video'], vcap)) if st.get('video') else ''
     prodcap = ('صور من كتالوج المتجر — من غير أي سعر.' if lang == 'ar' else 'Images from the store catalogue — no prices.')
     plist = st.get('prods_en', st['prods']) if lang == 'en' else st['prods']
     prods = ''.join('<a class="panel prod" href="%s"><img src="%s%s" alt="%s" width="720" height="360" loading="lazy" decoding="async"></a>'
@@ -269,11 +290,7 @@ def body(st, lang):
 </div></section>
 
 <section class="wrap narrow">
-  <h2>%(vlabel)s</h2>
-  <video controls preload="metadata" poster="%(site)s%(logo)s" width="960" height="540" playsinline>
-    <source src="%(site)s%(video)s" type="video/mp4">
-  </video>
-  %(vcap)s
+  %(videoblock)s
 
   <h2>%(h2_use)s</h2>
   <ol class="steps">%(steps)s</ol>
@@ -304,7 +321,7 @@ def body(st, lang):
 </html>
 ''' % {'slug': slug, 'crumbs': crumbs, 'site': SITE, 'logo': st['logo'], 'logo_alt': st['logo_alt_ar'] if lang == 'ar' else st['logo_alt_en'],
        'lw': st['logo_w'], 'lh': st['logo_h'], 'h1': h1, 'meta': meta, 'lead': lead, 'coupon': coupon(st, lang),
-       'vlabel': vlabel, 'video': st['video'], 'vcap': vcap, 'h2_use': h2_use, 'steps': steps,
+       'videoblock': videoblock, 'h2_use': h2_use, 'steps': steps,
        'h2_terms': h2_terms, 'terms': terms_html, 'h2_about': h2_about, 'about': about,
        'prodblock': prodblock, 'h2_faq': h2_faq, 'faq': faq_html}
 
