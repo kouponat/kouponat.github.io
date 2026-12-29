@@ -12,6 +12,8 @@ import re
 TRACK = re.compile(r'(aff_id=|offer_id=|sub_id1=|a_aid=|a_bid=|adref=|subid|utm_source=|chan=|tpo\.lv|urtrackinglink|linkarby|s\.noon\.com|adjust\.com)')
 ANCHOR = re.compile(r'<a\b[^>]*>')
 DD = re.compile(r'(<dd\b[^>]*>)(https?://[^<]+)(</dd>)')
+ROW = re.compile(r'<div>\s*<dt>[^<]*</dt>\s*<dd\b[^>]*>\s*https?://[^<]*(?:aff_id|offer_id)=[^<]*</dd>\s*</div>\s*')
+RAW = re.compile(r'(>\s*)(https?://[^<\s]*(?:aff_id|offer_id)=[^<\s]*)(\s*<)')
 
 
 def page_key(path):
@@ -70,16 +72,21 @@ for f in files:
 
     s = ANCHOR.sub(sub_tag, s)
 
-    def sub_dd(m):
+    # ٢٩ ديسمبر ٢٠٢٦ (قرار main): اللينك المتتبَّع يتشال خالص من جدول التفاصيل —
+    # الزائر مالوش لازمة يشوف offer_id/aff_id. الزرار هو اللي بيعمل الشغل.
+    def drop_row(m):
         global changed_text
-        url = m.group(2)
-        t = tracked(url, slug, lang)
-        if not t:
-            return m.group(0)
         changed_text += 1
-        return m.group(1) + html.escape(t, quote=False).replace('&amp;', '&amp;') + m.group(3)
+        return ''
 
-    s = DD.sub(sub_dd, s)
+    s = ROW.sub(drop_row, s)
+    # شبكة أمان: أي رابط تتبّع لسه معروض كنص يتشال من النص
+    def drop_text(m):
+        global changed_text
+        changed_text += 1
+        return m.group(1) + m.group(3)
+
+    s = RAW.sub(drop_text, s)
     if s != orig:
         open(f, 'w', encoding='utf-8').write(s)
 

@@ -849,6 +849,21 @@ def _has_tracking(href):
     return False
 
 
+# ------------------------------------------------- 20b raw tracking text
+def check_raw_tracking_text(rels):
+    """٢٩ ديسمبر ٢٠٢٦ (قرار main): ممنوع أي `offer_id`/`aff_id` يظهر **كنص**
+    في صفحة. الزائر بيشوف شغل داخلي، ومعرّفنا يبقى قابل للنسخ والتشغيل على أي
+    عرض. اللينك بيعيش في `href` بس (والزرار بيفتحه بالـsub_id بتاع الصفحة)."""
+    bad = 0
+    for rel in rels:
+        h = read(rel)
+        for m in re.finditer(r'>\s*https?://[^<\s]*(?:aff_id|offer_id)=[^<\s]*', h):
+            bad += 1
+            add("FAIL", "20b raw tracking", rel, "tracking URL shown as text: " + m.group(0)[:80])
+    add("PASS" if not bad else "WARN", "20b raw tracking", "site",
+        "%d tracking URLs shown as text" % bad)
+
+
 def check_affiliate_tracking(rels):
     """قاعدة ٢٨ ديسمبر ٢٠٢٦: أي لينك خارجي لازم يحمل معرّف تتبّع ثابت — x_cid ·
     tag · a_aid · a_cid · a_bid · offer_id · subid · clickid/click_id · irclickid ·
@@ -1298,6 +1313,7 @@ def main():
         ("18", lambda: check_orphans_h1(rels)),
         ("19", lambda: check_descriptions(rels)),
         ("20", lambda: check_affiliate_tracking(rels)),
+        ("20b", lambda: check_raw_tracking_text(rels)),
         ("21", lambda: check_meta_condition(rels)),
         ("22", lambda: check_articles(rels)),
         ("23", lambda: check_year(rels)),
