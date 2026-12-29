@@ -3425,3 +3425,6 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 
 /* ٢٩ ديسمبر ٢٠٢٦ — عمود الكود في السجل بنفس خط الصفر المنقّط */
 .cl td b{font-family:'KouponMono',ui-monospace,Menlo,Consolas,monospace;font-feature-settings:'zero' 1;direction:ltr;display:inline-block}
+
+/* ٢٩ ديسمبر ٢٠٢٦ — زرار الحجز كلينك حقيقي بـrel */
+.btn-coupon[href]{display:block;text-decoration:none;text-align:center}
