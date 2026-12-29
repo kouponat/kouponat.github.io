@@ -930,3 +930,40 @@ var COUNTER_URL = '';
     });
   });
 })();
+
+/* Newsletter band (MailerLite) — added Dec 29, 2026 */
+(function(){
+  if(window.__mlBand) return; window.__mlBand=1;
+  var EN=(document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0;
+  var FORM=EN?'NiJIdT':'mAn6v2';
+  var css=[
+    '.ml-band{padding:28px 0 6px}',
+    '.ml-band .wrap{max-width:1100px;margin:0 auto;padding:0 16px}',
+    '.ml-band .ml-card{background:#fff;border:1px solid #e3e6e9;border-radius:16px;padding:20px 20px 6px;max-width:560px;margin:0 auto;box-shadow:0 18px 40px -30px rgba(15,26,44,.55)}',
+    '.ml-band .ml-form-embedContainer{direction:rtl}',
+    '.ml-band .ml-form-embedContainer h4,.ml-band .ml-form-embedContainer p,.ml-band .ml-form-embedContainer label{text-align:right !important}',
+    '.ml-band .ml-form-embedContainer .ml-form-fieldRow input{text-align:right !important;direction:rtl}',
+    '.ml-band .ml-form-embedContainer .ml-form-embedSubmit button{background:linear-gradient(180deg,#f7c463,#f0b23c) !important;color:#0f1a2c !important;font-weight:700 !important}',
+    'html[lang="en"] .ml-band .ml-form-embedContainer{direction:ltr}',
+    'html[lang="en"] .ml-band .ml-form-embedContainer h4,html[lang="en"] .ml-band .ml-form-embedContainer p,html[lang="en"] .ml-band .ml-form-embedContainer label,html[lang="en"] .ml-band .ml-form-fieldRow input{text-align:left !important;direction:ltr}',
+    '@media(max-width:560px){.ml-band{padding:20px 0 4px}.ml-band .ml-card{padding:14px 12px 4px}}'
+  ].join('');
+  var st=document.createElement('style'); st.type='text/css'; st.appendChild(document.createTextNode(css)); document.head.appendChild(st);
+  function build(){
+    if(document.getElementById('ml-band')) return;
+    var sec=document.createElement('section'); sec.className='ml-band'; sec.id='ml-band';
+    var d=document.createElement('div'); d.className='wrap';
+    var c=document.createElement('div'); c.className='ml-card';
+    var f=document.createElement('div'); f.className='ml-embedded'; f.setAttribute('data-form',FORM);
+    c.appendChild(f); d.appendChild(c); sec.appendChild(d);
+    var hero=document.querySelector('section.hero')||document.querySelector('.phero-home');
+    var foot=document.querySelector('footer.site-foot')||document.querySelector('footer');
+    if(hero&&hero.parentNode){hero.parentNode.insertBefore(sec,hero.nextSibling);}
+    else if(foot&&foot.parentNode){foot.parentNode.insertBefore(sec,foot);}
+    else{document.body.appendChild(sec);}
+    var s=document.createElement('script');
+    s.text="(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2892932');";
+    document.body.appendChild(s);
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build);}else{build();}
+})();
