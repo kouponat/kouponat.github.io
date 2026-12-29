@@ -194,6 +194,20 @@ def en_num(s):
     return re.sub(r'\s+', ' ', s).strip(' ,')
 
 
+STALE_DAYS = 30
+
+
+def stale(it):
+    """قاعدة ٢٩ ديسمبر ٢٠٢٦: أي سعر عدّى عليه ٣٠ يوم يتشال من الكارت.
+    السعر من غير تاريخ = ممنوع، والسعر القديم = بيبقى غلط."""
+    d = it.get('date')
+    if not isinstance(d, datetime.date):
+        d = parse_date(str(d)) if d else None
+    if not d:
+        return True
+    return (datetime.date.today() - d).days > STALE_DAYS
+
+
 def card(it, lang):
     if lang == 'ar':
         name = it['store']
@@ -212,6 +226,8 @@ def card(it, lang):
                  '%s (%s)' % (b, en_num(it['diff'])) if b else 'checked in a real cart')
         date = 'Verified %s' % it['date']
         cta = 'Page and code'
+    if stale(it):
+        price = 'شوف السعر الحالي على المتجر' if lang == 'ar' else 'Check the current price at the store'
     logo = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async">'
             % (src, alt, w, h)) if src else ''
     cap, mn = page_terms(it['path'])
