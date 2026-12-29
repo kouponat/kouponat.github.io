@@ -830,7 +830,7 @@ PLAIN_STORES = ('namshi.com', 'mumzworld.com', 'noon.com', 'naturaltouch', 'ajwa
 # «CodeMap code-attributed» — قرار main ٢٨ ديسمبر ٢٠٢٦: كودماب بيحسب بالكود اللي
 # بيتكتب في السلة مش بالكليك، والكود ظاهر على الصفحة، فاللينك العادي صح ومفيش
 # لينك تتبّع في اللوحة أصلًا. الاستثناء ده للمتاجر التلاتة دي بس.
-CODEMAP_CODE_STORES = ('azranz39.com', 'flat-foot.com', 'pay.istoria.app')
+CODEMAP_CODE_STORES = ('azranz39.com', 'flat-foot.com', 'pay.istoria.app', 'istoria.app')
 # أي متجر تاني بلينك من غير معرّف تتبّع = FAIL.
 KNOWN_UNTAGGED = ()
 
