@@ -977,6 +977,7 @@ var COUNTER_URL = '';
     var w = b.parentNode, v = w && w.querySelector('video');
     if(!v) return;
     v.controls = true;
+    v.muted = false;   /* الضغط نفسه إيماءة مستخدم — الصوت يشتغل مع التشغيل */
     var pr = v.play();
     if(pr && pr.then){ pr.then(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, function(){ if(b.parentNode) b.parentNode.removeChild(b); }); }
     else { if(b.parentNode) b.parentNode.removeChild(b); }
