@@ -18,7 +18,7 @@ import os
 import pathlib
 import re
 
-ROOT = pathlib.Path(os.environ.get("KOUPONAT_REPO", "/workspace/kv4"))
+ROOT = pathlib.Path(os.environ.get("KOUPONAT_REPO", "/workspace/kv7"))
 BASE = "https://kouponat.pages.dev"
 LOGO = BASE + "/img/temu-logo-official.png"
 

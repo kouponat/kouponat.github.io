@@ -8,7 +8,7 @@ import io
 import os
 import re
 
-ROOT = '/workspace/kv6'
+ROOT = '/workspace/kv7'
 SITE = 'https://kouponat.pages.dev'
 
 CITIES = [

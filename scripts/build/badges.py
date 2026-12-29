@@ -1,6 +1,6 @@
 import io, json, os, re, datetime
 
-ROOT = '/workspace/kv6'
+ROOT = '/workspace/kv7'
 SITE = 'https://kouponat.pages.dev'
 TODAY = datetime.date(2026, 12, 29)
 AR2 = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')

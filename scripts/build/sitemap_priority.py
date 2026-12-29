@@ -6,7 +6,7 @@ from build_sitemap.py, which reads each page's real last commit.
 import os
 import re
 
-ROOT = '/workspace/kv6'
+ROOT = '/workspace/kv7'
 ART = '0.9'
 STORE = '0.8'
 

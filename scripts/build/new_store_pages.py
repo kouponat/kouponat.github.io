@@ -6,7 +6,7 @@
 """
 import io, os, re, json
 
-ROOT = '/workspace/kv6'
+ROOT = '/workspace/kv7'
 SITE = 'https://kouponat.pages.dev'
 
 STORES = [
