@@ -46,6 +46,7 @@ STORES = [
         'video': '/video/laafii-ar.mp4',
         'prods': [],
         'cart': ('٤٢١٫٣٦', '٣٥٨٫١٦', '٦٣٫٢٠', '421.36', '358.16', '63.20'),
+        'login': True,
     },
     {
         'slug': 'alnjmah',
@@ -61,6 +62,7 @@ STORES = [
         'video': '',
         'prods': [],
         'cart': ('٢٩٦٫٠٠', '٢٦٦٫٤٠', '٢٩٫٦٠', '296.00', '266.40', '29.60'),
+        'login': True,
     },
 ]
 
@@ -192,12 +194,22 @@ def coupon(st, lang):
         rep = 'Code not working? Tell us'
         hint = '<p class="coupon-hint">The code is copied as soon as you tap, and the store opens in a new tab.</p>'
     from urllib.parse import quote_plus
+    if st.get('login'):
+        login_html = ('<p class="lk-order"><b>سجّل دخولك الأول، بعدين الكود.</b><span>سجّل دخولك في المتجر (أو اعمل حساب جديد) الأول، '
+                      'وبعدين اكتب الكود — الكود بيشتغل مرة واحدة لكل حساب. ولو كتبته بإيدك ممكن تخلط بين حرف O والصفر، '
+                      'فاستخدم زرار «انسخ الكود» فوق.</span></p>') if lang == 'ar' else (
+                      '<p class="lk-order"><b>Sign in first, then the code.</b><span>Sign in at the store (or create a new account) first, '
+                      'then enter the code — it works once per account. If you type it by hand you can mix up the letter O and the zero, '
+                      'so use the copy button above.</span></p>')
+    else:
+        login_html = ''
     return '''  <div class="coupon"><p class="coupon-lbl">%s</p>
   <div class="coupon-code">%s</div><div class="cbar">%s</div><button class="btn-coupon" type="button" data-coupon data-code="%s" data-open="%s" data-name="%s"><span class="bc-1">%s</span><span class="bc-2">%s</span></button><a class="report-code" href="/contact?store=%s&amp;code=%s">%s</a>
   %s
   %s
+  %s
 </div>''' % (lbl, code, bar, code, st['site'], name, btn, btn2,
-             quote_plus(name), code, rep, exp, hint)
+             quote_plus(name), code, rep, exp, hint, login_html)
 
 
 def body(st, lang):
