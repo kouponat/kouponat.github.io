@@ -719,7 +719,8 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     : ('You are reporting: '+(store||'')+(code?' — code '+code:'')+'. Put that in your message.');
 })();
 
-/* ---- بحث فوري (٢٨ ديسمبر ٢٠٢٦): data/search.json بيتحمّل عند أول تركيز بس ---- */
+/* ---- بحث فوري (٢٨ ديسمبر ٢٠٢٦ · محدَّث ٢٩ ديسمبر ٢٠٢٦: لوحة تحت المربع، كيبورد،
+   «متجر مشابه»، وإزالة تكرار نفس المتجر) ---- */
 (function(){
   var SEARCH_PAGE = IS_EN ? '/en/search.html' : '/search.html';
   function norm(s){
@@ -730,6 +731,24 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
       .replace(/\u0649/g,'\u064A')
       .replace(/\s+/g,' ').trim();
   }
+  /* مسافة حرفين أو أقل = «متجر مشابه» (مش نفس الاسم) */
+  function near(a,b){
+    a=norm(a); b=norm(b);
+    if(!a||!b) return false;
+    if(a===b) return false;
+    if(Math.abs(a.length-b.length)>2) return false;
+    var prev=[],i,j,tmp;
+    for(j=0;j<=b.length;j++) prev[j]=j;
+    for(i=1;i<=a.length;i++){
+      var cur=[i];
+      for(j=1;j<=b.length;j++){
+        tmp=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+        cur[j]=tmp;
+      }
+      prev=cur;
+    }
+    return prev[b.length]<=2;
+  }
   var _data=null,_loading=false;
   function loadData(cb){
     if(_data){cb(_data);return;}
@@ -739,20 +758,50 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
       .then(function(j){_data=j;_loading=false;cb(j);})
       .catch(function(){_loading=false;});
   }
-  function match(list,q){
-    var nq=norm(q); if(!nq) return [];
-    var out=[];
+  /* نتيجة واحدة لكل متجر: ندمج الصفحات اللي بنفس الاسم (نون / نون السعودية) */
+  function dedupe(list){
+    var seen={},out=[];
     for(var i=0;i<list.length;i++){
-      var s=list[i], hay=norm(s.n)+' '+norm(s.en)+' '+norm(s.u)+' '+(s.c||[]).join(' ').toLowerCase();
-      if(hay.indexOf(nq)>-1) out.push(s);
+      var s=list[i], k=norm(s.n)+'|'+norm(s.en);
+      if(seen[k]===undefined){
+        seen[k]=out.length;
+        out.push({n:s.n,en:s.en,u:s.u,c:(s.c||[]).slice(),d:s.d,cat:s.cat,cnt:s.cnt||0,l:s.l});
+      }else{
+        var t=out[seen[k]];
+        if((s.cnt||0)>(t.cnt||0)){t.u=s.u;t.cnt=s.cnt;t.d=s.d;if(s.l)t.l=s.l;}
+        (s.c||[]).forEach(function(c){ if(t.c.indexOf(c)<0) t.c.push(c); });
+        if(!t.d&&s.d) t.d=s.d;
+      }
     }
     return out;
   }
-  function row(s){
-    var a=document.createElement('a'); a.className='hs-r'; a.href=s.u;
+  function match(list,q){
+    var nq=norm(q), hits=[];
+    if(!nq) return hits;
+    for(var i=0;i<list.length;i++){
+      var s=list[i];
+      var name=norm(s.n)+' '+norm(s.en);
+      var hay=name+' '+norm(s.u)+' '+(s.c||[]).join(' ').toLowerCase();
+      if(hay.indexOf(nq)>-1){ hits.push({s:s,similar:false}); continue; }
+      if(name.indexOf(nq)>-1){ hits.push({s:s,similar:false}); continue; }
+      if(nq.length>=2 && (near(nq,s.n)||near(nq,s.en))) hits.push({s:s,similar:true});
+    }
+    return hits;
+  }
+  function row(item,idx){
+    var s=item.s;
+    var a=document.createElement('a');
+    a.className='hs-r'; a.href=s.u; a.id='hs-opt-'+idx;
+    a.setAttribute('role','option');
     if(s.l){var im=document.createElement('img');im.className='hs-logo';im.src=s.l;im.alt='';im.loading='lazy';a.appendChild(im);}
     var t=document.createElement('div'); t.className='hs-t';
-    var b=document.createElement('b'); b.textContent = IS_EN ? (s.en||s.n) : s.n; t.appendChild(b);
+    var b=document.createElement('b'); b.textContent = IS_EN ? (s.en||s.n) : s.n;
+    if(item.similar){
+      var tag=document.createElement('i'); tag.className='hs-sim';
+      tag.textContent=T(' متجر مشابه',' similar store');
+      b.appendChild(tag);
+    }
+    t.appendChild(b);
     var meta=[];
     if(s.cnt) meta.push(num(s.cnt)+T(' كود',' codes'));
     if(s.d) meta.push(s.d);
@@ -761,14 +810,28 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   }
   var inp=document.getElementById('hs-in'), box=document.getElementById('hs-res');
   if(inp&&box){
-    var loaded=false;
+    var loaded=false, active=-1, opts=[];
+    inp.setAttribute('role','combobox');
+    inp.setAttribute('aria-autocomplete','list');
+    inp.setAttribute('aria-controls','hs-res');
+    inp.setAttribute('aria-expanded','false');
+    box.setAttribute('role','listbox');
+    function close(){box.hidden=true;box.textContent='';opts=[];active=-1;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');}
+    function setActive(n){
+      if(!opts.length) return;
+      if(active>=0&&opts[active]) opts[active].classList.remove('is-active');
+      active=(n+opts.length)%opts.length;
+      var el=opts[active]; el.classList.add('is-active');
+      inp.setAttribute('aria-activedescendant',el.id);
+      if(el.scrollIntoView) el.scrollIntoView({block:'nearest'});
+    }
     inp.addEventListener('focus',function(){ if(!loaded){loaded=true;loadData(function(){});} });
     inp.addEventListener('input',function(){
       var q=inp.value;
-      if(norm(q).length<1){box.hidden=true;box.textContent='';return;}
+      if(norm(q).length<2){close();return;}
       loadData(function(list){
-        var hits=match(list,q);
-        box.textContent='';
+        var hits=match(dedupe(list),q);
+        box.textContent=''; opts=[]; active=-1;
         if(!hits.length){
           var e=document.createElement('div'); e.className='hs-empty';
           e.textContent=T('مفيش متجر بالاسم ده — جرّب اسم تاني','No store by that name. Try another one.');
@@ -776,21 +839,30 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
           var d=document.createElement('a'); d.className='hs-all'; d.href=IS_EN?'/en/articles':'/articles';
           d.textContent=T('دليل المتاجر والمقالات ←','The stores and articles guide →'); box.appendChild(d);
         }else{
-          hits.slice(0,6).forEach(function(s){box.appendChild(row(s));});
+          hits.slice(0,6).forEach(function(item){
+            var el=row(item,opts.length); opts.push(el); box.appendChild(el);
+          });
           var all=document.createElement('a'); all.className='hs-all';
           all.href=SEARCH_PAGE+'?q='+encodeURIComponent(q);
           all.textContent=T('كل النتائج ←','All results →');
           box.appendChild(all);
         }
         box.hidden=false;
+        inp.setAttribute('aria-expanded','true');
       });
     });
     inp.addEventListener('keydown',function(ev){
-      if(ev.key==='Enter'&&inp.value.trim()){location.href=SEARCH_PAGE+'?q='+encodeURIComponent(inp.value.trim());}
-      if(ev.key==='Escape'){box.hidden=true;inp.blur();}
+      if(ev.key==='ArrowDown'){ if(!box.hidden&&opts.length){ev.preventDefault();setActive(active+1);} return; }
+      if(ev.key==='ArrowUp'){ if(!box.hidden&&opts.length){ev.preventDefault();setActive(active-1);} return; }
+      if(ev.key==='Enter'){
+        if(!box.hidden&&active>=0&&opts[active]){ev.preventDefault();location.href=opts[active].href;return;}
+        if(inp.value.trim()){location.href=SEARCH_PAGE+'?q='+encodeURIComponent(inp.value.trim());}
+        return;
+      }
+      if(ev.key==='Escape'){close();inp.blur();}
     });
     document.addEventListener('click',function(ev){
-      if(!box.hidden && !box.contains(ev.target) && ev.target!==inp){box.hidden=true;}
+      if(!box.hidden && !box.contains(ev.target) && ev.target!==inp){close();}
     });
   }
   var host=document.getElementById('sr-list');
@@ -799,14 +871,14 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     var qEl=document.getElementById('sr-q'); if(qEl) qEl.textContent=q;
     if(q.trim()){
       loadData(function(list){
-        var hits=match(list,q);
+        var hits=match(dedupe(list),q);
         host.textContent='';
         if(!hits.length){
           var e=document.createElement('p'); e.className='hs-empty';
           e.textContent=T('مفيش متجر بالاسم ده — جرّب اسم تاني','No store by that name. Try another one.');
           host.appendChild(e); return;
         }
-        hits.forEach(function(s){host.appendChild(row(s));});
+        hits.forEach(function(item,idx){host.appendChild(row(item,idx));});
       });
     }
   }

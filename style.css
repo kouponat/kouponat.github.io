@@ -3407,3 +3407,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   .head-nav{gap:9px;font-size:13px}
   .site-head.scrolled .hs{display:none}
 }
+
+/* ٢٩ ديسمبر ٢٠٢٦ — لوحة البحث الفوري: الصف النشط بالكيبورد ووسم «متجر مشابه» */
+.hs-r.is-active{background:#eef3fa}
+.hs-sim{font-style:normal;font-size:.72rem;font-weight:600;color:#8a6d1f;background:#fdf3d6;border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle}
