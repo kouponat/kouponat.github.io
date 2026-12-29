@@ -79,7 +79,7 @@ for slug, rows in by_slug.items():
         s = re.sub(r'<span class="st-tag[^"]*">[^<]*</span>', '', s)
         for code, tags in badges.items():
             html = ''.join('<span class="st-tag st-%s">%s</span>' % (k, v) for k, v in tags)
-            pat = re.compile(r'(<div class="coupon-code">' + re.escape(code) + r'</div>)')
+            pat = re.compile(r'(<div class="coupon-code">' + re.escape(code) + r'</div><div class="cbar">)')
             s = pat.sub(lambda m2: m2.group(1) + html, s, count=1)
         io.open(path, 'w', encoding='utf-8').write(s)
         changed += 1
