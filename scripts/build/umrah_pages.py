@@ -171,6 +171,13 @@ def page(c, lang):
     faq_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (q, a) for q, a in faq)
     how_html = ''.join('<li>%s</li>' % s for s in how)
     facts_html = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in facts)
+    video = '/video/makkah-ar.mp4' if ar else '/video/makkah-en.mp4'
+    video_block = ('<h2>%s</h2>\n  <video controls muted playsinline preload="metadata" poster="%s/img/makkah-poster-%s.jpg" width="960" height="540">\n'
+                   '    <source src="%s%s" type="video/mp4">\n  </video>\n  <p class="cap">%s</p>'
+                   % ('فيديو: فنادق مكة والمدينة' if ar else 'Video: Makkah and Madinah hotels',
+                      SITE, 'ar' if ar else 'en', SITE, video,
+                      'الفيلم بيشرح الطريقة — الصوت بيشتغل لما تدوس تشغيل.' if ar
+                      else 'The film walks through it — sound starts when you press play.'))
     other = 'madinah-hotels' if slug == 'makkah-hotels' else 'makkah-hotels'
     other_city = 'المدينة المنورة' if slug == 'makkah-hotels' else 'مكة المكرمة'
     other_city_en = 'Madinah' if slug == 'makkah-hotels' else 'Makkah'
@@ -204,6 +211,7 @@ def page(c, lang):
   <h2>%s</h2>
   <ol class="steps">%s</ol>
   <h2>%s</h2><dl class="facts">%s</dl>
+  %s
   <h2>%s</h2>
   %s
   %s
@@ -218,7 +226,7 @@ def page(c, lang):
 <!-- site-articles:end -->
 </body>
 </html>
-''' % (crumbs, h1, lead, link, city, btn, btn2, note,
+''' % (crumbs, h1, lead, link, city, btn, btn2, note, video_block,
        why, why_txt,
        areas_h, areas_txt, areas,
        checkin_h, checkin_txt,
