@@ -31,6 +31,7 @@ STORES = [
             ('/img/sculora-prod-2.png', 'SCULORA high-waist shapewear from the store catalogue'),
         ],
         'cart': ('١٢٩٫٠٠', '١١٦٫١٠', '١٢٫٩٠', '129.00', '116.10', '12.90'),
+        'login': True,
     },
     {
         'slug': 'laafii',
@@ -196,9 +197,9 @@ def coupon(st, lang):
     from urllib.parse import quote_plus
     if st.get('login'):
         login_html = ('<p class="lk-order"><b>سجّل دخولك الأول، بعدين الكود.</b><span>سجّل دخولك في المتجر (أو اعمل حساب جديد) الأول، '
-                      'وبعدين اكتب الكود — الكود بيشتغل مرة واحدة لكل حساب.</span></p>') if lang == 'ar' else (
+                      'وبعدين اكتب الكود — الكود بيشتغل مرة واحدة لكل حساب. واستخدم زرار «انسخ الكود» فوق عشان يوصلك بالحرف الصح.</span></p>') if lang == 'ar' else (
                       '<p class="lk-order"><b>Sign in first, then the code.</b><span>Sign in at the store (or create a new account) first, '
-                      'then enter the code — it works once per account.</span></p>')
+                      'then enter the code — it works once per account. Use the copy button above so you get it character for character.</span></p>')
     else:
         login_html = ''
     return '''  <div class="coupon"><p class="coupon-lbl">%s</p>
