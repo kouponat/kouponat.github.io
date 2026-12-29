@@ -749,6 +749,10 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     }
     return prev[b.length]<=2;
   }
+  function sameScript(a,b){
+    var ar=/[\u0600-\u06FF]/;
+    return ar.test(a||'')===ar.test(b||'');
+  }
   var _data=null,_loading=false;
   function loadData(cb){
     if(_data){cb(_data);return;}
@@ -784,7 +788,10 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
       var hay=name+' '+norm(s.u)+' '+(s.c||[]).join(' ').toLowerCase();
       if(hay.indexOf(nq)>-1){ hits.push({s:s,similar:false}); continue; }
       if(name.indexOf(nq)>-1){ hits.push({s:s,similar:false}); continue; }
-      if(nq.length>=2 && (near(nq,s.n)||near(nq,s.en))) hits.push({s:s,similar:true});
+      /* ٢٩ ديسمبر ٢٠٢٦ — المسافة النصية بين عربي وإنجليزي بتطلع قريبة بالغلط
+         (نو ↔ lg = مسافة ٢)، فالمقارنة التقريبية بين نفس الحروف بس */
+      if(nq.length>=2 && sameScript(nq,s.n) && near(nq,s.n)) hits.push({s:s,similar:true});
+      else if(nq.length>=2 && sameScript(nq,s.en) && near(nq,s.en)) hits.push({s:s,similar:true});
     }
     return hits;
   }
