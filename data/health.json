@@ -1,11 +1,12 @@
 {
- "generated_at": "2026-12-29T16:45:20+00:00",
+ "generated_at": "2026-12-29T21:26:54+00:00",
  "count": 60,
- "ok": 47,
+ "ok": 46,
  "unverified": [
   "adidas",
   "asos",
   "hm",
+  "khedab",
   "namshi",
   "namshi-saudi",
   "namshi-uae",
@@ -34,7 +35,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -51,7 +52,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -68,7 +69,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -78,14 +79,14 @@
     "ar",
     "en"
    ],
-   "link": "https://airalo.tpo.lv/N3zRopNy",
-   "attribution": "tracked",
+   "link": "https://airalo.pxf.io/c/1209822/1310283/15608?subId1=airalo-ar",
+   "attribution": "unknown",
    "http": 200,
    "ok": true,
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -102,7 +103,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -119,7 +120,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -131,12 +132,12 @@
    ],
    "link": "https://www.amazon.ae/?tag=103e52-21",
    "attribution": "tracked",
-   "http": 200,
+   "http": 202,
    "ok": true,
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -153,7 +154,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -170,7 +171,7 @@
    "error": null,
    "code": "CM6C2",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -187,7 +188,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -204,7 +205,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -221,7 +222,7 @@
    "error": null,
    "code": "CF25",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -237,7 +238,7 @@
    "error": null,
    "code": "OM520",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -253,7 +254,7 @@
    "error": null,
    "code": "CM6Q",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -269,7 +270,7 @@
    "error": null,
    "code": "C55",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -285,7 +286,7 @@
    "error": null,
    "code": "T17",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -302,7 +303,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -319,7 +320,7 @@
    "error": null,
    "code": "CM62",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -336,7 +337,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -353,7 +354,7 @@
    "error": null,
    "code": "CM6AN",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -370,24 +371,24 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "khedab",
    "name": null,
    "langs": [
     "ar",
     "en"
    ],
-   "link": "https://khedab.com/",
-   "attribution": "code",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "link": null,
+   "attribution": "unknown",
+   "http": null,
+   "ok": false,
+   "error": "no link",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -404,7 +405,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -421,7 +422,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -437,7 +438,7 @@
    "error": null,
    "code": "CM6HC",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -454,7 +455,7 @@
    "error": null,
    "code": "LA",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -470,7 +471,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -487,7 +488,7 @@
    "error": null,
    "code": "ADM45",
    "verified_on": "2026-12-22",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -503,7 +504,7 @@
    "error": null,
    "code": "WALEED10",
    "verified_on": "2026-12-22",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -519,7 +520,7 @@
    "error": null,
    "code": "CM6AO",
    "verified_on": "2026-12-28",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -535,7 +536,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -552,7 +553,7 @@
    "error": null,
    "code": "MOTASUQ",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -569,7 +570,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -586,7 +587,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -603,7 +604,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -620,7 +621,7 @@
    "error": null,
    "code": "CM6L",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -636,7 +637,7 @@
    "error": "TimeoutError",
    "code": "C5M18",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -653,7 +654,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -670,7 +671,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -686,7 +687,7 @@
    "error": null,
    "code": "CM6IF",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -703,7 +704,7 @@
    "error": null,
    "code": "na20",
    "verified_on": "2026-12-28",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -720,7 +721,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -737,7 +738,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -754,7 +755,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -770,7 +771,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -787,7 +788,7 @@
    "error": "TimeoutError",
    "code": "34MN8",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -804,7 +805,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -820,7 +821,7 @@
    "error": null,
    "code": "AD15",
    "verified_on": "2026-12-22",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -836,7 +837,7 @@
    "error": null,
    "code": "8AFR",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -852,7 +853,7 @@
    "error": null,
    "code": "ADM77",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -869,7 +870,7 @@
    "error": null,
    "code": "CM61",
    "verified_on": "2026-12-29",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -886,7 +887,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -903,7 +904,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -920,7 +921,7 @@
    "error": null,
    "code": "LA11",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -937,7 +938,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -954,7 +955,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -971,7 +972,7 @@
    "error": null,
    "code": "CM6Y",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -987,7 +988,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "ok",
@@ -1004,7 +1005,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   },
   {
    "status": "unverified",
@@ -1021,7 +1022,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-29T16:45:20+00:00"
+   "checked_at": "2026-12-29T21:26:54+00:00"
   }
  ]
 }
