@@ -301,6 +301,13 @@ def build_stats(counts):
               % ('ar' if lang == 'ar' else 'en', url, 'en' if lang == 'ar' else 'ar', alt, SITE + '/stats'))
         head = head.replace('<link rel="canonical"', hl + '<link rel="canonical"', 1)
         head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
+        # ٢٩ ديسمبر ٢٠٢٦ — /stats صفحة رقيقة (١٧٢–٢٠٧ كلمة) فمش مفهرسة:
+        # noindex,follow وشيلناها من السايتماب. الصفحة نفسها باقية للزائر.
+        head = re.sub(r'<meta name="robots" content="[^"]*">',
+                      '<meta name="robots" content="noindex,follow">', head, count=1)
+        if 'name="robots"' not in head:
+            head = head.replace('<meta charset="utf-8">',
+                                '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">', 1)
         n = (lambda k: ar(counts[k]) if lang == 'ar' else counts[k])
         if lang == 'ar':
             body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/">الرئيسية</a> ← إحصائيات</p>'

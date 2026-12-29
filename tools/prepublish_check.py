@@ -309,6 +309,14 @@ def check_sitemap(rels, fetch):
     for rel in rels:
         u = page_url(rel)
         if u not in listed:
+            # ٢٩ ديسمبر ٢٠٢٦ — صفحة noindex مبتتحطش في السايتماب أصلًا (زي /stats).
+            # لو الصفحة نفسها بتقول noindex، غيابها من الخريطة هو الصح مش غلط.
+            try:
+                page_src = (ROOT / rel).read_text(encoding="utf-8", errors="ignore")[:4000]
+            except OSError:
+                page_src = ""
+            if re.search(r'<meta name="robots" content="[^"]*noindex', page_src):
+                continue
             add("FAIL", "8 sitemap", rel, "not in sitemap.xml")
     for u in locs:
         if u.startswith(BASE):
