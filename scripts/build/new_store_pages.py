@@ -34,7 +34,7 @@ STORES = [
     },
     {
         'slug': 'laafii',
-        'code': 'CM6O',
+        'code': 'cm6o',
         'pct': 15,
         'ar_name': 'لايفي',
         'en_name': 'Laafii',
@@ -50,7 +50,7 @@ STORES = [
     },
     {
         'slug': 'alnjmah',
-        'code': 'CM6O',
+        'code': 'cm6o',
         'pct': 10,
         'ar_name': 'عبايات النجمة',
         'en_name': 'Alnijmah Abayas',
@@ -196,11 +196,9 @@ def coupon(st, lang):
     from urllib.parse import quote_plus
     if st.get('login'):
         login_html = ('<p class="lk-order"><b>سجّل دخولك الأول، بعدين الكود.</b><span>سجّل دخولك في المتجر (أو اعمل حساب جديد) الأول، '
-                      'وبعدين اكتب الكود — الكود بيشتغل مرة واحدة لكل حساب. ولو كتبته بإيدك ممكن تخلط بين حرف O والصفر، '
-                      'فاستخدم زرار «انسخ الكود» فوق.</span></p>') if lang == 'ar' else (
+                      'وبعدين اكتب الكود — الكود بيشتغل مرة واحدة لكل حساب.</span></p>') if lang == 'ar' else (
                       '<p class="lk-order"><b>Sign in first, then the code.</b><span>Sign in at the store (or create a new account) first, '
-                      'then enter the code — it works once per account. If you type it by hand you can mix up the letter O and the zero, '
-                      'so use the copy button above.</span></p>')
+                      'then enter the code — it works once per account.</span></p>')
     else:
         login_html = ''
     return '''  <div class="coupon"><p class="coupon-lbl">%s</p>
