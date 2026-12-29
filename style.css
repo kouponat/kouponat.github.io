@@ -3414,3 +3414,11 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 
 /* ٢٩ ديسمبر ٢٠٢٦ — سطر «نُسخ من الموقع» تحت الكود */
 .copy-count{margin:8px 0 0;font-size:12.5px;color:#5b6b82;text-align:center}
+
+/* ٢٩ ديسمبر ٢٠٢٦ — سطر الملخص وشارات العروض */
+.store-sum{margin:10px 0 0;font-size:13.5px;color:var(--ink-2);letter-spacing:.01em}
+.st-tag{display:inline-block;margin:0 0 0 8px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;vertical-align:middle;line-height:1.7}
+html[dir="rtl"] .st-tag{margin:0 8px 0 0}
+.st-new{background:#e6f6ec;color:#1d6b3a;border:1px solid #bde5cb}
+.st-best{background:linear-gradient(180deg,#f7c463,var(--gold));color:#0f1a2c;border:1px solid var(--gold-2)}
+.st-soon{background:#fdeaea;color:#8f2222;border:1px solid #f2c3c3}

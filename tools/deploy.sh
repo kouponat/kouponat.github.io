@@ -41,6 +41,8 @@ python3 scripts/build/blocks.py
 python3 scripts/build/updates.py
 python3 scripts/build/chrome.py
 python3 scripts/build/code_links.py
+# ٢٩ ديسمبر ٢٠٢٦ — سطر الملخص وشارات العروض (من data/codes.json)
+python3 scripts/build/badges.py
 # ٢٩ ديسمبر ٢٠٢٦ — فحص صحة المتاجر في الدفعة نفسها. الـGitHub Action
 # (health.yml) اتعمل ٢٨ ديسمبر ولسه ماتشغّلش ولا مرة، فالصفحة كانت بتفضل
 # على نتيجة قديمة. الفحص هنا مضمون إنه بيحصل، و|| true عشان فشل الشبكة
