@@ -142,8 +142,10 @@ def main():
         add = added_on(name)
         rows = []
         for code in codes:
-            m = M.get((slug, code), {})
-            cells0 = L.get(code, [])
+            # ٢٩ ديسمبر ٢٠٢٦: الكود ممكن يتعرض بحروف صغيرة (cm6o) — المطابقة في السجل
+            # وفي الـmeta بتتعمل بالحروف الكبيرة، والعرض بيفضل زي ما هو.
+            m = M.get((slug, code)) or M.get((slug, code.upper())) or {}
+            cells0 = L.get(code) or L.get(code.upper()) or []
             if not m and cells0:
                 dt = None
                 for c in cells0:
@@ -155,7 +157,7 @@ def main():
                     tested_here = any(('سلة' in c or 'cart' in c.lower()) for c in cells0)
                     m = {'verified_on': dt, 'kind': 'cart' if tested_here else 'link'}
             if (not m) or (not m.get('verified_on')):
-                t = TM.get(code)
+                t = TM.get(code) or TM.get(code.upper())
                 if t and t[0]:
                     m = dict(m or {})
                     m['verified_on'] = t[0]
