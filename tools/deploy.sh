@@ -26,6 +26,7 @@ python3 scripts/build/home_articles.py
 python3 scripts/build/store_article_cta.py
 python3 scripts/build/sitemap_priority.py
 python3 scripts/build/article_related.py
+python3 scripts/build/articles_index.py
 python3 scripts/build/sitemap_plain.py
 if ! git diff --quiet sitemap.xml; then
   git add sitemap.xml
