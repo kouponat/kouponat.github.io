@@ -818,7 +818,7 @@ def check_descriptions(rels):
 
 
 # ------------------------------------------- 20 affiliate tracking id
-TRACK_PARAMS = ('x_cid', 'tag', 'a_aid', 'a_cid', 'a_bid', 'offer_id', 'subid',
+TRACK_PARAMS = ('x_cid', 'tag', 'a_aid', 'a_cid', 'a_bid', 'offer_id', 'subid', 'subid1',
                 'clickid', 'click_id', 'irclickid')
 # معرّف ثابت في المسار: /k/<token> تيمو · /g/<token> شبكات · /scripts/<token> لينك عربي
 TRACK_PATH = re.compile(r'/(k|g|scripts|aff_c|click|link)/[A-Za-z0-9_\-]{6,}')

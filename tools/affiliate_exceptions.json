@@ -2,22 +2,61 @@
   "_comment": "استثناءات بوابة النشر — مكان واحد. أي استثناء جديد لازم موافقة صريحة من main (٢٩ ديسمبر ٢٠٢٦). السبب مكتوب لكل سطر، والبوابة بتحمّل من هنا بدل ما تكون القوايم مبعثرة في الكود.",
   "social": {
     "reason": "حساباتنا على السوشيال — مش لينكات أفلييت",
-    "hosts": ["youtube.com", "youtu.be", "tiktok.com", "instagram.com", "facebook.com", "x.com", "twitter.com", "linkedin.com", "snapchat.com"]
+    "hosts": [
+      "youtube.com",
+      "youtu.be",
+      "tiktok.com",
+      "instagram.com",
+      "facebook.com",
+      "x.com",
+      "twitter.com",
+      "linkedin.com",
+      "snapchat.com"
+    ]
   },
   "plain_stores": {
     "reason": "متاجر لينكها العادي هو الصح: نون بيلغي البارامترات، ونمشي/ممزورلد/ناتشورال تاتش/العجوة/تفاصل/لوكا بيوتي/قصر الأواني اتفاقهم بالكود أو بلينك ثابت مش بارامتر (قرار ٢٨ ديسمبر ٢٠٢٦)",
-    "hosts": ["namshi.com", "mumzworld.com", "noon.com", "naturaltouch", "ajwa.com.sa", "tfasel", "locabeauty", "qasralawani"]
+    "hosts": [
+      "namshi.com",
+      "mumzworld.com",
+      "noon.com",
+      "naturaltouch",
+      "ajwa.com.sa",
+      "tfasel",
+      "locabeauty",
+      "qasralawani"
+    ]
   },
   "codemap_code_stores": {
-    "reason": "كودماب بيحسب بالكود اللي بيتكتب في السلة مش بالكليك، والكود ظاهر على الصفحة (قرار main ٢٨ ديسمبر + ٢٩ ديسمبر)",
-    "hosts": ["azranz39.com", "flat-foot.com", "pay.istoria.app", "istoria.app", "sculorawear.com", "laafii.com", "alnjmahsa.com", "mattreshouse.com", "ntshop.sa"]
+    "reason": "كودماب + متاجر DCM اللي عمولتها من الكود نفسه: التتبّع بالكود اللي بيتكتب في السلة، مفيش لينك تتبّع في اللوحة أصلًا (قرار main ٢٨ ديسمبر، وأكده جرد الشبكات ٢٩ ديسمبر). الأزرار دي مش تسريب — هي بالتصميم كده، ومحمد بيقرأ المصدر من الكود.",
+    "hosts": [
+      "azranz39.com",
+      "flat-foot.com",
+      "pay.istoria.app",
+      "istoria.app",
+      "sculorawear.com",
+      "laafii.com",
+      "alnjmahsa.com",
+      "mattreshouse.com",
+      "ntshop.sa"
+    ]
   },
   "known_untagged": {
-    "reason": "إيوا: اللينك فيه تتبّع فعلًا (irpid) لكن المسار مش بيحدد بلد — مسألة توجيه مش تسريب كليكات (قرار main ٢٩ ديسمبر: WARN مش FAIL)",
-    "hosts": ["eyewa.com"]
+    "reason": "إيوا: اللينك فيه تتبّع فعلًا (subid=kouponat-eyewa عبر dorinebumont) لكن المسار مش بيحدد بلد — مسألة توجيه مش تسريب كليكات (قرار main ٢٩ ديسمبر). وعرض إيوا على أدميتاد مش شامل مصر، فزراير إيوا اتشالت من صفحات مصر وسابت المحتوى.",
+    "hosts": [
+      "eyewa.com"
+    ]
   },
   "short_tracking_hosts": {
     "reason": "روابط تتبّع قصيرة، المعرّف في المسار نفسه مش في بارامتر (TravelPayouts)",
-    "hosts": ["tpo.lv"]
+    "hosts": [
+      "tpo.lv"
+    ]
+  },
+  "_pending": {
+    "reason": "متاجر مستنية لينك من وكيل الشبكات — مش استثناء دائم",
+    "hosts": [
+      "qasralawani"
+    ]
   }
 }
