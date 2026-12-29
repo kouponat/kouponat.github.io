@@ -172,10 +172,12 @@ def page(c, lang):
     how_html = ''.join('<li>%s</li>' % s for s in how)
     facts_html = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in facts)
     video = '/video/makkah-ar.mp4' if ar else '/video/makkah-en.mp4'
-    video_block = ('<h2>%s</h2>\n  <video controls muted playsinline preload="metadata" poster="%s/img/makkah-poster-%s.jpg" width="960" height="540">\n'
-                   '    <source src="%s%s" type="video/mp4">\n  </video>\n  <p class="cap">%s</p>'
+    video_block = ('<h2>%s</h2>\n  <div class="vwrap"><video muted playsinline preload="none" poster="%s/img/makkah-poster-%s.jpg" width="960" height="540">\n'
+                   '    <source src="%s%s" type="video/mp4">\n  </video>'
+                   '<button class="vplay" type="button" aria-label="%s"><span>\u25b6</span></button></div>\n  <p class="cap">%s</p>'
                    % ('فيديو: فنادق مكة والمدينة' if ar else 'Video: Makkah and Madinah hotels',
                       SITE, 'ar' if ar else 'en', SITE, video,
+                      'شغّل الفيديو' if ar else 'Play the video',
                       'الفيلم بيشرح الطريقة — الصوت بيشتغل لما تدوس تشغيل.' if ar
                       else 'The film walks through it — sound starts when you press play.'))
     other = 'madinah-hotels' if slug == 'makkah-hotels' else 'makkah-hotels'

@@ -967,3 +967,18 @@ var COUNTER_URL = '';
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build);}else{build();}
 })();
+
+/* ٢٩ ديسمبر ٢٠٢٦ — فيديو الصفحات: الزائر بيدوس تشغيل بنفسه، والكنترولات
+   بتظهر بعد أول ضغطة عشان ما تغطّيش محتوى الفيلم (صندوق «الرابط في الوصف»). */
+(function(){
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.vplay') : null;
+    if(!b) return;
+    var w = b.parentNode, v = w && w.querySelector('video');
+    if(!v) return;
+    v.controls = true;
+    var pr = v.play();
+    if(pr && pr.then){ pr.then(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, function(){ if(b.parentNode) b.parentNode.removeChild(b); }); }
+    else { if(b.parentNode) b.parentNode.removeChild(b); }
+  });
+})();
