@@ -3,8 +3,8 @@
  "count": 60,
  "ok": 47,
  "unverified": [
+  "6th-street",
   "adidas",
-  "asos",
   "hm",
   "namshi",
   "namshi-saudi",
@@ -20,7 +20,7 @@
  "broken": [],
  "stores": [
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "6th-street",
    "name": null,
    "langs": [
@@ -29,9 +29,9 @@
    ],
    "link": "https://go.urtrackinglink.com/aff_c?offer_id=2020&aff_id=170265&url=https%3A%2F%2Fwww.aivi.com%2F&sub_id1=6th-street-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": 403,
+   "ok": false,
+   "error": "http error",
    "code": null,
    "verified_on": null,
    "checked_at": "2026-12-29T14:30:27+00:00"
@@ -139,7 +139,7 @@
    "checked_at": "2026-12-29T14:30:27+00:00"
   },
   {
-   "status": "unverified",
+   "status": "ok",
    "slug": "asos",
    "name": null,
    "langs": [
@@ -148,9 +148,9 @@
    ],
    "link": "https://go.urtrackinglink.com/aff_c?offer_id=1903&aff_id=170265&url=https%3A%2F%2Fwww.asos.com%2Fwomen%2F&sub_id1=asos-ar",
    "attribution": "tracked",
-   "http": null,
-   "ok": false,
-   "error": "TimeoutError",
+   "http": 200,
+   "ok": true,
+   "error": null,
    "code": null,
    "verified_on": null,
    "checked_at": "2026-12-29T14:30:27+00:00"
@@ -297,9 +297,9 @@
    ],
    "link": "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2F&subid=kouponat-eyewa",
    "attribution": "unknown",
-   "http": 308,
+   "http": 200,
    "ok": true,
-   "error": "http error",
+   "error": null,
    "code": null,
    "verified_on": null,
    "checked_at": "2026-12-29T14:30:27+00:00"
