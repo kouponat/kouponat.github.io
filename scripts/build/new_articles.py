@@ -7,7 +7,9 @@
 مفيش سقف خصم ومفيش تاريخ انتهاء، لأن الاتنين مش معلنين — مكتوب كده صريح.
 التتبّع بكودماب بالكود نفسه (مفيش لينك تتبّع في اللوحة) — قرار main ٢٩ ديسمبر.
 """
-import io, os, re, json
+import io, os, re, json, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from new_articles_extra import extra_ar, extra_en
 
 ROOT = '/workspace/kv7'
 SITE = 'https://kouponat.pages.dev'
@@ -36,7 +38,7 @@ STORES = [
              'قطعة ثانية من نفس العائلة', 'Another piece from the same range',
              'نفس عائلة المشدات بخصر مرتفع، بأطوال مختلفة حسب اللي بتحتاجه تحت الهدوم.',
              'Same high-waist family, in different lengths depending on what you need under your clothes.'),
-            ('/img/sculora-film-6.jpg', 'إطار من فيلم سكولورا — المشد على الجسم تحت الفستان',
+            ('/img/sculora-poster.jpg', 'إطار من فيلم سكولورا — المشد على الجسم تحت الفستان',
              'A frame from the SCULORA film — the shaper worn under a dress',
              'إطار من فيلم المتجر', 'A frame from the store film',
              'لقطة من فيلم سكولورا نفسه بتوري شكل المشد تحت الفستان — الصورة من المتجر مش من عندنا.',
@@ -81,17 +83,17 @@ STORES = [
         'video': '/video/laafii-ar.mp4',
         'poster': '/img/laafii-poster.jpg',
         'prods': [
-            ('/img/laafii-film-1.jpg', 'إطار من فيلم لايفي — قطعة من المتجر',
+            ('/img/laafii-poster.jpg', 'إطار من فيلم لايفي — قطعة من المتجر',
              'A frame from the Laafii film — a piece from the store',
              'من فيلم المتجر', 'From the store film',
              'لقطة من فيلم لايفي اللي المتجر نفسه منشوره — الصورة من المتجر، ومفيش سعر عليها.',
              'A shot from the Laafii film the store itself published — the image comes from the store and carries no price.'),
-            ('/img/laafii-film-6.jpg', 'إطار تاني من فيلم لايفي',
+            ('/img/laafii-film-4.jpg', 'إطار تاني من فيلم لايفي',
              'A second frame from the Laafii film',
              'إطار تاني من الفيلم', 'Another frame from the film',
              'لقطة تانية من نفس الفيلم بتوري قطعة تانية — بنستخدمها لأن صفحات الكتالوج مقفولة علينا.',
              'A second shot from the same film showing another piece — we use it because the catalogue pages are closed to us.'),
-            ('/img/laafii-film-11.jpg', 'إطار تالت من فيلم لايفي',
+            ('/img/laafii-film-8.jpg', 'إطار تالت من فيلم لايفي',
              'A third frame from the Laafii film',
              'إطار تالت من الفيلم', 'A third frame from the film',
              'لقطة تالتة من الفيلم. كل الصور اللي على الصفحة من المتجر نفسه، مفيش صورة مولّدة ولا سعر مكتوب.',
@@ -139,8 +141,8 @@ STORES = [
         'logo': '/img/alnjmah-logo.png', 'logo_w': 240, 'logo_h': 140,
         'logo_alt_ar': 'شعار عبايات النجمة', 'logo_alt_en': 'Alnijmah Abayas logo',
         'site': 'https://alnjmahsa.com/',
-        'video': '',
-        'poster': '',
+        'video': '/video/najma-ar.mp4',
+        'poster': '/img/najma-poster.jpg',
         'prods': [
             ('/img/alnjmah-prod-1.jpg', 'عباية سوداء نص كلوش شيفون مطبوعة بنقش الساكورا وشريط ملون — من كتالوج المتجر',
              'Black half-flare chiffon abaya printed with sakura and a coloured trim — from the store catalogue',
@@ -201,7 +203,7 @@ def num(n):
 
 
 def video_block(st, ar):
-    if not st['video']:
+    if not st['video'] or not ar:
         return ''
     alt = 'فيديو المتجر' if ar else 'Store film'
     cap = 'فيلم المتجر &middot; السعودية' if ar else 'Store film &middot; Saudi Arabia'
@@ -261,6 +263,7 @@ def body_ar(st):
              '<li><b>تاريخ الانتهاء:</b> مفيش تاريخ انتهاء معلن — ومش بنكتب تاريخًا من عندنا.</li>\n'
              '<li><b>الاستثناءات:</b> مبني على تجربة واحدة، مش على قائمة رسمية من المتجر.</li>\n'
              '</ul>')
+    p.append(extra_ar(st))
     p.append('<h2>أسئلة شائعة عن %s %s</h2>' % (st['store_ar'], st['code']))
     for q_ar, q_en, a_ar, a_en in st['faq']:
         p.append('<details><summary>%s</summary><div class="body">%s</div></details>' % (q_ar, a_ar))
@@ -308,6 +311,7 @@ def body_en(st):
              '<li><b>Expiry:</b> no expiry date is announced, and we do not print a date of our own.</li>\n'
              '<li><b>Exclusions:</b> based on one run, not on an official list from the store.</li>\n'
              '</ul>')
+    p.append(extra_en(st))
     p.append('<h2>Questions about %s %s</h2>' % (st['store_en'], st['code']))
     for q_ar, q_en, a_ar, a_en in st['faq']:
         p.append('<details><summary>%s</summary><div class="body">%s</div></details>' % (q_en, a_en))
@@ -475,7 +479,9 @@ def main():
         prefix, suffix = prefix_suffix(ar)
         for st in STORES:
             head = build_head(prefix, st, ar)
-            mid = hero(st, ar) + '\n<div class="wrap narrow article-body">\n\n' + (body_ar(st) if ar else body_en(st)) + '\n\n</div>\n<!-- site-articles:start -->\n\n<!-- site-articles:end -->\n'
+            mid = ('<article class="art-main">\n' + hero(st, ar) + '\n<div class="wrap narrow article-body">\n\n'
+                   + (body_ar(st) if ar else body_en(st)) + '\n\n</div>\n</article>\n'
+                   '<!-- site-articles:start -->\n\n<!-- site-articles:end -->\n')
             out = head + '\n' + mid + suffix
             rel = ('articles/%s.html' % st['slug']) if ar else ('en/articles/%s.html' % st['slug'])
             path = os.path.join(ROOT, rel)
