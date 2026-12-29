@@ -16,7 +16,9 @@ CITIES = [
         'slug': 'makkah-hotels',
         'ar': 'مكة المكرمة',
         'en': 'Makkah',
-        'link': 'https://go.urtrackinglink.com/aff_c?offer_id=252&amp;aff_id=170265&amp;url_id=23034&amp;aff_sub=umrah-makkah',
+        # ٢٩ ديسمبر ٢٠٢٦: url_id مختلف للعربي والإنجليزي — 23034 إنجليزي، 23035 عربي
+        'link_ar': 'https://go.urtrackinglink.com/aff_c?offer_id=252&amp;aff_id=170265&amp;url_id=23035&amp;aff_sub=umrah-makkah',
+        'link_en': 'https://go.urtrackinglink.com/aff_c?offer_id=252&amp;aff_id=170265&amp;url_id=23034&amp;aff_sub=umrah-makkah',
         'areas': ['العزيزية', 'أجياد', 'المسفلة', 'الششة', 'الرصيفة'],
         'areas_en': ['Al Aziziyah', 'Ajyad', 'Al Mesfalah', 'Al Shisha', 'Al Rusaifah'],
         'train': 'قطار الحرمين السريع بيوصّل جدة ومكة، ومحطة مكة في الرصيفة — مفيدة لو جاي من جدة أو من المدينة.',
@@ -25,7 +27,9 @@ CITIES = [
         'slug': 'madinah-hotels',
         'ar': 'المدينة المنورة',
         'en': 'Madinah',
-        'link': 'https://go.urtrackinglink.com/aff_c?offer_id=252&amp;aff_id=170265&amp;url_id=23036&amp;aff_sub=umrah-madinah',
+        # المدينة: 23036 إنجليزي، 23037 عربي
+        'link_ar': 'https://go.urtrackinglink.com/aff_c?offer_id=252&amp;aff_id=170265&amp;url_id=23037&amp;aff_sub=umrah-madinah',
+        'link_en': 'https://go.urtrackinglink.com/aff_c?offer_id=252&amp;aff_id=170265&amp;url_id=23036&amp;aff_sub=umrah-madinah',
         'areas': ['المنطقة المركزية', 'قرب باب السلام', 'العوالي', 'قباء', 'الحرة الشرقية'],
         'areas_en': ['Central Area', 'Bab Al Salam area', 'Al Awali', 'Quba', 'Al Harra Al Sharqiyah'],
         'train': 'قطار الحرمين بيوقف في محطة المدينة المنورة، والمسافة للمنطقة المركزية قصيرة بالعربية.',
@@ -46,6 +50,7 @@ def page(c, lang):
     slug = c['slug']
     ar = lang == 'ar'
     city = c['ar'] if ar else c['en']
+    link = c['link_ar'] if ar else c['link_en']
     url = '%s/%s' % (SITE, slug) if ar else '%s/en/%s' % (SITE, slug)
     alt = '%s/en/%s' % (SITE, slug) if ar else '%s/%s' % (SITE, slug)
     home = SITE + '/' if ar else SITE + '/en'
@@ -166,6 +171,15 @@ def page(c, lang):
     faq_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (q, a) for q, a in faq)
     how_html = ''.join('<li>%s</li>' % s for s in how)
     facts_html = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in facts)
+    other = 'madinah-hotels' if slug == 'makkah-hotels' else 'makkah-hotels'
+    other_city = 'المدينة المنورة' if slug == 'makkah-hotels' else 'مكة المكرمة'
+    other_city_en = 'Madinah' if slug == 'makkah-hotels' else 'Makkah'
+    if ar:
+        sibling = ('<h2>%s كمان</h2>\n  <p><a class="btn" href="%s/%s">شوف فنادق %s</a> — نفس الطريقة: '
+                   'تختار الفندق والتواريخ على أجودا.</p>' % (other_city, SITE, other, other_city))
+    else:
+        sibling = ('<h2>%s too</h2>\n  <p><a class="btn" href="%s/en/%s">See %s hotels</a> — same way: '
+                   'you pick the hotel and dates on Agoda.</p>' % (other_city_en, SITE, other, other_city_en))
     crumbs = ('<p class="crumbs"><a href="%s">%s</a> &larr; %s</p>' %
               (home, 'الرئيسية' if ar else 'Home', ('فنادق %s' % city) if ar else ('%s hotels' % city)))
     body = '''<section class="phero"><div class="wrap narrow">
@@ -192,6 +206,7 @@ def page(c, lang):
   <h2>%s</h2><dl class="facts">%s</dl>
   <h2>%s</h2>
   %s
+  %s
 </section>
 
 <section class="wrap store-blocks">
@@ -203,14 +218,14 @@ def page(c, lang):
 <!-- site-articles:end -->
 </body>
 </html>
-''' % (crumbs, h1, lead, c['link'], city, btn, btn2, note,
+''' % (crumbs, h1, lead, link, city, btn, btn2, note,
        why, why_txt,
        areas_h, areas_txt, areas,
        checkin_h, checkin_txt,
        trans_h, trans_txt,
        how_h, how_html,
        'التفاصيل' if ar else 'Details', facts_html,
-       'أسئلة شائعة' if ar else 'Common questions', faq_html)
+       'أسئلة شائعة' if ar else 'Common questions', faq_html, sibling)
     return head + body
 
 
