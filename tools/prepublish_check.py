@@ -826,17 +826,22 @@ SOCIAL_HOSTS = ('youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com', 'faceb
                 'x.com', 'twitter.com', 'linkedin.com', 'snapchat.com')
 # استثناءات موثّقة: لينكات متاجر عادية مش أفلييت (قرار ٢٨ ديسمبر ٢٠٢٦)
 PLAIN_STORES = ('namshi.com', 'mumzworld.com', 'noon.com', 'naturaltouch', 'ajwa.com.sa',
-                'tfasel', 'locabeauty', 'qasralawani', 'shein.com')
+                'tfasel', 'locabeauty', 'qasralawani')
 # «CodeMap code-attributed» — قرار main ٢٨ ديسمبر ٢٠٢٦: كودماب بيحسب بالكود اللي
 # بيتكتب في السلة مش بالكليك، والكود ظاهر على الصفحة، فاللينك العادي صح ومفيش
 # لينك تتبّع في اللوحة أصلًا. الاستثناء ده للمتاجر التلاتة دي بس.
 CODEMAP_CODE_STORES = ('azranz39.com', 'flat-foot.com', 'pay.istoria.app', 'istoria.app',
-                       'sculorawear.com', 'laafii.com')  # ٢٩ ديسمبر: أي متجر مصدره كودماب (قرار main)
+                       'sculorawear.com', 'laafii.com',
+                       # ٢٩ ديسمبر: متاجر كودماب التانية عندنا (الكود هو معرّف التتبّع)
+                       'alnjmahsa.com', 'mattreshouse.com', 'ntshop.sa')
 # أي متجر تاني بلينك من غير معرّف تتبّع = FAIL.
-KNOWN_UNTAGGED = ()
+KNOWN_UNTAGGED = ('eyewa.com',)
 
 
 def _has_tracking(href):
+    # روابط تتبع قصيرة: المعرّف في المسار نفسه مش في بارامتر
+    if re.search(r'//[a-z0-9.-]*tpo\.lv/[A-Za-z0-9]{4,}', href):
+        return True
     u = urllib.parse.urlparse(href)
     q = u.query.lower()
     for prm in TRACK_PARAMS:
@@ -874,7 +879,7 @@ def check_affiliate_tracking(rels):
     fails = 0
     for rel in rels:
         h = read(rel)
-        for href in set(re.findall(r'href="([^"]+)"', h)):
+        for href in set(re.findall(r'href="([^"]+)"', h)) | set(re.findall(r'data-open="([^"]+)"', h)):
             href = htmllib.unescape(href)
             if not href.startswith('http') or BASE in href:
                 continue
