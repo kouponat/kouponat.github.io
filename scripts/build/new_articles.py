@@ -27,6 +27,8 @@ STORES = [
         'site': 'https://sculorawear.com/',
         'video': '/video/sculora-ar.mp4',
         'poster': '/img/sculora-poster.jpg',
+        'video_en': '/video/sculora-en.mp4',
+        'poster_en': '/img/sculora-poster-en.jpg',
         'prods': [
             ('/img/sculora-prod-1.png', 'مشد سكولورا اليومي بخصر مرتفع من كتالوج المتجر',
              'SCULORA high-waist daily shapewear from the store catalogue',
@@ -82,6 +84,8 @@ STORES = [
         'site': 'https://laafii.com/',
         'video': '/video/laafii-ar.mp4',
         'poster': '/img/laafii-poster.jpg',
+        'video_en': '/video/laafii-en.mp4',
+        'poster_en': '/img/laafii-poster-en.jpg',
         'prods': [
             ('/img/laafii-poster.jpg', 'إطار من فيلم لايفي — قطعة من المتجر',
              'A frame from the Laafii film — a piece from the store',
@@ -143,6 +147,8 @@ STORES = [
         'site': 'https://alnjmahsa.com/',
         'video': '/video/najma-ar.mp4',
         'poster': '/img/najma-poster.jpg',
+        'video_en': '/video/najma-en.mp4',
+        'poster_en': '/img/najma-poster-en.jpg',
         'prods': [
             ('/img/alnjmah-prod-1.jpg', 'عباية سوداء نص كلوش شيفون مطبوعة بنقش الساكورا وشريط ملون — من كتالوج المتجر',
              'Black half-flare chiffon abaya printed with sakura and a coloured trim — from the store catalogue',
@@ -203,7 +209,9 @@ def num(n):
 
 
 def video_block(st, ar):
-    if not st['video'] or not ar:
+    vid = st['video'] if ar else st.get('video_en', '')
+    post = st['poster'] if ar else st.get('poster_en', '')
+    if not vid or not post:
         return ''
     alt = 'فيديو المتجر' if ar else 'Store film'
     cap = 'فيلم المتجر &middot; السعودية' if ar else 'Store film &middot; Saudi Arabia'
@@ -212,7 +220,7 @@ def video_block(st, ar):
             '  <source src="%s%s" type="video/mp4">\n</video>'
             '<button class="vplay" type="button" aria-label="%s"><span>&#9654;</span></button>'
             '<p class="vid-cap">%s</p></div>\n'
-            % (SITE, st['poster'], SITE, st['video'], play, cap))
+            % (SITE, post, SITE, vid, play, cap))
 
 
 def prod_grid(st, ar):
@@ -410,10 +418,10 @@ def ldjson(st, ar):
             {"@type": "Question", "name": q_en, "acceptedAnswer": {"@type": "Answer", "text": a_en}}
             for q_ar, q_en, a_ar, a_en in st['faq']]},
     ]
-    if st['video']:
+    if st.get('video_en'):
         graph.append({"@type": "VideoObject", "name": "%s %s" % (st['store_en'], st['code']),
-                      "description": desc, "thumbnailUrl": SITE + st['poster'],
-                      "uploadDate": TODAY, "contentUrl": SITE + st['video'], "inLanguage": "en"})
+                      "description": desc, "thumbnailUrl": SITE + st['poster_en'],
+                      "uploadDate": TODAY, "contentUrl": SITE + st['video_en'], "inLanguage": "en"})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
 
