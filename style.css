@@ -3428,3 +3428,4 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 
 /* ٢٩ ديسمبر ٢٠٢٦ — زرار الحجز كلينك حقيقي بـrel */
 .btn-coupon[href]{display:block;text-decoration:none;text-align:center}
+.btn-coupon[href] .bc-1,.btn-coupon[href] .bc-2{display:block}
