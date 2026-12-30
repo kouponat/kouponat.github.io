@@ -269,7 +269,7 @@ def body(st, lang):
         name, pct, cat = st['ar_name'], ar(st['pct']), st['cat_ar']
         h1 = 'كود خصم %s %s ٢٠٢٧ — خصم %s٪ على %s' % (name, code, pct, cat)
         lead = ('كود <b>%s</b> بيخصم <b>%s٪</b> على طلبك من %s في السعودية. الكود مفعّل على حسابنا في كودماب ومتأكدين منه '
-                'النهاردة ٢٩ ديسمبر ٢٠٢٦، وطريقة التتبّع في كودماب بالكود نفسه — يعني مفيش لينك خاص ولا حاجة تتحط في السلة '
+                'في سلة حقيقية ٢٩ ديسمبر ٢٠٢٦، وطريقة التتبّع في كودماب بالكود نفسه — يعني مفيش لينك خاص ولا حاجة تتحط في السلة '
                 'غير الكود. سقف الخصم والشروط التفصيلية بتظهر على صفحة المتجر عند الدفع، وبنكتب هنا بس اللي شفناه بعيننا.'
                 ) % (code, pct, name)
         meta = '<p class="meta-row"><span>الكود من لوحة كودماب ٢٩ ديسمبر ٢٠٢٦</span><span>آخر تحديث <b>٢٠٢٦-١٢-٢٩</b></span></p>'
@@ -304,7 +304,7 @@ def body(st, lang):
         name, pct, cat = st['en_name'], str(st['pct']), st['cat_en']
         h1 = '%s Coupon Code %s 2027 — %s%% Off %s' % (name, code, pct, cat.title())
         lead = ('Code <b>%s</b> takes <b>%s%%</b> off your order at %s in Saudi Arabia. The code is active on our CodeMap '
-                'account and was checked today, 29 December 2026. CodeMap tracks by the code itself, so there is no '
+                'account and was checked in a real cart on 29 December 2026. CodeMap tracks by the code itself, so there is no '
                 'special link and nothing but the code goes in the cart. The discount cap and the full terms are on the '
                 'store page at checkout; we only print what we have seen ourselves.') % (code, pct, name)
         meta = '<p class="meta-row"><span>Code from the CodeMap dashboard, 29 December 2026</span><span>Last updated <b>2026-12-29</b></span></p>'
@@ -410,6 +410,11 @@ def apply_facts(html, st, lang):
     if st.get('verified'):
         html = html.replace('2026-12-29', st.get('iso', '2026-12-30'))
         html = html.replace('٢٩ ديسمبر ٢٠٢٦', '٣٠ ديسمبر ٢٠٢٦')
+        # تاريخ التحقق في الليد الإنجليزي والميتا لازم يطابق تاريخ سلة المتجر
+        vd_en = st.get('vd_en') or '29 December 2026'
+        html = html.replace('was checked today, 29 December 2026', 'was checked in a real cart on %s' % vd_en)
+        html = html.replace('Code from the CodeMap dashboard, 29 December 2026',
+                            'Code from the CodeMap dashboard, %s' % vd_en)
     if not st.get('verified'):
         html = html.replace('متحقق في سلة حقيقية · 2026-12-29', 'غير متحقق — لسه مااتجربش في سلة')
         html = html.replace('Verified in a real cart · 2026-12-29', 'Not verified yet — no real cart run')
@@ -418,6 +423,13 @@ def apply_facts(html, st, lang):
         # شيل سطر السلة من الـtooltip
         html = re.sub(r'<br>\s*(?:Cart|السلة):[^<]*', '', html)
         html = re.sub(r'<p class="coupon-hint coupon-exp"><b>(?:متحقق في سلة حقيقية|Checked in a real cart on)[^<]*</b>.*?</p>', '', html, flags=re.S)
+        # مش متحقق: ممنوع جملة بتقول إن الكود اتشاف في سلة، وممنوع «آخر تحديث» فاضي
+        html = re.sub(r'(Last updated|آخر تحديث) <b>\s*</b>', r'\1 <b>2026-12-30</b>', html)
+        html = re.sub(r'الكود مفعّل على حسابنا في كودماب ومتأكدين منه[^،]{0,30}،',
+                      'الكود مفعّل على حسابنا في كودماب بتاريخ ٣٠ ديسمبر ٢٠٢٦، ولسه مااتجربش في سلة حقيقية عندنا،', html, count=1)
+        html = html.replace('The code is active on our CodeMap account and was checked today, 29 December 2026.',
+                            'The code is active on our CodeMap account as of 30 December 2026, and we have not tested it '
+                            'in a real cart yet.')
     if exp:
         html = html.replace('مفيش تاريخ انتهاء معلن<br>', 'تاريخ الانتهاء: %s<br>' % exp)
         html = html.replace('No announced end date<br>', 'End date: %s<br>' % exp)
