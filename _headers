@@ -1,15 +1,6 @@
 # ترويسات الأمان — Cloudflare Pages
-# /* بيغطي كل المسارات: الصفحات العربية والإنجليزية والصور والملفات
+# /* بيغطي كل المسارات: الصفحات العربية والإنجليزية (/en/*) والصور والملفات
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
-  X-Frame-Options: DENY
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-
-# النسخة الإنجليزية — صريح (مغطى بـ /* برضه)
-/en/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
