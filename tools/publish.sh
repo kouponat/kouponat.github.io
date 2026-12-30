@@ -21,6 +21,9 @@ echo "== claims gate (rules-registry بند ١٣)"
 echo "   مفيش رقم ولا ادعاء يتبعت لمحمد قبل ما الوكيل المسؤول يتأكد منه بنفسه من المصدر."
 echo "   تقرير وكيل تاني مش مصدر — دليل مبدئي بس. لو التأكد مش ممكن: قول إنه غير متأكد أو متقولوش."
 
+echo "== language switch on every page (زر اللغة يوري اللغة اللي هتروحلها)"
+python3 tools/add_lang_switch.py
+
 echo "== prepublish check"
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"

@@ -315,11 +315,15 @@ def build_verified(items, today, lang):
              'name': 'أكواد متحقق منها' if lang == 'ar' else 'Verified codes', 'item': url}]}]}
     h, f = head(lang, title, desc, 'verified', ld)
     body = ('\n<section class="phero small"><div class="wrap narrow">\n'
-            '  <p class="crumbs"><a href="%s">%s</a> &larr; %s</p>\n'
+            '  <p class="crumbs"><a href="%s">%s</a> &larr; %s <a class="lang-switch" href="%s" hreflang="%s" lang="%s"><span class="ls-tgt" lang="%s">%s</span></a></p>\n'
             '  <h1>%s</h1>\n  <p class="lead">%s</p>\n  <p class="meta-row"><span>%s</span></p>\n'
             '</div></section>\n<div class="wrap narrow">\n'
             % (SITE + ('/' if lang == 'ar' else '/en/'), 'الرئيسية' if lang == 'ar' else 'Home',
-               'أكواد متحقق منها' if lang == 'ar' else 'Verified codes', h1, lead, stat))
+               'أكواد متحقق منها' if lang == 'ar' else 'Verified codes',
+               (SITE + '/en/verified') if lang == 'ar' else (SITE + '/verified'),
+               'en' if lang == 'ar' else 'ar', 'en' if lang == 'ar' else 'ar',
+               'en' if lang == 'ar' else 'ar', 'English' if lang == 'ar' else 'عربي',
+               h1, lead, stat))
     body += ('<div class="vgrid">' + ''.join(card(i, lang) for i in items) + '</div>\n') if items else ('<p>%s</p>\n' % empty)
     body += how
     body += '\n<p class="fine">%s</p>\n</div>\n' % ('بعض اللينكات على الموقع لينكات تابعة، والسعر اللي بتدفعه مش بيتغيّر.'

@@ -312,8 +312,9 @@ def body(st, lang):
                 'غير الكود. سقف الخصم والشروط التفصيلية بتظهر على صفحة المتجر عند الدفع، وبنكتب هنا بس اللي شفناه بعيننا.'
                 ) % (code, pct, name)
         meta = '<p class="meta-row"><span>الكود من لوحة كودماب ٢٩ ديسمبر ٢٠٢٦</span><span>آخر تحديث <b>٢٠٢٦-١٢-٢٩</b></span></p>'
-        crumbs = ('<p class="crumbs"><a href="%s/">الرئيسية</a> &larr; <a href="%s/sa">السعودية</a> &larr; كود خصم %s</p>'
-                  % (SITE, SITE, name))
+        crumbs = ('<p class="crumbs"><a href="%s/">الرئيسية</a> &larr; <a href="%s/sa">السعودية</a> &larr; كود خصم %s '
+                  '<a class="lang-switch" href="%s/en/%s" hreflang="en" lang="en"><span class="ls-tgt" lang="en">English</span></a></p>'
+                  % (SITE, SITE, name, SITE, slug))
         vcap = '<p class="cap">الفيلم من حسابنا على السوشيال — بيشرح الكود خطوة بخطوة.</p>'
         vlabel = 'فيديو: كود %s من %s' % (code, name)
         h2_use = 'إزاي تستخدم الكود من غير ما يضيع منك'
@@ -347,8 +348,9 @@ def body(st, lang):
                 'special link and nothing but the code goes in the cart. The discount cap and the full terms are on the '
                 'store page at checkout; we only print what we have seen ourselves.') % (code, pct, name)
         meta = '<p class="meta-row"><span>Code from the CodeMap dashboard, 29 December 2026</span><span>Last updated <b>2026-12-29</b></span></p>'
-        crumbs = ('<p class="crumbs"><a href="%s/en">Home</a> &larr; <a href="%s/en/sa">Saudi Arabia</a> &larr; %s coupon code</p>'
-                  % (SITE, SITE, name))
+        crumbs = ('<p class="crumbs"><a href="%s/en">Home</a> &larr; <a href="%s/en/sa">Saudi Arabia</a> &larr; %s coupon code '
+                  '<a class="lang-switch" href="%s/%s" hreflang="ar" lang="ar"><span class="ls-tgt" lang="ar">عربي</span></a></p>'
+                  % (SITE, SITE, name, SITE, slug))
         vcap = '<p class="cap">The film is from our own social account and walks through the code.</p>'
         vlabel = 'Video: %s code at %s' % (code, name)
         h2_use = 'How to use the code without losing it'

@@ -189,8 +189,13 @@ def page(c, lang):
     else:
         sibling = ('<h2>%s too</h2>\n  <p><a class="btn" href="%s/en/%s">See %s hotels</a> — same way: '
                    'you pick the hotel and dates on Agoda.</p>' % (other_city_en, SITE, other, other_city_en))
-    crumbs = ('<p class="crumbs"><a href="%s">%s</a> &larr; %s</p>' %
-              (home, 'الرئيسية' if ar else 'Home', ('فنادق %s' % city) if ar else ('%s hotels' % city)))
+    _sw_href = (SITE + '/en/' + slug) if ar else (SITE + '/' + slug)
+    _sw_hl = 'en' if ar else 'ar'
+    _sw_lab = 'English' if ar else 'عربي'
+    _sw = ('<a class="lang-switch" href="%s" hreflang="%s" lang="%s"><span class="ls-tgt" lang="%s">%s</span></a>'
+           % (_sw_href, _sw_hl, _sw_hl, _sw_hl, _sw_lab))
+    crumbs = ('<p class="crumbs"><a href="%s">%s</a> &larr; %s %s</p>' %
+              (home, 'الرئيسية' if ar else 'Home', ('فنادق %s' % city) if ar else ('%s hotels' % city), _sw))
     body = '''<section class="phero"><div class="wrap narrow">
   %s
   <div class="phero-head"><h1>%s</h1></div>
