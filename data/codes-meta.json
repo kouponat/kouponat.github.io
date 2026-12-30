@@ -1,6 +1,6 @@
 {
  "_comment": "Single source for the verification badge, the JSON-LD dates and the updates page. verified_on is the date the code was tested in a real cart (or null where it was never tested); it must match the line in verification/VERIFICATION.md. cap = أقصى خصم/كاش باك بالعملة الأساسية للمتجر؛ البوابة (فحص ١٥) بتقارن بيه جدول الحقائق في الصفحة.",
- "updated": "2026-12-26",
+ "updated": "2026-12-30",
  "codes": [
   {
    "slug": "qasralawani",
@@ -207,6 +207,22 @@
    "name_ar": "عسل عزران",
    "name_en": "Azran Honey",
    "cap": 100.0
+  },
+  {
+   "slug": "eseven-store",
+   "code": "CM6X",
+   "verified_on": "2026-12-30",
+   "kind": "cart",
+   "expires": "2027-12-30",
+   "cap": 1000
+  },
+  {
+   "slug": "metal-art",
+   "code": "CM6Y",
+   "verified_on": null,
+   "kind": "code",
+   "expires": "2027-12-30",
+   "cap": 10000
   }
  ]
 }
