@@ -424,6 +424,11 @@ def apply_facts(html, st, lang):
         html = re.sub(r'<b>تاريخ الانتهاء:</b> مفيش تاريخ انتهاء معلن[^<]*',
                       '<b>تاريخ الانتهاء:</b> %s' % exp, html)
         html = re.sub(r'<b>End date:</b> none announced[^<]*', '<b>End date:</b> %s' % exp, html)
+        # الـFAQ كان بيقول «مفيش تاريخ انتهاء معلن» في نفس الصفحة اللي فيها تاريخ انتهاء — تناقض
+        html = html.replace('مفيش تاريخ انتهاء معلن على لوحة كودماب النهاردة. لو العرض اتوقف، الكود بيتشال من الصفحة في نفس اليوم.',
+                            'الكود مسجّل على لوحة كودماب بصلاحية: %s. لو العرض اتوقف قبل كده، الكود بيتشال من الصفحة في نفس اليوم.' % exp)
+        html = html.replace('No end date is announced on the CodeMap dashboard today. If the offer stops, the code comes off this page the same day.',
+                            'The code is listed on the CodeMap dashboard with a validity from %s. If the offer stops earlier, the code comes off this page the same day.' % exp)
     if terms:
         extra = ''.join('<li>%s</li>' % t.replace('**', '') for t in terms)
         html = html.replace('</ul>', extra + '</ul>', 1)
