@@ -201,7 +201,8 @@ def main():
     # استثناءات مقصودة: كود مش متحقق عندنا ومينفعش ياخد شارة تحقق من السجل
     OVERRIDES = {
         'metal-art': {'kind': 'code', 'badge': 'unverified', 'verified_on': None, 'score': 40,
-                      'note': 'غير متحقق — لسه مااتجربش في سلة'},
+                      'note': 'غير متحقق — لسه مااتجربش في سلة', 'expires': '2027-12-30'},
+        'eseven-store': {'expires': '2027-12-30'},
     }
     for store in stores:
         for row in store['rows']:
