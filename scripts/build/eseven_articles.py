@@ -266,13 +266,18 @@ def body_ar():
              'بيشتغل على طلب واحد حتى لو فيه قطعة واحدة. ولو عايز تجرب الاتنين، جرّبهم في نفس السلة وشوف الإجمالي مع '
              'مين أقل — مش كل المتاجر بتخلي العرض التلقائي والكود يشتغلوا مع بعض.</p>')
 
-    p.append('<h2>من فيلم المتجر: ثلاث لقطات</h2>')
-    p.append(figure('/img/eseven-film-ar-1.jpg', 'إطار من فيلم ايسيفن استور — حذاء رياضي',
-                    'إطار من فيلم ايسيفن استور — حذاء رياضي من اللي بيبيعه المتجر، ومفيش سعر على الصورة.', True))
-    p.append(figure('/img/eseven-film-ar-2.jpg', 'إطار تاني من فيلم ايسيفن استور — شوز',
-                    'إطار تاني من فيلم المتجر نفسه — شوز من معروضاته، ومفيش سعر على الصورة.', True))
-    p.append(figure('/img/eseven-film-ar-3.jpg', 'إطار من فيلم ايسيفن استور — عرض المتجر لتسعة في المية',
-                    'إطار من فيلم المتجر بيقول فيه إن عرضه تسعة في المية لقطعتين أو أكثر — ده كلام المتجر عن عرضه.', True))
+    p.append('<h2>من كتالوج ايسيفن استور: ثلاث قطع</h2>')
+    p.append('<p>الصور دي من كتالوج ايسيفن استور نفسه، مش من فيلم من تصميمنا: كل صورة على خلفية بيضا، من غير سعر ومن '
+             'غير أي كتابة من عندنا. الوصف بيقول اللي الصورة بتوريه، والاسم اللي في المتجر مكتوب جنبه.</p>')
+    p.append(figure('/img/eseven-prod-1.jpg', 'حذاء ماراثون للجري أسود من كتالوج ايسيفن استور',
+                    'حذاء ماراثون للجري بخامة شبكية ونعل سميك — من كتالوج المتجر، ومفيش سعر على الصورة. '
+                    'المتجر بيسميه «حذاء ماراثون للجري 450 اسود غامق».', True))
+    p.append(figure('/img/eseven-prod-2.jpg', 'حذاء جري رمادي بنعل شفاف من كتالوج ايسيفن استور',
+                    'حذاء جري بخامة شبكية محبوكة ونعل شفاف — من كتالوج المتجر، ومفيش سعر على الصورة. '
+                    'المتجر بيسميه «حذاء الجري ييزي بوست 350 v2».', True))
+    p.append(figure('/img/eseven-prod-3.jpg', 'حذاء رياضي بنعل هوائي من كتالوج ايسيفن استور',
+                    'حذاء رياضي بنعل هوائي وخامات مختلطة — من كتالوج المتجر، ومفيش سعر على الصورة. '
+                    'المتجر بيسميه «حذاء نايك إير ماكس 1».', True))
 
     p.append('<h2>إمتى الكود مش هيبقى أحسن حاجة في السلة</h2>')
     p.append('<p>بما إن الكود بيستبعد المخفّض، السلة اللي كلها قطع مخفّضة هتطلع بنفس السعر قبل الكود وبعده. قبل ما تفرح '
@@ -286,7 +291,7 @@ def body_ar():
 
     p.append('<h2>إزاي تقرا صفحة المنتج قبل ما تضيفها للسلة</h2>')
     p.append('<p>في صفحة الحذاء أربع حاجات أهم من الصور: المقاسات المتاحة فعليًا وقتها، الخامة (شبك ولا جلد ولا صوف)، نوع النعل (رياضي أو كاجوال)، وهل القطعة مقاس رجالي ولا نسائي — لأن نفس الشكل بيتعمل في الاتنين بمقاسات مختلفة. الصور بتتصور بإضاءة ومقاس مش دايمًا زي اللي هيوصلك، والوصف أدق.</p>')
-    p.append('<p>ولو الصورة فيها سعر أو كتابة مش من المتجر، متعتمدش عليها. الصور اللي في المقال ده كلها إطارات من فيلم المتجر نفسه، ومفيش سعر على أي واحدة فيها.</p>')
+    p.append('<p>ولو الصورة فيها سعر أو كتابة مش من المتجر، متعتمدش عليها. الصور اللي في المقال ده كلها من كتالوج المتجر نفسه، ومفيش سعر على أي واحدة فيها.</p>')
 
     p.append('<h2>حاجات مش متأكدين منها</h2>')
     p.append('<ul>\n'
@@ -400,13 +405,19 @@ def body_en():
              'piece in it. If you want to compare, try both in the same cart and keep the lower total — not every store '
              'lets an automatic promotion and a code work together.</p>')
 
-    p.append('<h2>From the store film: three frames</h2>')
-    p.append(figure('/img/eseven-film-en-1.jpg', 'A frame from the Eseven Store film — a sports shoe',
-                    'A frame from the Eseven Store film — a sports shoe the store sells, with no price on the picture.', False))
-    p.append(figure('/img/eseven-film-en-2.jpg', 'A second frame from the Eseven Store film — a shoe',
-                    'A second frame from the store film itself — a shoe from what it offers, with no price on the picture.', False))
-    p.append(figure('/img/eseven-film-en-3.jpg', 'A frame from the Eseven Store film — the store\'s nine percent offer',
-                    'A frame from the store film stating its own nine percent offer for two items or more — the store speaking about its promotion.', False))
+    p.append('<h2>From the Eseven Store catalogue: three pieces</h2>')
+    p.append('<p>These pictures come from the Eseven Store catalogue itself, not from a film we produced: each one on a '
+             'white background, with no price and no wording of ours. The caption says what the picture shows, and the '
+             'name the store lists it under sits next to it.</p>')
+    p.append(figure('/img/eseven-prod-1.jpg', 'A black marathon running shoe from the Eseven Store catalogue',
+                    'A marathon running shoe with a mesh upper and a thick sole — from the store catalogue, with no price on '
+                    'the picture. The store lists it as "Marathon running shoe 450, dark black".', False))
+    p.append(figure('/img/eseven-prod-2.jpg', 'A grey running shoe with a translucent sole from the Eseven Store catalogue',
+                    'A running shoe with a knitted mesh upper and a translucent sole — from the store catalogue, with no '
+                    'price on the picture. The store lists it as "Yeezy Boost 350 v2 running shoe".', False))
+    p.append(figure('/img/eseven-prod-3.jpg', 'A trainer with an air sole from the Eseven Store catalogue',
+                    'A trainer with an air sole and mixed materials — from the store catalogue, with no price on the '
+                    'picture. The store lists it as "Nike Air Max 1".', False))
 
     p.append('<h2>When the code is not the best thing in the cart</h2>')
     p.append('<p>Because the code excludes discounted items, a cart made entirely of marked-down pieces comes out at the same '
@@ -430,7 +441,7 @@ def body_en():
              'same shape is made in both, in different sizing. Photos are shot with lighting and on a fit that will not always '
              'match what arrives; the description is more reliable.</p>')
     p.append('<p>If a picture carries a price or writing that did not come from the store, do not rely on it. Every picture in this '
-             'article is a frame from the store\'s own film, and none of them carries a price.</p>')
+             'article comes from the store\'s own catalogue, and none of them carries a price.</p>')
 
     p.append('<h2>What we have not confirmed</h2>')
     p.append('<ul>\n'
