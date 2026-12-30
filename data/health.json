@@ -1,26 +1,31 @@
 {
- "generated_at": "2026-12-30T13:36:15+00:00",
- "count": 63,
- "ok": 50,
+ "generated_at": "2026-12-30T23:14:36+00:00",
+ "count": 65,
+ "ok": 48,
  "unverified": [
-  "6th-street",
   "adidas",
+  "asos",
   "hm",
   "khedab",
+  "lg",
   "namshi",
   "namshi-saudi",
   "namshi-uae",
   "nazih",
-  "next",
   "noon",
   "noon-egypt",
   "noon-saudi",
+  "shein"
+ ],
+ "broken": [
+  "mamas-and-papas",
+  "mamas-and-papas-uae",
+  "next",
   "victorias-secret"
  ],
- "broken": [],
  "stores": [
   {
-   "status": "unverified",
+   "status": "ok",
    "slug": "6th-street",
    "name": null,
    "langs": [
@@ -29,12 +34,12 @@
    ],
    "link": "https://go.urtrackinglink.com/aff_c?offer_id=2020&aff_id=170265&url=https%3A%2F%2Fwww.aivi.com%2F&sub_id1=6th-street-ar",
    "attribution": "tracked",
-   "http": 403,
-   "ok": false,
-   "error": "http error",
+   "http": 200,
+   "ok": true,
+   "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -51,7 +56,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -68,7 +73,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -85,7 +90,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -102,7 +107,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -119,12 +124,12 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
    "slug": "alnjmah",
-   "name": null,
+   "name": "عبايات النجمة",
    "langs": [
     "ar",
     "en"
@@ -134,9 +139,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
-   "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "code": "CM6O",
+   "verified_on": "2026-12-29",
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -148,15 +153,15 @@
    ],
    "link": "https://www.amazon.ae/?tag=103e52-21",
    "attribution": "tracked",
-   "http": 202,
+   "http": 200,
    "ok": true,
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "asos",
    "name": null,
    "langs": [
@@ -165,12 +170,12 @@
    ],
    "link": "https://go.urtrackinglink.com/aff_c?offer_id=1903&aff_id=170265&url=https%3A%2F%2Fwww.asos.com%2Fwomen%2F&sub_id1=asos-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": null,
+   "ok": false,
+   "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -187,7 +192,24 @@
    "error": null,
    "code": "CM6C2",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "bellora",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://bellorasa.com/",
+   "attribution": "unknown",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -204,7 +226,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -221,7 +243,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -238,7 +260,7 @@
    "error": null,
    "code": "CF25",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -254,7 +276,7 @@
    "error": null,
    "code": "OM520",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -270,7 +292,7 @@
    "error": null,
    "code": "CM6Q",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -286,7 +308,7 @@
    "error": null,
    "code": "C55",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -302,7 +324,7 @@
    "error": null,
    "code": "T17",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -319,7 +341,7 @@
    "error": null,
    "code": "CM6X",
    "verified_on": "2026-12-30",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -329,14 +351,14 @@
     "ar",
     "en"
    ],
-   "link": "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2F&subid=kouponat-eyewa",
+   "link": "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fsa-ar%2F&subid=kouponat-eyewa",
    "attribution": "unknown",
    "http": 200,
    "ok": true,
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -353,7 +375,7 @@
    "error": null,
    "code": "CM62",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -370,7 +392,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -387,7 +409,7 @@
    "error": null,
    "code": "CM6AN",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -404,7 +426,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -421,7 +443,7 @@
    "error": "no link",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -438,10 +460,10 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "lg",
    "name": null,
    "langs": [
@@ -450,12 +472,12 @@
    ],
    "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=dbdf89ec&chan=lg-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": 403,
+   "ok": false,
+   "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -471,7 +493,7 @@
    "error": null,
    "code": "CM6HC",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -488,10 +510,10 @@
    "error": null,
    "code": "LA",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
-   "status": "ok",
+   "status": "broken",
    "slug": "mamas-and-papas",
    "name": null,
    "langs": [
@@ -499,15 +521,15 @@
    ],
    "link": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265&sub_id1=mamas-and-papas-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": 404,
+   "ok": false,
+   "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
-   "status": "ok",
+   "status": "broken",
    "slug": "mamas-and-papas-uae",
    "name": null,
    "langs": [
@@ -516,12 +538,12 @@
    ],
    "link": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265&sub_id1=mamas-and-papas-uae-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": 404,
+   "ok": false,
+   "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -538,7 +560,7 @@
    "error": null,
    "code": "CM6Y",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -554,7 +576,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -570,7 +592,7 @@
    "error": null,
    "code": "CM6AO",
    "verified_on": "2026-12-28",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -586,7 +608,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -603,7 +625,7 @@
    "error": null,
    "code": "MOTASUQ",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -620,7 +642,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -637,7 +659,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -654,7 +676,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -671,7 +693,7 @@
    "error": null,
    "code": "CM6L",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -687,7 +709,7 @@
    "error": "TimeoutError",
    "code": "C5M18",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -704,7 +726,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -721,7 +743,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -737,7 +759,7 @@
    "error": null,
    "code": "CM6IF",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -754,7 +776,7 @@
    "error": null,
    "code": "na20",
    "verified_on": "2026-12-28",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -771,10 +793,10 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
-   "status": "unverified",
+   "status": "broken",
    "slug": "next",
    "name": null,
    "langs": [
@@ -783,12 +805,12 @@
    ],
    "link": "https://go.urtrackinglink.com/aff_c?offer_id=2010&aff_id=170265&url=https%3A%2F%2Fwww.next.ae%2Fen%2Fwomen&sub_id1=next-ar",
    "attribution": "tracked",
-   "http": 403,
+   "http": 404,
    "ok": false,
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -805,7 +827,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -821,7 +843,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -838,7 +860,7 @@
    "error": "TimeoutError",
    "code": "34MN8",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "unverified",
@@ -855,7 +877,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -871,7 +893,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -887,7 +909,7 @@
    "error": null,
    "code": "8AFR",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -903,7 +925,7 @@
    "error": null,
    "code": "ADM77",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -920,10 +942,10 @@
    "error": null,
    "code": "CM61",
    "verified_on": "2026-12-29",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "shein",
    "name": null,
    "langs": [
@@ -932,12 +954,12 @@
    ],
    "link": "https://go.urtrackinglink.com/aff_c?offer_id=2037&aff_id=170265&url=https%3A%2F%2Far.shein.com%2F%3Fclick_id%3D{transaction_id}&sub_id1=shein-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": 403,
+   "ok": false,
+   "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -954,7 +976,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -971,7 +993,7 @@
    "error": null,
    "code": "LA11",
    "verified_on": "2026-12-24",
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -988,7 +1010,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -1005,7 +1027,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -1022,7 +1044,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -1038,7 +1060,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
    "status": "ok",
@@ -1055,10 +1077,10 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
   },
   {
-   "status": "unverified",
+   "status": "broken",
    "slug": "victorias-secret",
    "name": null,
    "langs": [
@@ -1067,12 +1089,29 @@
    ],
    "link": "https://go.urtrackinglink.com/aff_c?offer_id=1648&aff_id=170265&url=https%3A%2F%2Fwww.victoriassecret.ae%2Fen%2Fvictorias-secret%2Fshop-bras&sub_id1=victorias-secret-ar",
    "attribution": "tracked",
-   "http": 403,
+   "http": 404,
    "ok": false,
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-30T13:36:15+00:00"
+   "checked_at": "2026-12-30T23:14:36+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "zukhrf",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://zukhrf.com?a_aid=664d0203263e9&a_cid=8b1f2ab1&chan=zukhrf-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2026-12-30T23:14:36+00:00"
   }
  ]
 }
