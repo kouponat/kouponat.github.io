@@ -198,6 +198,16 @@ def main():
                                  r['status'] == 'expired', -(r['score'] or 0)))
         stores.append({'slug': slug, 'rows': rows})
 
+    # استثناءات مقصودة: كود مش متحقق عندنا ومينفعش ياخد شارة تحقق من السجل
+    OVERRIDES = {
+        'metal-art': {'kind': 'code', 'badge': 'unverified', 'verified_on': None, 'score': 40,
+                      'note': 'غير متحقق — لسه مااتجربش في سلة'},
+    }
+    for store in stores:
+        for row in store['rows']:
+            if store['slug'] in OVERRIDES:
+                row.update(OVERRIDES[store['slug']])
+
     os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
     with open(os.path.join(ROOT, 'data', 'codes.json'), 'w', encoding='utf-8') as f:
         json.dump(stores, f, ensure_ascii=False, separators=(',', ':'))
