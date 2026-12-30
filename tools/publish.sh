@@ -38,7 +38,7 @@ add_files=""
 for f in $files; do [ -e "$f" ] && add_files="$add_files $f"; done
 [ -n "$add_files" ] && git add -A -- $add_files
 git commit -q -m "$msg"
-export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cq_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/kouponat-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 git fetch -q origin
 git rebase origin/main >/dev/null
 git push -q origin HEAD:main

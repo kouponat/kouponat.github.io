@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export KOUPONAT_REPO="$PWD"
 
-export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cq_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/kouponat-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 
 git fetch -q origin
 ahead=$(git rev-list --count origin/main..HEAD)
