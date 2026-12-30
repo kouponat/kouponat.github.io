@@ -70,12 +70,12 @@ STORES = [
         'code': 'CM6X',
         'pct': 12,
         'ar_name': 'ايسيفن استور',
-        'en_name': 'ESEVEN STORE',
+        'en_name': 'Eseven Store',
         'site': 'https://eseven-store.com/',
         'logo': '/img/eseven-logo.png', 'logo_w': 240, 'logo_h': 171,
         'logo_alt_ar': 'شعار ايسيفن استور',
         'logo_alt_en': 'ESEVEN STORE logo',
-        'cat_ar': 'أحذية وأزياء', 'cat_en': 'shoes and fashion',
+        'cat_ar': 'أحذية رياضية وكاجوال', 'cat_en': 'sports and casual shoes',
         'video': '',
         'prods': [],
         'cart': ('٤٣٠٫٠٠', '٣٧٨٫٤٠', '٥١٫٦٠', '430.00', '378.40', '51.60'),
@@ -85,6 +85,12 @@ STORES = [
         'exp_ar': '٣٠ ديسمبر ٢٠٢٦ → ٣٠ ديسمبر ٢٠٢٧', 'exp_en': '30 December 2026 → 30 December 2027',
         'terms_ar': ['أقل خصم ١٫٠٠ ر.س، وأقصى خصم ١٠٠٠٫٠٠ ر.س.', 'شحن مجاني مع الكود.', 'الكود **بيستبعد المنتجات المخفّضة** — الخصم بيظهر على القطع بسعرها الكامل.'],
         'terms_en': ['Minimum discount 1.00 SAR, maximum 1000.00 SAR.', 'Free shipping with the code.', 'The code **excludes discounted items** — the discount shows on full-price pieces.'],
+        'about_ar': 'ايسيفن استور متجر سعودي، وأغلب اللي في كتالوجه أحذية: أحذية رياضية وكاجوال رجالية ونسائية (أون كلاود وأسيكس وألو وأير ماكس وكعوب). '
+                    'وفيه أقسام تانية على الموقع غير الأحذية — مش بنأكد إن فيها منتجات فعلية، واللي تشوفه في المتجر وقتها هو المرجع. '
+                    'الصفحة دي بتخص كود الخصم بتاعه على كودماب، ومكتوب فيها الكود وشروطه من غير أي أرقام أسعار.',
+        'about_en': 'Eseven Store is a Saudi store, and most of its catalogue is shoes: men’s and women’s sports and casual pairs (On Cloud, Asics, Alo, Air Max, heels). '
+                    'The site also carries other sections beyond shoes — we do not claim they hold live products, and what you see in the store at the time is the reference. '
+                    'This page covers its CodeMap discount code: the code and its terms, with no prices.',
         'note_ar': 'المتجر نفسه عنده عرض «٩٪ لو اشتريت قطعتين أو أكثر» — كودنا ١٢٪ أعلى منه، والكود بيتحسب على الطلب.',
         'note_en': 'The store runs its own “9% when you buy two or more” offer. Our code is 12% and is higher, and it is calculated on the order.',
     },
@@ -283,7 +289,7 @@ def body(st, lang):
                  'الكود مش بيتنشر في كومنتات على حسابات المتجر — كودماب بيلغي العمولة في الحالة دي، والكود بيبقى مش مفعّل.',
                  'لو الكود رفض، ابعتي لنا رسالة من صفحة <a href="%s/contact">اتصل بنا</a> واحنا بنراجع مع كودماب.' % SITE]
         h2_about = 'المتجر بيبيع إيه'
-        about = ('%s متجر سعودي متخصص في %s. الصفحة دي بتخص كود الخصم بتاعه على كودماب، ومكتوب فيها الكود وشروطه من غير أي '
+        about = st.get('about_ar') or ('%s متجر سعودي متخصص في %s. الصفحة دي بتخص كود الخصم بتاعه على كودماب، ومكتوب فيها الكود وشروطه من غير أي '
                  'أرقام أسعار — الأسعار بتتغيّر، واللي بيتبقى صح هو الكود والشرط.' % (name, cat))
         h2_faq = 'أسئلة بتتكرر'
         faq = [('الكود بيشتغل على كل المنتجات؟',
@@ -317,8 +323,8 @@ def body(st, lang):
                  'The code must not be posted in comments on the store own accounts — CodeMap voids the commission in that case and the code stops working.',
                  'If the code is rejected, message us from the <a href="%s/en/contact">contact page</a> and we will check with CodeMap.' % SITE]
         h2_about = 'What the store sells'
-        about = ('%s is a Saudi store focused on %s. This page covers its CodeMap discount code: the code and its terms, with '
-                 'no prices at all — prices move, and what stays true is the code and the condition.') % (name, cat)
+        about = st.get('about_en') or (('%s is a Saudi store focused on %s. This page covers its CodeMap discount code: the code and its terms, with '
+                 'no prices at all — prices move, and what stays true is the code and the condition.') % (name, cat))
         h2_faq = 'Common questions'
         faq = [('Does the code work on everything?',
                 'On the products the store does not treat as already discounted. If a product does not take the code, the discount simply will not appear in the cart — the code still works, that product is excluded.'),
