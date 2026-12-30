@@ -223,6 +223,18 @@
    "kind": "code",
    "expires": "2027-12-30",
    "cap": 10000
+  },
+  {
+   "slug": "bellora",
+   "code": "CM6R",
+   "verified_on": "2026-12-30",
+   "kind": "cart",
+   "cap": null,
+   "markets": [
+    "السعودية"
+   ],
+   "note": "١٥٪ على الصافي قبل الضريبة · الكود بيحتاج تسجيل دخول",
+   "login": true
   }
  ]
 }

@@ -117,6 +117,45 @@ STORES = [
         'note_ar': 'الكود **CM6Y** مستخدم عندنا كمان على تفاصل ستور بنسبة مختلفة — دي صفحة فن المعادن بنسبتها هي (١٠٪)، والنسبتين مش بيتجمعوا ومش بيتنقلوا بين المتجرين.',
         'note_en': 'The same **CM6Y** code is also used on our Tfasel Stor page at a different rate. This is the Metal Art page with its own rate (10%); the two rates do not combine and do not carry across stores.',
     },
+    {
+        'slug': 'bellora',
+        'code': 'CM6R',
+        'pct': 15,
+        'ar_name': 'بيلورا',
+        'en_name': 'Bellora',
+        'site': 'https://bellorasa.com/',
+        'logo': '/img/bellora-logo.jpg', 'logo_w': 240, 'logo_h': 254,
+        'logo_alt_ar': 'شعار بيلورا',
+        'logo_alt_en': 'Bellora logo',
+        'cat_ar': 'مكياج وعطور وعناية بالبشرة', 'cat_en': 'makeup, fragrance and skincare',
+        'video': '',
+        'prods': [
+            ('/img/bellora-prod-3.jpg', 'قلم كحل بيلورا ١٠١ – أسود ناعم، صورة من كتالوج المتجر'),
+            ('/img/bellora-prod-1.webp', 'معطر جسم عود ملكي ٢٥٠ مل، صورة من كتالوج المتجر'),
+            ('/img/bellora-prod-2.webp', 'معطر جسم مسك إنجليزي ٢٥٠ مل، صورة من كتالوج المتجر'),
+        ],
+        'prods_en': [
+            ('/img/bellora-prod-3.jpg', 'Bellora kohl pencil 101 in soft black, picture from the store catalogue'),
+            ('/img/bellora-prod-1.webp', 'Royal Oud body mist 250 ml, picture from the store catalogue'),
+            ('/img/bellora-prod-2.webp', 'English Musk body mist 250 ml, picture from the store catalogue'),
+        ],
+        'cart': ('٤٦٠٫٠٠', '٣٩١٫٠٠', '٦٩٫٠٠', '460.00', '391.00', '69.00'),
+        'login': True,
+        'verified': True,
+        'iso': '2026-12-30',
+        'vd_ar': '٣٠ ديسمبر ٢٠٢٦', 'vd_en': '30 December 2026',
+        'exp_ar': '', 'exp_en': '',
+        'terms_ar': ['الكود **بيحتاج تسجيل دخول**: سجّل دخولك الأول، بعدين اكتب الكود في صفحة الدفع.',
+                     'الخصم **١٥٪ على الصافي قبل الضريبة**، ومفيش سقف اشتغل في السلة اللي جربناها.'],
+        'terms_en': ['The code **needs a signed-in account**: sign in first, then enter the code at checkout.',
+                     'The discount is **15% on the net before tax**, and no cap applied in the cart we tested.'],
+        'about_ar': 'بيلورا متجر سعودي متخصص في التجميل: مكياج (أقلام شفاه وكحل وحواجب)، عناية بالبشرة والشعر، عطور، معطرات جسم، عود ومبثوث، ولبان. '
+                    'الشحن عنده ٢٤–٤٨ ساعة، والتوصيل محلي وخليجي. الصفحة دي بتخص كود الخصم بتاعه، ومكتوب فيها الكود وشروطه من غير أي أرقام أسعار.',
+        'about_en': 'Bellora is a Saudi beauty store: makeup (lip, kohl and brow pencils), skincare and hair care, perfumes, body mists, oud and bakhoor, and luban. '
+                    'It ships in 24 to 48 hours, locally and across the Gulf. This page covers its discount code: the code and its terms, with no prices.',
+        'note_ar': 'كود المتجر نفسه `BYE26` كان أقوى من كودنا في ٢٨ ديسمبر ٢٠٢٦ فما نشرناش. النهاردة اتقاس تاني: ٤٦٠٫٠٠ ← ٤٤٥٫٠٠ بكود المتجر (حوالي ٣٪)، و٤٦٠٫٠٠ ← ٣٩١٫٠٠ بكودنا. مفيش اختبار عندنا بيقول إن الكود بيتجمع مع عروض المتجر التانية، فمش بنوعد بده.',
+        'note_en': 'The store own code `BYE26` beat ours on 28 December 2026, so we did not publish then. Measured again today: 460.00 to 445.00 with the store code (about 3%), and 460.00 to 391.00 with ours. We have no test showing the code stacks with the store other promotions, so we do not promise that.',
+    },
 ]
 
 AR_D = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
