@@ -30,6 +30,22 @@ def anchor(rel):
             % (url, hl, hl, hl, label))
 
 
+# repair: أي لينك زر لغة لسه فيه .html يتشال (الروابط على الموقع من غير امتداد)
+repaired = 0
+for base, dirs, names in os.walk(ROOT):
+    if '/.git' in base or 'node_modules' in base:
+        continue
+    for n in names:
+        if not n.endswith('.html'):
+            continue
+        p = os.path.join(base, n)
+        html = io.open(p, encoding='utf-8').read()
+        new = re.sub(r'(class="lang-switch" href="[^"]*)\.html"', r'\1"', html)
+        if new != html:
+            io.open(p, 'w', encoding='utf-8').write(new)
+            repaired += 1
+print('repaired:', repaired)
+
 changed, skipped = [], []
 for base, dirs, names in os.walk(ROOT):
     if '/.git' in base or 'node_modules' in base:
