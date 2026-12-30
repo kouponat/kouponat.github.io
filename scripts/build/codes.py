@@ -142,7 +142,7 @@ def main():
         add = added_on(name)
         rows = []
         for code in codes:
-            # ٢٩ ديسمبر ٢٠٢٦: الكود ممكن يتعرض بحروف صغيرة (cm6o) — المطابقة في السجل
+            # ٢٩ ديسمبر ٢٠٢٦: الكود ممكن يتعرض بحروف صغيرة (CM6O) — المطابقة في السجل
             # وفي الـmeta بتتعمل بالحروف الكبيرة، والعرض بيفضل زي ما هو.
             m = M.get((slug, code)) or M.get((slug, code.upper())) or {}
             cells0 = L.get(code) or L.get(code.upper()) or []

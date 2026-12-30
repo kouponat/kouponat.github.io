@@ -35,7 +35,7 @@ STORES = [
     },
     {
         'slug': 'laafii',
-        'code': 'cm6o',
+        'code': 'CM6O',
         'pct': 15,
         'ar_name': 'لايفي',
         'en_name': 'Laafii',
@@ -51,7 +51,7 @@ STORES = [
     },
     {
         'slug': 'alnjmah',
-        'code': 'cm6o',
+        'code': 'CM6O',
         'pct': 10,
         'ar_name': 'عبايات النجمة',
         'en_name': 'Alnijmah Abayas',

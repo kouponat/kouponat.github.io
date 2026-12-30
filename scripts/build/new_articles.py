@@ -3,7 +3,7 @@
 """مقالات سكولورا / لايفي / عبايات النجمة — عربي وإنجليزي.
 
 كل رقم هنا من سطر في verification/VERIFICATION.md (سجل ٢٩ ديسمبر ٢٠٢٦):
-سكولورا CM61 ١٢٩٫٠٠ ← ١١٦٫١٠ · لايفي cm6o ٤٢١٫٣٦ ← ٣٥٨٫١٦ · النجمة cm6o ٢٩٦٫٠٠ ← ٢٦٦٫٤٠.
+سكولورا CM61 ١٢٩٫٠٠ ← ١١٦٫١٠ · لايفي CM6O ٤٢١٫٣٦ ← ٣٥٨٫١٦ · النجمة CM6O ٢٩٦٫٠٠ ← ٢٦٦٫٤٠.
 مفيش سقف خصم ومفيش تاريخ انتهاء، لأن الاتنين مش معلنين — مكتوب كده صريح.
 التتبّع بكودماب بالكود نفسه (مفيش لينك تتبّع في اللوحة) — قرار main ٢٩ ديسمبر.
 """
@@ -75,7 +75,7 @@ STORES = [
     },
     {
         'slug': 'laafii',
-        'code': 'cm6o',
+        'code': 'CM6O',
         'pct_ar': '١٥٪', 'pct_en': '15%',
         'name_ar': 'لايفي', 'name_en': 'Laafii',
         'store_ar': 'لايفي', 'store_en': 'Laafii',
@@ -122,9 +122,9 @@ STORES = [
         'faq': [
             ('الكود بحروف كبيرة ولا صغيرة؟',
              'Is the code upper case or lower case?',
-             'الحرف الرابع في الكود هو O مش صفر. بنكتبه بحروف صغيرة cm6o لأن الصفر مش موجود في النسخة الصغيرة، '
+             'الحرف الرابع في الكود هو O مش صفر. بنكتبه بحروف صغيرة CM6O لأن الصفر مش موجود في النسخة الصغيرة، '
              'فمستحيل يتلخبط. الكود بالحروف الكبيرة والنسخة الصغيرة بيشتغلوا في السلة.',
-             'The fourth character is the letter O, not a zero. We show it in lower case as cm6o because lower case has no zero '
+             'The fourth character is the letter O, not a zero. We show it in lower case as CM6O because lower case has no zero '
              'to confuse it with. Both the upper case and the lower case version worked in the cart.'),
             ('الكود بيشتغل على العبايات؟',
              'Does the code work on abayas?',
@@ -138,7 +138,7 @@ STORES = [
     },
     {
         'slug': 'alnjmah',
-        'code': 'cm6o',
+        'code': 'CM6O',
         'pct_ar': '١٠٪', 'pct_en': '10%',
         'name_ar': 'عبايات النجمة', 'name_en': 'Alnijmah Abayas',
         'store_ar': 'عبايات النجمة', 'store_en': 'Alnijmah Abayas',
@@ -176,25 +176,25 @@ STORES = [
                     'and sets with matching scarves. Prices are in riyals and it sells inside Saudi Arabia.'),
         'prod_head_ar': 'من كتالوج المتجر: ثلاث قطع', 'prod_head_en': 'From the store catalogue: three pieces',
         'extra_ar': ('<h2>نفس الكود على متجرين: النسبة بتتغير</h2>\n'
-                     '<p>الكود <b>cm6o</b> مكتوب على كارت واحد عندنا، لكنه بيدي <b>١٥٪</b> في لايفي و<b>١٠٪</b> في عبايات النجمة. '
+                     '<p>الكود <b>CM6O</b> مكتوب على كارت واحد عندنا، لكنه بيدي <b>١٥٪</b> في لايفي و<b>١٠٪</b> في عبايات النجمة. '
                      'النسبة بتتحدد عند المتجر اللي بتشتري منه، مش عند الكود. في السلة اللي جربناها هنا نزل ١٠٪ بالظبط: '
                      '٢٩٦٫٠٠ ر.س بقت ٢٦٦٫٤٠ ر.س. لو جيت من صفحة لايفي وانت فاكر إنك هتاخد ١٥٪ هنا، هتتفاجئ — عشان كده بنكتبها صريحة.</p>\n'),
         'extra_en': ('<h2>The same code at two stores: the percentage changes</h2>\n'
-                     '<p>The code <b>cm6o</b> sits on one coupon card of ours, but it gives <b>15%</b> at Laafii and <b>10%</b> at '
+                     '<p>The code <b>CM6O</b> sits on one coupon card of ours, but it gives <b>15%</b> at Laafii and <b>10%</b> at '
                      'Alnijmah Abayas. The store you buy from sets the percentage, not the code. In the cart we tested here '
                      'exactly 10% came off: 296.00 SAR became 266.40 SAR. If you arrive from the Laafii page expecting 15% here, '
                      'you would be surprised — which is why we spell it out.</p>\n'),
         'faq': [
             ('ليه النسبة ١٠٪ مش ١٥٪ زي لايفي؟',
              'Why 10% here and not 15% like Laafii?',
-             'لأن النسبة بتتحدد عند المتجر. نفس الكود cm6o جربناه في السلة هنا ونزل ١٠٪، وجربناه في لايفي ونزل ١٥٪. '
+             'لأن النسبة بتتحدد عند المتجر. نفس الكود CM6O جربناه في السلة هنا ونزل ١٠٪، وجربناه في لايفي ونزل ١٥٪. '
              'الاتنين مسجلين في سجل التحقق عندنا.',
-             'Because the store sets the percentage. The same cm6o code came off at 10% in the cart here and at 15% at Laafii. '
+             'Because the store sets the percentage. The same CM6O code came off at 10% in the cart here and at 15% at Laafii. '
              'Both runs are recorded in our verification log.'),
             ('الكود بحروف كبيرة ولا صغيرة؟',
              'Is the code upper case or lower case?',
-             'الحرف الرابع O مش صفر، وبنكتبه بحروف صغيرة cm6o عشان مفيش صفر يشبهه.',
-             'The fourth character is O, not a zero, and we show it in lower case as cm6o so nothing looks like a zero.'),
+             'الحرف الرابع O مش صفر، والكود مكتوب بالحروف الكبيرة زي ما الشبكة أصدرته: CM6O.',
+             'The fourth character is O, not a zero, and the code is written in upper case as the network issued it: CM6O.'),
             ('إيه أقصى خصم أو تاريخ الانتهاء؟',
              'What is the cap or the expiry date?',
              'مفيش سقف معلن ومفيش تاريخ انتهاء مكتوب على الكارت، فمفيش رقم من عندنا.',
