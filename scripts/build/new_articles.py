@@ -447,13 +447,13 @@ def build_head(prefix, st, ar):
         desc = 'كود %s يخصم %s على إجمالي طلبك من %s، متحقق في سلة حقيقية يوم ٢٩ ديسمبر ٢٠٢٦.' % (st['code'], st['pct_ar'], st['store_ar'])
         title = '%s | الكود الصح' % h1
         lang_href = alt
-        lang_label = '<span class="ls-cur" lang="ar">العربية</span><span class="ls-sep">/</span><span class="ls-alt" lang="en">English</span>'
+        lang_label = '<span class="ls-tgt" lang="en">English</span>'
     else:
         h1 = '%s code %s: %s off your order' % (st['store_en'], st['code'], st['pct_en'])
         desc = 'The %s code takes %s off your order at %s, verified in a real cart on 29 December 2026.' % (st['code'], st['pct_en'], st['store_en'])
         title = h1
         lang_href = alt
-        lang_label = '<span class="ls-cur" lang="en">English</span><span class="ls-sep">/</span><span class="ls-alt" lang="ar">العربية</span>'
+        lang_label = '<span class="ls-tgt" lang="ar">عربي</span>'
 
     s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, s, count=1)
     s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc, s, count=1)

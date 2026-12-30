@@ -117,11 +117,9 @@ def build_head(prefix, ar):
     title = TITLE_AR if ar else TITLE_EN
     img = SITE + (POSTER_AR if ar else POSTER_EN)
     if ar:
-        lang_label = ('<span class="ls-cur" lang="ar">العربية</span><span class="ls-sep">/</span>'
-                      '<span class="ls-alt" lang="en">English</span>')
+        lang_label = '<span class="ls-tgt" lang="en">English</span>'
     else:
-        lang_label = ('<span class="ls-cur" lang="en">English</span><span class="ls-sep">/</span>'
-                      '<span class="ls-alt" lang="ar">العربية</span>')
+        lang_label = '<span class="ls-tgt" lang="ar">عربي</span>'
 
     s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, s, count=1)
     s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc, s, count=1)
