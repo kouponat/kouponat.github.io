@@ -3442,5 +3442,5 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 /* ٣٠ ديسمبر ٢٠٢٦ — الفيديو أعرض شوية على الموبايل (main): بياخد هامش الكارت
    بدل هامش الصفحة، من غير ما يخرج عن الكادر ومن غير ما تتغير نسبة ١٦:٩ */
 @media(max-width:640px){
-  .vwrap{margin-inline:-14px}
+  .vwrap{margin-inline:-14px;width:calc(100% + 28px);max-width:none}
 }
