@@ -65,6 +65,52 @@ STORES = [
         'cart': ('٢٩٦٫٠٠', '٢٦٦٫٤٠', '٢٩٫٦٠', '296.00', '266.40', '29.60'),
         'login': True,
     },
+    {
+        'slug': 'eseven-store',
+        'code': 'CM6X',
+        'pct': 12,
+        'ar_name': 'ايسيفن استور',
+        'en_name': 'ESEVEN STORE',
+        'site': 'https://eseven-store.com/',
+        'logo': '/img/eseven-logo.png', 'logo_w': 240, 'logo_h': 171,
+        'logo_alt_ar': 'شعار ايسيفن استور',
+        'logo_alt_en': 'ESEVEN STORE logo',
+        'cat_ar': 'أحذية وأزياء', 'cat_en': 'shoes and fashion',
+        'video': '',
+        'prods': [],
+        'cart': ('٤٣٠٫٠٠', '٣٧٨٫٤٠', '٥١٫٦٠', '430.00', '378.40', '51.60'),
+        'login': False,
+        'verified': True,
+        'vd_ar': '٣٠ ديسمبر ٢٠٢٦', 'vd_en': '30 December 2026',
+        'exp_ar': '٣٠ ديسمبر ٢٠٢٦ → ٣٠ ديسمبر ٢٠٢٧', 'exp_en': '30 December 2026 → 30 December 2027',
+        'terms_ar': ['أقل خصم ١٫٠٠ ر.س، وأقصى خصم ١٠٠٠٫٠٠ ر.س.', 'شحن مجاني مع الكود.', 'الكود **بيستبعد المنتجات المخفّضة** — الخصم بيظهر على القطع بسعرها الكامل.'],
+        'terms_en': ['Minimum discount 1.00 SAR, maximum 1000.00 SAR.', 'Free shipping with the code.', 'The code **excludes discounted items** — the discount shows on full-price pieces.'],
+        'note_ar': 'المتجر نفسه عنده عرض «٩٪ لو اشتريت قطعتين أو أكثر» — كودنا ١٢٪ أعلى منه، والكود بيتحسب على الطلب.',
+        'note_en': 'The store runs its own “9% when you buy two or more” offer. Our code is 12% and is higher, and it is calculated on the order.',
+    },
+    {
+        'slug': 'metal-art',
+        'code': 'CM6Y',
+        'pct': 10,
+        'ar_name': 'فن المعادن',
+        'en_name': 'Metal Art',
+        'site': 'https://metalartshops.com/',
+        'logo': '/img/metalart-logo.png', 'logo_w': 240, 'logo_h': 240,
+        'logo_alt_ar': 'شعار فن المعادن',
+        'logo_alt_en': 'Metal Art logo',
+        'cat_ar': 'ديكور معدني ولوحات', 'cat_en': 'metal wall art and decor',
+        'video': '',
+        'prods': [],
+        'cart': ('', '', '', '', '', ''),
+        'login': False,
+        'verified': False,
+        'vd_ar': '', 'vd_en': '',
+        'exp_ar': '٣٠ ديسمبر ٢٠٢٦ → ٣٠ ديسمبر ٢٠٢٧', 'exp_en': '30 December 2026 → 30 December 2027',
+        'terms_ar': ['أقل خصم ١٠٫٠٠ ر.س، وأقصى خصم ١٠٠٠٠٫٠٠ ر.س.', 'مفيش شحن مجاني مع الكود.', 'الكود **مش بيستبعد المنتجات المخفّضة** — بيشتغل عليها كمان.', 'حد الشخص ١٠٠٠ استخدام.'],
+        'terms_en': ['Minimum discount 10.00 SAR, maximum 10000.00 SAR.', 'No free shipping with the code.', 'The code **does not exclude discounted items** — it applies to them too.', 'Limit of 1000 uses per person.'],
+        'note_ar': 'الكود **CM6Y** مستخدم عندنا كمان على تفاصل ستور بنسبة مختلفة — دي صفحة فن المعادن بنسبتها هي (١٠٪)، والنسبتين مش بيتجمعوا ومش بيتنقلوا بين المتجرين.',
+        'note_en': 'The same **CM6Y** code is also used on our Tfasel Stor page at a different rate. This is the Metal Art page with its own rate (10%); the two rates do not combine and do not carry across stores.',
+    },
 ]
 
 AR_D = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -337,6 +383,49 @@ def body(st, lang):
        'prodblock': prodblock, 'h2_faq': h2_faq, 'faq': faq_html}
 
 
+
+def apply_facts(html, st, lang):
+    """يظبط الشارة وتاريخ الانتهاء والشروط من بيانات المتجر — بدل النص الثابت."""
+    if lang == 'ar':
+        vd = st.get('vd_ar', '')
+        badge_ok = 'متحقق في سلة حقيقية · %s' % vd
+        badge_no = 'غير متحقق — لسه مااتجربش في سلة'
+        exp = st.get('exp_ar', '')
+        terms = st.get('terms_ar', [])
+        note = st.get('note_ar', '')
+    else:
+        vd = st.get('vd_en', '')
+        badge_ok = 'Verified in a real cart · %s' % vd
+        badge_no = 'Not verified yet — no real cart run'
+        exp = st.get('exp_en', '')
+        terms = st.get('terms_en', [])
+        note = st.get('note_en', '')
+    # التاريخ: بدل النص الثابت ٢٩ ديسمبر في القالب
+    if st.get('verified'):
+        html = html.replace('2026-12-29', st.get('iso', '2026-12-30'))
+        html = html.replace('٢٩ ديسمبر ٢٠٢٦', '٣٠ ديسمبر ٢٠٢٦')
+    if not st.get('verified'):
+        html = html.replace('متحقق في سلة حقيقية · 2026-12-29', 'غير متحقق — لسه مااتجربش في سلة')
+        html = html.replace('Verified in a real cart · 2026-12-29', 'Not verified yet — no real cart run')
+        html = html.replace('٢٩ ديسمبر ٢٠٢٦', '')
+        html = html.replace('2026-12-29', '')
+        # شيل سطر السلة من الـtooltip
+        html = re.sub(r'<br>\s*(?:Cart|السلة):[^<]*', '', html)
+        html = re.sub(r'<p class="coupon-hint coupon-exp"><b>(?:متحقق في سلة حقيقية|Checked in a real cart on)[^<]*</b>.*?</p>', '', html, flags=re.S)
+    if exp:
+        html = html.replace('مفيش تاريخ انتهاء معلن<br>', 'تاريخ الانتهاء: %s<br>' % exp)
+        html = html.replace('No announced end date<br>', 'End date: %s<br>' % exp)
+        html = re.sub(r'<b>تاريخ الانتهاء:</b> مفيش تاريخ انتهاء معلن[^<]*',
+                      '<b>تاريخ الانتهاء:</b> %s' % exp, html)
+        html = re.sub(r'<b>End date:</b> none announced[^<]*', '<b>End date:</b> %s' % exp, html)
+    if terms:
+        extra = ''.join('<li>%s</li>' % t.replace('**', '') for t in terms)
+        html = html.replace('</ul>', extra + '</ul>', 1)
+    if note:
+        para = '<p class="coupon-hint">%s</p>' % note.replace('**', '')
+        html = html.replace('<h2>%s</h2>' % ('المتجر بيبيع إيه' if lang == 'ar' else 'What the store sells'), para + '<h2>%s</h2>' % ('المتجر بيبيع إيه' if lang == 'ar' else 'What the store sells'), 1)
+    return html
+
 CSSV = 'x'
 m = re.search(r'<link rel="stylesheet" href="/style\.css\?v=([0-9a-f]+)"', io.open(os.path.join(ROOT, 'clarks.html'), encoding='utf-8').read())
 if m:
@@ -345,7 +434,7 @@ if m:
 n = 0
 for st in STORES:
     for lang, rel in (('ar', st['slug'] + '.html'), ('en', 'en/' + st['slug'] + '.html')):
-        html = head(st, lang) + body(st, lang)
+        html = apply_facts(head(st, lang) + body(st, lang), st, lang)
         io.open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(html)
         n += 1
 print('wrote %d pages' % n)
