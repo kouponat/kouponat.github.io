@@ -134,6 +134,20 @@ def check_code_case():
                 out.append("%s: كود بحروف مختلفة «%s» بدل «%s»" % (p.relative_to(ROOT).as_posix(), tok, want))
     return out
 
+
+def check_badge_contradiction():
+    """صفحة بتقول «متحقق في سلة حقيقية» و«لسه مااتجربش» في نفس الوقت = تناقض يفقد الثقة."""
+    out = []
+    claims = ['مااتجربش في سلة', 'لسه مااتجرب', 'not been tested in a cart', 'have not tested it in a cart']
+    badges = ['متحقق في سلة حقيقية', 'Checked in a real cart', 'Verified in a real cart']
+    pages = sorted(ROOT.glob('*.html')) + sorted((ROOT / 'en').glob('*.html')) + \
+        sorted((ROOT / 'articles').glob('*.html')) + sorted((ROOT / 'en' / 'articles').glob('*.html'))
+    for p in pages:
+        t = p.read_text(encoding='utf-8')
+        if any(c in t for c in claims) and any(b in t for b in badges):
+            out.append("%s: بادج «متحقق» مع جملة «لسه مااتجربش»" % p.relative_to(ROOT).as_posix())
+    return out
+
 def main():
     findings = check_css()
     findings += check_code_case()
