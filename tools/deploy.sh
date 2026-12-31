@@ -26,6 +26,7 @@ python3 scripts/build/home_articles.py
 python3 scripts/build/store_article_cta.py
 python3 scripts/build/sitemap_priority.py
 python3 scripts/build/article_related.py
+python3 scripts/build/head_meta.py
 python3 scripts/build/counts.py
 python3 scripts/build/code_spans.py
 python3 scripts/build/articles_index.py
@@ -71,3 +72,6 @@ printf '%s\n' $changed | grep -v -E '(^|/)404\.html$' | python3 /workspace/koupo
 
 git log --oneline -1
 echo "deployed $ahead commit(s)"
+
+echo "== gh-pages (نسخة noindex لـkouponat.github.io)"
+bash tools/build_gh_pages.sh || echo "gh-pages: اتخطى (مش بلوكر للنشر)"
