@@ -649,6 +649,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   }
   bar.addEventListener('click',function(e){
     var b=e.target.closest('.cf-btn'); if(!b) return;
+    if(b.tagName==='A' && b.getAttribute('href')) return; /* links navigate to the country page */
     apply(b.getAttribute('data-c'));
   });
 })();
