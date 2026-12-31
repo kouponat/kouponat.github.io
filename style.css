@@ -3527,3 +3527,8 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .ml-band .ml-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:560px){.ml-band{padding:20px 0 4px}.ml-band .ml-card{padding:16px 14px}.ml-band button{width:100%}}
 
+
+/* store films: hide the overlay play button once the video is playing */
+.vwrap.playing .vplay{display:none}
+.vwrap.vport{max-width:380px;margin-inline:auto}
+.vwrap.vport video{aspect-ratio:9/16;max-height:78vh}

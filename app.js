@@ -1014,3 +1014,28 @@ var COUNTER_URL = '';
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build);}else{build();}
 })();
+
+/* store films hosted on our own server: the overlay play button must actually play */
+(function(){
+  function show(w,v){ if(w) w.classList.add('playing'); if(!v.hasAttribute('controls')) v.setAttribute('controls',''); }
+  function hide(w){ if(w) w.classList.remove('playing'); }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.vplay'):null;
+    if(b){
+      e.preventDefault();
+      var w=b.closest('.vwrap'); var v=w&&w.querySelector('video');
+      if(!v) return;
+      if(v.paused){ show(w,v); var p=v.play(); if(p&&p.catch) p.catch(function(){ hide(w); }); }
+      else { v.pause(); hide(w); }
+      return;
+    }
+    var t=e.target.closest?e.target.closest('.vwrap video'):null;
+    if(t && t.paused){ show(t.closest('.vwrap'),t); var q=t.play(); if(q&&q.catch) q.catch(function(){}); }
+  });
+  ['pause','ended'].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      var v=e.target;
+      if(v && v.tagName==='VIDEO') hide(v.closest('.vwrap'));
+    },true);
+  });
+})();
