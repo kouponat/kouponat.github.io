@@ -122,6 +122,8 @@ def check_code_case():
     pages = sorted(ROOT.glob('*.html')) + sorted((ROOT / 'en').glob('*.html')) + \
         sorted((ROOT / 'articles').glob('*.html')) + sorted((ROOT / 'en' / 'articles').glob('*.html')) + \
         sorted((ROOT / 'offers').glob('*.html')) + sorted((ROOT / 'en' / 'offers').glob('*.html'))
+    # عناوين الفيديوهات والكابشن بتتكتب في ملفات البيانات كمان، مش في HTML بس
+    pages += sorted((ROOT / 'data').glob('*.json'))
     for p in pages:
         if not p.exists():
             continue

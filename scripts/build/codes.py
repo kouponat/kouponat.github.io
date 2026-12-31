@@ -25,6 +25,21 @@ END = '<!-- code-ledger:end -->'
 TODAY = datetime.date.today()
 
 
+def official_case(rows):
+    """الحالة الرسمية للكود بتيجي من codes-meta.json، مش من نص الصفحة (٣١ ديسمبر ٢٠٢٦)."""
+    meta = {}
+    try:
+        for c in json.load(open(os.path.join(ROOT, 'data', 'codes-meta.json'), encoding='utf-8'))['codes']:
+            meta[c['code'].lower()] = c['code']
+    except Exception:
+        return rows
+    for r in rows:
+        want = meta.get(str(r.get('code', '')).lower())
+        if want:
+            r['code'] = want
+    return rows
+
+
 def read(p):
     with open(p, encoding='utf-8') as f:
         return f.read()
