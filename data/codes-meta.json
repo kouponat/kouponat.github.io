@@ -279,6 +279,17 @@
    "expires": "2027-12-27",
    "name_ar": "فلات فوت",
    "name_en": "Flat Foot"
+  },
+  {
+   "slug": "yesim",
+   "code": "YESIMX",
+   "verified_on": "2026-12-31",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "ييزيم",
+   "name_en": "Yesim",
+   "note": "الشرق الأوسط ٣ جيجا/٣٠ يوم: ١٦٫٥٠ ← ١٣٫٢٠ $ (خصم ٢٠٪)، والكمية ٢: ٣٣٫٠٠ ← ٢٦٫٤٠ — مفيش سقف"
   }
  ]
 }
