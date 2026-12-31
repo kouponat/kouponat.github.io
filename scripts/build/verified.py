@@ -265,7 +265,7 @@ def card(it, lang):
 
 def build_verified(items, today, lang):
     n = len(items)
-    stores = len({i['code'] for i in items})
+    stores = len({i.get('path') or i['code'] for i in items})
     if lang == 'ar':
         title = 'أكواد شغالة النهاردة ٢٠٢٧ — متحقق منها في سلة حقيقية'
         if len(title) > 60:

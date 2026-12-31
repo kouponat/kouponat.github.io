@@ -25,6 +25,7 @@ echo "== language switch on every page (زر اللغة يوري اللغة ال
 python3 tools/add_lang_switch.py
 
 echo "== prepublish check"
+python3 scripts/build/counts.py
 python3 scripts/build/code_spans.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
