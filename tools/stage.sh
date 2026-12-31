@@ -17,6 +17,8 @@ python3 scripts/build/search.py
 python3 scripts/build/codes.py
 python3 scripts/build/blocks.py
 python3 scripts/build/updates.py
+python3 scripts/build/umrah_pages.py
+python3 scripts/build/umrah_hub.py
 python3 scripts/build/chrome.py
 python3 scripts/build/code_links.py
 python3 scripts/build/internal_links.py
