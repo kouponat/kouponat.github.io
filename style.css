@@ -3481,3 +3481,18 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   .country .foot-grid>div{display:block;width:100%;min-width:0}
   .country img,.country iframe{max-width:100%}
 }
+
+/* ٣١ ديسمبر ٢٠٢٦ — كسر الأعمدة بالعرض المتاح، مش بـmedia query.
+   في وضع «نسخة الكمبيوتر» على الموبايل الـviewport بيبقى ~٩٨٠px والمحتوى بيتزنق في شاشة ٣٩٠.
+   القاعدة: كل حاوية متعددة الأعمدة تحدد عددها من العرض المتاح (auto-fit + min(100%,N))،
+   فبترجع عمود واحد لوحدها في أي عرض ضيق، وتفضل أعمدة على الديسكتوب. */
+.cat-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr))}
+.foot-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.grid-2,.art-grid,.art-grid.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.contact-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.mk-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+.codes-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.panel,.rail-card,.pcard,.code-card{max-width:100%}
+.rail-head{flex-wrap:wrap}
+.foot-grid>div,.panel>*{min-width:0}
