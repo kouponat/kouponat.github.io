@@ -1013,21 +1013,17 @@ var COUNTER_URL = '';
       var v=(inp.value||'').replace(/\s+/g,'');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){msg.className='ml-msg err'; msg.textContent=T.bad; inp.focus(); return;}
       btn.disabled=true; msg.className='ml-msg'; msg.textContent='';
-      var cb='mlcb'+Math.floor(Math.random()*1e9);
       var done=false;
-      var to=setTimeout(function(){ if(!done){done=true; btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err; cleanup();} },15000);
-      function cleanup(){ try{delete window[cb];}catch(x){window[cb]=null;} if(script&&script.parentNode) script.parentNode.removeChild(script); clearTimeout(to); }
-      window[cb]=function(res){
-        if(done) return; done=true;
-        btn.disabled=false;
-        if(res&&res.success){ form.reset(); msg.className='ml-msg ok'; msg.innerHTML='<strong>'+T.ok+'</strong> '+T.okp; }
-        else { msg.className='ml-msg err'; msg.textContent=T.err; }
-        cleanup();
-      };
-      var script=document.createElement('script');
-      script.src=EP+'?callback='+cb+'&fields[email]='+encodeURIComponent(v)+'&ml-submit=1&g-recaptcha-response='+encodeURIComponent(token)+'&anticsrf='+Math.floor(Math.random()*1e9);
-      script.onerror=function(){ if(done) return; done=true; btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err; cleanup(); };
-      document.body.appendChild(script);
+      var to=setTimeout(function(){ if(!done){done=true; btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err;} },20000);
+      var url=EP+'?fields[email]='+encodeURIComponent(v)+'&ml-submit=1&g-recaptcha-response='+encodeURIComponent(token);
+      fetch(url,{credentials:'omit',mode:'cors'})
+        .then(function(r){return r.json();})
+        .then(function(res){
+          if(done) return; done=true; clearTimeout(to); btn.disabled=false;
+          if(res&&res.success){ form.reset(); if(window.grecaptcha&&window.grecaptcha.reset) try{window.grecaptcha.reset();}catch(x){} token=''; msg.className='ml-msg ok'; msg.innerHTML='<strong>'+T.ok+'</strong> '+T.okp; }
+          else { msg.className='ml-msg err'; msg.textContent=T.err; }
+        })
+        .catch(function(){ if(done) return; done=true; clearTimeout(to); btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err; });
     });
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build);}else{build();}
