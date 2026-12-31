@@ -143,6 +143,10 @@ def rewrite_cards(html, by_slug, code_slug, is_en):
     out.append(html[pos:])
     return ''.join(out)
 
+# قرار main ٢٩ ديسمبر ٢٠٢٦: كود لايفي وعبايات النجمة بيتعرض cm6o بحروف صغيرة في كل مكان
+LOWERCASE_CODES = {'laafii': ('CM6O', 'cm6o'), 'alnjmah': ('CM6O', 'cm6o')}
+
+
 def main():
     changed = 0
     for p in sorted(ROOT.rglob('*.html')):
@@ -154,6 +158,10 @@ def main():
         for a, b in TEXT_FIXES + MINISO_FIX + AGODA_FIX:
             s = s.replace(a, b)
         is_en = rel.parts[0] == 'en'
+        stem = p.stem
+        if stem in LOWERCASE_CODES:
+            old_c, new_c = LOWERCASE_CODES[stem]
+            s = s.replace(old_c, new_c)
 
         def repl(m):
             return '<span class="rail-verified">%s</span>' % fix_badge(m.group(1), is_en)

@@ -31,6 +31,8 @@ STORES = [
             ('/img/sculora-prod-2.png', 'SCULORA high-waist shapewear from the store catalogue'),
         ],
         'cart': ('١٢٩٫٠٠', '١١٦٫١٠', '١٢٫٩٠', '129.00', '116.10', '12.90'),
+        'verified': True, 'iso': '2026-12-29',
+        'vd_ar': '٢٩ ديسمبر ٢٠٢٦', 'vd_en': '29 December 2026',
         'login': True,
     },
     {
@@ -47,6 +49,8 @@ STORES = [
         'video': '/video/laafii-ar.mp4',
         'prods': [],
         'cart': ('٤٢١٫٣٦', '٣٥٨٫١٦', '٦٣٫٢٠', '421.36', '358.16', '63.20'),
+        'verified': True, 'iso': '2026-12-29',
+        'vd_ar': '٢٩ ديسمبر ٢٠٢٦', 'vd_en': '29 December 2026',
         'login': True,
     },
     {
@@ -63,6 +67,8 @@ STORES = [
         'video': '',
         'prods': [],
         'cart': ('٢٩٦٫٠٠', '٢٦٦٫٤٠', '٢٩٫٦٠', '296.00', '266.40', '29.60'),
+        'verified': True, 'iso': '2026-12-29',
+        'vd_ar': '٢٩ ديسمبر ٢٠٢٦', 'vd_en': '29 December 2026',
         'login': True,
     },
     {
@@ -435,14 +441,14 @@ def apply_facts(html, st, lang):
     """يظبط الشارة وتاريخ الانتهاء والشروط من بيانات المتجر — بدل النص الثابت."""
     if lang == 'ar':
         vd = st.get('vd_ar', '')
-        badge_ok = 'متحقق في سلة حقيقية · %s' % vd
+        badge_ok = 'متحقق في سلة حقيقية · %s' % (vd or st.get('iso', ''))
         badge_no = 'غير متحقق — لسه مااتجربش في سلة'
         exp = st.get('exp_ar', '')
         terms = st.get('terms_ar', [])
         note = st.get('note_ar', '')
     else:
         vd = st.get('vd_en', '')
-        badge_ok = 'Verified in a real cart · %s' % vd
+        badge_ok = 'Verified in a real cart · %s' % (vd or st.get('iso', ''))
         badge_no = 'Not verified yet — no real cart run'
         exp = st.get('exp_en', '')
         terms = st.get('terms_en', [])
@@ -450,12 +456,18 @@ def apply_facts(html, st, lang):
     # التاريخ: بدل النص الثابت ٢٩ ديسمبر في القالب
     if st.get('verified'):
         html = html.replace('2026-12-29', st.get('iso', '2026-12-30'))
-        html = html.replace('٢٩ ديسمبر ٢٠٢٦', '٣٠ ديسمبر ٢٠٢٦')
+        html = html.replace('٢٩ ديسمبر ٢٠٢٦', st.get('vd_ar') or '٢٩ ديسمبر ٢٠٢٦')
         # تاريخ التحقق في الليد الإنجليزي والميتا لازم يطابق تاريخ سلة المتجر
         vd_en = st.get('vd_en') or '29 December 2026'
-        html = html.replace('was checked today, 29 December 2026', 'was checked in a real cart on %s' % vd_en)
+        html = html.replace('was checked today, 29 December 2026', 'was checked in a real cart on %s' % (vd_en or '29 December 2026'))
         html = html.replace('Code from the CodeMap dashboard, 29 December 2026',
                             'Code from the CodeMap dashboard, %s' % vd_en)
+    # قرار main ٢٩ ديسمبر: كود لايفي وعبايات النجمة بيتعرض بحروف صغيرة (cm6o)
+    if st.get('code', '').upper() == 'CM6O':
+        html = html.replace('CM6O', 'cm6o')
+    if st.get('verified'):
+        html = html.replace('متحقق في سلة حقيقية · 2026-12-29', badge_ok)
+        html = html.replace('Verified in a real cart · 2026-12-29', badge_ok)
     if not st.get('verified'):
         html = html.replace('متحقق في سلة حقيقية · 2026-12-29', 'غير متحقق — لسه مااتجربش في سلة')
         html = html.replace('Verified in a real cart · 2026-12-29', 'Not verified yet — no real cart run')
