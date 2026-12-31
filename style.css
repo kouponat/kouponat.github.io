@@ -3527,3 +3527,9 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .ml-band .ml-cap{margin:12px 0 0;display:flex;justify-content:center}
 .ml-band .ml-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:560px){.ml-band{padding:20px 0 4px}.ml-band .ml-card{padding:16px 14px}.ml-band button{width:100%}}
+
+/* ٣١ ديسمبر ٢٠٢٦ — reCAPTCHA بيرندر بستايل مضمّن والـCSP بيمنعه، فالإطار بيطلع مقصوص.
+   بنحدد مقاسه من الستايل بتاعنا (v2 checkbox = 304×78). */
+.ml-band .ml-cap{min-height:78px;align-items:center}
+.ml-band .ml-cap iframe{width:304px;height:78px;border:0;display:block;margin:0 auto}
+.ml-band .ml-cap > div{width:304px!important;height:78px!important;margin:0 auto}
