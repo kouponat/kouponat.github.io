@@ -1,0 +1,1396 @@
+#!/usr/bin/env python3
+"""Pre-publish gate for kouponat.pages.dev.
+
+Run this before every push. Any FAIL blocks the publish; warnings do not.
+
+    python3 tools/prepublish_check.py            # offline + network checks
+    python3 tools/prepublish_check.py --offline  # skip anything that needs HTTP
+    python3 tools/prepublish_check.py --only 1,3 # run selected checks
+
+Exit code 0 = every check passed (warnings allowed), 1 = at least one FAIL.
+
+Every rule here exists because the same mistake already shipped once:
+ 1 language   Arabic text or Arabic-Indic digits leaking into an English page
+ 2 images     broken file, missing width/height (broke the aspect ratio), no alt
+ 3 titles     outside 15-60 characters, or two pages with the same title
+ 4 head       canonical not self, hreflang missing a language or the self tag
+ 5 schema     store page without valid JSON-LD, FAQPage != visible questions
+ 6 commercial a commission rate on a page, a copy-code button with no real code
+ 7 links      an internal link that does not resolve, a tracking link that 404s
+ 8 sitemap    a page missing from sitemap.xml, a sitemap URL that 404s
+ 9 content    a store page under 400 words (warning only)
+"""
+import argparse
+import concurrent.futures
+import html as htmllib
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(os.environ.get("KOUPONAT_REPO") or pathlib.Path(__file__).resolve().parent.parent)
+BASE = "https://kouponat.pages.dev"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+
+ARABIC = re.compile("[\u0600-\u06FF]")
+ARABIC_DIGITS = re.compile("[\u0660-\u0669]")
+TITLE_MIN, TITLE_MAX = 15, 60
+STORE_MIN_WORDS = 400
+
+results = []  # (level, check, page, message)
+
+
+def add(level, check, page, message):
+    results.append((level, check, page, message))
+
+
+def page_url(rel):
+    if rel == "index.html":
+        return BASE + "/"
+    if rel == "en/index.html":
+        return BASE + "/en/"
+    return BASE + "/" + rel[:-5]
+
+
+def pages():
+    out = []
+    for p in sorted(ROOT.rglob("*.html")):
+        rel = p.relative_to(ROOT).as_posix()
+        name = p.name
+        if name.startswith("_") or name.startswith("google") or name == "404.html":
+            continue
+        out.append(rel)
+    return out
+
+
+def read(rel):
+    return (ROOT / rel).read_text(encoding="utf-8")
+
+
+def text_of(fragment):
+    t = re.sub(r"<(script|style)\b.*?</\1>", " ", fragment, flags=re.S | re.I)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", htmllib.unescape(t)).strip()
+
+
+# ---------------------------------------------------------------- 1 language
+def check_language(rels):
+    for rel in rels:
+        if not rel.startswith("en/"):
+            continue
+        s = read(rel)
+        # the language switch and hreflang attributes are the only places Arabic belongs
+        s = re.sub(r'<a[^>]*class="lang-switch".*?</a>', " ", s, flags=re.S)
+        s = re.sub(r'<link[^>]*hreflang[^>]*>', " ", s)
+        s = re.sub(r'<[^>]*\blang="ar"[^>]*>', " ", s)
+        for m in ARABIC.finditer(s):
+            ctx = re.sub(r"\s+", " ", s[max(0, m.start() - 60):m.start() + 40])
+            add("FAIL", "1 language", rel, "Arabic text: ...%s..." % ctx)
+            break
+        d = ARABIC_DIGITS.search(s)
+        if d:
+            ctx = re.sub(r"\s+", " ", s[max(0, d.start() - 60):d.start() + 40])
+            add("FAIL", "1 language", rel, "Arabic-Indic digits: ...%s..." % ctx)
+
+
+# ------------------------------------------------------------------ 2 images
+IMG_RE = re.compile(r"<img\b[^>]*>", re.I)
+
+
+def check_images(rels, fetch):
+    urls = {}
+    for rel in rels:
+        s = read(rel)
+        for tag in IMG_RE.findall(s):
+            src = re.search(r'src="([^"]*)"', tag)
+            if not src:
+                add("FAIL", "2 images", rel, "img without src")
+                continue
+            src = htmllib.unescape(src.group(1))
+            if src == "":
+                add("WARN", "2 images", rel, "empty src placeholder (filled by script)")
+                continue
+            if "width=" not in tag:
+                add("FAIL", "2 images", rel, "img without width: " + src)
+            if "height=" not in tag:
+                add("FAIL", "2 images", rel, "img without height: " + src)
+            if "alt=" not in tag:
+                add("FAIL", "2 images", rel, "img without alt: " + src)
+            urls.setdefault(src, []).append(rel)
+    for src, owners in urls.items():
+        if src.startswith("data:"):
+            continue
+        local = src.replace(BASE + "/", "").split("?")[0]
+        if src.startswith("/"):
+            local = src.lstrip("/").split("?")[0]
+        if src.startswith(BASE + "/") or src.startswith("/"):
+            path = ROOT / local
+            if not path.exists():
+                for o in owners:
+                    add("FAIL", "2 images", o, "missing file: " + local)
+            elif path.stat().st_size == 0:
+                for o in owners:
+                    add("FAIL", "2 images", o, "zero-byte file: " + local)
+        elif fetch is not None:
+            code, size = fetch(src)
+            if code != 200 or size == 0:
+                for o in owners:
+                    add("FAIL", "2 images", o, "HTTP %s for %s" % (code, src))
+
+
+# ------------------------------------------------------------------ 3 titles
+def check_titles(rels):
+    seen = {}
+    for rel in rels:
+        s = read(rel)
+        m = re.search(r"<title>(.*?)</title>", s, re.S)
+        if not m:
+            add("FAIL", "3 titles", rel, "no <title>")
+            continue
+        title = re.sub(r"\s+", " ", htmllib.unescape(m.group(1))).strip()
+        if not (TITLE_MIN <= len(title) <= TITLE_MAX):
+            add("FAIL", "3 titles", rel, "title is %d chars: %s" % (len(title), title))
+        seen.setdefault(title, []).append(rel)
+    for title, owners in seen.items():
+        if len(owners) > 1:
+            add("FAIL", "3 titles", ", ".join(owners), "duplicate title: " + title)
+
+
+# -------------------------------------------------------------------- 4 head
+def check_head(rels):
+    for rel in rels:
+        s = read(rel)
+        self_url = page_url(rel)
+        canon = re.findall(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', s)
+        if len(canon) != 1:
+            add("FAIL", "4 head", rel, "%d canonical tags" % len(canon))
+        elif canon[0] != self_url:
+            add("FAIL", "4 head", rel, "canonical %s != %s" % (canon[0], self_url))
+        alts = re.findall(r'<link[^>]*rel="alternate"[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"', s)
+        if len(alts) != len(set(a[0] for a in alts)):
+            add("FAIL", "4 head", rel, "duplicate hreflang blocks")
+        d = dict(alts)
+        for lang in ("ar", "en", "x-default"):
+            if lang not in d:
+                add("FAIL", "4 head", rel, "hreflang missing %s" % lang)
+        own = "en" if rel.startswith("en/") else "ar"
+        if d.get(own) != self_url:
+            add("FAIL", "4 head", rel, "self hreflang points at %s" % d.get(own))
+
+
+# ------------------------------------------------------------------ 5 schema
+def check_schema(rels):
+    for rel in rels:
+        s = read(rel)
+        if 'class="phero phero-store"' not in s:
+            continue
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+        if not blocks:
+            add("FAIL", "5 schema", rel, "store page without JSON-LD")
+            continue
+        ok = True
+        nodes = []
+        for b in blocks:
+            try:
+                data = json.loads(b)
+            except Exception as e:
+                add("FAIL", "5 schema", rel, "invalid JSON: %s" % e)
+                ok = False
+                continue
+            nodes.extend(data.get("@graph", [data]))
+        types = [n.get("@type") for n in nodes]
+        for need in ("BreadcrumbList",):
+            if need not in types:
+                add("FAIL", "5 schema", rel, "missing %s" % need)
+                ok = False
+        if not set(types) & {"WebPage", "Article", "CollectionPage", "Product", "ItemPage"}:
+            add("FAIL", "5 schema", rel, "no page-level type (WebPage/Article/CollectionPage)")
+            ok = False
+        faq = [n for n in nodes if n.get("@type") == "FAQPage"]
+        # <details> بتاع سويتشر الدولة في الهيدر مش سؤال FAQ — بيتشال قبل العد
+        body_for_faq = re.sub(r'<details class="cswitch">.*?</details>', '', s, flags=re.S)
+        visible = len(re.findall(r"<details\b", body_for_faq))
+        if faq:
+            n_q = len(faq[0].get("mainEntity", []))
+            if n_q != visible:
+                add("FAIL", "5 schema", rel, "FAQPage has %d questions, page shows %d" % (n_q, visible))
+                ok = False
+        elif visible:
+            add("FAIL", "5 schema", rel, "%d visible questions but no FAQPage" % visible)
+            ok = False
+        if ok:
+            add("PASS", "5 schema", rel, "JSON-LD ok")
+
+
+# -------------------------------------------------------------- 6 commercial
+COMMISSION_PAT = re.compile(r"(?:commission|عمولة|payout)[^.<\n]{0,30}\d+(?:\.\d+)?\s?%|\d+(?:\.\d+)?\s?%[^.<\n]{0,30}(?:commission|عمولة)", re.I)
+COPY_PAT = re.compile(r"copycode|انسخ الكود|Copy code", re.I)
+
+
+def check_commercial(rels):
+    for rel in rels:
+        s = read(rel)
+        # the copy modal is a shared template: it only opens from a card that carries a code
+        s = re.sub(r'<div class="modal".*?id="toast"', " ", s, flags=re.S)
+        s = re.sub(r'<div class="modal"(?:(?!id="toast").)*$', " ", s, flags=re.S)
+        m = COMMISSION_PAT.search(s)
+        if m:
+            add("FAIL", "6 commercial", rel, "commission rate on page: " + re.sub(r"\s+", " ", m.group(0))[:80])
+        if COPY_PAT.search(s):
+            # a copy button is only allowed when the page actually carries a code
+            codes = [c for c in re.findall(r'data-code="([^"]+)"', s) if re.fullmatch(r'[A-Za-z0-9]{2,20}', c)]
+            if not codes:
+                add("FAIL", "6 commercial", rel, "copy-code button with no real code")
+
+
+# ------------------------------------------------------------------- 7 links
+def check_links(rels, fetch):
+    internal = {}
+    external = {}
+    for rel in rels:
+        s = read(rel)
+        for href in re.findall(r'href="([^"]+)"', s):
+            href = htmllib.unescape(href)
+            if href.startswith("#") or href.startswith("mailto:") or href.startswith("tel:"):
+                continue
+            if href.startswith(BASE) or href.startswith("/"):
+                path = href[len(BASE):] if href.startswith(BASE) else href
+                path = path.split("#")[0].split("?")[0]
+                if path in ("", "/"):
+                    path = "/index.html"
+                if path.endswith("/"):
+                    path += "index.html"
+                if not path.endswith(".html") and not path.endswith(".xml") and not path.endswith(".svg"):
+                    continue
+                internal.setdefault(path, set()).add(rel)
+            elif href.startswith("http"):
+                external.setdefault(href, set()).add(rel)
+    for path, owners in internal.items():
+        target = ROOT / path.lstrip("/")
+        if not target.exists():
+            for o in owners:
+                add("FAIL", "7 links", o, "internal link 404: " + path)
+    if fetch is None:
+        return
+    social = ("instagram.com", "facebook.com", "tiktok.com", "youtube.com", "linkedin.com", "x.com", "twitter.com")
+    _ = social  # kept for readability of the rule above
+    bad = {}
+    for href, owners in external.items():
+        code, _ = fetch(href)
+        if 200 <= code < 400:
+            continue
+        host = urllib.parse.urlparse(href).netloc.replace("www.", "")
+        # a server-side fetch cannot tell a dead link from a bot block: only 404/410 fail.
+        # ٥xx = المتجر نفسه واقع دلوقتي، مش لينك غلط — WARN بيتسجل وما يمنعش النشر
+        # (قرار ٢٨ ديسمبر ٢٠٢٦ بعد ما نزيه رد ٥٠٣ ومنع نشر ١٢١ إصلاح).
+        if code in (404, 410):
+            bad.setdefault((host, "FAIL", code), set()).update(owners)
+        elif code >= 500:
+            bad.setdefault((host, "WARN", code), set()).update(owners)
+        else:
+            bad.setdefault((host, "WARN", code), set()).update(owners)
+    for (host, level, code), owners in sorted(bad.items(), key=lambda kv: -len(kv[1])):
+        add(level, "7 links", "%d pages" % len(owners), "%s returns %s (%s)" % (host, code, sorted(owners)[0]))
+
+
+# ----------------------------------------------------------------- 8 sitemap
+def check_sitemap(rels, fetch):
+    sm = ROOT / "sitemap.xml"
+    if not sm.exists():
+        add("FAIL", "8 sitemap", "sitemap.xml", "missing")
+        return
+    locs = re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8"))
+    listed = set(locs)
+    for rel in rels:
+        u = page_url(rel)
+        if u not in listed:
+            # ٢٩ ديسمبر ٢٠٢٦ — صفحة noindex مبتتحطش في السايتماب أصلًا (زي /stats).
+            # لو الصفحة نفسها بتقول noindex، غيابها من الخريطة هو الصح مش غلط.
+            try:
+                page_src = (ROOT / rel).read_text(encoding="utf-8", errors="ignore")[:4000]
+            except OSError:
+                page_src = ""
+            if re.search(r'<meta name="robots" content="[^"]*noindex', page_src):
+                continue
+            add("FAIL", "8 sitemap", rel, "not in sitemap.xml")
+    for u in locs:
+        if u.startswith(BASE):
+            path = u[len(BASE):] or "/"
+            if path.endswith("/"):
+                path += "index.html"
+            if path.endswith(".html") and not (ROOT / path.lstrip("/")).exists():
+                add("FAIL", "8 sitemap", "sitemap.xml", "listed page missing: " + u)
+    if fetch is not None:
+        for u in locs:
+            if not u.startswith(BASE):
+                code, _ = fetch(u)
+                if code not in (200, 301, 302):
+                    add("FAIL", "8 sitemap", "sitemap.xml", "sitemap URL HTTP %s: %s" % (code, u))
+
+
+def check_meta_condition(rels):
+    """بند ١١ (٢٨ ديسمبر ٢٠٢٦): أي شرط في العنوان لازم يظهر في الوصف والميتا الاجتماعية.
+    العنوان هو اللي بيظهر في جوجل، والميتا هي اللي بتظهر في النتيجة وفي اللينك اللي بيتشارك —
+    فلو العنوان فيه شرط والميتا لأ، الزائر بيقرأ وعد من غير شرطه."""
+    COND = [
+        "بسعرها الكامل", "بسعره الكامل", "المخفّضة", "المخفّض", "بعد خصومات المتجر",
+        "مش على كل", "على الأصناف",
+        "full price", "full-price", "after the store discounts", "not sitewide", "discounted items",
+    ]
+    for rel in rels:
+        if not rel.endswith(".html"):
+            continue
+        s = text_of(read(rel))
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        title = re.search(r"<title>(.*?)</title>", s, re.S)
+        if not h1 or not title:
+            continue
+        head = re.sub(r"<[^>]+>", "", h1.group(1)) + " " + title.group(1)
+        conds = [c for c in COND if c.lower() in head.lower()]
+        if not conds:
+            continue
+        desc = re.search(r'<meta name="description" content="([^"]*)"', s)
+        og = re.search(r'<meta property="og:description" content="([^"]*)"', s)
+        if not desc:
+            continue
+        blob = (desc.group(1) + " " + (og.group(1) if og else "")).lower()
+        if not any(c.lower() in blob for c in COND):
+            add("FAIL", "21 meta condition", rel, "العنوان فيه شرط (%s) والميتا مفيهاش" % conds[0])
+
+
+def check_dates(rels):
+    """A panel's default end date (2041, 2099, 1970) is not a real date."""
+    for rel in rels:
+        s = text_of(read(rel))
+        for m in re.finditer(r"(?<![\w=])(20[4-9]\d|1970)(?![\w])", s):
+            tok = m.group(0)
+            ctx = re.sub(r"\s+", " ", s[max(0, m.start() - 60):m.start() + 30])
+            add("FAIL", "10 dates", rel, "placeholder date %s: ...%s..." % (tok, ctx))
+            break
+
+
+# ----------------------------------------------------------------- 9 content
+# ------------------------------------------------------- 11 code ledger / stacking
+LEDGER = pathlib.Path("/workspace/kouponat-internal/verification/VERIFICATION.md")
+STACK_PAT = re.compile(r"بيتجمع|مبيتجمعش|بيحل محل|does not stack|replaces the store|instead of stacking")
+
+
+def check_code_ledger(rels):
+    """Every code a page carries must have a line in the verification ledger, and the
+    page must say whether the code stacks with the store's own discount or replaces it.
+    A code that makes the customer pay more is a defect, not a page (27 December 2026)."""
+    ledger = ""
+    if LEDGER.exists():
+        ledger = LEDGER.read_text(encoding="utf-8")
+    for rel in rels:
+        s = read(rel)
+        codes = sorted({c for c in re.findall(r'data-code="([^"]+)"', s)
+                        if re.fullmatch(r"[A-Za-z0-9]{2,20}", c)})
+        if not codes:
+            continue
+        for c in codes:
+            if c not in ledger:
+                add("FAIL", "11 code ledger", rel, "code %s has no line in VERIFICATION.md" % c)
+
+
+# ------------------------------------------------------------- 12 currency
+COUNTRY_CUR = {
+    "qa": {"ر.ق", "QAR", "ريال قطري"},
+    "kw": {"د.ك", "KWD", "دينار كويتي"},
+    "sa": {"ر.س", "SAR", "ريال سعودي"},
+    "ae": {"د.إ", "AED", "درهم"},
+    "bh": {"د.ب", "BHD"},
+    "om": {"ر.ع", "OMR"},
+    "eg": {"ج.م", "EGP", "جنيه"},
+}
+ALL_CUR = {"درهم", "AED", "ر.ق", "QAR", "د.ك", "KWD", "ر.س", "SAR",
+           "د.ب", "BHD", "ر.ع", "OMR", "ج.م", "EGP"}
+
+
+def check_currency(rels):
+    """A country page must carry that country's currency and no other.
+
+    The page declares its country with data-country="xx" on the hero section;
+    a Qatar page that says "40 AED" tells the reader the wrong currency, which
+    is the kind of error a customer notices immediately (27 December 2026)."""
+    for rel in rels:
+        s = read(rel)
+        m = re.search(r'data-country="([a-z]{2})"', s)
+        if not m:
+            continue
+        cc = m.group(1)
+        allowed = COUNTRY_CUR.get(cc)
+        if not allowed:
+            add("FAIL", "12 currency", rel, "unknown data-country %s" % cc)
+            continue
+        bad = set()
+        for tok in ALL_CUR - allowed:
+            for m in re.finditer(re.escape(tok), s):
+                window = s[max(0, m.start() - 90):m.end() + 90]
+                if "معلن" in window or "published" in window.lower():
+                    continue  # the programme's own cap, named with its currency
+                bad.add(tok)
+                break
+        if bad:
+            add("FAIL", "12 currency", rel,
+                "country %s page carries %s outside a published-cap sentence"
+                % (cc, ", ".join(sorted(bad))))
+        else:
+            add("PASS", "12 currency", rel, "currency matches %s" % cc)
+
+
+# --------------------------------------------------------------- 13 parity
+def norm_digits(s):
+    return (s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+            .replace("٫", ".").replace("٬", ""))
+
+
+def facts_numbers(s):
+    m = re.search(r'<dl class="facts">(.*?)</dl>', s, re.S)
+    if not m:
+        return None
+    out = set()
+    for x in re.findall(r"(?<![A-Za-z0-9])[0-9]+(?:[.,][0-9]+)*(?![A-Za-z0-9])", norm_digits(m.group(1))):
+        x = x.replace(",", "")
+        if len(x) >= 2 and not re.fullmatch(r"(?:19|20)[0-9]{2}", x):
+            out.add(x)
+    return out
+
+
+def check_parity(rels):
+    """The Arabic page and its English twin must carry the same code and the same
+    figures in the facts block: one page, one promise (27 December 2026)."""
+    for rel in rels:
+        if rel.startswith("en/"):
+            continue
+        twin = "en/" + rel
+        if not (ROOT / twin).exists():
+            continue
+        a, b = read(rel), read(twin)
+        ca = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', a))
+        cb = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', b))
+        if ca != cb:
+            add("FAIL", "13 parity", rel + " vs " + twin,
+                "codes differ: %s vs %s" % (sorted(ca), sorted(cb)))
+            continue
+        fa, fb = facts_numbers(a), facts_numbers(b)
+        if fa and fb and fa != fb:
+            add("FAIL", "13 parity", rel + " vs " + twin,
+                "facts numbers differ: ar-only %s, en-only %s"
+                % (sorted(fa - fb)[:6], sorted(fb - fa)[:6]))
+        else:
+            add("PASS", "13 parity", rel, "ar/en facts match")
+
+
+# ---------------------------------------------------------------- 14 chrome
+def check_chrome(rels):
+    """كل صفحة على الموقع لازم تلبس هيكل الموقع: شريط التصنيفات بالعدادات،
+    شريط الدول بالأعلام، ورابط المقالات. القاعدة من محمد ٢٧ ديسمبر ٢٠٢٦ بعد ما
+    صفحة رأس السنة طلعت من غير الهيكل وبانت كأنها موقع تاني."""
+    need = (("cat-bar-fw", "cat-bar-fw"), ("country-filter", "country-filter"),
+            ("/articles", "articles link"))
+    for rel in rels:
+        s = read(rel)
+        missing = [label for token, label in need if token not in s]
+        if missing:
+            add("FAIL", "14 chrome", rel, "missing: " + ", ".join(missing))
+        else:
+            add("PASS", "14 chrome", rel, "site chrome present")
+
+
+def check_content(rels):
+    for rel in rels:
+        s = read(rel)
+        if 'class="phero phero-store"' not in s:
+            continue
+        start = s.find('<section class="phero')
+        end = s.find("<footer")
+        body = s[start:end] if start >= 0 and end > start else s
+        words = len(re.findall(r"[\w\u0600-\u06FF]+", text_of(body)))
+        if words < STORE_MIN_WORDS:
+            add("WARN", "9 content", rel, "store page has %d words" % words)
+
+
+# ------------------------------------------------- 15 facts vs ledger
+def _numset(txt):
+    t = norm_digits(txt).replace(",", "")
+    out = set()
+    for m in re.findall(r"(?<![\w.])(\d{1,6}\.\d{2})(?![\w])", t):
+        out.add("%.2f" % float(m))
+    for m in re.findall(r"(?<![\w.])(\d{2,6})(?![\w.])", t):
+        out.add("%.2f" % float(m))
+    return out
+
+
+def meta_caps():
+    """السقف المعتمد من data/codes-meta.json — مصدر واحد، زي شارة التحقق وتواريخ JSON-LD."""
+    caps = {}
+    f = ROOT / "data" / "codes-meta.json"
+    if not f.exists():
+        return caps
+    try:
+        doc = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        return caps
+    for c in doc.get("codes", []):
+        if c.get("cap") is not None and c.get("code"):
+            caps.setdefault(c["code"], "%.2f" % float(c["cap"]))
+    return caps
+
+
+def check_facts(rels):
+    """سقف الخصم في جدول حقائق الصفحة لازم يطابق السقف المعتمد في data/codes-meta.json.
+    السقف اللي على الصفحة بيوصل للعميل في فيلم أو كابشن، فلو اتأخر عن السجل يبقى رقم غلط.
+    (٢٧ ديسمبر ٢٠٢٦: صفحة قصر الأواني كانت بتقول ١٠ والسجل حسمها ١٥.)"""
+    caps = meta_caps()
+    if not caps:
+        return
+    CAP = re.compile(r"(سقف|أقصى|الحد الأقصى|cap|ceiling)", re.I)
+    for rel in rels:
+        s = read(rel)
+        codes = [c for c in set(re.findall(r'data-code="([^"]+)"', s)) if c in caps]
+        if not codes:
+            continue
+        m = re.search(r'<dl class="facts">(.*?)</dl>', s, re.S)
+        if not m:
+            continue
+        page_caps = set()
+        for dt, dd in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", m.group(1), re.S):
+            if CAP.search(re.sub("<[^>]+>", " ", dt)):
+                page_caps |= {n for n in _numset(re.sub("<[^>]+>", " ", dd)) if float(n) >= 1}
+        if not page_caps:
+            add("PASS", "15 facts", rel, "no cap claimed")
+            continue
+        want = {caps[c] for c in codes}
+        if page_caps & want:
+            add("PASS", "15 facts", rel, "cap matches codes-meta (%s)" % sorted(want))
+        else:
+            add("FAIL", "15 facts", rel,
+                "cap %s does not match codes-meta cap %s for %s"
+                % (sorted(page_caps)[:3], sorted(want)[:3], ",".join(sorted(codes))))
+
+
+
+# --------------------------------------------------- 16 article headings
+GEN_H2 = {
+    "معلومات", "نصائح", "الخلاصة", "خلاصة", "ملخص", "تفاصيل", "مقدمة", "المزيد",
+    "معلومات إضافية", "نصائح مهمة", "خطوات", "الحساب", "الشحن", "الإفصاح", "المصادر",
+    "information", "tips", "summary", "conclusion", "details", "overview",
+    "introduction", "more", "video", "faq", "steps", "shipping",
+}
+
+
+def _art_body(s):
+    start = s.find('<section class="phero')
+    end = s.find("<!-- site-articles:start -->")
+    if start < 0:
+        start = 0
+    return s[start:end] if end > start else s[start:]
+
+
+def _sections(body):
+    """(heading level, heading text, words under it, inside a read-more block)"""
+    out = []
+    for m in re.finditer(r"<h([1-3])[^>]*>(.*?)</h\1>", body, re.S):
+        lvl = int(m.group(1))
+        txt = re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", m.group(2))).strip()
+        rest = body[m.end():]
+        nxt = re.search(r"<h[1-3][^>]*>", rest)
+        chunk = rest[:nxt.start()] if nxt else rest
+        words = len(re.findall(r"[\w\u0600-\u06FF]+", text_of(chunk)))
+        before = body[:m.start()]
+        last_sec = max(before.rfind('class="read-more'), before.rfind('class="panel'))
+        in_rm = ('rm-key' in before[-400:]) or (last_sec > 0 and last_sec > before.rfind("</section>"))
+        out.append((lvl, txt, words, in_rm))
+    return out
+
+
+def check_article_headings(rels):
+    """قاعدة محمد ٢٧ ديسمبر ٢٠٢٦: كل مقال ٣ عناوين H2 على الأقل، وكل عنوان وصفي
+    (مش «معلومات» أو «الخلاصة» لوحده)، ومفيش عنوان مكرر جوه المقال ولا بين المقالات،
+    والتسلسل H1 ثم H2 والـH3 جوه الـH2 بس، وكل عنوان تحته محتوى حقيقي."""
+    seen = {}
+    for rel in rels:
+        if "/articles/" not in rel.replace("\\", "/"):
+            continue
+        body = _art_body(read(rel))
+        secs = _sections(body)
+        h2 = [t for lvl, t, w, rm in secs if lvl == 2]
+        h1n = sum(1 for lvl, t, w, rm in secs if lvl == 1)
+        if h1n != 1:
+            add("FAIL", "16 headings", rel, "%d <h1> in the article" % h1n)
+        if len(h2) < 3:
+            add("FAIL", "16 headings", rel, "only %d <h2>" % len(h2))
+        first_h2 = next((i for i, s in enumerate(secs) if s[0] == 2), None)
+        for i, (lvl, txt, words, rm) in enumerate(secs):
+            if lvl == 3 and first_h2 is not None and i < first_h2:
+                add("FAIL", "16 headings", rel, "h3 before the first h2: " + txt[:40])
+                break
+        for lvl, txt, words, rm in secs:
+            if lvl != 2:
+                continue
+            low = txt.strip().lower()
+            if txt.strip() in GEN_H2 or low in GEN_H2 or len(txt.strip()) < 8:
+                add("FAIL", "16 headings", rel, "generic heading: " + txt[:40])
+            if not rm and words < 15:
+                add("FAIL", "16 headings", rel, "thin section (%d words): %s" % (words, txt[:40]))
+            key = txt.strip()
+            if key in seen and seen[key] != rel:
+                add("FAIL", "16 headings", rel, "duplicate heading in %s: %s" % (seen[key], key[:40]))
+            elif key in seen:
+                add("FAIL", "16 headings", rel, "duplicate heading inside the page: " + key[:40])
+            else:
+                seen[key] = rel
+    if not [r for r in results if r[1] == "16 headings" and r[0] == "FAIL"]:
+        add("PASS", "16 headings", "articles", "headings descriptive and unique")
+
+
+# ------------------------------------------------------------------ 17 video
+VID_REQ = ("name", "description", "thumbnailUrl", "uploadDate")
+
+
+def check_video(rels):
+    """قاعدة محمد ٢٧ ديسمبر ٢٠٢٦: أي صفحة فيها فيديو لازم VideoObject كامل
+    (name · description · thumbnailUrl · uploadDate · embedUrl/contentUrl)،
+    والفيديو مضمّن في الصفحة نفسها مش لينك خارجي، وتحته نص بيوصفه."""
+    for rel in rels:
+        s = read(rel)
+        if "<iframe" not in s:
+            continue
+        m = re.search(r'<iframe[^>]*src="https://www\.youtube-nocookie\.com/embed/([A-Za-z0-9_-]{6,})"', s)
+        if not m:
+            add("FAIL", "17 video", rel, "iframe that is not a YouTube embed")
+            continue
+        if "VideoObject" not in s:
+            add("FAIL", "17 video", rel, "embedded video without VideoObject")
+            continue
+        ok = True
+        for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+            try:
+                doc = json.loads(blk)
+            except Exception:
+                continue
+            nodes = doc.get("@graph", [doc]) if isinstance(doc, dict) else []
+            for n in nodes:
+                if isinstance(n, dict) and n.get("@type") == "VideoObject":
+                    miss = [k for k in VID_REQ if not n.get(k)]
+                    if not (n.get("embedUrl") or n.get("contentUrl")):
+                        miss.append("embedUrl/contentUrl")
+                    if miss:
+                        ok = False
+                        add("FAIL", "17 video", rel, "VideoObject missing: " + ",".join(miss))
+        if ok:
+            add("PASS", "17 video", rel, "VideoObject complete")
+        # قاعدة ٢١ (٢٨ ديسمبر ٢٠٢٦): أي فيلم بيخص بلد لازم العلم يظهر مع الاسم.
+        # الاستثناء بقاعدة مش باستثناء يدوي: بلوك الفيديو معفي لو الصفحة مش بتسمّي
+        # بلد واحد (بتسمّي أكتر من بلد، أو العالم كله، أو مش بتسمّي بلد خالص)،
+        # لأن الفيلم ساعتها مش بيخص بلد واحد.
+        mcty = re.search(r'<dt>(?:البلد|Country)</dt><dd>([^<]*)</dd>', s)
+        field = (mcty.group(1) if mcty else '')
+        low = field.lower()
+        names = ['السعودية', 'الإمارات', 'الكويت', 'قطر', 'البحرين', 'عمان', 'مصر',
+                 'saudi', 'emirates', 'uae', 'kuwait', 'qatar', 'bahrain', 'oman', 'egypt']
+        hits = [n for n in names if n in low or n in field]
+        single = len(hits) == 1 and 'العالم' not in field and 'world' not in low
+        for blk in re.findall(r'<div class="vid-block">.*?</div>\s*</div>', s, re.S):
+            if 'cf-flag' in blk or re.search(r'flag-[a-z]{2}', blk):
+                continue
+            if single:
+                add("FAIL", "21 video flag", rel, "video block names one country (%s) with no flag" % hits[0])
+            else:
+                add("PASS", "21 video flag", rel, "video block exempt: page names no single country")
+
+
+# ------------------------------------------------- 18 orphans + duplicate h1
+def check_orphans_h1(rels):
+    """قاعدة ٢٨ ديسمبر ٢٠٢٦: صفحة في الخريطة مفيش لينك داخلي بيوصلها = صفحة ميتة
+    (جوجل بيكتشفها بالزحف مش بالخريطة)، وعنوان H1 متكرر بين صفحتين = محتوى متشابه.
+    الاتنين FAIL يمنعوا النشر. الحل دايمًا في المولّد: `scripts/build/internal_links.py`."""
+    sm = ROOT / "sitemap.xml"
+    if not sm.exists():
+        add("FAIL", "18 orphans", "sitemap.xml", "missing")
+        return
+    xml = sm.read_text(encoding="utf-8")
+    listed = set()
+    for u in re.findall(r"<loc>([^<]+)</loc>", xml):
+        u = u.replace("https://kouponat.pages.dev", "") or "/"
+        u = re.sub(r"(^|/)index\.html$", "\1", u).rstrip("/") or "/"
+        u = re.sub(r"\.html$", "", u)
+        listed.add(u)
+    incoming = {}
+    h1s = {}
+    for rel in rels:
+        txt = read(rel)
+        page = "/" + rel.replace("\\", "/")
+        page = re.sub(r"(^|/)index\.html$", "\1", page).rstrip("/") or "/"
+        page = re.sub(r"\.html$", "", page)
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", txt, re.S)
+        if m:
+            h1 = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", m.group(1))).strip()
+            if h1:
+                h1s.setdefault(h1, []).append(page)
+        for href in re.findall(r'href="([^"]+)"', txt):
+            href = htmllib.unescape(href).split("#")[0].split("?")[0]
+            if href.startswith("https://kouponat.pages.dev"):
+                href = href.replace("https://kouponat.pages.dev", "") or "/"
+            if not href.startswith("/"):
+                continue
+            href = re.sub(r"(^|/)index\.html$", "\1", href).rstrip("/") or "/"
+            href = re.sub(r"\.html$", "", href)
+            if href != page:
+                incoming.setdefault(href, set()).add(page)
+    orphans = sorted(u for u in listed if u not in incoming and u != "/")
+    for u in orphans:
+        add("FAIL", "18 orphans", u, "no internal link points here")
+    dups = {h: pages for h, pages in h1s.items() if len(pages) > 1}
+    for h, pages in sorted(dups.items()):
+        add("FAIL", "18 orphans", ", ".join(pages[:3]), "duplicate h1: " + h[:60])
+    if not orphans and not dups:
+        add("PASS", "18 orphans", "site", "every sitemap page is linked, h1s unique")
+
+# ------------------------------------------------------------------- network
+class Fetcher:
+    def __init__(self, workers=12, timeout=15):
+        self.cache = {}
+        self.workers = workers
+        self.timeout = timeout
+
+    def _one(self, url):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                data = r.read(1024)
+                return r.status, len(data)
+        except urllib.error.HTTPError as e:
+            return e.code, 0
+        except Exception:
+            return 0, 0
+
+    def warm(self, urls):
+        todo = [u for u in dict.fromkeys(urls) if u not in self.cache]
+        if not todo:
+            return
+        with concurrent.futures.ThreadPoolExecutor(max_workers=self.workers) as ex:
+            for u, res in zip(todo, ex.map(self._one, todo)):
+                self.cache[u] = res
+
+    def __call__(self, url):
+        if url not in self.cache:
+            self.cache[url] = self._one(url)
+        return self.cache[url]
+
+
+# ------------------------------------------- 19 meta description sanity
+def check_descriptions(rels):
+    """قاعدة ٢٨ ديسمبر ٢٠٢٦: وصف الميتا لازم يكون جملة كاملة تنتهي بعلامة وقف،
+    ومش أطول من ١٦٠ حرف، ومش لازق الـH1 في نص الوصف من غير فاصل — الوصف
+    المقصوص بيبان في نتائج جوجل كلام مقطوع."""
+    END_OK = ".!?؟…"
+    SEP = " :،,.!?؟—-"
+    ok = 0
+    for rel in rels:
+        h = read(rel)
+        m = re.search(r'<meta name="description" content="(.*?)"', h, re.S)
+        if not m:
+            add("FAIL", "19 descriptions", rel, "no meta description")
+            continue
+        d = re.sub(r"\s+", " ", htmllib.unescape(m.group(1))).strip()
+        t = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+        h1 = text_of(t.group(1)) if t else ""
+        bad = []
+        if len(d) > 160:
+            bad.append("long (%d)" % len(d))
+        if d and d[-1] not in END_OK:
+            bad.append("cut: ...%s" % d[-25:])
+        if h1 and d.startswith(h1) and len(d) > len(h1) and d[len(h1)] not in SEP:
+            bad.append("h1 glued: ...%s" % d[len(h1):len(h1) + 25])
+        if bad:
+            add("FAIL", "19 descriptions", rel, " · ".join(bad))
+        else:
+            ok += 1
+    if ok:
+        add("PASS", "19 descriptions", "site", "%d clean meta descriptions" % ok)
+
+
+# ------------------------------------------- 20 affiliate tracking id
+TRACK_PARAMS = ('x_cid', 'tag', 'a_aid', 'a_cid', 'a_bid', 'offer_id', 'subid', 'subid1',
+                'clickid', 'click_id', 'irclickid')
+# معرّف ثابت في المسار: /k/<token> تيمو · /g/<token> شبكات · /scripts/<token> لينك عربي
+TRACK_PATH = re.compile(r'/(k|g|scripts|aff_c|click|link)/[A-Za-z0-9_\-]{6,}')
+# ------------------------------------------------- 20a استثناءات اللينكات
+# ٢٩ ديسمبر ٢٠٢٦ (قرار main): الاستثناءات كلها في ملف واحد بسبب مكتوب لكل واحد.
+# أي استثناء جديد لازم موافقة صريحة من main — مفيش إضافة «عشان الفحص يعدّي».
+EXC_PATH = pathlib.Path(__file__).with_name("affiliate_exceptions.json")
+
+
+def _exceptions():
+    try:
+        data = json.loads(EXC_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return {k: tuple(v.get("hosts", ())) for k, v in data.items() if isinstance(v, dict)}
+
+
+_EXC = _exceptions()
+SOCIAL_HOSTS = _EXC.get("social", ())
+PLAIN_STORES = _EXC.get("plain_stores", ())
+CODEMAP_CODE_STORES = _EXC.get("codemap_code_stores", ())
+KNOWN_UNTAGGED = _EXC.get("known_untagged", ())
+SHORT_TRACKING_HOSTS = _EXC.get("short_tracking_hosts", ())
+
+
+def _has_tracking(href):
+    # روابط تتبع قصيرة: المعرّف في المسار نفسه مش في بارامتر
+    for h in SHORT_TRACKING_HOSTS:
+        if h in href and re.search(r'//[a-z0-9.-]*' + re.escape(h) + r'/[A-Za-z0-9]{4,}', href):
+            return True
+    u = urllib.parse.urlparse(href)
+    q = u.query.lower()
+    for prm in TRACK_PARAMS:
+        if re.search(r'(^|&)' + prm + r'=[^&]+', q):
+            return True
+    if 'utm_source=' in q and 'utm_campaign=' in q:
+        return True
+    if TRACK_PATH.search(u.path):
+        return True
+    return False
+
+
+# ------------------------------------------------- 20b raw tracking text
+def check_raw_tracking_text(rels):
+    """٢٩ ديسمبر ٢٠٢٦ (قرار main): ممنوع أي `offer_id`/`aff_id` يظهر **كنص**
+    في صفحة. الزائر بيشوف شغل داخلي، ومعرّفنا يبقى قابل للنسخ والتشغيل على أي
+    عرض. اللينك بيعيش في `href` بس (والزرار بيفتحه بالـsub_id بتاع الصفحة)."""
+    bad = 0
+    for rel in rels:
+        h = read(rel)
+        for m in re.finditer(r'>\s*https?://[^<\s]*(?:aff_id|offer_id)=[^<\s]*', h):
+            bad += 1
+            add("FAIL", "20b raw tracking", rel, "tracking URL shown as text: " + m.group(0)[:80])
+    add("PASS" if not bad else "WARN", "20b raw tracking", "site",
+        "%d tracking URLs shown as text" % bad)
+
+
+# ------------------------------------------------- 20c country path match
+COUNTRY_OF_PAGE = {'egypt': 'eg', 'sa': 'sa', 'ae': 'ae', 'kuwait': 'kw',
+                   'qatar': 'qa', 'bahrain': 'bh', 'oman': 'om'}
+COUNTRY_MARK = re.compile(r'(?:^|[/_.-])(sa|ae|kw|qa|bh|om|eg)(?=[/_.-]|$)')
+
+
+def check_country_links(rels):
+    """٢٩ ديسمبر ٢٠٢٦ (قرار main): صفحة بلد ممنوع زرارها يودّي على مسار بلد تاني
+    (مثال: /egypt زراره على مسار فيه `sa-`). ده بلد غلط للزائر = FAIL."""
+    bad = 0
+    for rel in rels:
+        slug = rel.split('/')[-1][:-5]
+        want = COUNTRY_OF_PAGE.get(slug)
+        if not want:
+            continue
+        h = read(rel)
+        links = set(re.findall(r'href="([^"]+)"', h)) | set(re.findall(r'data-open="([^"]+)"', h))
+        for href in links:
+            href = htmllib.unescape(href)
+            if not href.startswith('http') or BASE in href:
+                continue
+            u = urllib.parse.urlparse(href)
+            hay = u.path + '?' + u.query
+            found = {m.group(1) for m in COUNTRY_MARK.finditer(hay)}
+            found.discard(want)
+            if found:
+                bad += 1
+                add("FAIL", "20c country path", rel,
+                    "page is %s but link carries %s: %s" % (want, ','.join(sorted(found)), href[:80]))
+    add("PASS" if not bad else "WARN", "20c country path", "site",
+        "%d country mismatches" % bad)
+
+
+def check_affiliate_tracking(rels):
+    """قاعدة ٢٨ ديسمبر ٢٠٢٦: أي لينك خارجي لازم يحمل معرّف تتبّع ثابت — x_cid ·
+    tag · a_aid · a_cid · a_bid · offer_id · subid · clickid/click_id · irclickid ·
+    utm_source+utm_campaign · أو توكن ثابت في المسار (/k/ /g/ /scripts/).
+    بارامتر بيتولّد لكل ضغطة (_x_ns_adg_stid) مش معرّف أفلييت.
+    استثناءات: لينكات متاجر عادية مش أفلييت، وحساباتنا على السوشيال."""
+    checked = 0
+    fails = 0
+    for rel in rels:
+        h = read(rel)
+        for href in set(re.findall(r'href="([^"]+)"', h)) | set(re.findall(r'data-open="([^"]+)"', h)):
+            href = htmllib.unescape(href)
+            if not href.startswith('http') or BASE in href:
+                continue
+            u = urllib.parse.urlparse(href)
+            host = u.netloc.replace('www.', '')
+            if any(host.endswith(x) for x in SOCIAL_HOSTS):
+                continue
+            if any(x in host or x in href for x in PLAIN_STORES):
+                continue
+            if any(x in host for x in CODEMAP_CODE_STORES):
+                continue
+            checked += 1
+            if not _has_tracking(href):
+                if any(x in host for x in KNOWN_UNTAGGED):
+                    add("WARN", "20 affiliate", rel, "known store, no tracking id: " + href[:90])
+                else:
+                    fails += 1
+                    add("FAIL", "20 affiliate", rel, "no tracking id: " + href[:95])
+    add("PASS" if not fails else "WARN", "20 affiliate", "site",
+        "%d external links checked, %d without tracking id" % (checked, fails))
+
+
+# ------------------------------------------------- 22 article completeness
+ARTICLE_MIN_WORDS = 1500
+ARTICLE_MIN_IMAGES = 3
+
+
+def _changed_paths():
+    """Files touched in this publish (git status), so the article rules bite on
+    new and edited pages without freezing the whole backlog in one go."""
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"],
+                             capture_output=True, text=True, timeout=30).stdout
+    except Exception:
+        return set()
+    changed = set()
+    for line in out.splitlines():
+        parts = line[3:].split(" -> ")
+        for p in parts:
+            p = p.strip().strip('"')
+            if p:
+                changed.add(p)
+    return changed
+
+
+def _store_for(stem, store_stems):
+    best = None
+    for st in store_stems:
+        if stem == st or stem.startswith(st + "-"):
+            if best is None or len(st) > len(best):
+                best = st
+    return best
+
+
+ARTICLE_BASELINE = "e7556966"  # كل مقال موجود قبل كده مسموح له بالطول القديم (WARN)، والجديد FAIL
+
+
+def _is_new_article(rel):
+    try:
+        r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", "%s:%s" % (ARTICLE_BASELINE, rel)],
+                           capture_output=True, timeout=15)
+        return r.returncode != 0
+    except Exception:
+        return False
+
+
+def check_articles(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: المقال فيه لوجو المتجر وصور منتجاته وفيديو
+    المتجر، ومش قصير. الصفحات اللي بتتغيّر النهاردة = FAIL لو ناقصة؛
+    المقالات القديمة = WARN لحد ما تتصلّح."""
+    changed = _changed_paths()
+    store_stems = [r[:-5] for r in rels
+                   if not r.startswith("en/") and not r.startswith("articles/")
+                   and "/" not in r and r != "index.html"]
+    for rel in rels:
+        if not re.match(r"^(en/)?articles/[^/]+\.html$", rel):
+            continue
+        s = read(rel)
+        lvl = "FAIL" if rel in changed else "WARN"
+        stem = rel.split("/")[-1][:-5]
+        # 1) store logo present
+        if not re.search(r'<img[^>]+src="[^"]*(?:logo|lockup)[^"]*"', s):
+            add(lvl, "22 articles", rel, "no store logo image")
+        # 2) at least three real product images
+        imgs = re.findall(r'<img[^>]*src="([^"]+)"', s)
+        prod = [i for i in imgs if "logo" not in i and "lockup" not in i]
+        ilvl = "FAIL" if (rel in changed and _is_new_article(rel)) else "WARN"
+        if len(prod) < ARTICLE_MIN_IMAGES:
+            add(ilvl, "22 articles", rel,
+                "%d product images, need %d" % (len(prod), ARTICLE_MIN_IMAGES))
+        # 3) long enough — نص المقال نفسه من غير الهيدر والفوتر وقوايم المقالات
+        art = re.search(r"<article[^>]*>(.*?)</article>", s, re.S)
+        art_html = art.group(1) if art else s
+        words = len(text_of(art_html).split())
+        wlvl = "FAIL" if (rel in changed and _is_new_article(rel)) else "WARN"
+        if words < ARTICLE_MIN_WORDS:
+            add(wlvl, "22 articles", rel, "%d words, need %d" % (words, ARTICLE_MIN_WORDS))
+        # 4) the code is on the page, with a working CTA and a tracked link
+        codes = set(re.findall(r'data-code="([A-Za-z0-9]{2,20})"', s))
+        if not codes:
+            add("WARN", "22 articles", rel, "no code on the page (link campaign)")
+        store_link = re.search(r'data-open="https?://', s) or re.search(
+            r'href="https?://(?!kouponat\.pages\.dev)[^"]+"', s)
+        if not store_link:
+            add(lvl, "22 articles", rel, "no store link on the page")
+        # 5) the other language exists, is long enough, and is close in length
+        twin = rel[3:] if rel.startswith("en/") else "en/" + rel
+        if not (ROOT / twin).exists():
+            add(lvl, "22 articles", rel, "missing the other language: " + twin)
+        else:
+            ts = read(twin)
+            tart = re.search(r"<article[^>]*>(.*?)</article>", ts, re.S)
+            twords = len(text_of(tart.group(1) if tart else ts).split())
+            if twords < ARTICLE_MIN_WORDS:
+                add(wlvl, "22 articles", twin, "%d words, need %d" % (twords, ARTICLE_MIN_WORDS))
+            if max(words, twords) and abs(words - twords) / max(words, twords) > 0.30:
+                add(wlvl, "22 articles", rel,
+                    "language lengths differ by %.0f%% (%d vs %d)" % (
+                        100.0 * abs(words - twords) / max(words, twords), words, twords))
+        # 6) the store has a published film, so the article needs it too
+        store = _store_for(stem, store_stems)
+        has_video = ("vid-block" in s) or ("<video" in s)
+        for src in re.findall(r'<source src="(/video/[^"]+)"', s):
+            if not (ROOT / src.lstrip("/")).exists():
+                add(lvl, "22 articles", rel, "hosted video file missing: " + src)
+        if store and (ROOT / (store + ".html")).exists():
+            if "vid-block" in read(store + ".html") and not has_video:
+                add(ilvl, "22 articles", rel, "store %s has a video, article has none" % store)
+        else:
+            add("PASS", "22 articles", rel, "no store film expected")
+
+
+
+# ------------------------------------------------- 23 the year claim
+YEAR_BAD = ("٢٠٢٦", "2026")
+
+
+def check_year(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: سنة العرض ٢٠٢٧ مش ٢٠٢٦. العنوان أو الـH1 اللي
+    بيدّعي سنة قديمة بيوعد العميل بعرض مش بتاع السنة. التواريخ (آخر تحديث،
+    تاريخ التحقق) مش جزء من الفحص — دي وقائع."""
+    changed = _changed_paths()
+    for rel in rels:
+        s = read(rel)
+        lvl = "FAIL" if rel in changed else "WARN"
+        claim = []
+        m = re.search(r"<title>(.*?)</title>", s, re.S)
+        if m:
+            claim.append(("title", m.group(1)))
+        for h in re.findall(r"<h1[^>]*>(.*?)</h1>", s, re.S):
+            claim.append(("h1", h))
+        for where, txt in claim:
+            for bad in YEAR_BAD:
+                if bad in txt:
+                    add(lvl, "23 year", rel, "%s claims %s: %s" % (where, bad, text_of(txt)[:60]))
+                    break
+
+
+# ------------------------------------------------- 24 % inside Arabic prose
+PCT_AR = re.compile(r"(?:[\u0600-\u06FF]\s?%|%\s?[\u0600-\u06FF])")
+
+
+def check_arabic_percent(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: مفيش علامة % جوه نص عربي — العربي بيكتب ٪
+    أو الرقم بالعربي. علامة لاتينية وسط جملة عربية بتكسر السطر وبتطلع غلط."""
+    changed = _changed_paths()
+    for rel in rels:
+        if rel.startswith("en/"):
+            continue
+        s = read(rel)
+        lvl = "FAIL" if rel in changed else "WARN"
+        body = re.sub(r"<script.*?</script>", " ", s, flags=re.S)
+        body = re.sub(r"<style.*?</style>", " ", body, flags=re.S)
+        body = re.sub(r"<[^>]+>", " ", body)
+        for m in PCT_AR.finditer(body):
+            ctx = re.sub(r"\s+", " ", body[max(0, m.start() - 30):m.end() + 30])
+            add(lvl, "24 arabic percent", rel, "%% inside Arabic text: ...%s..." % ctx.strip())
+            break
+
+
+# ------------------------------------------------- 25 figures have an origin
+def _verified_numbers():
+    path = ROOT / "data" / "verified.json"
+    if not path.exists():
+        return None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    out = {}
+    for row in doc.get("codes", []):
+        nums = set()
+        for key in ("before", "after", "diff", "result"):
+            nums |= {n for n in _numset(str(row.get(key, ""))) if float(n) >= 1}
+        for c in row.get("code", "").split(","):
+            out[c.strip()] = nums
+    return out
+
+
+VERIFICATION_MD = pathlib.Path("/workspace/kouponat-internal/verification/VERIFICATION.md")
+
+
+def _ledger_from_md():
+    """سجل التحقق الكامل (VERIFICATION.md) — verified.json نافذة متجددة فبتسقط
+    أرقام قديمة لسه مسجلة في السجل، والفحص لازم يقبلها."""
+    if not VERIFICATION_MD.exists():
+        return {}
+    out = {}
+    try:
+        text = VERIFICATION_MD.read_text(encoding="utf-8")
+    except Exception:
+        return {}
+    for line in text.splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        nums = {n for n in _numset(line) if float(n) >= 1}
+        for c in re.findall(r"(?<![A-Za-z0-9])[A-Za-z0-9]{3,20}(?![A-Za-z0-9])", line):
+            out.setdefault(c, set()).update(nums)
+    return out
+
+
+def check_figure_origin(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦: كل رقم على الصفحة له أصل في سجل التحقق.
+    بيفحص أرقام جدول الحقائق على صفحة المتجر مقابل مدخل الكود في
+    data/verified.json — الرقم اللي مفيش له سجل = ادعاء مش متأكد."""
+    ledger = _verified_numbers() or {}
+    for code, nums in _ledger_from_md().items():
+        ledger.setdefault(code, set()).update(nums)
+    if not ledger:
+        return
+    changed = _changed_paths()
+    for rel in rels:
+        s = read(rel)
+        codes = [c for c in set(re.findall(r'data-code="([^"]+)"', s)) if c in ledger]
+        if not codes:
+            continue
+        m = re.search(r'<dl class="facts">(.*?)</dl>', s, re.S)
+        if not m:
+            continue
+        lvl = "FAIL" if rel in changed else "WARN"
+        known = set()
+        for c in codes:
+            known |= ledger[c]
+        flat = re.sub("<[^>]+>", " ", m.group(1))
+        # بس المبالغ المالية — مش التواريخ ولا النسب ولا السنوات
+        page_nums = set()
+        for amt in re.findall(r"([0-9][0-9.,]*)\s*(?:ر\.س|ر\.ق|د\.إ|د\.ك|د\.ب|ر\.ع|جنيه|ريال|درهم|دينار|SAR|AED|QAR|KWD|BHD|OMR|EGP)", flat):
+            page_nums |= {n for n in _numset(amt) if float(n) >= 1}
+        orphan = {n for n in page_nums if n not in known}
+        if orphan:
+            add(lvl, "25 figure origin", rel,
+                "figures with no line in verified.json: %s" % sorted(orphan)[:6])
+        else:
+            add("PASS", "25 figure origin", rel, "facts figures traced to the ledger")
+
+
+
+# ------------------------------------------------- 26 hosted video must support Range
+def check_video_range(rels, fetch):
+    """موبايلات أندرويد بترفض تشغّل فيديو من غير دعم Range. أي <video> بملف
+    مستضاف على الموقع لازم يرجّع 206 وaccept-ranges، وإلا الصفحة بتظهر إطار
+    ثابت والفيديو مش بيشتغل (٢٨ ديسمبر ٢٠٢٦)."""
+    if fetch is None:
+        return
+    changed = _changed_paths()
+    seen = {}
+    for rel in rels:
+        s = read(rel)
+        for src in re.findall(r'<source src="(/video/[^"]+)"', s):
+            if not (ROOT / src.lstrip("/")).exists():
+                add("FAIL" if _is_new_article(rel) else "WARN", "26 video range", rel,
+                    "dead player reference to a file that is not in the repo: " + src)
+                continue
+            if src in seen:
+                ok = seen[src]
+            else:
+                ok = _range_ok(BASE + src)
+                seen[src] = ok
+            if ok:
+                add("PASS", "26 video range", rel, "range ok: " + src)
+            else:
+                add("FAIL", "26 video range", rel,
+                    "hosted video without range support (200 instead of 206, no accept-ranges): " + src)
+
+
+def _range_ok(url):
+    try:
+        req = urllib.request.Request(url, headers={"Range": "bytes=0-1023", "User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            code = r.status
+            ar = (r.headers.get("accept-ranges") or "").lower()
+            cr = r.headers.get("content-range")
+            return code == 206 and ar == "bytes" and bool(cr)
+    except Exception:
+        return False
+
+
+
+# ------------------------------------------------- 27 block ownership (store vs block)
+def check_block_ownership(rels):
+    """قاعدة محمد ٢٨ ديسمبر ٢٠٢٦ (بند ١٧): أي بلوك كود على صفحة لازم يكون بتاع
+    نفس متجر الصفحة — الكود واللينك والاسم. بلوك متجر تاني جوه صفحة = FAIL.
+    اتعملت بعد ما بلوك «دار المراتب» (CM6Q + mattreshouse) اتسرّب على مقالات
+    قصر الأواني وديرمازون وعدّى من البوابة."""
+    AGG = re.compile(r'^(index|verified|articles|sitemap|about|contact|privacy|terms|'
+                     r'updates|smart-hub|commission-disclosure|verification-policy|'
+                     r'shipping-gulf|makkah-madinah-hotels|sa|ae|kw|qa|bh|om|eg|'
+                     r'kuwait|qatar|bahrain|oman|egypt|category-.+|offers/.+)$')
+
+    def split_head(rel):
+        s = read(rel)
+        return s.split("<!-- site-articles:start -->")[0]
+
+    def blocks(head):
+        codes = set(re.findall(r'data-code="([^"]+)"', head))
+        hosts = set()
+        for u in re.findall(r'data-open="([^"]+)"', head):
+            m = re.match(r'https?://([^/]+)', htmllib.unescape(u))
+            if m:
+                hosts.add(m.group(1).lower())
+        return codes, hosts
+
+    # خريطة المتجر -> (أكواده، دوميناته) من صفحات المتاجر المفردة بس
+    store, owner = {}, {}
+    for rel in rels:
+        m = re.match(r'(?:en/)?([a-z0-9-]+)\.html$', rel)
+        if not m:
+            continue
+        slug = m.group(1)
+        if AGG.match(slug):
+            continue
+        codes, hosts = blocks(split_head(rel))
+        if not codes or len(codes) > 3:
+            continue
+        e = store.setdefault(slug, [set(), set()])
+        e[0] |= codes
+        e[1] |= hosts
+    for slug, (codes, _h) in store.items():
+        for c in codes:
+            owner.setdefault(c, set()).add(slug)
+
+    for rel in rels:
+        m = re.match(r'(?:en/)?articles/([a-z0-9-]+)\.html$', rel)
+        if not m:
+            continue
+        slug = m.group(1)
+        head = split_head(rel)
+        codes, hosts = blocks(head)
+        allowed_codes, allowed_hosts = store.get(slug, (set(), set()))
+        if not allowed_codes:
+            continue
+
+        for c in sorted(codes):
+            if c not in allowed_codes:
+                add("FAIL", "27 block ownership", rel,
+                    "block code %s does not belong to /%s (its codes: %s)"
+                    % (c, slug, ",".join(sorted(allowed_codes))))
+        for h in sorted(hosts):
+            if h not in allowed_hosts:
+                add("FAIL", "27 block ownership", rel,
+                    "block link goes to %s, not the store of /%s (%s)"
+                    % (h, slug, ",".join(sorted(allowed_hosts))))
+
+        # الأماكن اللي بتحكي عن الكود نفسه: صف الميتا + الليد + السكيما
+        spots = []
+        mm = re.search(r'<span>[^<]*(?:الكود|Code): <b>([^<]+)</b></span>', head)
+        if mm:
+            spots.append(("meta row", mm.group(1)))
+        lead = re.search(r'<p class="lead">(.*?)</p>', head, re.S)
+        if lead:
+            spots.append(("lead", lead.group(1)))
+        for js in re.findall(r'<script type="application/ld\+json">(.*?)</script>', head, re.S):
+            spots.append(("schema", js))
+        for where, text in spots:
+            for c, slugs in owner.items():
+                if len(c) < 3 or slug in slugs:
+                    continue
+                if re.search(r'(?<![A-Za-z0-9])' + re.escape(c) + r'(?![A-Za-z0-9])', text):
+                    add("FAIL", "27 block ownership", rel,
+                        "%s carries code %s, which belongs to another store (%s)"
+                        % (where, c, ",".join(sorted(slugs))))
+
+        # اسم المتجر على أول زرار لازم يطابق اسمه على صفحة المتجر
+        mm2 = re.search(r'data-code="([^"]+)"[^>]*data-open="[^"]+"[^>]*data-name="([^"]+)"', head)
+        if mm2 and mm2.group(1) in allowed_codes:
+            store_page = ("en/" if rel.startswith("en/") else "") + slug + ".html"
+            if (ROOT / store_page).exists():
+                sname = re.search(r'data-code="%s"[^>]*data-name="([^"]+)"' % re.escape(mm2.group(1)),
+                                  read(store_page))
+                if sname and sname.group(1) != mm2.group(2):
+                    add("FAIL", "27 block ownership", rel,
+                        "block name %r differs from the store page name %r"
+                        % (mm2.group(2), sname.group(1)))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--offline", action="store_true", help="skip every HTTP check")
+    ap.add_argument("--only", default="", help="comma separated check numbers, e.g. 1,3,4")
+    args = ap.parse_args()
+    only = set(x.strip() for x in args.only.split(",") if x.strip())
+
+    rels = pages()
+    fetcher = None if args.offline else Fetcher()
+    if fetcher is not None:
+        # warm the cache once so every check reuses the same results
+        urls = set()
+        for rel in rels:
+            s = read(rel)
+            for tag in IMG_RE.findall(s):
+                m = re.search(r'src="([^"]+)"', tag)
+                if m:
+                    urls.add(htmllib.unescape(m.group(1)))
+            for href in re.findall(r'href="(https?://[^"]+)"', s):
+                urls.add(htmllib.unescape(href))
+        fetcher.warm(sorted(u for u in urls if u.startswith("http")))
+
+    checks = [
+        ("1", lambda: check_language(rels)),
+        ("2", lambda: check_images(rels, fetcher)),
+        ("3", lambda: check_titles(rels)),
+        ("4", lambda: check_head(rels)),
+        ("5", lambda: check_schema(rels)),
+        ("6", lambda: check_commercial(rels)),
+        ("7", lambda: check_links(rels, fetcher)),
+        ("8", lambda: check_sitemap(rels, fetcher)),
+        ("9", lambda: check_content(rels)),
+        ("10", lambda: check_dates(rels)),
+        ("11", lambda: check_code_ledger(rels)),
+        ("12", lambda: check_currency(rels)),
+        ("13", lambda: check_parity(rels)),
+        ("14", lambda: check_chrome(rels)),
+        ("15", lambda: check_facts(rels)),
+        ("16", lambda: check_article_headings(rels)),
+        ("17", lambda: check_video(rels)),
+        ("18", lambda: check_orphans_h1(rels)),
+        ("19", lambda: check_descriptions(rels)),
+        ("20", lambda: check_affiliate_tracking(rels)),
+        ("20b", lambda: check_raw_tracking_text(rels)),
+        ("20c", lambda: check_country_links(rels)),
+        ("21", lambda: check_meta_condition(rels)),
+        ("22", lambda: check_articles(rels)),
+        ("23", lambda: check_year(rels)),
+        ("24", lambda: check_arabic_percent(rels)),
+        ("25", lambda: check_figure_origin(rels)),
+        ("26", lambda: check_video_range(rels, fetcher)),
+        ("27", lambda: check_block_ownership(rels)),
+    ]
+    for num, fn in checks:
+        if only and num not in only:
+            continue
+        fn()
+
+    fails = [r for r in results if r[0] == "FAIL"]
+    warns = [r for r in results if r[0] == "WARN"]
+    passes = [r for r in results if r[0] == "PASS"]
+
+    print("prepublish check — %d pages" % len(rels))
+    by_check = {}
+    for level, check, page, msg in fails + warns:
+        by_check.setdefault(check, []).append((level, page, msg))
+    for check in sorted(by_check):
+        rows = by_check[check]
+        print("\n%s  (%d)" % (check, len(rows)))
+        for level, page, msg in rows[:40]:
+            print("  [%s] %-38s %s" % (level, page, msg))
+        if len(rows) > 40:
+            print("  ... %d more" % (len(rows) - 40))
+    print("\n%d FAIL · %d WARN · %d checks passed" % (len(fails), len(warns), len(passes)))
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

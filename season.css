@@ -1,0 +1,441 @@
+/* ==========================================================================
+   المواسم والمناسبات — season.css
+   ملف مستقل عن style.css: مفيش أي قاعدة هنا بتشتغل إلا لما <html> ياخد كلاس
+   .season-on (بيحطّه season.js لما يكون في مناسبة مفعّلة في data/occasions.json).
+   أول ما الموسم يتقفل، الكلاسات بتتشال والموقع بيرجع لشكله العادي بالكامل.
+   الألوان بتيجي من ملف البيانات عبر متغيرات CSS على <html>.
+   ========================================================================== */
+
+html{--season-bg:#0b2247;--season-bg2:#17376b;--season-accent:#f0b23c;--season-accent-soft:#fbe7bd;--season-ink:#fff}
+
+/* الشريط الرفيع فوق الهيدر */
+.season-strip{background:linear-gradient(90deg,var(--season-bg) 0%,var(--season-bg2) 55%,var(--season-bg) 100%);
+  color:var(--season-ink);border-bottom:1px solid rgba(255,255,255,.12);
+  position:relative;z-index:41;font-size:13.5px;line-height:1.4}
+.season-strip .ss-in{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  padding:8px 18px;max-width:1060px;margin:0 auto;text-align:center}
+.season-strip .ss-spark{width:15px;height:15px;flex:0 0 auto;color:var(--season-accent)}
+.season-strip .ss-txt{font-weight:700;letter-spacing:.1px}
+.season-strip .ss-txt b{color:var(--season-accent);font-weight:700}
+.season-strip .ss-link{display:inline-flex;align-items:center;gap:6px;color:var(--season-accent-soft);
+  font-weight:700;text-decoration:none;border-bottom:1px solid rgba(251,231,189,.45);padding-bottom:1px;white-space:nowrap}
+.season-strip .ss-link:hover{color:#fff;border-bottom-color:var(--season-accent);text-decoration:none}
+.season-strip .ss-link svg{width:13px;height:13px}
+html[dir="rtl"] .season-strip .ss-link svg{transform:scaleX(-1)}
+
+/* البانر */
+.season-banner{position:relative;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(120% 140% at 85% -20%,rgba(240,178,60,.22) 0%,rgba(240,178,60,0) 55%),
+    radial-gradient(90% 120% at 10% 120%,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 60%),
+    linear-gradient(135deg,var(--season-bg) 0%,var(--season-bg2) 100%);
+  color:var(--season-ink);border-bottom:1px solid rgba(240,178,60,.35)}
+.season-banner::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23f0b23c' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M42 8v68M8 42h68M20 20l44 44M64 20 20 64'/%3E%3Ccircle cx='42' cy='42' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:84px 84px;
+  mask-image:radial-gradient(120% 100% at 78% 40%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(120% 100% at 78% 40%,#000 0%,transparent 72%)}
+.season-banner .sb-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;
+  gap:18px 28px;align-items:center;max-width:1060px;margin:0 auto;padding:26px 18px}
+.season-banner .sb-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  letter-spacing:.6px;color:var(--season-accent);margin:0 0 8px;text-transform:uppercase}
+.season-banner .sb-kicker .sb-line{width:26px;height:1px;background:var(--season-accent);opacity:.75}
+.season-banner h2{margin:0 0 6px;color:#fff;font-size:clamp(21px,4.4vw,30px);letter-spacing:-.2px}
+.season-banner p{margin:0;color:rgba(255,255,255,.86);font-size:15.5px;line-height:1.7;max-width:56ch}
+.season-banner .sb-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.season-banner .sb-cta{display:inline-flex;align-items:center;gap:8px;background:var(--season-accent);
+  color:#0f1a2c;font-weight:700;font-size:15px;padding:11px 18px;border-radius:12px;text-decoration:none;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.7);transition:filter .18s ease,transform .18s ease}
+.season-banner .sb-cta:hover{filter:brightness(1.06);text-decoration:none;transform:translateY(-1px)}
+.season-banner .sb-cta svg{width:14px;height:14px}
+html[dir="rtl"] .season-banner .sb-cta svg{transform:scaleX(-1)}
+.season-banner .sb-when{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;
+  color:var(--season-accent-soft);background:rgba(255,255,255,.08);border:1px solid rgba(251,231,189,.3);
+  padding:7px 12px;border-radius:999px;white-space:nowrap}
+.season-banner .sb-when .dot{width:6px;height:6px;border-radius:50%;background:var(--season-accent);
+  box-shadow:0 0 0 3px rgba(240,178,60,.18)}
+/* السنة الكبيرة على الجنب */
+.season-banner .sb-year{font-family:'PlexAr',system-ui,sans-serif;font-weight:700;line-height:.85;
+  font-size:clamp(46px,9vw,92px);color:transparent;-webkit-text-stroke:1.5px rgba(240,178,60,.55);
+  letter-spacing:2px;user-select:none;white-space:nowrap;text-align:center}
+.season-banner .sb-year span{display:block;font-size:11px;letter-spacing:3px;color:rgba(251,231,189,.7);
+  -webkit-text-stroke:0;margin-top:10px;text-transform:uppercase;font-weight:700}
+
+/* ثيم خفيف على العناصر الأساسية — بس وقت الموسم */
+html.season-on .site-head{border-bottom-color:rgba(240,178,60,.45)}
+html.season-on .eyebrow{border-color:rgba(240,178,60,.5);color:var(--season-accent-soft)}
+html.season-on .code-card:hover{border-color:rgba(240,178,60,.55)}
+
+/* موبايل */
+@media (max-width:720px){
+  .season-strip{font-size:12.5px}
+  .season-strip .ss-in{padding:7px 14px;gap:7px}
+  .season-strip .ss-spark{display:none}
+  .season-banner .sb-in{grid-template-columns:1fr;padding:20px 16px 22px;gap:14px}
+  .season-banner .sb-year{display:none}
+  .season-banner p{font-size:14.5px}
+  .season-banner .sb-cta{width:100%;justify-content:center;padding:13px 16px}
+  .season-banner .sb-actions{gap:10px}
+  .season-banner .sb-when{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .season-banner .sb-cta{transition:none}
+}
+/* صفحة العروض: هيرو الموسم */
+.season-hero{position:relative;overflow:hidden;isolation:isolate;color:var(--season-ink);
+  background:
+    radial-gradient(120% 140% at 85% -20%,rgba(240,178,60,.22) 0%,rgba(240,178,60,0) 55%),
+    linear-gradient(135deg,var(--season-bg) 0%,var(--season-bg2) 100%);
+  border-bottom:1px solid rgba(240,178,60,.35)}
+.season-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23f0b23c' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M42 8v68M8 42h68M20 20l44 44M64 20 20 64'/%3E%3Ccircle cx='42' cy='42' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:84px 84px;
+  mask-image:radial-gradient(120% 100% at 78% 40%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(120% 100% at 78% 40%,#000 0%,transparent 72%)}
+.season-hero .wrap{position:relative;z-index:1;padding:34px 18px 30px}
+.season-hero .sh-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  letter-spacing:.6px;color:var(--season-accent);background:rgba(255,255,255,.07);
+  border:1px solid rgba(240,178,60,.35);padding:6px 12px;border-radius:999px;margin:0 0 14px}
+.season-hero h1{color:#fff;margin:0 0 10px;font-size:clamp(24px,5.6vw,38px)}
+.season-hero .sh-sub{color:rgba(255,255,255,.87);font-size:clamp(15px,3.6vw,18px);max-width:60ch;margin:0 0 16px}
+.season-hero .sh-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.season-hero .sh-fact{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;
+  color:var(--season-accent-soft);background:rgba(255,255,255,.08);border:1px solid rgba(251,231,189,.28);
+  padding:6px 11px;border-radius:999px}
+.season-hero .sh-fact b{color:#fff;font-weight:700}
+@media (max-width:720px){ .season-hero .wrap{padding:24px 16px 22px} }
+
+/* ملاحظة الدقة تحت الهيرو */
+.season-note{max-width:1060px;margin:18px auto 0;padding:0 18px}
+.season-note .sn-in{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-inline-start:4px solid var(--season-accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.season-note .sn-ico{width:22px;height:22px;flex:0 0 auto;color:var(--season-bg2);margin-top:2px}
+.season-note p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.75}
+.season-note strong{color:var(--ink)}
+
+/* كروت صفحة العروض الموسمية: شارة نوع العرض + أساس التحقق + تنبيه الكاش باك */
+.cc-type{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  letter-spacing:.2px;padding:3px 9px;border-radius:999px;background:rgba(20,53,107,.09);
+  color:var(--teal-deep);border:1px solid rgba(20,53,107,.16)}
+.cc-type.is-cash{background:rgba(217,154,43,.14);color:#7a4d06;border-color:rgba(217,154,43,.4)}
+.cc-cb{margin:2px 0 0;font-size:12px;line-height:1.6;color:#7a4d06;background:rgba(240,178,60,.12);
+  border:1px dashed rgba(217,154,43,.45);border-radius:10px;padding:6px 8px}
+.season-steps{list-style:none;margin:6px 0 0;padding:0;counter-reset:ss;display:grid;gap:10px}
+.season-steps li{position:relative;padding:10px 12px;background:var(--sand);border:1px solid var(--line);
+  border-radius:12px;counter-increment:ss;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.season-steps li::before{content:counter(ss);flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+  background:var(--teal);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;line-height:1}
+.season-steps li b{font-size:15px;color:var(--ink)}
+.season-steps li span{font-size:14px;color:var(--ink-2);line-height:1.7}
+/* سطر أساس التحقق داخل كارت الكود في صفحة العروض */
+.cc-basis{display:flex;gap:5px;align-items:flex-start;margin:2px 0 0;font-size:12px;line-height:1.6;
+  color:#46536b;background:rgba(20,53,107,.05);border-radius:8px;padding:6px 8px}
+.cc-basis .cc-ok{color:#1f7a4d;font-weight:700;line-height:1.4}
+.code-card .cc-foot{margin:0}
+
+/* شريط «انتهى الموسم» على صفحة العروض — مخفي، بيظهره season.js بعد نهاية النافذة */
+.season-over-bar{background:#3a2a12;color:#f7ead1;border-bottom:1px solid rgba(240,178,60,.45)}
+.season-over-bar .sob-in{max-width:1060px;margin:0 auto;padding:10px 18px;font-size:13.5px;line-height:1.6;text-align:center}
+.season-over-bar strong{color:#f0b23c}
+.season-over-bar a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap}
+
+/* ==========================================================================
+   حركة البانر — CSS transforms/opacity بس، جوه البانر وحده، وبتقف بعد ~٧ ثواني
+   (season.js بيشيل الطبقة من الصفحة، فمفيش أي حركة بعدها).
+   ========================================================================== */
+.sb-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+  transition:opacity .8s ease;contain:strict}
+.sb-deco.is-out{opacity:0}
+.sb-deco span{position:absolute;display:block;will-change:transform,opacity}
+
+.sb-balloon{left:var(--x);bottom:-12px;width:24px;height:30px;border-radius:52% 52% 48% 48%;
+  background:
+    radial-gradient(circle at 30% 24%,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 36%),
+    var(--col);
+  box-shadow:inset -3px -4px 7px rgba(0,0,0,.22),0 4px 10px -6px rgba(0,0,0,.5);
+  opacity:0;transform-origin:50% 100%;
+  animation:sb-rise var(--dur) cubic-bezier(.35,.06,.5,.95) var(--delay) forwards}
+.sb-balloon::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));transform:translateX(-50%)}
+@keyframes sb-rise{
+  0%{transform:translate3d(0,10px,0) rotate(-5deg) scale(var(--sz));opacity:0}
+  12%{opacity:.92}
+  55%{transform:translate3d(10px,calc(var(--rise) * -.5),0) rotate(6deg) scale(var(--sz))}
+  100%{transform:translate3d(-8px,calc(var(--rise) * -1),0) rotate(-4deg) scale(var(--sz));opacity:0}
+}
+
+.sb-confetti{left:var(--x);top:-14px;width:5px;height:9px;border-radius:1px;
+  background:var(--col);opacity:0;
+  animation:sb-fall var(--dur) linear var(--delay) forwards}
+@keyframes sb-fall{
+  0%{transform:translate3d(0,-8px,0) rotate(0deg);opacity:0}
+  10%{opacity:.95}
+  90%{opacity:.75}
+  100%{transform:translate3d(var(--drift),330px,0) rotate(560deg);opacity:0}
+}
+
+.sb-sparkles{left:var(--x);top:var(--y);width:10px;height:10px;background:var(--col);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  opacity:0;animation:sb-twinkle 2.6s ease-in-out var(--delay) 3}
+@keyframes sb-twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.9;transform:scale(1)}}
+
+.sb-lantern{left:var(--x);top:-8px;width:16px;height:24px;border-radius:5px/8px;
+  background:linear-gradient(180deg,var(--col),rgba(0,0,0,.25));
+  box-shadow:0 0 12px rgba(240,178,60,.4);opacity:0;transform-origin:50% -8px;
+  animation:sb-lantern-in .7s ease-out var(--delay) forwards,
+            sb-swing 3.6s ease-in-out var(--delay) infinite alternate}
+.sb-lantern::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:10px;
+  background:rgba(255,255,255,.4);transform:translateX(-50%)}
+@keyframes sb-lantern-in{to{opacity:.95}}
+@keyframes sb-swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+.sb-crescent{left:var(--x);top:16%;width:30px;height:30px;
+  background:radial-gradient(circle at 66% 50%,transparent 42%,var(--col) 44%);
+  opacity:0;animation:sb-crescent-in .9s ease-out var(--delay) forwards,
+            sb-float 6s ease-in-out var(--delay) infinite alternate}
+@keyframes sb-crescent-in{to{opacity:.9}}
+@keyframes sb-float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+
+.season-banner .sb-year{animation:sb-year-in .95s cubic-bezier(.2,.85,.2,1) both}
+@keyframes sb-year-in{
+  0%{opacity:0;transform:scale(.72)}
+  62%{opacity:1}
+  100%{opacity:1;transform:scale(1)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sb-deco{display:none!important}
+  .season-banner .sb-year{animation:none!important}
+  .season-banner .sb-cta{transition:none!important}
+}
+
+/* ==========================================================================
+   خلفية المناسبة — صورة webp لكل مقاس (<picture> + media): صورة الموبايل
+   مش بتتحمّل على الديسكتوب والعكس. مفيش نص جوّه الصورة؛ السنة والكلام HTML
+   فوقها، وفوق الصورة طبقة تعتيم عشان التباين يفضل عالي. مفيش layout shift:
+   الطبقة position:absolute والصور ليها width/height.
+   ========================================================================== */
+.sb-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.sb-bg picture,.sb-bg img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.sb-bg img{object-fit:cover;object-position:var(--sb-pos,50% 45%)}
+.sb-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(6,16,38,.60) 0%,rgba(6,16,38,.46) 45%,rgba(6,16,38,.80) 100%),
+             linear-gradient(90deg,rgba(6,16,38,.78) 0%,rgba(6,16,38,.48) 36%,rgba(6,16,38,0) 76%)}
+html[dir="rtl"] .sb-bg::after{background:
+  linear-gradient(180deg,rgba(6,16,38,.60) 0%,rgba(6,16,38,.46) 45%,rgba(6,16,38,.80) 100%),
+  linear-gradient(270deg,rgba(6,16,38,.78) 0%,rgba(6,16,38,.48) 36%,rgba(6,16,38,0) 76%)}
+.season-banner.has-bg,.season-hero.has-bg{background:linear-gradient(135deg,var(--season-bg) 0%,var(--season-bg2) 100%)}
+.season-banner.has-bg::before,.season-hero.has-bg::before{opacity:.15}
+.season-banner.has-bg{border-bottom-color:rgba(240,178,60,.5)}
+.season-banner.has-bg{min-height:300px}
+.season-banner.has-bg .sb-in{min-height:300px;text-shadow:0 1px 16px rgba(4,12,30,.6)}
+.season-banner.has-bg h2{text-shadow:0 2px 22px rgba(4,12,30,.75)}
+.season-hero.has-bg .wrap{text-shadow:0 1px 16px rgba(4,12,30,.5)}
+
+/* تلج CSS: نفس طبقة الديكور (بتتشال معاها بعد ٧ ثواني)، transforms/opacity بس */
+.sb-flake{left:var(--x);top:-14px;width:var(--s,3px);height:var(--s,3px);border-radius:50%;
+  background:rgba(255,255,255,.95);box-shadow:0 0 6px rgba(214,232,255,.6);opacity:0;
+  animation:sb-snow-fall var(--dur) linear var(--delay) forwards}
+@keyframes sb-snow-fall{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  14%{opacity:.95}
+  86%{opacity:.8}
+  100%{transform:translate3d(var(--drift),var(--fall),0);opacity:0}
+}
+@media (max-width:720px){
+  .sb-bg img{object-position:var(--sb-pos-mob,50% 50%)}
+  .sb-bg::after{background:linear-gradient(180deg,rgba(6,16,38,.44) 0%,rgba(6,16,38,.40) 42%,rgba(6,16,38,.82) 100%)}
+}
+@media (prefers-reduced-motion:reduce){ .sb-flake{display:none!important} }
+
+/* ٢٧ ديسمبر ٢٠٢٦ — أمر المالك: لما الموسم شغال، شريط المناسبة والهيدر ياخدوا لون
+   المناسبة — دهبي/شمبانيا دافي من عيلة البرتقالي المحروق — عشان مايدوبوش في كحلي
+   الهيرو اللي تحتهم والفاصل يبان. النص الغامق #2a1c05 على #e5b45c تباينه ٨٫١:١. */
+html.season-on .season-strip,html.season-page .season-strip{
+  background:linear-gradient(90deg,#e8bd68 0%,#f2cf85 50%,#e8bd68 100%);
+  color:#2a1c05;border-bottom:1px solid #c08f30;
+  padding-top:env(safe-area-inset-top);
+}
+html.season-on .season-strip .ss-link{color:#6d3f05;border-bottom-color:rgba(109,63,5,.45)}
+html.season-on .season-strip .ss-spark{color:#a3611a}
+html.season-on .site-head,html.season-page .site-head,
+html.season-on .site-head.scrolled,html.season-page .site-head.scrolled{
+  background:linear-gradient(180deg,#f2cf85 0%,#e5b45c 100%);
+  border-bottom:1px solid #b07a24;
+  box-shadow:0 10px 22px -16px rgba(70,44,8,.75);
+}
+html.season-on .site-head .brand,html.season-page .site-head .brand,
+html.season-on .site-head .head-nav a,html.season-page .site-head .head-nav a{color:#2a1c05}
+html.season-on .site-head .lang-switch,html.season-page .site-head .lang-switch{color:#2a1c05;border-color:rgba(42,28,5,.28);background:rgba(255,255,255,.35)}
+html.season-on .cat-bar-fw,html.season-page .cat-bar-fw{background:#fdf3dd;border-bottom:1px solid rgba(176,122,36,.35)}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — تصحيح تباين (ملاحظة المالك على الصور): نص شريط المناسبة
+   والأيقونة والرابط كحلي غامق على الدهبي، مش دهبي على دهبي. #0f1a2c على
+   #f2cf85 = ١٠٫٤:١. والشرائط اللي تحت الهيدر على كريمي دافي من عيلة الموسم. */
+html.season-on .season-strip,
+html.season-page .season-strip{color:#0f1a2c}
+html.season-on .season-strip *,
+html.season-page .season-strip *{color:#0f1a2c}
+html.season-on .season-strip .ss-link,
+html.season-page .season-strip .ss-link{color:#0f1a2c;border-bottom-color:rgba(15,26,44,.45)}
+html.season-on .country-filter,
+html.season-page .country-filter{background:#fdf3dd}
+html.season-on .cf-btn,
+html.season-page .cf-btn{background:#fff8e8;border-color:rgba(176,122,36,.30);color:#2a1c05}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — طلب المالك: بلوك الموسم (٢٠٢٧ + العربية + الغزال) يبقى ألوان
+   رأس السنة: فحمي/أونيكس بلمعة دهبي، ومنفصل تمامًا عن الكحلي اللي تحته. */
+.season-hero.has-bg .sb-bg img,
+.season-hero.has-bg .sb-bg source{filter:grayscale(.85) sepia(.55) saturate(1.7) hue-rotate(-12deg) brightness(.92) contrast(1.12)}
+.season-hero.has-bg .sb-bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 78% 42%, rgba(214,164,74,.26) 0%, rgba(214,164,74,0) 58%),
+    linear-gradient(165deg, rgba(14,13,12,.72) 0%, rgba(26,22,18,.62) 46%, rgba(10,9,8,.80) 100%);
+  mix-blend-mode:multiply;
+}
+.season-hero.has-bg .sb-bg{background:#12100e}
+.season-hero.has-bg{border-bottom:1px solid rgba(214,164,74,.55)}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — قرار محمد النهائي: الهيدر وشريط المناسبة = تلج وشتاء (أبيض/
+   أزرق جليدي/فضي) واللوجو والنص كحلي غامق. مفيش دهبي هنا. وبلوك الموسم فحمي
+   بلمعة دهبي، والهيرو الرئيسي كحلي — تلات طبقات مختلفة. */
+html.season-on .season-strip,
+html.season-page .season-strip{
+  background:linear-gradient(90deg,#e3eefa 0%,#f4f9ff 50%,#e3eefa 100%);
+  color:#0f1a2c;border-bottom:1px solid #b9cde3;
+}
+html.season-on .season-strip *,
+html.season-page .season-strip *{color:#0f1a2c}
+html.season-on .season-strip .ss-link,
+html.season-page .season-strip .ss-link{color:#0f1a2c;border-bottom-color:rgba(15,26,44,.45)}
+html.season-on .site-head,
+html.season-page .site-head,
+html.season-on .site-head.scrolled,
+html.season-page .site-head.scrolled{
+  background:linear-gradient(180deg,#ffffff 0%,#e6f0fa 100%);
+  border-bottom:1px solid #b9cde3;
+  box-shadow:0 10px 22px -18px rgba(20,45,80,.55);
+}
+html.season-on .site-head .brand,
+html.season-page .site-head .brand,
+html.season-on .site-head .head-nav a,
+html.season-page .site-head .head-nav a{color:#0f1a2c}
+html.season-on .site-head .lang-switch,
+html.season-page .site-head .lang-switch{color:#0f1a2c;border-color:rgba(15,26,44,.22);background:#fff}
+html.season-on .cat-bar-fw,
+html.season-page .cat-bar-fw{background:#f4f9ff;border-bottom:1px solid rgba(185,205,227,.9)}
+html.season-on .country-filter,
+html.season-page .country-filter{background:#f4f9ff}
+html.season-on .cf-btn,
+html.season-page .cf-btn{background:#fff;border-color:rgba(185,205,227,.95);color:#0f1a2c}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — القرار النهائي: الهيدر يرجع دهبي زي ما كان، وبلوك رأس السنة
+   تلج وشتاء (أبيض/أزرق جليدي/فضي) والنص كحلي غامق. الهيرو الرئيسي كحلي. */
+html.season-on .site-head,html.season-page .site-head,
+html.season-on .site-head.scrolled,html.season-page .site-head.scrolled{
+  background:linear-gradient(180deg,#f2cf85 0%,#e5b45c 100%);
+  border-bottom:1px solid #b07a24;box-shadow:0 10px 22px -16px rgba(70,44,8,.75);
+}
+html.season-on .site-head .brand,html.season-page .site-head .brand,
+html.season-on .site-head .head-nav a,html.season-page .site-head .head-nav a{color:#2a1c05}
+html.season-on .site-head .lang-switch,html.season-page .site-head .lang-switch{
+  color:#2a1c05;border-color:rgba(42,28,5,.28);background:rgba(255,255,255,.35)}
+html.season-on .season-strip,html.season-page .season-strip{
+  background:linear-gradient(90deg,#e8bd68 0%,#f2cf85 50%,#e8bd68 100%);
+  color:#0f1a2c;border-bottom:1px solid #c08f30}
+html.season-on .season-strip *,html.season-page .season-strip *{color:#0f1a2c}
+html.season-on .cat-bar-fw,html.season-page .cat-bar-fw{background:#fdf3dd;border-bottom:1px solid rgba(176,122,36,.35)}
+html.season-on .country-filter,html.season-page .country-filter{background:#fdf3dd}
+html.season-on .cf-btn,html.season-page .cf-btn{background:#fff8e8;border-color:rgba(176,122,36,.30);color:#2a1c05}
+
+/* بلوك الموسم: تلج وشتاء — المشهد الليلي بيتحوّل لنهار تلجي، والنص كحلي */
+.season-hero.has-bg{background:#eaf4fd;border-bottom:1px solid #b9cde3}
+.season-hero.has-bg .sb-bg{background:#eaf4fd}
+.season-hero.has-bg .sb-bg img{
+  filter:invert(1) hue-rotate(178deg) saturate(.42) brightness(1.08) contrast(.88)}
+.season-hero.has-bg .sb-bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%)}
+.season-hero.has-bg .sh-kicker,.season-hero.has-bg h1,
+.season-hero.has-bg .sh-sub,.season-hero.has-bg .sh-facts{color:#0f1a2c}
+.season-hero.has-bg .sh-fact{border-color:rgba(15,26,44,.28);color:#0f1a2c}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — بابا نويل في بلوك رأس السنة التلجي: على الجناب، مش على النص
+   ولا الأزرار، وأصغر على الموبايل. الرسمة SVG محلية. */
+.season-hero.has-bg{position:relative}
+.season-hero.has-bg::before{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  inset-inline-start:max(10px,3vw);bottom:0;
+  width:clamp(120px,14vw,210px);height:clamp(142px,17vw,250px);
+  background:url(/img/santa.svg) no-repeat bottom center/contain;
+  filter:drop-shadow(0 10px 18px rgba(60,90,130,.28));
+}
+@media (max-width:859px){
+  .season-hero.has-bg::before{width:96px;height:114px;inset-inline-start:8px;bottom:6px;opacity:.96}
+}
+
+/* نفس المعالجة التلجية على بلوك الرئيسية (season-banner) — نفس الصورة ونفس النص */
+.season-banner.has-bg{position:relative;background:#eaf4fd;border-bottom:1px solid #b9cde3}
+.season-banner.has-bg .sb-bg{background:#eaf4fd}
+.season-banner.has-bg .sb-bg img{filter:invert(1) hue-rotate(178deg) saturate(.42) brightness(1.08) contrast(.88)}
+.season-banner.has-bg .sb-bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%)}
+.season-banner.has-bg .sb-kicker,.season-banner.has-bg h2,
+.season-banner.has-bg p,.season-banner.has-bg .sb-when{color:#0f1a2c}
+.season-banner.has-bg .sb-cta{background:linear-gradient(180deg,#f7c463,#f0b23c);color:#2a1c05}
+.season-banner.has-bg::before{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  inset-inline-start:max(10px,3vw);bottom:0;
+  width:clamp(120px,14vw,210px);height:clamp(142px,17vw,250px);
+  background:url(/img/santa.svg) no-repeat bottom center/contain;
+  filter:drop-shadow(0 10px 18px rgba(60,90,130,.28));
+}
+@media (max-width:859px){
+  .season-banner.has-bg::before{width:96px;height:114px;inset-inline-start:8px;bottom:6px;opacity:.96}
+}
+
+/* بابا نويل: تحت على الجناب، ورا النص — مايغطيش الكلام ولا الأزرار */
+.season-banner.has-bg::before,.season-hero.has-bg::before{z-index:0;top:auto;bottom:0}
+@media (max-width:859px){
+  .season-banner.has-bg::before,.season-hero.has-bg::before{
+    width:78px;height:92px;bottom:4px;inset-inline-start:auto;inset-inline-end:10px;opacity:.9}
+}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — بابا نويل جوه طبقة المشهد نفسها (مش عنصر فوقها): يبان واضح
+   فوق الصورة والتبييض، وتحت النص دايمًا. واللطخة الرمادية كانت ظل الـ::before
+   القديم — اتشال. */
+.season-banner.has-bg::before,.season-hero.has-bg::before{content:none;background:none;display:none}
+.season-banner.has-bg .sb-bg img,.season-hero.has-bg .sb-bg img{
+  width:100%;height:100%;object-fit:cover;object-position:center}
+.season-banner.has-bg .sb-bg::after,.season-hero.has-bg .sb-bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    url(/img/santa.svg) no-repeat left 3vw bottom 0/ clamp(120px,13vw,200px) auto,
+    linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%);
+}
+@media (max-width:859px){
+  .season-banner.has-bg .sb-bg::after,.season-hero.has-bg .sb-bg::after{
+    background:
+      url(/img/santa.svg) no-repeat right 10px bottom 4px/ 84px auto,
+      linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%);
+  }
+}
+
+/* ٢٧ ديسمبر ٢٠٢٦ — تصحيحين من مراجعة اللايف: (١) بابا نويل بخط أغمق عشان يبان
+   على الثلج الأبيض، (٢) اللطخة الرمادية على اليمين كانت القمر في الصورة المقلوبة. */
+.season-banner.has-bg .sb-bg::after,.season-hero.has-bg .sb-bg::after{
+  background:
+    url(/img/santa.svg) no-repeat left 3vw bottom 0/ clamp(130px,13vw,205px) auto,
+    radial-gradient(circle at 90% 44%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.55) 22%, rgba(255,255,255,0) 46%),
+    linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%);
+}
+@media (max-width:859px){
+  .season-banner.has-bg .sb-bg::after,.season-hero.has-bg .sb-bg::after{
+    background:
+      url(/img/santa.svg) no-repeat right 10px bottom 4px/ 86px auto,
+      radial-gradient(circle at 92% 40%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.5) 24%, rgba(255,255,255,0) 48%),
+      linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(219,236,250,.58) 55%,rgba(255,255,255,.72) 100%);
+  }
+}

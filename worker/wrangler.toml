@@ -1,0 +1,9 @@
+# عدّاد نسخ الأكواد — Worker واحد + KV واحد
+# بعد ما تعمل الـnamespace (شوف README.md) حط الـid مكان REPLACE_WITH_KV_ID
+name = "coupon-counts"
+main = "worker.js"
+compatibility_date = "2026-12-29"
+
+[[kv_namespaces]]
+binding = "COUNTS"
+id = "REPLACE_WITH_KV_ID"

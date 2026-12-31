@@ -1,0 +1,495 @@
+{
+  "what": "تقويم مناسبات الموقع ومحرّك المواسم. ملف واحد فقط. المفتاح الوحيد اللي يفعّل موسم على الرئيسية هو \"active\" تحت: لو null أو المناسبة خرجت من نافذتها الزمنية (window) مفيش أي حاجة بتترسم والموقع يرجع لشكله العادي من غير أثر. أي مناسبة بتتحول لصفحة عروض بأمر واحد: python3 scripts/occasions/build.py",
+  "updated": "2026-12-27",
+  "active": "new-year",
+  "rules": {
+    "window": "الموسم يظهر من window.start لـ window.end (يوم ميلادي محلي للزائر، شامل الطرفين).",
+    "overlap": "لو أكتر من مناسبة داخل نافذتها في نفس اليوم، الأعلى priority هو اللي يظهر. المناسبات الوطنية priority 70 حتى تسبق رمضان، واللي بدايتها متأخرة تكسب التعادل.",
+    "offers_page": "صفحة العروض تتحمل بس المتاجر اللي كودها متحقق في سلة فعلية (data/codes-meta.json: kind=cart و verified_on موجود). مفيش كود ولا خصم مخترع.",
+    "build": "الأمر: python3 scripts/occasions/build.py (يقرأ الملف ده + data/codes-meta.json + index.html وen/index.html ويطلع offers/<id>.html و en/offers/<id>.html)",
+    "deco": "شكل الحركة في بانر الموسم: snow / balloons / confetti / sparkles / lanterns / crescent. CSS transforms/opacity بس، والطبقة بتتشال بعد ٧ ثواني. prefers-reduced-motion معناها نسخة ساكنة بدون أي عنصر متحرك.",
+    "bg": "خلفية المناسبة: صورتين webp (desk للموبايل؟ لأ: desk للديسكتوب و mob للموبايل تحت ٧٢٠px) في img/occasions/. كل صورة أقل من ١٢٠ كيلوبايت، من غير أي نص أو حروف أو أرقام أو لوجو جوّاها (السنة والكلام HTML فوقها). بتتحوّل لـ <picture> + media، فصورة الموبايل مش بتتحمّل على الديسكتوب والعكس. pos/pos_mob = object-position. مفيش أي صورة = الموسم بيرجع للتدرّج اللوني القديم زي ما هو."
+  },
+  "occasions": [
+    {
+      "id": "new-year",
+      "status": "live",
+      "kind": "gregorian",
+      "name_ar": "رأس السنة",
+      "name_en": "New Year",
+      "year_ar": "٢٠٢٧",
+      "year_en": "2027",
+      "day": "2027-01-01",
+      "window": {
+        "start": "2026-12-25",
+        "end": "2027-01-02"
+      },
+      "priority": 50,
+      "prep_days_before": 10,
+      "theme": {
+        "bg": "#0b2247",
+        "bg2": "#17376b",
+        "accent": "#f0b23c",
+        "accent_soft": "#fbe7bd",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض رأس السنة ٢٠٢٧",
+        "title_en": "New Year 2027 offers",
+        "sub_ar": "أكواد المتاجر التي اختبرناها في سلة حقيقية، جاهزة قبل بداية السنة. مع كل كود: الخصم الذي ظهر فعلًا، وتاريخ التجربة، ورابط المتجر.",
+        "sub_en": "Store codes we tested in a real cart, ready before the year turns. Each one shows the discount that actually appeared, the test date and the store link.",
+        "cta_ar": "شوف عروض رأس السنة",
+        "cta_en": "See the New Year offers",
+        "note_ar": "اختبرنا هذه الأكواد في سلة حقيقية وننقل النتيجة كما هي، ولا نضيف خصمًا من عندنا.",
+        "note_en": "We tested these store codes in a real cart and report the result as it is; we add no discount of our own."
+      },
+      "offers_ar": "/offers/new-year",
+      "offers_en": "/en/offers/new-year",
+      "date_source": "رأس السنة الميلادية ١ يناير — يوم ثابت في التقويم الميلادي، ومذكور كعطلة رسمية في الإمارات على البوابة الرسمية u.ae",
+      "date_source_url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays",
+      "deco": [
+        "snow",
+        "balloons",
+        "confetti",
+        "sparkles"
+      ],
+      "bg": {
+        "desk": "/img/occasions/new-year-desk.webp",
+        "mob": "/img/occasions/new-year-mob.webp",
+        "dw": 1800,
+        "dh": 600,
+        "mw": 780,
+        "mh": 585,
+        "pos": "50% 42%",
+        "pos_mob": "50% 50%"
+      }
+    },
+    {
+      "id": "ramadan",
+      "status": "planned",
+      "kind": "hijri",
+      "name_ar": "رمضان",
+      "name_en": "Ramadan",
+      "year_ar": "١٤٤٨",
+      "year_en": "1448 AH",
+      "day": "2027-02-08",
+      "day_range": [
+        "2027-02-08",
+        "2027-02-09"
+      ],
+      "window": {
+        "start": "2027-02-01",
+        "end": "2027-03-07"
+      },
+      "priority": 40,
+      "prep_days_before": 14,
+      "theme": {
+        "bg": "#0f2f4a",
+        "bg2": "#1b4d6b",
+        "accent": "#d8b25f",
+        "accent_soft": "#f6e7c2",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض رمضان ١٤٤٨",
+        "title_en": "Ramadan 1448 offers",
+        "sub_ar": "أكواد متحققة في سلة لشهر رمضان: بقالة وأغذية، مطاعم، وأساسيات البيت.",
+        "sub_en": "Cart-verified codes for Ramadan: groceries, dining and home essentials.",
+        "cta_ar": "شوف عروض رمضان",
+        "cta_en": "See the Ramadan offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/ramadan",
+      "offers_en": "/en/offers/ramadan",
+      "date_source": "أول رمضان ١٤٤٨ = الاثنين ٨ فبراير ٢٠٢٧ حسب تقويم أم القرى الرسمي (بدايات الشهور الهجرية ١٤٤٨)",
+      "date_source_url": "https://www.ummulqura.org.sa/ar/annual-reference",
+      "date_note": "الرؤية ممكن تفرق يوم، فالنطاق ٨–٩ فبراير ٢٠٢٧.",
+      "deco": [
+        "lanterns",
+        "sparkles"
+      ]
+    },
+    {
+      "id": "founding-day",
+      "status": "planned",
+      "kind": "national",
+      "name_ar": "يوم التأسيس السعودي",
+      "name_en": "Saudi Founding Day",
+      "year_ar": "٢٠٢٧",
+      "year_en": "2027",
+      "day": "2027-02-22",
+      "window": {
+        "start": "2027-02-18",
+        "end": "2027-02-24"
+      },
+      "priority": 70,
+      "prep_days_before": 10,
+      "theme": {
+        "bg": "#1c2b23",
+        "bg2": "#2f4636",
+        "accent": "#d9b26a",
+        "accent_soft": "#f3e6c8",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض يوم التأسيس ٢٢ فبراير",
+        "title_en": "Founding Day offers, 22 February",
+        "sub_ar": "أكواد متحققة في سلة لمتاجر السعودية، بمناسبة يوم التأسيس.",
+        "sub_en": "Cart-verified codes for Saudi stores, for Founding Day.",
+        "cta_ar": "شوف عروض يوم التأسيس",
+        "cta_en": "See the Founding Day offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/founding-day",
+      "offers_en": "/en/offers/founding-day",
+      "date_source": "يوم التأسيس ٢٢ فبراير من كل عام بأمر ملكي (المصدر: وزارة الخارجية السعودية وموقع يوم التأسيس الرسمي)",
+      "date_source_url": "https://www.mofa.gov.sa/en/ksa/Pages/foundingday.aspx",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
+    },
+    {
+      "id": "kuwait-national",
+      "status": "planned",
+      "kind": "national",
+      "name_ar": "اليوم الوطني الكويتي",
+      "name_en": "Kuwait National Day",
+      "year_ar": "٢٠٢٧",
+      "year_en": "2027",
+      "day": "2027-02-25",
+      "window": {
+        "start": "2027-02-23",
+        "end": "2027-02-27"
+      },
+      "priority": 70,
+      "prep_days_before": 10,
+      "theme": {
+        "bg": "#12312a",
+        "bg2": "#1f4d3f",
+        "accent": "#d7b56d",
+        "accent_soft": "#f2e5c6",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض اليوم الوطني الكويتي ٢٥ فبراير",
+        "title_en": "Kuwait National Day offers, 25 February",
+        "sub_ar": "أكواد متحققة في سلة لمتاجر الكويت والخليج، بمناسبة العيد الوطني.",
+        "sub_en": "Cart-verified codes for Kuwait and Gulf stores, for National Day.",
+        "cta_ar": "شوف العروض",
+        "cta_en": "See the offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/kuwait-national",
+      "offers_en": "/en/offers/kuwait-national",
+      "date_source": "العيد الوطني الكويتي ٢٥ فبراير (الديوان الأميري: الذكرى ٦٥ في ٢٦ فبراير ٢٠٢٦ = ٢٥ فبراير ٢٠٢٦)",
+      "date_source_url": "https://www.da.gov.kw/en/news/1914-26_02_2026/",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
+    },
+    {
+      "id": "eid-fitr",
+      "status": "planned",
+      "kind": "hijri",
+      "name_ar": "عيد الفطر",
+      "name_en": "Eid al-Fitr",
+      "year_ar": "١٤٤٨",
+      "year_en": "1448 AH",
+      "day": "2027-03-09",
+      "day_range": [
+        "2027-03-09",
+        "2027-03-10"
+      ],
+      "window": {
+        "start": "2027-03-08",
+        "end": "2027-03-13"
+      },
+      "priority": 60,
+      "prep_days_before": 14,
+      "theme": {
+        "bg": "#123a4a",
+        "bg2": "#1d5a6b",
+        "accent": "#e0c07a",
+        "accent_soft": "#f7ecd2",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض عيد الفطر ١٤٤٨",
+        "title_en": "Eid al-Fitr 1448 offers",
+        "sub_ar": "أكواد متحققة في سلة قبل العيد: هدايا، عطور، أزياء، وكل احتياجات العيد.",
+        "sub_en": "Cart-verified codes before Eid: gifts, fragrance, fashion and everything the holiday needs.",
+        "cta_ar": "شوف عروض العيد",
+        "cta_en": "See the Eid offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/eid-fitr",
+      "offers_en": "/en/offers/eid-fitr",
+      "date_source": "أول شوال ١٤٤٨ = الثلاثاء ٩ مارس ٢٠٢٧ حسب تقويم أم القرى الرسمي، وعيد الفطر يوم ١ شوال",
+      "date_source_url": "https://www.ummulqura.org.sa/ar/annual-reference",
+      "date_note": "الرؤية ممكن تفرق يوم، فالنطاق ٩–١٠ مارس ٢٠٢٧.",
+      "deco": [
+        "confetti",
+        "crescent",
+        "sparkles"
+      ]
+    },
+    {
+      "id": "eid-adha",
+      "status": "planned",
+      "kind": "hijri",
+      "name_ar": "عيد الأضحى",
+      "name_en": "Eid al-Adha",
+      "year_ar": "١٤٤٨",
+      "year_en": "1448 AH",
+      "day": "2027-05-16",
+      "day_range": [
+        "2027-05-16",
+        "2027-05-17"
+      ],
+      "window": {
+        "start": "2027-05-13",
+        "end": "2027-05-20"
+      },
+      "priority": 60,
+      "prep_days_before": 14,
+      "theme": {
+        "bg": "#1b2b3f",
+        "bg2": "#2c4763",
+        "accent": "#dcc188",
+        "accent_soft": "#f4ead3",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض عيد الأضحى ١٤٤٨",
+        "title_en": "Eid al-Adha 1448 offers",
+        "sub_ar": "أكواد متحققة في سلة قبل العيد: أضاحي وهدايا، أزياء، وأساسيات البيت.",
+        "sub_en": "Cart-verified codes before Eid: gifts, fashion and home essentials.",
+        "cta_ar": "شوف عروض العيد",
+        "cta_en": "See the Eid offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/eid-adha",
+      "offers_en": "/en/offers/eid-adha",
+      "date_source": "أول ذو الحجة ١٤٤٨ = الجمعة ٧ مايو ٢٠٢٧ حسب تقويم أم القرى، وعيد الأضحى ١٠ ذو الحجة = الأحد ١٦ مايو ٢٠٢٧",
+      "date_source_url": "https://www.ummulqura.org.sa/ar/annual-reference",
+      "date_note": "الرؤية ممكن تفرق يوم، فالنطاق ١٦–١٧ مايو ٢٠٢٧.",
+      "deco": [
+        "confetti",
+        "crescent",
+        "sparkles"
+      ]
+    },
+    {
+      "id": "saudi-national",
+      "status": "planned",
+      "kind": "national",
+      "name_ar": "اليوم الوطني السعودي",
+      "name_en": "Saudi National Day",
+      "year_ar": "٢٠٢٧",
+      "year_en": "2027",
+      "day": "2027-09-23",
+      "window": {
+        "start": "2027-09-19",
+        "end": "2027-09-25"
+      },
+      "priority": 70,
+      "prep_days_before": 10,
+      "theme": {
+        "bg": "#0d3323",
+        "bg2": "#14563a",
+        "accent": "#d8c48f",
+        "accent_soft": "#f3ead0",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض اليوم الوطني السعودي ٢٣ سبتمبر",
+        "title_en": "Saudi National Day offers, 23 September",
+        "sub_ar": "أكواد متحققة في سلة لمتاجر السعودية، بمناسبة اليوم الوطني.",
+        "sub_en": "Cart-verified codes for Saudi stores, for National Day.",
+        "cta_ar": "شوف عروض اليوم الوطني",
+        "cta_en": "See the National Day offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/saudi-national",
+      "offers_en": "/en/offers/saudi-national",
+      "date_source": "اليوم الوطني السعودي ٢٣ سبتمبر من كل عام (وزارة الخارجية السعودية، ووكالة الأنباء السعودية)",
+      "date_source_url": "https://www.mofa.gov.sa/ar/ksa/Pages/nationalday.aspx",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
+    },
+    {
+      "id": "oman-national",
+      "status": "planned",
+      "kind": "national",
+      "name_ar": "اليوم الوطني العماني",
+      "name_en": "Oman National Day",
+      "year_ar": "٢٠٢٧",
+      "year_en": "2027",
+      "day": "2027-11-20",
+      "window": {
+        "start": "2027-11-18",
+        "end": "2027-11-22"
+      },
+      "priority": 70,
+      "prep_days_before": 10,
+      "theme": {
+        "bg": "#15303a",
+        "bg2": "#204a56",
+        "accent": "#d9bb84",
+        "accent_soft": "#f2e8d4",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض اليوم الوطني العماني ٢٠–٢١ نوفمبر",
+        "title_en": "Oman National Day offers, 20–21 November",
+        "sub_ar": "أكواد متحققة في سلة بمناسبة اليوم الوطني العماني.",
+        "sub_en": "Cart-verified codes for Oman National Day.",
+        "cta_ar": "شوف العروض",
+        "cta_en": "See the offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/oman-national",
+      "offers_en": "/en/offers/oman-national",
+      "date_source": "اليوم الوطني العماني ٢٠–٢١ نوفمبر حسب المرسوم السلطاني ١٥/٢٠٢٥ اللي عدّل المرسوم ٨٨/٢٠٢٢ (بوابة عُمان الرسمية + الجريدة الرسمية)",
+      "date_source_url": "https://www.omaninfo.om/en/pages/178/show/939",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
+    },
+    {
+      "id": "uae-national",
+      "status": "planned",
+      "kind": "national",
+      "name_ar": "اليوم الوطني الإماراتي",
+      "name_en": "UAE National Day",
+      "year_ar": "٢٠٢٧",
+      "year_en": "2027",
+      "day": "2027-12-02",
+      "window": {
+        "start": "2027-11-28",
+        "end": "2027-12-04"
+      },
+      "priority": 70,
+      "prep_days_before": 10,
+      "theme": {
+        "bg": "#122a3d",
+        "bg2": "#1d4460",
+        "accent": "#d9b970",
+        "accent_soft": "#f2e6cb",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض اليوم الوطني الإماراتي ٢–٣ ديسمبر",
+        "title_en": "UAE National Day offers, 2–3 December",
+        "sub_ar": "أكواد متحققة في سلة لمتاجر الإمارات، بمناسبة اليوم الوطني.",
+        "sub_en": "Cart-verified codes for UAE stores, for National Day.",
+        "cta_ar": "شوف عروض اليوم الوطني",
+        "cta_en": "See the National Day offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/uae-national",
+      "offers_en": "/en/offers/uae-national",
+      "date_source": "اليوم الوطني الإماراتي ٢–٣ ديسمبر (البوابة الرسمية لحكومة الإمارات u.ae)",
+      "date_source_url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
+    },
+    {
+      "id": "bahrain-national",
+      "status": "planned",
+      "kind": "national",
+      "name_ar": "اليوم الوطني البحريني",
+      "name_en": "Bahrain National Day",
+      "year_ar": "٢٠٢٧",
+      "year_en": "2027",
+      "day": "2027-12-16",
+      "window": {
+        "start": "2027-12-13",
+        "end": "2027-12-18"
+      },
+      "priority": 70,
+      "prep_days_before": 10,
+      "theme": {
+        "bg": "#3a1220",
+        "bg2": "#5a1c30",
+        "accent": "#dcc08a",
+        "accent_soft": "#f4ead4",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض اليوم الوطني البحريني ١٦–١٧ ديسمبر",
+        "title_en": "Bahrain National Day offers, 16–17 December",
+        "sub_ar": "أكواد متحققة في سلة بمناسبة اليوم الوطني البحريني.",
+        "sub_en": "Cart-verified codes for Bahrain National Day.",
+        "cta_ar": "شوف العروض",
+        "cta_en": "See the offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/bahrain-national",
+      "offers_en": "/en/offers/bahrain-national",
+      "date_source": "العيد الوطني البحريني ١٦–١٧ ديسمبر (تقويم البحرين الرسمي الصادر عن هيئة المعلومات والحكومة الإلكترونية)",
+      "date_source_url": "https://www.ncc.gov.bh/Media/Pdf/20260909093956452_fxyr0cpt_eaj.pdf",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
+    },
+    {
+      "id": "qatar-national",
+      "status": "planned",
+      "kind": "national",
+      "name_ar": "اليوم الوطني القطري",
+      "name_en": "Qatar National Day",
+      "year_ar": "٢٠٢٧",
+      "year_en": "2027",
+      "day": "2027-12-18",
+      "window": {
+        "start": "2027-12-15",
+        "end": "2027-12-20"
+      },
+      "priority": 75,
+      "prep_days_before": 10,
+      "theme": {
+        "bg": "#3b1220",
+        "bg2": "#5c1b31",
+        "accent": "#e0c48f",
+        "accent_soft": "#f6ecda",
+        "ink": "#ffffff"
+      },
+      "copy": {
+        "title_ar": "عروض اليوم الوطني القطري ١٨ ديسمبر",
+        "title_en": "Qatar National Day offers, 18 December",
+        "sub_ar": "أكواد متحققة في سلة بمناسبة اليوم الوطني القطري.",
+        "sub_en": "Cart-verified codes for Qatar National Day.",
+        "cta_ar": "شوف العروض",
+        "cta_en": "See the offers",
+        "note_ar": "هذه عروض المتاجر على أكوادها، متحققة عندنا في سلة.",
+        "note_en": "These are the stores' own offers on their codes, verified by us in a cart."
+      },
+      "offers_ar": "/offers/qatar-national",
+      "offers_en": "/en/offers/qatar-national",
+      "date_source": "اليوم الوطني القطري ١٨ ديسمبر من كل عام (بوابة حكومة قطر hukoomi)",
+      "date_source_url": "https://hukoomi.gov.qa/en/qatar-national-day",
+      "deco": [
+        "confetti",
+        "sparkles"
+      ]
+    }
+  ]
+}
