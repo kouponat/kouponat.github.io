@@ -195,8 +195,8 @@ def head(st, lang):
 <html lang="%(lang)s" dir="%(dir)s">
 <head>
 <meta charset="utf-8">
-<script src="/redir.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/redir.js"></script>
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://emrldtp.cc https://*.mailerlite.com https://www.google.com https://www.gstatic.com; style-src 'self' https://*.mlcdn.com 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://kouponat.goatcounter.com https://emrldtp.cc; connect-src 'self' https://kouponat.goatcounter.com https://emrldtp.cc https://*.mailerlite.com https://www.google.com https://www.gstatic.com; frame-src https://www.youtube-nocookie.com https://www.google.com https://*.mailerlite.com; font-src 'self' https://*.mlcdn.com; object-src 'none'; base-uri 'none'; form-action 'self' https://*.mailerlite.com">

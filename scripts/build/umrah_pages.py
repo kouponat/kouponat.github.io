@@ -228,8 +228,8 @@ def page(c, lang):
 <html lang="%s" dir="%s">
 <head>
 <meta charset="utf-8">
-<script src="/redir.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/redir.js"></script>
 <title>%s</title>
 <meta name="description" content="%s">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://emrldtp.cc https://assets.mailerlite.com https://www.google.com https://www.gstatic.com; style-src 'self' https://assets.mlcdn.com; img-src 'self' data: https://i.ytimg.com https://kouponat.goatcounter.com https://emrldtp.cc; connect-src 'self' https://kouponat.goatcounter.com https://emrldtp.cc https://assets.mailerlite.com; frame-src https://www.youtube-nocookie.com https://www.google.com; font-src 'self' https://assets.mlcdn.com; object-src 'none'; base-uri 'none'; form-action 'self' https://assets.mailerlite.com">
