@@ -11,9 +11,7 @@ articles/namshi.html
 articles/perfume-co-code-checkout.html
 articles/tfasel-stor.html
 articles/the-luxury-closet.html
-category-beauty.html
 category-electronics.html
-category-fashion.html
 changelog.html
 dkny.html
 loca-beauty.html
