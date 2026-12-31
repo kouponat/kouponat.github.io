@@ -3445,3 +3445,13 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 @media(max-width:640px){
   .vwrap{margin-inline:-14px;width:calc(100% + 28px);max-width:none}
 }
+
+/* خط الكود: الصفر منقوط عشان ما يتلخبطش مع حرف O في أي كود خصم */
+.c,.coupon-code,.code-chip,.code-cta-k b,.cc-code,.vcard-code,.ds-code-val,.sc-code,.modal-card input,.meta-row b,.mq-item i{
+  font-family:'KouponMono',ui-monospace,SFMono-Regular,"Noto Sans Mono","Liberation Mono",Menlo,Consolas,monospace;
+  font-variant-numeric:slashed-zero;
+  font-feature-settings:'zero' 1;
+  direction:ltr;
+  unicode-bidi:embed;
+}
+.c{font-weight:700;background:none;border:0;padding:0;font-size:.96em;letter-spacing:.3px;white-space:nowrap}
