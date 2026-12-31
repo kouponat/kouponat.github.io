@@ -462,6 +462,22 @@ def facts_numbers(s):
     return out
 
 
+
+AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")
+CUR = r"(?:ر\.س|ريال|د\.إ|درهم|ج\.م|جنيه|SAR|AED|USD|EGP|\$)"
+
+def money_numbers(html):
+    """Every money figure visible on the page, normalised to a float string.
+    Scripts, styles and JSON-LD are dropped: this is about what a reader sees."""
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t).translate(AR_DIGITS)
+    out = set()
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*" + CUR, t):
+        out.add(m.group(1).replace(",", ""))
+    for m in re.finditer(r"\$\s*(\d[\d,]*(?:\.\d+)?)", t):
+        out.add(m.group(1).replace(",", ""))
+    return out
+
 def check_parity(rels):
     """The Arabic page and its English twin must carry the same code and the same
     figures in the facts block: one page, one promise (27 December 2026)."""
@@ -483,6 +499,15 @@ def check_parity(rels):
             add("FAIL", "13 parity", rel + " vs " + twin,
                 "facts numbers differ: ar-only %s, en-only %s"
                 % (sorted(fa - fb)[:6], sorted(fb - fa)[:6]))
+        ma, mb = money_numbers(a), money_numbers(b)
+        # A figure on one side only is a WARN while the backlog is cleared: the
+        # check now catches it, and it becomes FAIL once every page listed here is
+        # fixed (see tools/money_parity_backlog.txt).
+        lvl = "WARN"
+        if ma != mb:
+            add(lvl, "13 parity", rel + " vs " + twin,
+                "money differs: ar-only %s, en-only %s"
+                % (sorted(ma - mb)[:6], sorted(mb - ma)[:6]))
         else:
             add("PASS", "13 parity", rel, "ar/en facts match")
 
