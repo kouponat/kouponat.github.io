@@ -3496,3 +3496,13 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .panel,.rail-card,.pcard,.code-card{max-width:100%}
 .rail-head{flex-wrap:wrap}
 .foot-grid>div,.panel>*{min-width:0}
+
+/* ٣١ ديسمبر ٢٠٢٦ — في صفحات الدول الأقسام النصية (البانلز) كانت متداخلة جوه شبكة كروت المتاجر،
+   فبتطلع عمود ضيق جنب الكروت على أي عرض ≥٨٦٠px (وضع «نسخة الكمبيوتر» على الموبايل = ٩٨٠px).
+   الحل: أي قسم مش كارت داخل الشبكة ياخد الصف كله. */
+.cat-grid > .wrap,
+.cat-grid > section,
+.cat-grid > .panel,
+.cat-grid > h2,
+.cat-grid > p{grid-column:1 / -1}
+.cat-grid > .wrap{max-width:100%;padding:0}
