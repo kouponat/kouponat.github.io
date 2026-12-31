@@ -29,6 +29,34 @@ def lines_of(h):
     return [re.sub(r'\s+', ' ', html.unescape(x)).strip() for x in b.split('\n')]
 
 
+
+# متاجر بتشتغل في أكتر من بلد: كارت بعملة واحدة ليها = معلومة ناقصة ومضللة
+MULTI_COUNTRY = {
+    'namshi': ('نمشي', 'Namshi'),
+    'mumzworld': ('ممزورلد', 'Mumzworld'),
+    'mamas-and-papas': ('ماماز اند باباز', 'Mamas'),
+    'dkny': ('دي كي إن واي', 'DKNY'),
+    'noon': ('نون', 'noon'),
+}
+CURRENCIES = ('ريال', 'درهم', 'دينار', 'ريال قطري', 'SAR', 'AED', 'KWD', 'QAR', 'BHD', 'OMR')
+
+
+def check_cards(h, rel):
+    """كارت متجر متعدد البلدان لازم يسمّي العملتين أو ما يسمّي عملة خالص."""
+    out = []
+    for slug, names in MULTI_COUNTRY.items():
+        for m in re.finditer(r'<h3>([^<]+)</h3>\s*<p class="rail-line">([^<]*)</p>', h):
+            store, line = m.group(1).strip(), m.group(2).strip()
+            if not any(n in store for n in names):
+                continue
+            found = {c for c in CURRENCIES if c in line}
+            # «ريال» جزء من «ريال قطري» فبنحسب الاتنين واحد
+            if 'ريال قطري' in found:
+                found.discard('ريال')
+            if len(found) == 1:
+                out.append("%s: كارت %s بعملة واحدة «%s»" % (rel, store, line[:70]))
+    return out
+
 def check_page(path):
     out = []
     h = path.read_text(encoding='utf-8')
@@ -47,6 +75,7 @@ def check_page(path):
             out.append("%s: سعودي بعملة درهم «%s»" % (rel, ln[:80]))
         if 'الإمارات' in ln and 'ريال' in ln and 'السعودية' not in ln:
             out.append("%s: إماراتي بعملة ريال «%s»" % (rel, ln[:80]))
+    out += check_cards(h, rel)
     m = re.search(r'"@type":\s*"ItemList".*?\]\}', h, re.S)
     if m:
         il = set(re.findall(r'kouponat\.pages\.dev/([a-z0-9\-]+)"', m.group(0)))
