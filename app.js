@@ -660,7 +660,12 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   var cards=grid.querySelectorAll('.code-card'); if(!cards.length) return;
   if(!('IntersectionObserver' in window)) return;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('codes-anim');
+  var root=document.documentElement;
+  root.classList.add('codes-anim');
+  /* failsafe: the cards are visible by default in the CSS; the class above only
+     turns on the fade. If the observer stays quiet on a slow phone, drop the
+     class so nothing is left invisible. */
+  setTimeout(function(){ root.classList.remove('codes-anim'); }, 1800);
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
