@@ -15,11 +15,12 @@
   {
    "slug": "the-luxury-closet",
    "code": "WELCOME10",
-   "verified_on": null,
-   "kind": "official",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
    "expires": null,
    "name_ar": "ذا لاكشري كلوزيت",
-   "name_en": "The Luxury Closet"
+   "name_en": "The Luxury Closet",
+   "badge": "cart"
   },
   {
    "slug": "mumzworld",
@@ -98,12 +99,13 @@
   {
    "slug": "noon",
    "code": "ARWA2014",
-   "verified_on": null,
-   "kind": "programme",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
    "expires": null,
    "name_ar": "نون",
    "name_en": "noon",
-   "cap": 75.0
+   "cap": 75.0,
+   "badge": "cart"
   },
   {
    "slug": "noon-saudi",
@@ -182,7 +184,7 @@
   {
    "slug": "dar-al-maratib",
    "code": "CM6Q",
-   "verified_on": "2026-12-26",
+   "verified_on": "2026-12-31",
    "kind": "cart",
    "expires": "2027-12-26",
    "name_ar": "دار المراتب",
@@ -201,12 +203,13 @@
   {
    "slug": "azran",
    "code": "CM6C2",
-   "verified_on": null,
+   "verified_on": "2026-12-27",
    "kind": "cart",
    "expires": "2027-12-27",
    "name_ar": "عسل عزران",
    "name_en": "Azran Honey",
-   "cap": 100.0
+   "cap": 100.0,
+   "badge": "cart"
   },
   {
    "slug": "eseven-store",
@@ -290,6 +293,66 @@
    "name_ar": "ييزيم",
    "name_en": "Yesim",
    "note": "الشرق الأوسط ٣ جيجا/٣٠ يوم: ١٦٫٥٠ ← ١٣٫٢٠ $ (خصم ٢٠٪)، والكمية ٢: ٣٣٫٠٠ ← ٢٦٫٤٠ — مفيش سقف"
+  },
+  {
+   "slug": "clarks-om510",
+   "code": "OM510",
+   "store": "clarks",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "كلاركس",
+   "name_en": "Clarks",
+   "note": ""
+  },
+  {
+   "slug": "cafe-britt",
+   "code": "CF25",
+   "store": "cafe-britt",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "كافيه بريت",
+   "name_en": "Cafe Britt",
+   "note": ""
+  },
+  {
+   "slug": "natvita",
+   "code": "na20",
+   "store": "natvita",
+   "verified_on": "2026-12-28",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "ناتفيتا",
+   "name_en": "Natvita",
+   "note": ""
+  },
+  {
+   "slug": "istoria",
+   "code": "CM6AN",
+   "store": "istoria",
+   "verified_on": "2026-12-27",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "آيستوريا",
+   "name_en": "iStoria",
+   "note": ""
+  },
+  {
+   "slug": "namshi-c5m18",
+   "code": "C5M18",
+   "store": "namshi",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "نمشي",
+   "name_en": "Namshi",
+   "note": ""
   }
  ]
 }
