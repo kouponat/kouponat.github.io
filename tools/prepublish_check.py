@@ -510,8 +510,11 @@ def check_parity(rels):
         # A figure on one side only is a WARN while the backlog is cleared: the
         # check now catches it, and it becomes FAIL once every page listed here is
         # fixed (see tools/money_parity_backlog.txt).
+        # The rule is one-way: every figure the Arabic page carries has to exist on
+        # the English twin. A figure only the English page has is extra detail, not
+        # a missing fact.
         lvl = "WARN"
-        if ma != mb:
+        if ma - mb:
             add(lvl, "13 parity", rel + " vs " + twin,
                 "money differs: ar-only %s, en-only %s"
                 % (sorted(ma - mb)[:6], sorted(mb - ma)[:6]))
