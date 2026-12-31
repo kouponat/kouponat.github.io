@@ -127,6 +127,10 @@ def check_code_case():
     for p in pages:
         if not p.exists():
             continue
+        # سجل التغييرات بيتولّد من رسايل الكوميت، وبيقتبس أحيانًا حالة قديمة للحرف
+        # (زي سطر توحيد CM6O→cm6o) — تاريخ مش كود معروض للزائر.
+        if p.name == 'changelog.html':
+            continue
         text = p.read_text(encoding='utf-8')
         # السلاجات في الـURLs فيها نص شبيه بالكود (cafe-britt-cf25-cart-test) — مش كود معروض
         stripped = re.sub(r'https?://[^\s"\'<>]+', ' ', text)
