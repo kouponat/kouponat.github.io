@@ -3524,7 +3524,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .ml-band .ml-msg{margin:12px 0 0;font-size:14px;line-height:1.6;text-align:center}
 .ml-band .ml-msg.ok{color:#146c43}
 .ml-band .ml-msg.err{color:#b3261e}
-.ml-band .ml-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ml-band .ml-hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:560px){.ml-band{padding:20px 0 4px}.ml-band .ml-card{padding:16px 14px}.ml-band button{width:100%}}
 
 
