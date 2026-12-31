@@ -288,7 +288,11 @@ def check_links(rels, fetch):
         # a server-side fetch cannot tell a dead link from a bot block: only 404/410 fail.
         # ٥xx = المتجر نفسه واقع دلوقتي، مش لينك غلط — WARN بيتسجل وما يمنعش النشر
         # (قرار ٢٨ ديسمبر ٢٠٢٦ بعد ما نزيه رد ٥٠٣ ومنع نشر ١٢١ إصلاح).
-        if code in (404, 410):
+        # شبكات التحويل بترد 404 لغير المتصفح وبتوجّه المتصفح عادي — الفحص مش
+        # بيقدر يفرّق، فبنفحصها في متصفح حقيقي قبل ما نقرر (٣١ ديسمبر ٢٠٢٦).
+        REDIRECTORS = {"go.urtrackinglink.com", "s.noon.com", "tpo.lv", "tpo.li", "tpo.lu",
+                       "tpo.mx", "tp.media", "ad.admitad.com", "ali.pub", "linkaraby.com"}
+        if code in (404, 410) and host not in REDIRECTORS:
             bad.setdefault((host, "FAIL", code), set()).update(owners)
         elif code >= 500:
             bad.setdefault((host, "WARN", code), set()).update(owners)
