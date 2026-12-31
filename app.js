@@ -961,9 +961,11 @@ var COUNTER_URL = '';
     if(hero&&hero.parentNode){hero.parentNode.insertBefore(sec,hero.nextSibling);}
     else if(foot&&foot.parentNode){foot.parentNode.insertBefore(sec,foot);}
     else{document.body.appendChild(sec);}
+    window.ml=window.ml||function(){(window.ml.q=window.ml.q||[]).push(arguments);};
     var s=document.createElement('script');
-    s.text="(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2892932');";
+    s.async=1; s.src='https://assets.mailerlite.com/js/universal.js';
     document.body.appendChild(s);
+    window.ml('account','2892932');
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build);}else{build();}
 })();
