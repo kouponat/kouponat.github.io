@@ -48,7 +48,8 @@
  "known_untagged": {
   "reason": "إيوا: اللينك فيه تتبّع فعلًا (subid=kouponat-eyewa عبر dorinebumont) لكن المسار مش بيحدد بلد — مسألة توجيه مش تسريب كليكات (قرار main ٢٩ ديسمبر). وعرض إيوا على أدميتاد مش شامل مصر، فزراير إيوا اتشالت من صفحات مصر وسابت المحتوى.",
   "hosts": [
-   "eyewa.com"
+   "eyewa.com",
+   "jforce.jumia.com.eg"
   ]
  },
  "short_tracking_hosts": {
