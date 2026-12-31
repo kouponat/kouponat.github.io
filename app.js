@@ -960,25 +960,6 @@ var COUNTER_URL = '';
     cap:'\u0639\u0644\u0651\u0645 \u0639\u0644\u0649 \u00ab\u0623\u0646\u0627 \u0645\u0634 \u0631\u0648\u0628\u0648\u062a\u00bb \u0627\u0644\u0623\u0648\u0644.',
     err:'\u0645\u0634 \u0639\u0627\u0631\u0641\u064a\u0646 \u0646\u0633\u062c\u0644\u0643 \u062f\u0644\u0648\u0642\u062a\u064a. \u062c\u0631\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.'
   };
-  var css=[
-    '.ml-band{padding:28px 0 6px}',
-    '.ml-band .wrap{max-width:1100px;margin:0 auto;padding:0 16px}',
-    '.ml-band .ml-card{background:#fff;border:1px solid #e3e6e9;border-radius:16px;padding:22px 20px;max-width:560px;margin:0 auto;box-shadow:0 18px 40px -30px rgba(15,26,44,.55)}',
-    '.ml-band h2{margin:0 0 8px;font-size:21px;line-height:1.35;color:#0f1a2c;text-align:center}',
-    '.ml-band .ml-p{margin:0 0 16px;font-size:14px;line-height:1.7;color:#354964;text-align:center}',
-    '.ml-band .ml-row{display:flex;gap:8px;flex-wrap:wrap}',
-    '.ml-band input[type=email]{flex:1 1 200px;min-width:0;border:1px solid #c9d4e3;border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;background:#fff;color:#0f1a2c}',
-    '.ml-band input[type=email]:focus{outline:2px solid #f0b23c;outline-offset:1px}',
-    '.ml-band button{border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(180deg,#f7c463,#f0b23c);color:#0f1a2c;box-shadow:0 10px 22px -16px rgba(0,0,0,.6)}',
-    '.ml-band button[disabled]{opacity:.6;cursor:default}',
-    '.ml-band .ml-msg{margin:12px 0 0;font-size:14px;line-height:1.6;text-align:center}',
-    '.ml-band .ml-msg.ok{color:#146c43}',
-    '.ml-band .ml-msg.err{color:#b3261e}',
-    '.ml-band .ml-cap{margin:12px 0 0;display:flex;justify-content:center}',
-    '.ml-band .ml-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}',
-    '@media(max-width:560px){.ml-band{padding:20px 0 4px}.ml-band .ml-card{padding:16px 14px}.ml-band button{width:100%}}'
-  ].join('');
-  var st=document.createElement('style'); st.type='text/css'; st.appendChild(document.createTextNode(css)); document.head.appendChild(st);
   function build(){
     if(document.getElementById('ml-band')) return;
     var sec=document.createElement('section'); sec.className='ml-band'; sec.id='ml-band';
