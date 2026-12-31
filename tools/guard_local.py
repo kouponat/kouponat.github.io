@@ -123,12 +123,14 @@ def check_code_case():
         sorted((ROOT / 'articles').glob('*.html')) + sorted((ROOT / 'en' / 'articles').glob('*.html')) + \
         sorted((ROOT / 'offers').glob('*.html')) + sorted((ROOT / 'en' / 'offers').glob('*.html'))
     # عناوين الفيديوهات والكابشن بتتكتب في ملفات البيانات كمان، مش في HTML بس
-    pages += sorted((ROOT / 'data').glob('*.json'))
+    pages += [p for p in sorted((ROOT / 'data').glob('*.json')) if p.name != 'codes-meta.json']
     for p in pages:
         if not p.exists():
             continue
         text = p.read_text(encoding='utf-8')
-        for tok in set(re.findall(r'\b[A-Za-z0-9]{3,12}\b', text)):
+        # السلاجات في الـURLs فيها نص شبيه بالكود (cafe-britt-cf25-cart-test) — مش كود معروض
+        stripped = re.sub(r'https?://[^\s"\'<>]+', ' ', text)
+        for tok in set(re.findall(r'\b[A-Za-z0-9]{3,12}\b', stripped)):
             want = official.get(tok.lower())
             if want and tok != want:
                 out.append("%s: كود بحروف مختلفة «%s» بدل «%s»" % (p.relative_to(ROOT).as_posix(), tok, want))
