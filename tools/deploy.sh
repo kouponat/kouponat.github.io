@@ -28,6 +28,7 @@ python3 scripts/build/sitemap_priority.py
 python3 scripts/build/article_related.py
 python3 scripts/build/head_meta.py
 python3 scripts/build/counts.py
+python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
 python3 scripts/build/articles_index.py
 python3 scripts/build/sitemap_plain.py
