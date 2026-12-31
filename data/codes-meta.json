@@ -271,6 +271,15 @@
    "expires": null,
    "name_ar": "نمشي",
    "name_en": "Namshi"
+  },
+  {
+   "slug": "flat-foot",
+   "code": "CM62",
+   "verified_on": "2026-12-27",
+   "kind": "cart",
+   "expires": "2027-12-27",
+   "name_ar": "فلات فوت",
+   "name_en": "Flat Foot"
   }
  ]
 }
