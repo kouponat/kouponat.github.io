@@ -62,5 +62,13 @@
   "hosts": [
    "qasralawani"
   ]
+ },
+ "travelpayouts_short": {
+  "reason": "لينكات Travelpayouts المختصرة (tpo.lv) — الـsub id جوه اللينك نفسه مش بارامتر، اتأكدنا من x-url-full إن sub_id بيتبعت للشبكة (قرار main ٣١ ديسمبر ٢٠٢٦: yesim · kiwitaxi · tiqets)",
+  "hosts": [
+   "yesim.tpo.lv",
+   "kiwitaxi.tpo.lv",
+   "tiqets.tpo.lv"
+  ]
  }
 }
