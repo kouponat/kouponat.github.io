@@ -1,4 +1,3 @@
-ae.html
 articles.html
 articles/agoda.html
 articles/cafe-britt-cf25-cart-test.html
@@ -17,11 +16,9 @@ category-electronics.html
 category-fashion.html
 changelog.html
 dkny.html
-khedab.html
 loca-beauty.html
 mamas-and-papas.html
 metro-brazil.html
-perfume-co.html
 qasralawani.html
 tfasel-stor.html
 verified.html
