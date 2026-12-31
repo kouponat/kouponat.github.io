@@ -44,11 +44,12 @@
   {
    "slug": "reebok",
    "code": "ADM77",
-   "verified_on": "2026-12-22",
+   "verified_on": "2026-12-31",
    "kind": "cart",
    "expires": null,
    "name_ar": "ريبوك",
-   "name_en": "Reebok"
+   "name_en": "Reebok",
+   "note": "الخصم ١٥٪ تلقائي من المتجر — الكود ADM77 بيُقبل ويظهر Discount applied من غير ما يزوّد خصم (سلة ٣١ ديسمبر ٢٠٢٦)"
   },
   {
    "slug": "dkny",
