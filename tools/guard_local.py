@@ -106,8 +106,35 @@ def check_css():
     return out
 
 
+
+def check_code_case():
+    """كل كود على الموقع لازم يطابق الحالة الرسمية في codes-meta.json بالحرف.
+
+    العميل بينسخ الكود زي ما هو، والسلة ممكن تكون حساسة لحالة الحروف، فكود
+    بحروف مختلفة = عمولة وثقة على المحك (٣١ ديسمبر ٢٠٢٦).
+    """
+    import json
+    out = []
+    meta = json.loads((ROOT / 'data' / 'codes-meta.json').read_text(encoding='utf-8'))['codes']
+    official = {}
+    for c in meta:
+        official[c['code'].lower()] = c['code']
+    pages = sorted(ROOT.glob('*.html')) + sorted((ROOT / 'en').glob('*.html')) + \
+        sorted((ROOT / 'articles').glob('*.html')) + sorted((ROOT / 'en' / 'articles').glob('*.html')) + \
+        sorted((ROOT / 'offers').glob('*.html')) + sorted((ROOT / 'en' / 'offers').glob('*.html'))
+    for p in pages:
+        if not p.exists():
+            continue
+        text = p.read_text(encoding='utf-8')
+        for tok in set(re.findall(r'\b[A-Za-z0-9]{3,12}\b', text)):
+            want = official.get(tok.lower())
+            if want and tok != want:
+                out.append("%s: كود بحروف مختلفة «%s» بدل «%s»" % (p.relative_to(ROOT).as_posix(), tok, want))
+    return out
+
 def main():
     findings = check_css()
+    findings += check_code_case()
     pages = []
     for c in CATS:
         pages.append(ROOT / ('category-%s.html' % c))
