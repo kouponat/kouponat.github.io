@@ -3455,3 +3455,29 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   unicode-bidi:embed;
 }
 .c{font-weight:700;background:none;border:0;padding:0;font-size:.96em;letter-spacing:.3px;white-space:nowrap}
+
+/* صفحات الدول: عمود واحد على الموبايل (٣١ ديسمبر ٢٠٢٦)
+   العطل: كروت الصفحة والفوتر كانوا بيظهروا كأعمدة ضيقة جنب بعض على ٣٩٠px.
+   القاعدة: تحت ٨٦٠px كل حاوية متعددة الأعمدة في صفحة دولة تبقى عمود واحد،
+   وأي flex على .wrap أو .panel يترجع block، والكروت عرضها ١٠٠٪. */
+@media (max-width:860px){
+  .country .wrap:not(.site-head .wrap),
+  .country .wrap.narrow{display:block;max-width:100%;padding-left:14px;padding-right:14px}
+  .country .panel,
+  .country .rail-card,
+  .country .pcard,
+  .country .code-card{display:block;width:100%;max-width:100%;min-width:0}
+  .country .cat-grid,
+  .country .foot-grid,
+  .country .grid-2,
+  .country .art-grid,
+  .country .contact-grid,
+  .country .pgrid,
+  .country .mk-grid,
+  .country .codes-grid,
+  .country .store-index,
+  .country .cat-tiles{grid-template-columns:1fr;display:grid;width:100%}
+  .country .rail-head,
+  .country .foot-grid>div{display:block;width:100%;min-width:0}
+  .country img,.country iframe{max-width:100%}
+}
