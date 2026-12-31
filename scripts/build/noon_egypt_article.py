@@ -13,7 +13,8 @@ SLUG = 'noon-egypt'
 STORE_AR = 'نون مصر'
 STORE_EN = 'noon Egypt'
 SITE_STORE = 'https://www.noon.com/egypt-ar/'
-LINK = 'https://s.noon.com/QmKpUbycRrQ'
+LINK_AR = 'https://s.noon.com/Rp17jX5QPbA'
+LINK_EN = 'https://s.noon.com/pyX65lPTPWs'
 POSTER_AR = '/img/noon-egypt-1.jpg'
 POSTER_EN = '/img/noon-egypt-1.jpg'
 
@@ -29,8 +30,8 @@ DESC_EN = ('noon Egypt code 34MN8 was retired on 31 December 2026 and no longer 
 FAQ = [
     ('كود 34MN8 لسه شغال؟',
      'Does 34MN8 still work?',
-     'لأ. الشبكة اللي بتدير الكود سحبته في ٣١ ديسمبر ٢٠٢٦، والكود بقى مش بيعمل خصم. شلناه من الصفحة والمقال في نفس اليوم.',
-     'No. The network that runs the code retired it on 31 December 2026 and it no longer discounts. We removed it from the page and the article the same day.'),
+     'لأ. الكود وقف عن الشغل، وشلناه من الموقع في ٣١ ديسمبر ٢٠٢٦ ومبقى بيعمل خصم. شلناه من الصفحة والمقال في نفس اليوم.',
+     'No. The code stopped working, and we took it off the site on 31 December 2026; it no longer discounts. We removed it from the page and the article the same day.'),
     ('فيه كود بديل لنون مصر؟',
      'Is there a replacement code for noon Egypt?',
      'مفيش كود عندنا دلوقتي. لما يبقى فيه كود متحقق في سلة مصرية حقيقية، هنكتبه على صفحة نون مصر في نفس اليوم.',
@@ -48,7 +49,7 @@ FAQ = [
 
 def hero(ar):
     if ar:
-        lead = ('كود <b>34MN8</b> اللي كنا بنعرضه على نون مصر <b>اتشال</b> — الشبكة سحبته في ٣١ ديسمبر ٢٠٢٦. المقال ده '
+        lead = ('كود <b>34MN8</b> اللي كنا بنعرضه على نون مصر <b>وقف عن الشغل</b> — وشلناه من الموقع في ٣١ ديسمبر ٢٠٢٦. المقال ده '
                 'بيقول إيه اللي حصل بالظبط، وإزاي تشتري من نون من غيره، وإزاي تتأكد من أي كود بنفسك قبل ما تدفع.')
         return ('<section class="phero small"><div class="wrap narrow">\n'
                 '  <p class="crumbs"><a href="%s">الرئيسية</a> &larr; <a href="%s/articles">المقالات</a> &larr; %s</p>\n'
@@ -61,7 +62,7 @@ def hero(ar):
                 '    <a class="btn btn-ghost" href="%s/articles">كل المقالات</a></div>\n'
                 '</div></section>'
                 % (SITE, SITE, STORE_AR, H1_AR, TODAY, TODAY, lead, SITE, SLUG, SITE))
-    lead = ('The <b>34MN8</b> code we listed for noon Egypt has been <b>retired</b> — the network pulled it on '
+    lead = ('The <b>34MN8</b> code we listed for noon Egypt has <b>stopped working</b> — and we took it off the site on '
             '31 December 2026. This article says what happened, how to shop noon without it, and how to check any code '
             'yourself before you pay.')
     return ('<section class="phero"><div class="wrap narrow">\n'
@@ -209,7 +210,7 @@ def body_ar():
     p.append('<h2>إيه اللي حصل بالظبط</h2>')
     p.append('<p>كنا بنعرض كود <b>34MN8</b> على صفحة نون مصر، وكان متحقق في سلات مصرية حقيقية: ١٠٪ للعميل الجديد '
              'بسقف ٥٠٫٠٠ ج.م، و٥٪ للعميل الراجع بسقف ٢٥٫٠٠ ج.م. الكود كان مسجّل على حسابنا عند الشبكة اللي بتديره.</p>')
-    p.append('<p>في ٣١ ديسمبر ٢٠٢٦ الشبكة سحبت الكود ورجّعته. معنى ده إن الكود بقى <b>مش بيعمل خصم</b>: لو كتبته في '
+    p.append('<p>في ٣١ ديسمبر ٢٠٢٦ الكود وقف عن الشغل، وشلناه من الموقع في نفس اليوم. معنى ده إن الكود بقى <b>مش بيعمل خصم</b>: لو كتبته في '
              'السلة، مفيش سطر خصم هيظهر. مش عطل مؤقت ولا مشكلة في حسابك — الكود نفسه مبقى مفعّل.</p>')
     p.append('<p>القرار عندنا بسيط ومكتوب في القواعد: <b>مفيش صفحة تفضل تعرض كود مش شغال</b>. شلنا الكود من صفحة نون '
              'مصر ومن المقال في نفس اليوم، والصفحة بقت دليل شراء من نون بلينك مباشر. مفيش صفحة اتشالت — الصفحة موجودة، '
@@ -280,7 +281,7 @@ def body_ar():
     p.append('<div class="code-cta"><p class="code-cta-k"><span>المتجر</span><b>نون مصر</b></p>'
              '<button class="btn-coupon" type="button" data-coupon data-open="%s" data-name="%s">'
              '<span class="bc-1">افتح نون مصر</span><span class="bc-2">بيفتح المتجر في تبويب جديد — من غير كود</span></button></div>'
-             % (LINK, STORE_AR))
+             % (LINK_AR, STORE_AR))
 
     p.append('<h2>الخلاصة</h2>')
     p.append('<p>34MN8 وقف، ومفيش كود بديل عندنا دلوقتي. الشراء من نون عادي من غيره، واللي بيفرق فعلًا إنك تراجع '
@@ -297,7 +298,7 @@ def body_en():
     p.append('<p>We listed the <b>34MN8</b> code on the noon Egypt page, and it had been checked in real Egyptian carts: '
              '10% for a new customer capped at 50.00 EGP, and 5% for a returning one capped at 25.00 EGP. The code was '
              'registered on our account with the network that runs it.</p>')
-    p.append('<p>On 31 December 2026 the network pulled the code and returned it. That means the code no longer '
+    p.append('<p>On 31 December 2026 the code stopped working, and we took it off the site the same day. That means the code no longer '
              '<b>discounts anything</b>: type it in a cart and no discount line appears. It is not a temporary fault and '
              'not a problem with your account — the code itself is no longer active.</p>')
     p.append('<p>Our rule here is simple and written down: <b>no page keeps showing a code that does not work</b>. We '
@@ -375,7 +376,7 @@ def body_en():
     p.append('<div class="code-cta"><p class="code-cta-k"><span>Store</span><b>noon Egypt</b></p>'
              '<button class="btn-coupon" type="button" data-coupon data-open="%s" data-name="%s">'
              '<span class="bc-1">Open noon Egypt</span><span class="bc-2">Opens the store in a new tab — no code</span></button></div>'
-             % (LINK, STORE_EN))
+             % (LINK_EN, STORE_EN))
 
     p.append('<h2>The short version</h2>')
     p.append('<p>34MN8 is retired and we have no replacement code right now. Shopping noon works without one, and what '

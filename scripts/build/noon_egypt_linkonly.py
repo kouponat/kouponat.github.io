@@ -17,8 +17,8 @@ SLUG = 'noon-egypt'
 STORE_AR = 'نون مصر'
 STORE_EN = 'noon Egypt'
 SITE_STORE = 'https://www.noon.com/egypt-ar/'
-LINK_AR = 'https://s.noon.com/QmKpUbycRrQ'
-LINK_EN = 'https://s.noon.com/QmKpUbycRrQ'
+LINK_AR = 'https://s.noon.com/Rp17jX5QPbA'
+LINK_EN = 'https://s.noon.com/pyX65lPTPWs'
 
 TITLE_AR = 'نون مصر: الشراء من نون بدون كود خصم | الكود الصح'
 TITLE_EN = 'noon Egypt: shopping noon without a code'
@@ -91,7 +91,7 @@ def head(ar, prefix):
 def body(ar):
     if ar:
         h1 = 'نون مصر: الشراء من نون بدون كود خصم'
-        lead = ('كود <b>34MN8</b> اللي كنا بنعرضه على نون مصر <b>اتشال</b> — الشبكة سحبته في ٣١ ديسمبر ٢٠٢٦. '
+        lead = ('كود <b>34MN8</b> اللي كنا بنعرضه على نون مصر <b>وقف عن الشغل</b> — وشلناه من الموقع في ٣١ ديسمبر ٢٠٢٦. '
                 'الصفحة دي بقت دليل شراء من نون مصر بلينك مباشر، من غير كود ومن غير وعود بخصم.')
         crumbs = ('<p class="crumbs"><a href="%s/">الرئيسية</a> &larr; <a href="%s/egypt">مصر</a> &larr; %s '
                   '<a class="lang-switch" href="%s/en/%s" hreflang="en" lang="en"><span class="ls-tgt" lang="en">English</span></a></p>'
@@ -108,8 +108,7 @@ def body(ar):
         steps = ['اضغط زر «افتح نون مصر» فوق.', 'اختار القسم أو ابحث عن المنتج اللي عايزه.',
                  'اتأكد من البائع (نون نفسه ولا بائع تالت) قبل ما تكمل.', 'راجع الإجمالي والشحن في صفحة الدفع، وأكمل الطلب على نون.']
         h2_facts, h2_steps, h2_about, h2_before, h2_faq = 'باختصار', 'طريقة الشراء', 'إيه اللي حصل للكود', 'قبل ما تدفع', 'أسئلة بتتكرر'
-        about = ('<p>كنا بنعرض كود <b>34MN8</b> على صفحة نون مصر، وكان متحقق في سلات مصرية حقيقية. الشبكة اللي بتدير الكود '
-                 '(DCM) سحبته في ٣١ ديسمبر ٢٠٢٦، والكود بقى مش شغال — فشلناه من الموقع في نفس اليوم بدل ما نسيب صفحة '
+        about = ('<p>كنا بنعرض كود <b>34MN8</b> على صفحة نون مصر، وكان متحقق في سلات مصرية حقيقية. الكود وقف عن الشغل، وشلناه من الموقع في ٣١ ديسمبر ٢٠٢٦ بدل ما نسيب صفحة '
                  'بتعرض كود مش بيعمل حاجة.</p>'
                  '<p>الصفحة بقت دليل شراء من نون مصر: بنوصلك للمتجر بلينك، والشراء والدفع والشحن كلهم على نون. لو رجع كود '
                  'تاني لنون مصر واتأكد في سلة، هنكتبه هنا في نفس اليوم.</p>')
@@ -119,13 +118,13 @@ def body(ar):
                   '<li>سياسة الاسترجاع للمنتج ده تحديدًا — فيه أصناف مستثناة.</li>',
                   '<li>إنك بتدفع على نون، ومفيش أي بيانات دفع بتوصلنا.</li>']
         faq = [('فيه كود خصم لنون مصر؟', 'مفيش كود من عندنا دلوقتي. الكود القديم 34MN8 اتشال ٣١ ديسمبر ٢٠٢٦ وبقى مش شغال.'),
-               ('ليه شلتوه؟', 'لأن الشبكة سحبته من حسابنا، والكود مش بيعمل خصم. إحنا مش بنسيب كود مش شغال على الموقع.'),
+               ('ليه شلتوه؟', 'لأن الكود وقف عن الشغل ومبقى بيعمل خصم. إحنا مش بنسيب كود مش شغال على الموقع.'),
                ('هيرجع كود تاني؟', 'لو رجع كود واتأكد في سلة حقيقية، هنكتبه على الصفحة دي في نفس اليوم.'),
                ('بتكسبوا إزاي من الصفحة دي؟', 'بلينك تتبّع: لو اشتريت من الزرار، نون بيدفع لنا عمولة. السعر اللي بتدفعه ما بيتغيّرش.')]
         art = '<p class="store-art"><a class="btn-ghost" href="%s/articles/%s">اقرأ: إزاي تتأكد من أي كود قبل ما تدفع</a></p>' % (SITE, SLUG)
     else:
         h1 = 'noon Egypt: shopping noon without a discount code'
-        lead = ('The <b>34MN8</b> code we used to list for noon Egypt has been <b>pulled</b> — the network retired it on '
+        lead = ('The <b>34MN8</b> code we used to list for noon Egypt has <b>stopped working</b> — and we took it off the site on '
                 '31 December 2026. This page is now a guide to shopping noon Egypt through a direct link, with no code '
                 'and no discount promises.')
         crumbs = ('<p class="crumbs"><a href="%s/en">Home</a> &larr; <a href="%s/en/egypt">Egypt</a> &larr; %s '
@@ -144,8 +143,7 @@ def body(ar):
                  'Check the seller (noon itself or a third-party seller) before you continue.', 'Review the total and delivery on the payment page, then finish the order at noon.']
         h2_facts, h2_steps, h2_about, h2_before, h2_faq = 'In short', 'How to buy', 'What happened to the code', 'Before you pay', 'Common questions'
         about = ('<p>We used to list the <b>34MN8</b> code on the noon Egypt page, and it had been checked in real Egyptian '
-                 'carts. The network that runs the code (DCM) retired it on 31 December 2026 and it no longer works — so we '
-                 'took it off the site the same day rather than keep a page showing a code that does nothing.</p>'
+                 'carts. The code stopped working, and we took it off the site on 31 December 2026 rather than keep a page showing a code that does nothing.</p>'
                  '<p>The page is now a guide to shopping noon Egypt: we take you to the store through a link, and buying, '
                  'payment and delivery all happen at noon. If another code comes back and is checked in a cart, it goes on '
                  'this page the same day.</p>')
@@ -155,7 +153,7 @@ def body(ar):
                   '<li>The return policy for that specific item — some categories are excluded.</li>',
                   '<li>That you pay at noon, and no payment data reaches us.</li>']
         faq = [('Is there a noon Egypt discount code?', 'None from us right now. The old 34MN8 code was retired on 31 December 2026 and no longer works.'),
-               ('Why did you remove it?', 'Because the network pulled it from our account and it no longer discounts. We do not leave a dead code on the site.'),
+               ('Why did you remove it?', 'Because the code stopped working and no longer discounts. We do not leave a dead code on the site.'),
                ('Will another code come?', 'If one comes back and is checked in a real cart, it goes on this page the same day.'),
                ('How do you earn from this page?', 'Through a tracked link: if you buy from the button, noon pays us a commission. The price you pay does not change.')]
         art = '<p class="store-art"><a class="btn-ghost" href="%s/en/articles/%s">Read: how to check any code before you pay</a></p>' % (SITE, SLUG)
