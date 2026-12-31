@@ -943,6 +943,7 @@ var COUNTER_URL = '';
     ph:'Your email', b:'Subscribe', ok:'Done!',
     okp:'Your first offer is on its way to your inbox. Nothing else, and you can unsubscribe any time.',
     bad:'That email doesn\u2019t look right. Check it and try again.',
+    cap:'Tick \u201cI\u2019m not a robot\u201d first.',
     err:'Could not sign you up right now. Try again in a moment.'
   }:{
     h:'\u0639\u0631\u0648\u0636 \u0648\u0623\u0643\u0648\u0627\u062f \u062c\u062f\u064a\u062f\u0629',
@@ -950,6 +951,7 @@ var COUNTER_URL = '';
     ph:'\u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a', b:'\u0627\u0634\u062a\u0631\u0643', ok:'\u062a\u0645!',
     okp:'\u0623\u0648\u0644 \u0639\u0631\u0636 \u0647\u064a\u0648\u0635\u0644\u0643 \u0639\u0644\u0649 \u0625\u064a\u0645\u064a\u0644\u0643. \u0645\u0634 \u0623\u0643\u062a\u0631\u060c \u0648\u062a\u0642\u062f\u0631 \u062a\u0644\u063a\u064a \u0641\u064a \u0623\u064a \u0648\u0642\u062a.',
     bad:'\u0627\u0644\u0625\u064a\u0645\u064a\u0644 \u0645\u0634 \u0645\u0638\u0628\u0648\u0637. \u0631\u0627\u062c\u0639\u0647 \u0648\u062c\u0631\u0628 \u062a\u0627\u0646\u064a.',
+    cap:'\u0639\u0644\u0651\u0645 \u0639\u0644\u0649 \u00ab\u0623\u0646\u0627 \u0645\u0634 \u0631\u0648\u0628\u0648\u062a\u00bb \u0627\u0644\u0623\u0648\u0644.',
     err:'\u0645\u0634 \u0639\u0627\u0631\u0641\u064a\u0646 \u0646\u0633\u062c\u0644\u0643 \u062f\u0644\u0648\u0642\u062a\u064a. \u062c\u0631\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.'
   };
   var css=[
@@ -966,6 +968,7 @@ var COUNTER_URL = '';
     '.ml-band .ml-msg{margin:12px 0 0;font-size:14px;line-height:1.6;text-align:center}',
     '.ml-band .ml-msg.ok{color:#146c43}',
     '.ml-band .ml-msg.err{color:#b3261e}',
+    '.ml-band .ml-cap{margin:12px 0 0;display:flex;justify-content:center}',
     '.ml-band .ml-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}',
     '@media(max-width:560px){.ml-band{padding:20px 0 4px}.ml-band .ml-card{padding:16px 14px}.ml-band button{width:100%}}'
   ].join('');
@@ -982,9 +985,10 @@ var COUNTER_URL = '';
     var inp=document.createElement('input'); inp.type='email'; inp.name='email'; inp.placeholder=T.ph; inp.autocomplete='email'; inp.setAttribute('aria-label',T.ph);
     var hp=document.createElement('input'); hp.type='text'; hp.className='ml-hp'; hp.tabIndex=-1; hp.autocomplete='off'; hp.setAttribute('aria-hidden','true');
     var btn=document.createElement('button'); btn.type='submit'; btn.textContent=T.b;
+    var cap=document.createElement('div'); cap.className='ml-cap'; cap.id='ml-captcha';
     var msg=document.createElement('p'); msg.className='ml-msg'; msg.setAttribute('role','status');
     row.appendChild(inp); row.appendChild(btn);
-    form.appendChild(row); form.appendChild(hp); form.appendChild(msg);
+    form.appendChild(row); form.appendChild(cap); form.appendChild(hp); form.appendChild(msg);
     card.appendChild(h); card.appendChild(p); card.appendChild(form);
     wrap.appendChild(card); sec.appendChild(wrap);
     var hero=document.querySelector('section.hero')||document.querySelector('.phero-home');
@@ -992,9 +996,20 @@ var COUNTER_URL = '';
     if(hero&&hero.parentNode){hero.parentNode.insertBefore(sec,hero.nextSibling);}
     else if(foot&&foot.parentNode){foot.parentNode.insertBefore(sec,foot);}
     else{document.body.appendChild(sec);}
+    var token='';
+    window.__mlCap=function(t){ token=t; };
+    window.__mlCapLoad=function(){
+      try{ window.grecaptcha.render('ml-captcha',{sitekey:'6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD',callback:function(t){window.__mlCap(t);},'expired-callback':function(){window.__mlCap('');}}); }catch(x){}
+    };
+    if(!document.getElementById('ml-recaptcha-js')){
+      var rc=document.createElement('script'); rc.id='ml-recaptcha-js';
+      rc.src='https://www.google.com/recaptcha/api.js?onload=__mlCapLoad&render=explicit&hl='+(EN?'en':'ar');
+      rc.async=true; rc.defer=true; document.head.appendChild(rc);
+    } else if(window.grecaptcha&&window.grecaptcha.render){ window.__mlCapLoad(); }
     form.addEventListener('submit',function(e){
       e.preventDefault();
       if(hp.value) return;
+      if(!token){ msg.className='ml-msg err'; msg.textContent=T.cap; return; }
       var v=(inp.value||'').replace(/\s+/g,'');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){msg.className='ml-msg err'; msg.textContent=T.bad; inp.focus(); return;}
       btn.disabled=true; msg.className='ml-msg'; msg.textContent='';
@@ -1010,7 +1025,7 @@ var COUNTER_URL = '';
         cleanup();
       };
       var script=document.createElement('script');
-      script.src=EP+'?callback='+cb+'&fields[email]='+encodeURIComponent(v)+'&ml-submit=1&anticsrf='+Math.floor(Math.random()*1e9);
+      script.src=EP+'?callback='+cb+'&fields[email]='+encodeURIComponent(v)+'&ml-submit=1&g-recaptcha-response='+encodeURIComponent(token)+'&anticsrf='+Math.floor(Math.random()*1e9);
       script.onerror=function(){ if(done) return; done=true; btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err; cleanup(); };
       document.body.appendChild(script);
     });
