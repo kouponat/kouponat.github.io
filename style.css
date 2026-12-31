@@ -3504,5 +3504,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .cat-grid > section,
 .cat-grid > .panel,
 .cat-grid > h2,
-.cat-grid > p{grid-column:1 / -1}
+.cat-grid > p,
+.cat-grid > footer,
+.cat-grid > .toast{grid-column:1 / -1}
 .cat-grid > .wrap{max-width:100%;padding:0}
