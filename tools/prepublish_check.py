@@ -464,7 +464,7 @@ def facts_numbers(s):
 
 
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")
-CUR = r"(?:ر\.س|ريال|د\.إ|درهم|ج\.م|جنيه|SAR|AED|USD|EGP|\$)"
+CUR = r"(?:ر\.س|ريال|ريالًا|ريالا|د\.إ|درهم|درهمًا|ج\.م|جنيه|جنيهًا|SAR|AED|USD|EGP|\$)"
 
 def money_numbers(html):
     """Every money figure visible on the page, normalised to a float string.
@@ -475,6 +475,10 @@ def money_numbers(html):
     for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*" + CUR, t):
         out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
     for m in re.finditer(r"\$\s*(\d[\d,]*(?:\.\d+)?)", t):
+        out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
+    # A price written before an arrow ("٦٩٢٫٠٠ → ٦٥٧٫٤٠ ر.س") has no currency token
+    # next to it, so every two-decimal figure counts as money as well.
+    for m in re.finditer(r"(?<![\d.])(\d[\d,]*\.\d{2})(?![\d])", t):
         out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
     # English puts the currency first ("AED 40"), Arabic puts it after ("٤٠ د.إ").
     for m in re.finditer(r"(?:SAR|AED|USD|EGP)\s*(\d[\d,]*(?:\.\d+)?)", t):
