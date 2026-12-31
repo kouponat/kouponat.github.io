@@ -473,9 +473,12 @@ def money_numbers(html):
     t = re.sub(r"<[^>]+>", " ", t).translate(AR_DIGITS)
     out = set()
     for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*" + CUR, t):
-        out.add(m.group(1).replace(",", ""))
+        out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
     for m in re.finditer(r"\$\s*(\d[\d,]*(?:\.\d+)?)", t):
-        out.add(m.group(1).replace(",", ""))
+        out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
+    # English puts the currency first ("AED 40"), Arabic puts it after ("٤٠ د.إ").
+    for m in re.finditer(r"(?:SAR|AED|USD|EGP)\s*(\d[\d,]*(?:\.\d+)?)", t):
+        out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
     return out
 
 def check_parity(rels):
