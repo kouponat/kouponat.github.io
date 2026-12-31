@@ -39,6 +39,7 @@ echo "   مفيش رقم ولا ادعاء يتبعت لمحمد قبل ما ا�
 echo "   تقرير وكيل تاني مش مصدر — دليل مبدئي بس. لو التأكد مش ممكن: قول إنه غير متأكد أو متقولوش."
 
 echo "== prepublish check"
+python3 tools/guard_local.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 

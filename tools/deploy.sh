@@ -66,6 +66,7 @@ if ! git diff --quiet; then
 fi
 
 echo "== prepublish check"
+python3 tools/guard_local.py
 python3 tools/prepublish_check.py
 
 echo "== push"

@@ -32,6 +32,7 @@ python3 scripts/build/counts.py
 python3 scripts/build/csp.py
 python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
+python3 tools/guard_local.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 

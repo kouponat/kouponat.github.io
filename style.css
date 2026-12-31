@@ -189,8 +189,9 @@ details .body{padding:0 16px 14px;color:var(--ink-2)}
 
 /* motion */
 .reveal{opacity:1;transform:none}
-html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1)}
-html.js .reveal.in{opacity:1;transform:none}
+/* Content is visible before any JS runs. The class the JS adds only plays an
+   arrival animation on top of it (31 December 2026). */
+html.js .reveal.in{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   html.js .reveal{opacity:1;transform:none;transition:none}
@@ -947,9 +948,7 @@ html.js .reveal.in{opacity:1;transform:none}
    The cards are visible with no class at all; .codes-anim is added by the JS for
    the fade and removed again by its own failsafe, so a slow phone never ends up
    with an empty grid (31 December 2026). */
-.codes-anim .code-card{opacity:0;transform:translateY(12px);
-  transition:opacity .45s ease-out,transform .45s ease-out}
-.codes-anim .code-card.is-in{opacity:1;transform:none}
+.codes-anim .code-card.is-in{animation:rise .45s ease-out both}
 .codes-anim .code-card:nth-child(8n+2){transition-delay:.05s}
 .codes-anim .code-card:nth-child(8n+3){transition-delay:.1s}
 .codes-anim .code-card:nth-child(8n+4){transition-delay:.15s}
@@ -1223,8 +1222,7 @@ details .body{padding:0 16px 14px;color:var(--ink-2)}
 
 /* motion */
 .reveal{opacity:1;transform:none}
-html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1)}
-html.js .reveal.in{opacity:1;transform:none}
+html.js .reveal.in{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   html.js .reveal{opacity:1;transform:none;transition:none}

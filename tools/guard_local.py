@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Local build guard: the same rules the site guard checks, run against the repo
+before anything is published, so a broken card or a truncated date never ships.
+
+Fails (exit 1) on any finding.  Run: python3 tools/guard_local.py
+"""
+import html
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+CATS = ["baby", "beauty", "dining", "electronics", "fashion", "grocery", "home", "jewellery", "travel"]
+NAV = {'en', 'sa', 'ae', 'kw', 'qa', 'bh', 'om', 'eg', 'articles', 'about', 'contact', 'verified',
+       'updates', 'terms', 'privacy', 'commission-disclosure', 'disclosure', 'search', 'changelog',
+       'bahrain', 'egypt', 'kuwait', 'oman', 'qatar', 'sitemap', 'verification-policy',
+       'makkah-hotels', 'madinah-hotels', 'index'}
+MONTHS = "يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر"
+
+
+def ar2lat(s):
+    return s.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
+
+
+def lines_of(h):
+    b = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', h, flags=re.S)
+    b = re.sub(r'<[^>]+>', '\n', b)
+    return [re.sub(r'\s+', ' ', html.unescape(x)).strip() for x in b.split('\n')]
+
+
+def check_page(path):
+    out = []
+    h = path.read_text(encoding='utf-8')
+    rel = path.relative_to(ROOT).as_posix()
+    for ln in (x for x in lines_of(h) if x):
+        for m in re.finditer(r'\d{1,2}\s+(?:%s)\s+(\d{1,4})' % MONTHS, ln):
+            if len(ar2lat(m.group(1))) != 4:
+                out.append("%s: سنة مقطوعة «%s»" % (rel, m.group(0)))
+        ws = ln.split()
+        for i in range(len(ws) - 1):
+            if len(ws[i]) > 2 and ws[i] == ws[i + 1]:
+                out.append("%s: كلمة مكررة «%s %s»" % (rel, ws[i], ws[i + 1]))
+        if re.search(r'\d{1,2}\s+(?:%s)\s+\d{3,4}\s+\d{4}-\d{2}-\d{2}' % MONTHS, ln):
+            out.append("%s: تاريخين متلاصقين «%s»" % (rel, ln[:80]))
+        if 'السعودية' in ln and 'درهم' in ln and 'الإمارات' not in ln:
+            out.append("%s: سعودي بعملة درهم «%s»" % (rel, ln[:80]))
+        if 'الإمارات' in ln and 'ريال' in ln and 'السعودية' not in ln:
+            out.append("%s: إماراتي بعملة ريال «%s»" % (rel, ln[:80]))
+    m = re.search(r'"@type":\s*"ItemList".*?\]\}', h, re.S)
+    if m:
+        il = set(re.findall(r'kouponat\.pages\.dev/([a-z0-9\-]+)"', m.group(0)))
+        stops = ['كيف تستخدم الكود', 'ما في هذا القسم', 'How to use the code', 'How this section works', 'أسئلة شائعة']
+        ends = [h.find(x) for x in stops if h.find(x) > 0]
+        end = min(ends) if ends else len(h)
+        start = max(h.rfind('متاجر ', 0, end), h.rfind('Stores', 0, end), 0)
+        cards = {c for c in re.findall(r'kouponat\.pages\.dev/([a-z0-9\-]+)"', h[start:end])
+                 if c not in NAV and not c.startswith('category-')}
+        if cards - il:
+            out.append("%s: ItemList ناقصة متاجر %s" % (rel, sorted(cards - il)))
+        if il - cards:
+            out.append("%s: ItemList فيها متاجر مش في الصفحة %s" % (rel, sorted(il - cards)))
+    return out
+
+
+def check_css():
+    out = []
+    css = (ROOT / 'style.css').read_text(encoding='utf-8')
+    for m in re.finditer(r'([^{}]{0,240})\{([^{}]*opacity\s*:\s*0[^{}]*)\}', css):
+        sel = m.group(1).strip()
+        if not sel or '::' in sel.split(',')[0][-12:]:
+            continue
+        gate = any(k in sel for k in ['html.js', 'codes-anim', 'reveal', 'is-in', '.anim'])
+        component = any(k in sel for k in ['.toast', '.modal', '.dialog', '.sheet', '.menu'])
+        if gate and not component:
+            out.append("style.css: محتوى مخفي خلف كلاس JS -> «%s»" % sel[:90])
+    return out
+
+
+def main():
+    findings = check_css()
+    pages = []
+    for c in CATS:
+        pages.append(ROOT / ('category-%s.html' % c))
+        pages.append(ROOT / 'en' / ('category-%s.html' % c))
+    for p in pages:
+        if p.exists():
+            findings += check_page(p)
+    if findings:
+        print("FAIL — %d finding(s) over %d pages" % (len(findings), len(pages)))
+        for f in findings[:60]:
+            print(" -", f)
+        return 1
+    print("OK — %d pages clean" % len(pages))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
