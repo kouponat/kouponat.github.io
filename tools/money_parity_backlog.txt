@@ -1,3 +1,4 @@
+ae.html
 articles.html
 articles/agoda.html
 articles/cafe-britt-cf25-cart-test.html
@@ -17,7 +18,9 @@ articles/natural-touch.html
 articles/perfume-co-code-checkout.html
 articles/tfasel-stor.html
 articles/the-luxury-closet.html
+category-beauty.html
 category-electronics.html
+category-fashion.html
 changelog.html
 dermazon.html
 dkny.html

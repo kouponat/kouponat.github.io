@@ -199,7 +199,7 @@ def head(st, lang):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://emrldtp.cc; style-src 'self'; img-src 'self' data: https://i.ytimg.com https://kouponat.goatcounter.com https://emrldtp.cc; connect-src 'self' https://kouponat.goatcounter.com https://emrldtp.cc; frame-src https://www.youtube-nocookie.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://emrldtp.cc https://*.mailerlite.com https://www.google.com https://www.gstatic.com; style-src 'self' https://*.mlcdn.com 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://kouponat.goatcounter.com https://emrldtp.cc; connect-src 'self' https://kouponat.goatcounter.com https://emrldtp.cc https://*.mailerlite.com https://www.google.com https://www.gstatic.com; frame-src https://www.youtube-nocookie.com https://www.google.com https://*.mailerlite.com; font-src 'self' https://*.mlcdn.com; object-src 'none'; base-uri 'none'; form-action 'self' https://*.mailerlite.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#14356b">
