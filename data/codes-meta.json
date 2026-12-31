@@ -304,7 +304,8 @@
    "expires": null,
    "name_ar": "كلاركس",
    "name_en": "Clarks",
-   "note": ""
+   "note": "",
+   "page": "articles/clarks-two-codes-cart-test"
   },
   {
    "slug": "cafe-britt",
@@ -352,7 +353,8 @@
    "expires": null,
    "name_ar": "نمشي",
    "name_en": "Namshi",
-   "note": ""
+   "note": "",
+   "page": "namshi"
   }
  ]
 }
