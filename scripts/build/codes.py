@@ -179,7 +179,8 @@ def main():
                         status = 'expired'
                 except Exception:
                     pass
-            tested = kind == 'cart'
+            # الكاش باك بيتحقق برضه في سلة حقيقية (الإجمالي ما بيتغيّرش والكاش باك بيظهر)
+            tested = kind in ('cart', 'cashback')
             vdate = None
             if ver:
                 try:

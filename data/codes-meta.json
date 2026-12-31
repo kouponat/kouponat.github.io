@@ -235,6 +235,42 @@
    ],
    "note": "١٥٪ على الصافي قبل الضريبة · الكود بيحتاج تسجيل دخول",
    "login": true
+  },
+  {
+   "slug": "laafii",
+   "code": "cm6o",
+   "verified_on": "2026-12-29",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "لايفي",
+   "name_en": "Laafii"
+  },
+  {
+   "slug": "alnjmah",
+   "code": "cm6o",
+   "verified_on": "2026-12-29",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "عبايات النجمة",
+   "name_en": "Alnijmah Abayas"
+  },
+  {
+   "slug": "sculora",
+   "code": "CM61",
+   "verified_on": "2026-12-29",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "سكولورا",
+   "name_en": "SCULORA"
+  },
+  {
+   "slug": "namshi-saudi",
+   "code": "nms330",
+   "verified_on": "2026-12-23",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي",
+   "name_en": "Namshi"
   }
  ]
 }
