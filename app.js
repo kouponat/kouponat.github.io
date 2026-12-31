@@ -931,58 +931,89 @@ var COUNTER_URL = '';
   });
 })();
 
-/* Newsletter band (MailerLite) — added Dec 29, 2026 */
+/* Newsletter band — MailerLite (own form, JSONP submit; CSP-safe, no inline script) */
 (function(){
   if(window.__mlBand) return; window.__mlBand=1;
   var EN=(document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0;
-  var FORM=EN?'NiJIdT':'mAn6v2';
+  var FID=EN?'208200618974643532':'208200390415484372';
+  var EP='https://assets.mailerlite.com/jsonp/2892932/forms/'+FID+'/subscribe';
+  var T=EN?{
+    h:'New offers and codes',
+    p:'Nothing else: one email when a tested code or offer lands. Unsubscribe any time.',
+    ph:'Your email', b:'Subscribe', ok:'Done!',
+    okp:'Your first offer is on its way to your inbox. Nothing else, and you can unsubscribe any time.',
+    bad:'That email doesn\u2019t look right. Check it and try again.',
+    err:'Could not sign you up right now. Try again in a moment.'
+  }:{
+    h:'\u0639\u0631\u0648\u0636 \u0648\u0623\u0643\u0648\u0627\u062f \u062c\u062f\u064a\u062f\u0629',
+    p:'\u0645\u0634 \u0623\u0643\u062a\u0631: \u0643\u0648\u062f \u0623\u0648 \u0639\u0631\u0636 \u0645\u062a\u062d\u0642\u0642 \u064a\u0648\u0635\u0644\u0643 \u0623\u0648\u0644 \u0645\u0627 \u064a\u0646\u0632\u0644\u060c \u0648\u062a\u0642\u062f\u0631 \u062a\u0644\u063a\u064a \u0641\u064a \u0623\u064a \u0648\u0642\u062a.',
+    ph:'\u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a', b:'\u0627\u0634\u062a\u0631\u0643', ok:'\u062a\u0645!',
+    okp:'\u0623\u0648\u0644 \u0639\u0631\u0636 \u0647\u064a\u0648\u0635\u0644\u0643 \u0639\u0644\u0649 \u0625\u064a\u0645\u064a\u0644\u0643. \u0645\u0634 \u0623\u0643\u062a\u0631\u060c \u0648\u062a\u0642\u062f\u0631 \u062a\u0644\u063a\u064a \u0641\u064a \u0623\u064a \u0648\u0642\u062a.',
+    bad:'\u0627\u0644\u0625\u064a\u0645\u064a\u0644 \u0645\u0634 \u0645\u0638\u0628\u0648\u0637. \u0631\u0627\u062c\u0639\u0647 \u0648\u062c\u0631\u0628 \u062a\u0627\u0646\u064a.',
+    err:'\u0645\u0634 \u0639\u0627\u0631\u0641\u064a\u0646 \u0646\u0633\u062c\u0644\u0643 \u062f\u0644\u0648\u0642\u062a\u064a. \u062c\u0631\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.'
+  };
   var css=[
     '.ml-band{padding:28px 0 6px}',
     '.ml-band .wrap{max-width:1100px;margin:0 auto;padding:0 16px}',
-    '.ml-band .ml-card{background:#fff;border:1px solid #e3e6e9;border-radius:16px;padding:20px 20px 6px;max-width:560px;margin:0 auto;box-shadow:0 18px 40px -30px rgba(15,26,44,.55)}',
-    '.ml-band .ml-form-embedContainer{direction:rtl}',
-    '.ml-band .ml-form-embedContainer h4,.ml-band .ml-form-embedContainer p,.ml-band .ml-form-embedContainer label{text-align:right !important}',
-    '.ml-band .ml-form-embedContainer .ml-form-fieldRow input{text-align:right !important;direction:rtl}',
-    '.ml-band .ml-form-embedContainer .ml-form-embedSubmit button{background:linear-gradient(180deg,#f7c463,#f0b23c) !important;color:#0f1a2c !important;font-weight:700 !important}',
-    'html[lang="en"] .ml-band .ml-form-embedContainer{direction:ltr}',
-    'html[lang="en"] .ml-band .ml-form-embedContainer h4,html[lang="en"] .ml-band .ml-form-embedContainer p,html[lang="en"] .ml-band .ml-form-embedContainer label,html[lang="en"] .ml-band .ml-form-fieldRow input{text-align:left !important;direction:ltr}',
-    '@media(max-width:560px){.ml-band{padding:20px 0 4px}.ml-band .ml-card{padding:14px 12px 4px}}'
+    '.ml-band .ml-card{background:#fff;border:1px solid #e3e6e9;border-radius:16px;padding:22px 20px;max-width:560px;margin:0 auto;box-shadow:0 18px 40px -30px rgba(15,26,44,.55)}',
+    '.ml-band h2{margin:0 0 8px;font-size:21px;line-height:1.35;color:#0f1a2c;text-align:center}',
+    '.ml-band .ml-p{margin:0 0 16px;font-size:14px;line-height:1.7;color:#354964;text-align:center}',
+    '.ml-band .ml-row{display:flex;gap:8px;flex-wrap:wrap}',
+    '.ml-band input[type=email]{flex:1 1 200px;min-width:0;border:1px solid #c9d4e3;border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;background:#fff;color:#0f1a2c}',
+    '.ml-band input[type=email]:focus{outline:2px solid #f0b23c;outline-offset:1px}',
+    '.ml-band button{border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(180deg,#f7c463,#f0b23c);color:#0f1a2c;box-shadow:0 10px 22px -16px rgba(0,0,0,.6)}',
+    '.ml-band button[disabled]{opacity:.6;cursor:default}',
+    '.ml-band .ml-msg{margin:12px 0 0;font-size:14px;line-height:1.6;text-align:center}',
+    '.ml-band .ml-msg.ok{color:#146c43}',
+    '.ml-band .ml-msg.err{color:#b3261e}',
+    '.ml-band .ml-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}',
+    '@media(max-width:560px){.ml-band{padding:20px 0 4px}.ml-band .ml-card{padding:16px 14px}.ml-band button{width:100%}}'
   ].join('');
   var st=document.createElement('style'); st.type='text/css'; st.appendChild(document.createTextNode(css)); document.head.appendChild(st);
   function build(){
     if(document.getElementById('ml-band')) return;
     var sec=document.createElement('section'); sec.className='ml-band'; sec.id='ml-band';
-    var d=document.createElement('div'); d.className='wrap';
-    var c=document.createElement('div'); c.className='ml-card';
-    var f=document.createElement('div'); f.className='ml-embedded'; f.setAttribute('data-form',FORM);
-    c.appendChild(f); d.appendChild(c); sec.appendChild(d);
+    var wrap=document.createElement('div'); wrap.className='wrap';
+    var card=document.createElement('div'); card.className='ml-card';
+    var h=document.createElement('h2'); h.textContent=T.h;
+    var p=document.createElement('p'); p.className='ml-p'; p.textContent=T.p;
+    var form=document.createElement('form'); form.setAttribute('novalidate','novalidate');
+    var row=document.createElement('div'); row.className='ml-row';
+    var inp=document.createElement('input'); inp.type='email'; inp.name='email'; inp.placeholder=T.ph; inp.autocomplete='email'; inp.setAttribute('aria-label',T.ph);
+    var hp=document.createElement('input'); hp.type='text'; hp.className='ml-hp'; hp.tabIndex=-1; hp.autocomplete='off'; hp.setAttribute('aria-hidden','true');
+    var btn=document.createElement('button'); btn.type='submit'; btn.textContent=T.b;
+    var msg=document.createElement('p'); msg.className='ml-msg'; msg.setAttribute('role','status');
+    row.appendChild(inp); row.appendChild(btn);
+    form.appendChild(row); form.appendChild(hp); form.appendChild(msg);
+    card.appendChild(h); card.appendChild(p); card.appendChild(form);
+    wrap.appendChild(card); sec.appendChild(wrap);
     var hero=document.querySelector('section.hero')||document.querySelector('.phero-home');
     var foot=document.querySelector('footer.site-foot')||document.querySelector('footer');
     if(hero&&hero.parentNode){hero.parentNode.insertBefore(sec,hero.nextSibling);}
     else if(foot&&foot.parentNode){foot.parentNode.insertBefore(sec,foot);}
     else{document.body.appendChild(sec);}
-    window.ml=window.ml||function(){(window.ml.q=window.ml.q||[]).push(arguments);};
-    var s=document.createElement('script');
-    s.async=1;
-    s.src='https://assets.mailerlite.com/js/universal.js';
-    document.body.appendChild(s);
-    window.ml('account','2892932');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(hp.value) return;
+      var v=(inp.value||'').replace(/\s+/g,'');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){msg.className='ml-msg err'; msg.textContent=T.bad; inp.focus(); return;}
+      btn.disabled=true; msg.className='ml-msg'; msg.textContent='';
+      var cb='mlcb'+Math.floor(Math.random()*1e9);
+      var done=false;
+      var to=setTimeout(function(){ if(!done){done=true; btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err; cleanup();} },15000);
+      function cleanup(){ try{delete window[cb];}catch(x){window[cb]=null;} if(script&&script.parentNode) script.parentNode.removeChild(script); clearTimeout(to); }
+      window[cb]=function(res){
+        if(done) return; done=true;
+        btn.disabled=false;
+        if(res&&res.success){ form.reset(); msg.className='ml-msg ok'; msg.innerHTML='<strong>'+T.ok+'</strong> '+T.okp; }
+        else { msg.className='ml-msg err'; msg.textContent=T.err; }
+        cleanup();
+      };
+      var script=document.createElement('script');
+      script.src=EP+'?callback='+cb+'&fields[email]='+encodeURIComponent(v)+'&ml-submit=1&anticsrf='+Math.floor(Math.random()*1e9);
+      script.onerror=function(){ if(done) return; done=true; btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err; cleanup(); };
+      document.body.appendChild(script);
+    });
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build);}else{build();}
-})();
-
-/* ٢٩ ديسمبر ٢٠٢٦ — فيديو الصفحات: الزائر بيدوس تشغيل بنفسه، والكنترولات
-   بتظهر بعد أول ضغطة عشان ما تغطّيش محتوى الفيلم (صندوق «الرابط في الوصف»). */
-(function(){
-  document.addEventListener('click', function(e){
-    var b = e.target && e.target.closest ? e.target.closest('.vplay') : null;
-    if(!b) return;
-    var w = b.parentNode, v = w && w.querySelector('video');
-    if(!v) return;
-    v.controls = true;
-    v.muted = false;   /* الضغط نفسه إيماءة مستخدم — الصوت يشتغل مع التشغيل */
-    var pr = v.play();
-    if(pr && pr.then){ pr.then(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, function(){ if(b.parentNode) b.parentNode.removeChild(b); }); }
-    else { if(b.parentNode) b.parentNode.removeChild(b); }
-  });
 })();
