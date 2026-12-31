@@ -972,10 +972,9 @@ var COUNTER_URL = '';
     var inp=document.createElement('input'); inp.type='email'; inp.name='email'; inp.placeholder=T.ph; inp.autocomplete='email'; inp.setAttribute('aria-label',T.ph);
     var hp=document.createElement('input'); hp.type='text'; hp.className='ml-hp'; hp.tabIndex=-1; hp.autocomplete='off'; hp.setAttribute('aria-hidden','true');
     var btn=document.createElement('button'); btn.type='submit'; btn.textContent=T.b;
-    var cap=document.createElement('div'); cap.className='ml-cap'; cap.id='ml-captcha';
     var msg=document.createElement('p'); msg.className='ml-msg'; msg.setAttribute('role','status');
     row.appendChild(inp); row.appendChild(btn);
-    form.appendChild(row); form.appendChild(cap); form.appendChild(hp); form.appendChild(msg);
+    form.appendChild(row); form.appendChild(hp); form.appendChild(msg);
     card.appendChild(h); card.appendChild(p); card.appendChild(form);
     wrap.appendChild(card); sec.appendChild(wrap);
     var hero=document.querySelector('section.hero')||document.querySelector('.phero-home');
@@ -983,31 +982,31 @@ var COUNTER_URL = '';
     if(hero&&hero.parentNode){hero.parentNode.insertBefore(sec,hero.nextSibling);}
     else if(foot&&foot.parentNode){foot.parentNode.insertBefore(sec,foot);}
     else{document.body.appendChild(sec);}
-    var token='';
-    window.__mlCap=function(t){ token=t; };
-    window.__mlCapLoad=function(){
-      try{ window.grecaptcha.render('ml-captcha',{sitekey:'6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD',callback:function(t){window.__mlCap(t);},'expired-callback':function(){window.__mlCap('');}}); }catch(x){}
-    };
-    if(!document.getElementById('ml-recaptcha-js')){
-      var rc=document.createElement('script'); rc.id='ml-recaptcha-js';
-      rc.src='https://www.google.com/recaptcha/api.js?onload=__mlCapLoad&render=explicit&hl='+(EN?'en':'ar');
-      rc.async=true; rc.defer=true; document.head.appendChild(rc);
-    } else if(window.grecaptcha&&window.grecaptcha.render){ window.__mlCapLoad(); }
+    /* ٣١ ديسمبر ٢٠٢٦ — مفيش reCAPTCHA: الودجت كان بيتقص تحت الـCSP ومش بنتحقق من التوكن عندنا.
+       الحماية: honeypot مخفي + فحص وقت (أقل من ٣ ثواني = بوت) + تهدئة من نفس المتصفح.
+       فلترة السبام على السيرفر مسؤولية MailerLite. */
+    var shownAt=Date.now();
+    var RL_KEY='kouponat_nl_last', RL_MIN=60000; /* إرسال واحد كل دقيقة من نفس المتصفح */
     form.addEventListener('submit',function(e){
       e.preventDefault();
-      if(hp.value) return;
-      if(!token){ msg.className='ml-msg err'; msg.textContent=T.cap; return; }
+      if(hp.value) return;                       /* honeypot: البوتات بتملاه */
+      if(Date.now()-shownAt < 3000) return;      /* أسرع من ٣ ثواني = بوت */
+      try{
+        var last=parseInt(localStorage.getItem(RL_KEY)||'0',10);
+        if(last && Date.now()-last < RL_MIN){ msg.className='ml-msg err'; msg.textContent=T.err; return; }
+      }catch(x){}
       var v=(inp.value||'').replace(/\s+/g,'');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){msg.className='ml-msg err'; msg.textContent=T.bad; inp.focus(); return;}
       btn.disabled=true; msg.className='ml-msg'; msg.textContent='';
       var done=false;
       var to=setTimeout(function(){ if(!done){done=true; btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err;} },20000);
-      var url=EP+'?fields[email]='+encodeURIComponent(v)+'&ml-submit=1&g-recaptcha-response='+encodeURIComponent(token);
+      try{ localStorage.setItem(RL_KEY,String(Date.now())); }catch(x){}
+      var url=EP+'?fields[email]='+encodeURIComponent(v)+'&ml-submit=1';
       fetch(url,{credentials:'omit',mode:'cors'})
         .then(function(r){return r.json();})
         .then(function(res){
           if(done) return; done=true; clearTimeout(to); btn.disabled=false;
-          if(res&&res.success){ form.reset(); if(window.grecaptcha&&window.grecaptcha.reset) try{window.grecaptcha.reset();}catch(x){} token=''; msg.className='ml-msg ok'; msg.innerHTML='<strong>'+T.ok+'</strong> '+T.okp; }
+          if(res&&res.success){ form.reset(); msg.className='ml-msg ok'; msg.innerHTML='<strong>'+T.ok+'</strong> '+T.okp; }
           else { msg.className='ml-msg err'; msg.textContent=T.err; }
         })
         .catch(function(){ if(done) return; done=true; clearTimeout(to); btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err; });
