@@ -3530,5 +3530,5 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 
 /* store films: hide the overlay play button once the video is playing */
 .vwrap.playing .vplay{display:none}
-.vwrap.vport{max-width:380px;margin-inline:auto}
+.vwrap.vport{max-width:380px;width:auto;margin-inline:auto}
 .vwrap.vport video{aspect-ratio:9/16;max-height:78vh}
