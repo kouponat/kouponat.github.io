@@ -182,8 +182,21 @@ def build_changelog():
               % ('ar' if lang == 'ar' else 'en', url, 'en' if lang == 'ar' else 'ar', alt, SITE + '/changelog'))
         head = head.replace('<link rel="canonical"', hl + '<link rel="canonical"', 1)
         head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
+        # ٣١ ديسمبر ٢٠٢٦: سجل التغييرات مفتوح لأي زائر — ممنوع يظهر فيه اسم شبكة.
+        # رسايل الكوميت القديمة فيها أسماء، فبنحيّدها وقت العرض مش في التاريخ.
+        NETWORDS = [
+            ('برنامج لينك عربي', 'برنامج المتجر'), ('لينك عربي', 'برنامج المتجر'),
+            ('لوحة كودماب', 'لوحة الحملة'), ('كودماب', 'لوحة الحملة'),
+            ('شبكة DCMnetwork', 'برنامج المتجر'), ('DCMnetwork', 'برنامج المتجر'), ('DCM Network', 'برنامج المتجر'),
+            ('Travelpayouts', 'برنامج متجر شريك'), ('travelpayouts', 'برنامج متجر شريك'),
+            ('Admitad', 'برنامج المتجر'), ('JForce', 'برنامج المتجر'),
+        ]
+        def neutral(t):
+            for a, b in NETWORDS:
+                t = t.replace(a, b)
+            return t
         if lang == 'ar':
-            items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, t.replace('|', ' ')) for d, t in rows)
+            items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, neutral(t).replace('|', ' ')) for d, t in rows)
         else:
             items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, sha) for d, sha in shas)
         if lang == 'ar':
