@@ -143,7 +143,7 @@ def build(today):
         if not r.get('name_en') or re.search(r'[\u0600-\u06FF]', r.get('name_en') or ''):
             r['name_en'] = ' '.join(w.capitalize() for w in pg['path'].strip('/').split('-'))
         r['iso'] = r['date'].isoformat()
-        r['date_ar'] = '%d %s %d' % (r['date'].day, AR_MONTH[r['date'].month], r['date'].year)
+        r['date_ar'] = '%s %s %s' % (ar_num(r['date'].day), AR_MONTH[r['date'].month], ar_num(r['date'].year))
         items.append(r)
     items.sort(key=lambda x: (x['iso'], x['code']), reverse=True)
     return items
@@ -276,7 +276,7 @@ def build_verified(items, today, lang):
         h1 = 'أكواد شغالة النهاردة — كلها متحقق منها في آخر ٧ أيام'
         lead = ('الصفحة دي مش قايمة منسوخة: كل كود تحت <b>اتجرب في سلة حقيقية</b> وبنكتب تاريخ تجربته جنبه، '
                 'والكود اللي عدّى عليه أكتر من ٧ أيام بيتشال من الصفحة تلقائيًا. آخر تحديث: <b>%s</b>.'
-                % ('%d %s %d' % (today.day, AR_MONTH[today.month], today.year)))
+                % ('%s %s %s' % (ar_num(today.day), AR_MONTH[today.month], ar_num(today.year))))
         stat = 'دلوقتي: <b>%s كود</b> في <b>%s متجر</b>، وكل واحد فيهم بتاريخه.' % (ar_num(n), ar_num(stores))
         empty = 'مفيش كود متحقق في آخر ٧ أيام. الصفحة بتتحدث مع أول تجربة جديدة.'
         how = ('<h2>إزاي بتتحقق الأكواد عندنا</h2><ol class="steps">'
