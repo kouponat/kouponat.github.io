@@ -1024,6 +1024,19 @@ var COUNTER_URL = '';
     if(b){
       e.preventDefault();
       var w=b.closest('.vwrap'); var v=w&&w.querySelector('video');
+      var yt=w&&w.getAttribute('data-yt');
+      if(!v && yt){                       // فيلم على يوتيوب: الـiframe بيتحمّل بس عند الضغط
+        if(w.querySelector('iframe')) return;
+        var f=document.createElement('iframe');
+        f.src='https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0';
+        f.title=w.getAttribute('data-yt-title')||'فيديو المتجر';
+        f.setAttribute('allow','accelerometer; autoplay; encrypted-media; picture-in-picture');
+        f.setAttribute('allowfullscreen','');
+        f.setAttribute('loading','lazy');
+        f.className='vframe';
+        w.appendChild(f); w.classList.add('playing');
+        return;
+      }
       if(!v) return;
       if(v.paused){ show(w,v); var p=v.play(); if(p&&p.catch) p.catch(function(){ hide(w); }); }
       else { v.pause(); hide(w); }
