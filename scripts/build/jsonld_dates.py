@@ -13,7 +13,8 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-STATE = ROOT / "data" / "lastmod" / "state.json"
+STATE = ROOT / "data" / "lastmod.json"
+HOST = "https://kouponat.pages.dev/"
 PAT = re.compile(r'("dateModified"\s*:\s*")(\d{4}-\d{2}-\d{2})(")')
 PUB = re.compile(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
 
@@ -24,10 +25,13 @@ def main():
         return
     state = json.loads(STATE.read_text(encoding="utf-8"))
     changed = same = 0
-    for rel, meta in state.items():
-        date = meta.get("date")
-        if not date or not rel.endswith(".html"):
+    for url, meta in state.items():
+        date = meta.get("lastmod")
+        if not date or not url.startswith(HOST):
             continue
+        rel = url[len(HOST):].strip("/") or "index.html"
+        if not rel.endswith(".html"):
+            rel += ".html"
         f = ROOT / rel
         if not f.is_file():
             continue
