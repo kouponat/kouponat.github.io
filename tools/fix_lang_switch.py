@@ -37,7 +37,8 @@ for base, dirs, names in os.walk(ROOT):
                 open(full, 'w', encoding='utf-8').write(new)
                 hidden += 1
             continue
-        url = SITE + '/' + want[:-5]
+        # الرئيسية: /index و/en/index بيرجعوا ٣٠٨ — اللينك الصح / و/en/
+        url = (SITE + '/') if want == 'index.html' else ((SITE + '/en/') if want == 'en/index.html' else SITE + '/' + want[:-5])
         hl = 'en' if want.startswith('en/') else 'ar'
         label = 'English' if hl == 'en' else 'عربي'
         anchor = ('<a class="lang-switch" href="%s" hreflang="%s" lang="%s"><span class="ls-tgt" lang="%s">%s</span></a>'
