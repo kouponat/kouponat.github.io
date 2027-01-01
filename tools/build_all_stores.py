@@ -33,6 +33,26 @@ COUNTRY_SUFFIX = ('-saudi', '-egypt', '-uae', '-bahrain', '-kuwait', '-qatar', '
 COUNTRY_WORDS = ['السعودية', 'مصر', 'الإمارات', 'البحرين', 'الكويت', 'قطر', 'عمان', 'Saudi', 'Egypt', 'UAE', 'Bahrain', 'Kuwait', 'Qatar', 'Oman']
 
 
+NAME_AR = {}
+try:
+    import json as _json
+    for _c in _json.load(open(ROOT / 'data' / 'codes-meta.json', encoding='utf-8'))['codes']:
+        if _c.get('name_ar'):
+            NAME_AR.setdefault(_c['slug'], _c['name_ar'])
+except Exception:
+    pass
+
+
+def clean_display(name, slug):
+    n = re.sub(r'^(كود خصم|كوبون|كود)\s+', '', name)
+    n = re.sub(r'\s+(فيه|فيها)\s+[oO0٠]\s*(حرف|صفر).*$', '', n)
+    n = re.sub(r'\s+[A-Za-z0-9]{3,12}\s*(٢٠٢٧|2027)?.*$', '', n)
+    n = n.strip(' -–—·')
+    if len(n) < 3 or len(n) > 20:
+        n = NAME_AR.get(slug, n[:20])
+    return n
+
+
 def brand_key(slug):
     for suf in COUNTRY_SUFFIX:
         if slug.endswith(suf) and len(slug) > len(suf) + 2:
@@ -96,6 +116,7 @@ def main():
             if not any(x in fn for x in toks):
                 logo = None
         name = cards.get(slug, {}).get('name') or clean_name(h1.group(1) if h1 else slug)
+        name = clean_display(name, slug)
         en_page = ROOT / 'en' / (slug + '.html')
         en_t = en_page.read_text(encoding='utf-8', errors='replace') if en_page.exists() else ''
         en_h1 = re.search(r'<h1[^>]*>(.*?)</h1>', en_t, re.S)
