@@ -12,7 +12,7 @@ ATTRS = re.compile(r'((?:href|data-open|data-url)=")([^"]*go\.urtrackinglink\.co
 
 # أسماء المتاجر من sub_id1 / من دومين الهدف / من offer_id
 OFFERS = {
-    '2020': '6th-street', '1945': 'adidas', '252': 'agoda', '1903': 'asos',
+    '2020': 'aivi', '1945': 'adidas', '252': 'agoda', '1903': 'asos',
     '1584': 'menakart', '1638': 'mamas-and-papas', '1690': 'deliveroo',
     '2037': 'shein', '2009': 'next', '2010': 'next', '1907': 'nike',
     '1924': 'nike', '1925': 'nike', '1926': 'nike', '1579': 'sun-and-sand',
