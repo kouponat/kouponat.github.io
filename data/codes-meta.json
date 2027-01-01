@@ -15,12 +15,12 @@
   {
    "slug": "the-luxury-closet",
    "code": "WELCOME10",
-   "verified_on": "2026-12-26",
-   "kind": "store",
+   "verified_on": "2027-01-01",
+   "kind": "cart",
    "expires": null,
    "name_ar": "ذا لاكشري كلوزيت",
    "name_en": "The Luxury Closet",
-   "badge": "store"
+   "badge": "cart"
   },
   {
    "slug": "mumzworld",
