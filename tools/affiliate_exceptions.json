@@ -54,9 +54,10 @@
   ]
  },
  "short_tracking_hosts": {
-  "reason": "روابط تتبّع قصيرة، المعرّف في المسار نفسه مش في بارامتر (TravelPayouts)",
+  "reason": "روابط تتبّع قصيرة، المعرّف في المسار نفسه مش في بارامتر (TravelPayouts) · باي مصر: المعرّف في المسار /ref/<id> (١ يناير ٢٠٢٧)",
   "hosts": [
-   "tpo.lv"
+   "tpo.lv",
+   "buy.com.eg"
   ]
  },
  "_pending": {

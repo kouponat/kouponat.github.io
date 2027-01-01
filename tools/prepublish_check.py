@@ -886,7 +886,7 @@ SHORT_TRACKING_HOSTS = _EXC.get("short_tracking_hosts", ())
 def _has_tracking(href):
     # روابط تتبع قصيرة: المعرّف في المسار نفسه مش في بارامتر
     for h in SHORT_TRACKING_HOSTS:
-        if h in href and re.search(r'//[a-z0-9.-]*' + re.escape(h) + r'/[A-Za-z0-9]{4,}', href):
+        if h in href and re.search(r'//[a-z0-9.-]*' + re.escape(h) + r'(?:/[A-Za-z-]{2,10})?/[A-Za-z0-9]{4,}', href):
             return True
     u = urllib.parse.urlparse(href)
     q = u.query.lower()
