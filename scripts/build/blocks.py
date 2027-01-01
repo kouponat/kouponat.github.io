@@ -190,6 +190,7 @@ def build_changelog():
             ('شبكة DCMnetwork', 'برنامج المتجر'), ('DCMnetwork', 'برنامج المتجر'), ('DCM Network', 'برنامج المتجر'),
             ('Travelpayouts', 'برنامج متجر شريك'), ('travelpayouts', 'برنامج متجر شريك'),
             ('Admitad', 'برنامج المتجر'), ('JForce', 'برنامج المتجر'),
+            ('(DCM)', 'من المتجر'), ('DCM', 'برنامج المتجر'), ('dcm', 'برنامج المتجر'),
         ]
         def neutral(t):
             for a, b in NETWORDS:
