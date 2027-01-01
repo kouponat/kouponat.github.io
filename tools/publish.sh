@@ -75,6 +75,8 @@ python3 scripts/build/updates.py
 # code_spans.py حاططه قبل الكوميت — والنتيجة إن الصفحات دي بتتغيّر في كل بيلد
 # وlastmod بتاعها بيتبمب من غير أي تغيير حقيقي. بنعيد التنسيق بعد التوليد.
 python3 scripts/build/code_spans.py
+# تواريخ مفهومة تاني — blocks/updates بيعيدوا بناء الـchangelog بتواريخ ISO
+python3 tools/fix_iso_dates.py >/dev/null
 python3 scripts/build/ensure_footer.py || true
 python3 scripts/build/telegram_footer.py || true
 python3 /workspace/kouponat-internal/scripts/cachebust.py
