@@ -100,16 +100,16 @@
   "lastmod": "2027-01-01T11:20:32+02:00"
  },
  "https://kouponat.pages.dev/articles/eseven-store": {
-  "hash": "085d24492e89fe9624745652cb395ddfd31cb45298e9e58d8dddb753f8cfdbe6",
-  "lastmod": "2027-01-01T17:20:06+02:00"
+  "hash": "3b7bf44e46a601e6c7537876079379b8f0a6d56c51703e22558e501414892384",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/articles/eyewa": {
   "hash": "7d50c8a0bb43bb6450bb5ec1d59d4c9d290ae08ab1c7f15cab267410f3cca1a0",
   "lastmod": "2027-01-01T11:20:32+02:00"
  },
  "https://kouponat.pages.dev/articles/first-order": {
-  "hash": "a3b372de891c39e60d32ea51168c0586397d94d4f94a3823a5db720b987e387e",
-  "lastmod": "2027-01-01T17:17:24+02:00"
+  "hash": "26900b04983ef0a355a548f303c89a237e0d455e281777baa33964d27b47b11c",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/articles/flat-foot-code-checkout": {
   "hash": "050dffbe47d984476cd7fc31f0b11c9fd832a7ebced84f8db30a497e6eed098d",
@@ -288,8 +288,8 @@
   "lastmod": "2026-12-30T22:05:15+02:00"
  },
  "https://kouponat.pages.dev/changelog": {
-  "hash": "51101f104b3fe4c5bca9c7d326c5098641d40326733e2ce4f46f42fb0eb63f7e",
-  "lastmod": "2027-01-01T17:24:41+02:00"
+  "hash": "8602efce157c2c151884713fe97286c157c4402b915178403cba454c6e3a93cb",
+  "lastmod": "2027-01-01T17:32:11+02:00"
  },
  "https://kouponat.pages.dev/clarks": {
   "hash": "7fbee07beee373066ddcb7f2c960d89aca545e3f2c502cbb3f67eb699d21de18",
@@ -424,16 +424,16 @@
   "lastmod": "2027-01-01T11:20:32+02:00"
  },
  "https://kouponat.pages.dev/en/articles/eseven-store": {
-  "hash": "5fa2665452185b3bae664b375f6f96e09438e4b47fe1756a5110b96a38792895",
-  "lastmod": "2027-01-01T17:20:06+02:00"
+  "hash": "7c5657bfe7bd148567c3630daa13b91e4adf8ec943bdccc8f038666214736917",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/en/articles/eyewa": {
   "hash": "5d718d8a4a4ed224ee76e64b2da453c95f0c3e54bf0acb3d8d9ff023b133cdfa",
   "lastmod": "2027-01-01T11:20:32+02:00"
  },
  "https://kouponat.pages.dev/en/articles/first-order": {
-  "hash": "75a5c06a0986ebf69e45531a93bee7f227c96a6c62f802b1f99c7d83ebcc5af0",
-  "lastmod": "2027-01-01T17:17:24+02:00"
+  "hash": "198e49ae44afd76456c555d01b074243099033b6ce913b4e89121ec692f046fd",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/en/articles/flat-foot-code-checkout": {
   "hash": "25c6b8510a819853907b4ddf6b02f0a86c9fa09b3100a1b2002a6dacb88a3feb",
@@ -612,8 +612,8 @@
   "lastmod": "2026-12-30T22:05:15+02:00"
  },
  "https://kouponat.pages.dev/en/changelog": {
-  "hash": "8fbfa900cf7ecc5c8efdda36007a3f004419b092852fbd9737ce76c8ef933ff3",
-  "lastmod": "2027-01-01T17:24:41+02:00"
+  "hash": "fb3dfa4ab0645316968f021ac1c39253961980b7455052b8ed074ac74a4f72c1",
+  "lastmod": "2027-01-01T17:32:11+02:00"
  },
  "https://kouponat.pages.dev/en/clarks": {
   "hash": "fe99e8f1b3a47b9b9acfd46d67a62c2491a250b8e4ae83478823405ba540f5b3",
@@ -648,8 +648,8 @@
   "lastmod": "2027-01-01T16:18:53+02:00"
  },
  "https://kouponat.pages.dev/en/eseven-store": {
-  "hash": "0ef3c55727307909d44ba87f68f6c271c99ce8356c1b750ddb38cada0519b4a8",
-  "lastmod": "2027-01-01T17:17:24+02:00"
+  "hash": "cc3da619f07316c66e00ccb62e75daaed029dfe974d89488423c732303fff1c9",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/en/eyewa": {
   "hash": "a41b9476a27b7582ea5f57f3faed0ba461bf89bb3a6a20ef6713a5761268c4f5",
@@ -884,16 +884,16 @@
   "lastmod": "2026-12-30T22:05:15+02:00"
  },
  "https://kouponat.pages.dev/en/updates": {
-  "hash": "27558a1942c34dd100982a9b4bedd3a228d4be2d1b9cb8b85f818f972e0b3a1d",
-  "lastmod": "2027-01-01T17:17:24+02:00"
+  "hash": "bfda7a1191bd5d989d8ccdfc757ee6131f8077fa46c18615ea0b1a188ac0cfaa",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/en/verification-policy": {
   "hash": "eb0e84df96f7c79ec7b9674df63357c02dddb485ede5466e85eb4a8a59e65d8f",
   "lastmod": "2026-12-30T22:05:15+02:00"
  },
  "https://kouponat.pages.dev/en/verified": {
-  "hash": "0058910ed22cd33e5a29913f923f5db5a0a78a0422e17e87414c5a9e4d38731c",
-  "lastmod": "2027-01-01T17:17:24+02:00"
+  "hash": "f8a15111d275deaa0d4ef1158993f117e40b34b09eba32d6c80a0d87fb90d95d",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/en/victorias-secret": {
   "hash": "df0b4be986b2e444a0ed79506f1062346dd88e24c737fc74d1b5a6e3d56d8a27",
@@ -908,8 +908,8 @@
   "lastmod": "2027-01-01T16:56:11+02:00"
  },
  "https://kouponat.pages.dev/eseven-store": {
-  "hash": "25a3643d0a6418ad96916bd016e591b0873ccba6641fda614e49e8563406ebb6",
-  "lastmod": "2027-01-01T17:24:36+02:00"
+  "hash": "49caa7e4c7b5ba92017487e88ff2735c062f5aeffbc04ea56ef974ae86d5e6e3",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/eyewa": {
   "hash": "03bb77839ad8c09c652e16994fc0db543a5398eafbb7e318b6b512b7cc72645d",
@@ -1144,16 +1144,16 @@
   "lastmod": "2026-12-30T22:05:15+02:00"
  },
  "https://kouponat.pages.dev/updates": {
-  "hash": "84441899ec99be1e9326c697da2dc71163a01480cb376cc52628276a61e459d1",
-  "lastmod": "2027-01-01T17:17:24+02:00"
+  "hash": "6616312df6a64e5e60adeaff44a23477427838f6e975892b8426aae7641ce846",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/verification-policy": {
   "hash": "047e889c9a843a90285956eb5247eab3ff40b467a5263ab54ea17a5a45c1a5f5",
   "lastmod": "2026-12-30T22:05:15+02:00"
  },
  "https://kouponat.pages.dev/verified": {
-  "hash": "26fc427186bd3326362dc5a91032e68bde6122cd71aa21ed4d547d6c24c2a69d",
-  "lastmod": "2027-01-01T17:17:24+02:00"
+  "hash": "9018060cc5ea31f06ab408b1ae82c2db0a0b07ee868505d02f016d616513fb4b",
+  "lastmod": "2027-01-01T17:32:00+02:00"
  },
  "https://kouponat.pages.dev/victorias-secret": {
   "hash": "e0f6cdfc0bfc9f1013331aa0f76f35e2b3c164f6c06b39bb61bcb78348ea5bc4",
