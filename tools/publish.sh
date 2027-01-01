@@ -51,6 +51,9 @@ html=$(echo "$files" | grep '\.html$' || true)
 if [ -n "$html" ]; then
   python3 /workspace/kouponat-internal/scripts/bump_dates.py --date "$(date +%F)" $html >/dev/null
 fi
+# تواريخ مفهومة بدل ISO (دفعة تدقيق ١ يناير ٢٠٢٧)
+python3 tools/fix_iso_dates.py >/dev/null
+
 rm -f .git/HEAD.lock
 # الملفات المحذوفة بتتحط في الـindex لوحدها (git rm)؛ الـadd بيتخطاها
 add_files=""
