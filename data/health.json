@@ -406,20 +406,20 @@
    "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
-   "status": "unverified",
+   "status": "ok",
    "slug": "jumia",
-   "name": null,
+   "name": "جوميا مصر",
    "langs": [
     "ar",
     "en"
    ],
-   "link": null,
-   "attribution": "unknown",
-   "http": null,
-   "ok": false,
-   "error": "no link",
+   "link": "https://jforce.jumia.com.eg/s/1EDVe9e",
+   "attribution": "click",
+   "http": 200,
+   "ok": true,
+   "error": null,
    "code": null,
-   "verified_on": null,
+   "verified_on": "2027-01-01",
    "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {

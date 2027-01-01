@@ -1,54 +1,49 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""زر اللغة بيوري اللغة اللي هتروحلها، مش اللي انت فيها (محمد، ٣٠ ديسمبر ٢٠٢٦).
+"""يصلّح زر اللغة: يودّي على نفس الصفحة في اللغة التانية، ولو مفيش ترجمة يختفي.
 
-الصفحة العربية: الزر مكتوب عليه English. الصفحة الإنجليزية: عربي.
-بيحافظ على أي أيقونة (svg.ls-ico) جوه الزر، وبيمسح ls-cur/ls-sep/ls-alt القديمة.
+(دفعة تدقيق ١ يناير ٢٠٢٧ — ٥١ صفحة كان زرارها بيودّي صفحة تانية خالص.)
 """
-import glob
-import io
 import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-A_RE = re.compile(r'(<a\b[^>]*class="lang-switch"[^>]*>)(.*?)(</a>)', re.S)
-ICO_RE = re.compile(r'<svg\b.*?</svg>', re.S)
+SITE = 'https://kouponat.pages.dev'
+SWITCH = re.compile(r'<a class="lang-switch".*?</a>', re.S)
 
 
-def page_lang(html):
-    m = re.search(r'<html[^>]*\blang="([a-zA-Z-]+)"', html)
-    return (m.group(1).lower() if m else 'ar')
+def paths(rel):
+    if rel.startswith('en/'):
+        return rel[3:], rel
+    return rel, 'en/' + rel
 
 
-def label_for(lang):
-    return ('<span class="ls-tgt" lang="ar">عربي</span>' if lang.startswith('en')
-            else '<span class="ls-tgt" lang="en">English</span>')
-
-
-changed = 0
-files = []
+fixed = hidden = 0
 for base, dirs, names in os.walk(ROOT):
     if '/.git' in base or 'node_modules' in base:
         continue
     for n in names:
         if not n.endswith('.html'):
             continue
-        p = os.path.join(base, n)
-        html = io.open(p, encoding='utf-8').read()
-        if 'class="lang-switch"' not in html:
+        full = os.path.join(base, n)
+        rel = os.path.relpath(full, ROOT).replace(os.sep, '/')
+        s = open(full, encoding='utf-8').read()
+        if 'lang-switch' not in s:
             continue
-        lang = page_lang(html)
-        lab = label_for(lang)
-
-        def repl(m):
-            inner = m.group(2)
-            ico = ICO_RE.search(inner)
-            return m.group(1) + ((ico.group(0) + ' ') if ico else '') + lab + m.group(3)
-
-        new = A_RE.sub(repl, html)
-        if new != html:
-            io.open(p, 'w', encoding='utf-8').write(new)
-            changed += 1
-            files.append(os.path.relpath(p, ROOT))
-print('pages changed:', changed)
-print('\n'.join(files[:8]))
+        ar_rel, en_rel = paths(rel)
+        want = en_rel if rel == ar_rel else ar_rel
+        if not os.path.exists(os.path.join(ROOT, want)):
+            new = SWITCH.sub('', s)
+            if new != s:
+                open(full, 'w', encoding='utf-8').write(new)
+                hidden += 1
+            continue
+        url = SITE + '/' + want[:-5]
+        hl = 'en' if want.startswith('en/') else 'ar'
+        label = 'English' if hl == 'en' else 'عربي'
+        anchor = ('<a class="lang-switch" href="%s" hreflang="%s" lang="%s"><span class="ls-tgt" lang="%s">%s</span></a>'
+                  % (url, hl, hl, hl, label))
+        new, nsub = SWITCH.subn(anchor, s)
+        if nsub and new != s:
+            open(full, 'w', encoding='utf-8').write(new)
+            fixed += 1
+print('lang-switch: fixed %d, hidden %d' % (fixed, hidden))

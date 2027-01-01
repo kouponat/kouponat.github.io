@@ -122,7 +122,7 @@ def main():
             badge = 'رابط' if lang == 'ar' else 'Link'
             add.append('<li><a class="st-card st-%s" href="%s/%s%s" data-c="%s"><span class="st-plate">%s</span>'
                        '<span class="st-name">%s</span><span class="st-badge">%s</span></a></li>'
-                       % (st['slug'], URL, 'en/' if lang == 'en' else '', st['slug'], st['country'], logo,
+                       % (st['slug'], URL, 'en/' if lang == 'en' else '', st['slug'], st['country'], '' if logo else ' st-plate-text', logo if logo else (st['name'] if lang == 'ar' else (st.get('name_en') or st['slug'])),
                           st['name'] if lang == 'ar' else (st.get('name_en') or st['name']), badge))
         if add:
             page.write_text(html[:m.end(2)] + ''.join(add) + html[m.end(2):], encoding='utf-8')
