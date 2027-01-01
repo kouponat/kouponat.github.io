@@ -28,8 +28,8 @@ def build(lang, stores):
     tpl = (ROOT / ('category-fashion.html' if lang == 'ar' else 'en/category-fashion.html')).read_text(encoding='utf-8')
     groups = {}
     for st in stores:
-        for c in (st['cats'] or ['other']):
-            groups.setdefault(c, []).append(st)
+        c = (st['cats'] or ['other'])[0]
+        groups.setdefault(c, []).append(st)
     order = [c for c in (CAT_AR if lang == 'ar' else CAT_EN) if c in groups] + (['other'] if 'other' in groups else [])
     parts = []
     if lang == 'ar':
