@@ -144,6 +144,21 @@
 </div>
 <script src="https://kouponat.pages.dev/app.js?v=181563af" defer></script>
 <script data-goatcounter="https://kouponat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script id="src-param">
+(function () {
+  var src = new URLSearchParams(location.search).get('src');
+  if (src !== 'yt' && src !== 'tt') return;   // anything else (or no src) stays site
+  var from = 'aff_sub=site-';
+  var to   = 'aff_sub=' + src + '-';
+  var attrs = ['href', 'data-open', 'data-href'];
+  document.querySelectorAll('a[href*="aff_sub=site-"], [data-open*="aff_sub=site-"], [data-href*="aff_sub=site-"]').forEach(function (el) {
+    attrs.forEach(function (attr) {
+      var v = el.getAttribute(attr);
+      if (v && v.indexOf(from) !== -1) el.setAttribute(attr, v.split(from).join(to));
+    });
+  });
+})();
+</script>
 </body>
 </html><figure class="store-photo"><img src="https://kouponat.pages.dev/img/lusha-prod1.jpg" alt="جهاز ليزر ملاي T3 من لوشا" width="500" height="500" loading="lazy" decoding="async"><figcaption>جهاز ليزر ملاي T3 من لوشا صورة من كتالوج المتجر.</figcaption></figure>
 <figure class="store-photo"><img src="https://kouponat.pages.dev/img/lusha-prod2.jpg" alt="جهاز ليزر ملاي T4 بخاصية التبريد" width="500" height="500" loading="lazy" decoding="async"><figcaption>جهاز ليزر ملاي T4 بخاصية التبريد صورة من كتالوج المتجر.</figcaption></figure>

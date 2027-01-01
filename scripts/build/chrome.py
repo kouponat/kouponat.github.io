@@ -204,6 +204,24 @@ def _put_before_footer(html, block):
     return html
 
 
+SRC_PARAM = """<script id="src-param">
+(function () {
+  var src = new URLSearchParams(location.search).get('src');
+  if (src !== 'yt' && src !== 'tt') return;   // anything else (or no src) stays site
+  var from = 'aff_sub=site-';
+  var to   = 'aff_sub=' + src + '-';
+  var attrs = ['href', 'data-open', 'data-href'];
+  document.querySelectorAll('a[href*="aff_sub=site-"], [data-open*="aff_sub=site-"], [data-href*="aff_sub=site-"]').forEach(function (el) {
+    attrs.forEach(function (attr) {
+      var v = el.getAttribute(attr);
+      if (v && v.indexOf(from) !== -1) el.setAttribute(attr, v.split(from).join(to));
+    });
+  });
+})();
+</script>
+"""
+
+
 def apply_page(rel, write=True):
     """يحقن المكوّن في صفحة واحدة. يرجّع True لو اتغيّرت."""
     html = read(rel)
@@ -214,10 +232,17 @@ def apply_page(rel, write=True):
     # تكرار القسم تاني قبل الفوتر.
     if rel not in ('index.html', 'en/index.html', 'index.html'):
         new = _put_before_footer(new, articles_html(lang, compact))
+    if 'id="src-param"' in new:
+        # تحديث النسخة القديمة من البلوك لو موجودة
+        new = re.sub(r'<script id="src-param">.*?</script>\n?', SRC_PARAM, new, flags=re.S)
+    else:
+        # ?src=yt / ?src=tt بيغيّر aff_sub في اللينكات (وكيل النشر)
+        m2 = re.search(r'</body>', new, re.I)
+        new = (new[:m2.start()] + SRC_PARAM + new[m2.start():]) if m2 else new + SRC_PARAM
     if 'app.js' not in new:
         # الشرائط محتاجة app.js (فلتر البلد، العدادات، السلايدر)
         m = re.search(r'</body>', new, re.I)
-        tag = '<script src="/app.js?v=0da7e088" defer></script>\n'
+        tag = '<script src="/app.js?v=f93ec5d8" defer></script>\n'
         new = (new[:m.start()] + tag + new[m.start():]) if m else new + tag
     if new == html:
         return False

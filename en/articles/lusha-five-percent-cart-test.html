@@ -137,6 +137,21 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://kouponat.pages.dev/app.js?v=181563af" defer></script>
 <script data-goatcounter="https://kouponat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script id="src-param">
+(function () {
+  var src = new URLSearchParams(location.search).get('src');
+  if (src !== 'yt' && src !== 'tt') return;   // anything else (or no src) stays site
+  var from = 'aff_sub=site-';
+  var to   = 'aff_sub=' + src + '-';
+  var attrs = ['href', 'data-open', 'data-href'];
+  document.querySelectorAll('a[href*="aff_sub=site-"], [data-open*="aff_sub=site-"], [data-href*="aff_sub=site-"]').forEach(function (el) {
+    attrs.forEach(function (attr) {
+      var v = el.getAttribute(attr);
+      if (v && v.indexOf(from) !== -1) el.setAttribute(attr, v.split(from).join(to));
+    });
+  });
+})();
+</script>
 </body>
 </html><figure class="store-photo"><img src="https://kouponat.pages.dev/img/lusha-prod1.jpg" alt="Lusha Mlay T3 laser device" width="500" height="500" loading="lazy" decoding="async"><figcaption>Lusha Mlay T3 laser device Product image from the store catalogue.</figcaption></figure>
 <figure class="store-photo"><img src="https://kouponat.pages.dev/img/lusha-prod2.jpg" alt="Lusha Mlay T4 laser with cooling" width="500" height="500" loading="lazy" decoding="async"><figcaption>Lusha Mlay T4 laser with cooling Product image from the store catalogue.</figcaption></figure>
