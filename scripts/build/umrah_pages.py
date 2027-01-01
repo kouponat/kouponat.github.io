@@ -145,7 +145,7 @@ def page(c, lang):
     link = c['link_ar'] if ar else c['link_en']
     url = '%s/%s' % (SITE, slug) if ar else '%s/en/%s' % (SITE, slug)
     alt = '%s/en/%s' % (SITE, slug) if ar else '%s/%s' % (SITE, slug)
-    home = SITE + '/' if ar else SITE + '/en'
+    home = SITE + '/' if ar else SITE + '/en/'
     if ar:
         title = 'فنادق %s — اختار الفندق والتواريخ' % city
         desc = ('صفحة بحث فنادق %s على أجودا: تختار الفندق والتواريخ بنفسك، وتشوف السعر النهائي على أجودا قبل الحجز.'
