@@ -535,7 +535,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "ADM45",
    "verified_on": null,
    "checked_at": "2027-01-01T05:07:58+00:00"
   },
@@ -684,7 +684,7 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": "nms330",
+   "code": "C5M18",
    "verified_on": "2026-12-25",
    "checked_at": "2027-01-01T05:07:58+00:00"
   },
@@ -718,7 +718,7 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": null,
+   "code": "nms330",
    "verified_on": null,
    "checked_at": "2027-01-01T05:07:58+00:00"
   },

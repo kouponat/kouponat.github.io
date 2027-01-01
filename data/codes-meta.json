@@ -347,6 +347,36 @@
    "name_en": "Namshi",
    "note": "",
    "page": "namshi"
+  },
+  {
+   "slug": "mamas-and-papas-uae",
+   "code": "ADM45",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ماماز اند باباز",
+   "name_en": "Mamas & Papas",
+   "note": "سلة الإمارات ٢٤ ديسمبر ٢٠٢٦: ١٬٥٩٩٫٠٠ → ١٬٣٥٩٫١٥ د.إ"
+  },
+  {
+   "slug": "namshi",
+   "code": "C5M18",
+   "verified_on": "2026-12-24",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي",
+   "name_en": "Namshi",
+   "note": "كاش باك ١٠٫٠٠ د.إ بعد الشراء، الإجمالي ما اتغيّرش (٢٤ ديسمبر ٢٠٢٦)"
+  },
+  {
+   "slug": "namshi-uae",
+   "code": "nms330",
+   "verified_on": "2026-12-24",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي الإمارات",
+   "name_en": "Namshi UAE",
+   "note": "كاش باك ١٠٫٠٠ د.إ بعد الشراء (٢٤ ديسمبر ٢٠٢٦)"
   }
  ]
 }

@@ -166,23 +166,9 @@ def main():
             # وفي الـmeta بتتعمل بالحروف الكبيرة، والعرض بيفضل زي ما هو.
             m = M.get((slug, code)) or M.get((slug, code.upper())) or {}
             cells0 = L.get(code) or L.get(code.upper()) or []
-            if not m and cells0:
-                dt = None
-                for c in cells0:
-                    mm = re.search(r'(\d{4}-\d{2}-\d{2})', c)
-                    if mm:
-                        dt = mm.group(1)
-                        break
-                if dt:
-                    tested_here = any(('سلة' in c or 'cart' in c.lower()) for c in cells0)
-                    m = {'verified_on': dt, 'kind': 'cart' if tested_here else 'link'}
-            if (not m) or (not m.get('verified_on')):
-                t = TM.get(code) or TM.get(code.upper())
-                if t and t[0]:
-                    m = dict(m or {})
-                    m['verified_on'] = t[0]
-                    if not m.get('kind'):
-                        m['kind'] = 'cart' if t[1] else 'link'
+            # ٢ يناير ٢٠٢٧ — مصدر واحد: verified_on وkind من codes-meta.json بس.
+            # كان فيه fallback على VERIFICATION.md وخط زمني تاني، وده اللي خلّى
+            # «آخر تحقق: ٢٦ ديسمبر» يفضل على /noon-saudi والسجل بيقول null.
             ver = m.get('verified_on')
             kind = m.get('kind')            # cart | link | None
             exp = m.get('expires')
