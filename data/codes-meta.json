@@ -213,14 +213,6 @@
    "badge": "cart"
   },
   {
-   "slug": "eseven-store",
-   "code": "CM6X",
-   "verified_on": "2026-12-30",
-   "kind": "cart",
-   "expires": "2027-12-30",
-   "cap": 1000
-  },
-  {
    "slug": "metal-art",
    "code": "CM6Y",
    "verified_on": null,
