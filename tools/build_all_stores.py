@@ -28,6 +28,41 @@ def clean_name(t):
     return t.split(':')[0].split('—')[0].strip()[:36] or t[:36]
 
 
+
+COUNTRY_SUFFIX = ('-saudi', '-egypt', '-uae', '-bahrain', '-kuwait', '-qatar', '-oman', '-sa', '-ae', '-eg')
+COUNTRY_WORDS = ['السعودية', 'مصر', 'الإمارات', 'البحرين', 'الكويت', 'قطر', 'عمان', 'Saudi', 'Egypt', 'UAE', 'Bahrain', 'Kuwait', 'Qatar', 'Oman']
+
+
+def brand_key(slug):
+    for suf in COUNTRY_SUFFIX:
+        if slug.endswith(suf) and len(slug) > len(suf) + 2:
+            return slug[:-len(suf)]
+    return slug
+
+
+def brand_name(name, lang='ar'):
+    out = name
+    for w in COUNTRY_WORDS:
+        out = re.sub(r'\s+' + re.escape(w) + r'\b', '', out)
+        out = re.sub(r'\b' + re.escape(w) + r'\s+', '', out)
+    return out.strip() or name
+
+
+def dedupe(stores):
+    """كارت واحد لكل متجر مهما كان عدد فروعه (قاعدة محمد ١ يناير ٢٠٢٧)."""
+    by = {}
+    for st in stores:
+        k = brand_key(st['slug'])
+        st = dict(st)
+        st['name'] = brand_name(st['name'])
+        if st.get('name_en'):
+            st['name_en'] = brand_name(st['name_en'], 'en')
+        cur = by.get(k)
+        if cur is None or (len(st['slug']) < len(cur['slug'])):
+            by[k] = st
+    return list(by.values())
+
+
 def main():
     health = json.loads((ROOT / 'data' / 'health.json').read_text(encoding='utf-8'))
     idx_ar = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -54,6 +89,12 @@ def main():
             continue
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
         logo = re.search(r'src="' + URL + r'(/img/[a-z0-9-]*logo[a-z0-9.-]*)"', t)
+        # لوجو المتجر بس: اسم الملف لازم يطابق اسم المتجر، وإلا بلات بالاسم
+        if logo:
+            fn = logo.group(1).lower()
+            toks = [x for x in re.split(r'[-.]', slug) if len(x) > 2]
+            if not any(x in fn for x in toks):
+                logo = None
         name = cards.get(slug, {}).get('name') or clean_name(h1.group(1) if h1 else slug)
         en_page = ROOT / 'en' / (slug + '.html')
         en_t = en_page.read_text(encoding='utf-8', errors='replace') if en_page.exists() else ''
@@ -87,6 +128,7 @@ def main():
             page.write_text(html[:m.end(2)] + ''.join(add) + html[m.end(2):], encoding='utf-8')
         print(lang, 'cards added:', len(add))
 
+    stores = dedupe(stores)
     json.dump(stores, open('/tmp/stores-final.json', 'w'), ensure_ascii=False, indent=1)
     print('stores:', len(stores), '| بلا فئة:', sum(1 for s in stores if not s['cats']))
 

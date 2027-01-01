@@ -1,6 +1,6 @@
 {
  "generated_at": "2027-01-01T05:07:58+00:00",
- "count": 67,
+ "count": 71,
  "ok": 54,
  "unverified": [
   "adidas",
@@ -1123,6 +1123,91 @@
    "code": null,
    "verified_on": null,
    "checked_at": "2027-01-01T05:07:58+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "aivi",
+   "name": "AIVI",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T22:00:00+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "aliexpress",
+   "name": "علي إكسبرس",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T22:00:00+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "deliveroo",
+   "name": "دليفرو",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T22:00:00+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "madinah-hotels",
+   "name": "فنادق المدينة",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T22:00:00+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "makkah-hotels",
+   "name": "فنادق مكة",
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T22:00:00+00:00"
   }
  ]
 }

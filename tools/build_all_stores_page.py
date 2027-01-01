@@ -58,8 +58,43 @@ def build(lang, stores):
     return out
 
 
+
+COUNTRY_SUFFIX = ('-saudi', '-egypt', '-uae', '-bahrain', '-kuwait', '-qatar', '-oman', '-sa', '-ae', '-eg')
+COUNTRY_WORDS = ['السعودية', 'مصر', 'الإمارات', 'البحرين', 'الكويت', 'قطر', 'عمان', 'Saudi', 'Egypt', 'UAE', 'Bahrain', 'Kuwait', 'Qatar', 'Oman']
+
+
+def brand_key(slug):
+    for suf in COUNTRY_SUFFIX:
+        if slug.endswith(suf) and len(slug) > len(suf) + 2:
+            return slug[:-len(suf)]
+    return slug
+
+
+def brand_name(name, lang='ar'):
+    out = name
+    for w in COUNTRY_WORDS:
+        out = re.sub(r'\s+' + re.escape(w) + r'\b', '', out)
+        out = re.sub(r'\b' + re.escape(w) + r'\s+', '', out)
+    return out.strip() or name
+
+
+def dedupe(stores):
+    """كارت واحد لكل متجر مهما كان عدد فروعه (قاعدة محمد ١ يناير ٢٠٢٧)."""
+    by = {}
+    for st in stores:
+        k = brand_key(st['slug'])
+        st = dict(st)
+        st['name'] = brand_name(st['name'])
+        if st.get('name_en'):
+            st['name_en'] = brand_name(st['name_en'], 'en')
+        cur = by.get(k)
+        if cur is None or (len(st['slug']) < len(cur['slug'])):
+            by[k] = st
+    return list(by.values())
+
+
 def main():
-    stores = json.load(open('/tmp/stores-final.json', encoding='utf-8'))
+    stores = dedupe(json.load(open('/tmp/stores-final.json', encoding='utf-8')))
     (ROOT / 'all-stores.html').write_text(build('ar', stores), encoding='utf-8')
     (ROOT / 'en' / 'all-stores.html').write_text(build('en', stores), encoding='utf-8')
     print('built all-stores with', len(stores), 'stores')
