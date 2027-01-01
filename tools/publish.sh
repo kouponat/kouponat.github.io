@@ -11,6 +11,8 @@ echo "== regenerate verified pages from the ledger"
 python3 scripts/build/verified.py
 python3 scripts/build/search.py
 python3 scripts/build/codes.py
+# مصدر واحد للأكواد: الكود في offers*.json وhealth.json بيتحسب من codes-meta
+python3 scripts/build/offers_sync.py
 python3 scripts/build/umrah_pages.py
 python3 scripts/build/umrah_hub.py
 python3 scripts/build/chrome.py

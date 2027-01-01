@@ -6,12 +6,18 @@
    "name_ar": "قصر الأواني",
    "name_en": "Qasr Alawani",
    "logo": "https://kouponat.pages.dev/img/lg/qasralawani-logo.png",
-   "code": "8AFR",
    "pct_ar": "١٠٪ بحد ١٥",
    "pct_en": "10% capped at 15",
    "note_ar": "سلة حقيقية · ٢٤ ديسمبر ٢٠٢٦",
    "note_en": "Real cart test · 24 Dec 2026",
-   "open": "https://qasralawani.com/"
+   "open": "https://qasralawani.com/",
+   "head_ar": "رابط شراء",
+   "head_en": "Shopping link",
+   "disc_ar": "بدون كود خصم",
+   "disc_en": "no discount code",
+   "cta_ar": "افتح المتجر واشترِ",
+   "cta_en": "Open the store and shop",
+   "code": "8AFR"
   },
   {
    "id": "mumzworld",

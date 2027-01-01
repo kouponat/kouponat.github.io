@@ -825,6 +825,56 @@ class Fetcher:
 
 
 # ------------------------------------------- 19 meta description sanity
+
+def check_dead_codes(rels):
+    """مصدر واحد للأكواد (١ يناير ٢٠٢٧): أي كود بيتعرض لازم يكون موجود ونشط في
+    data/codes-meta.json. الكود اللي اتشال من السجل ممنوع يفضل في صفحة أو في ملف
+    بيانات — ده اللي خلّى CM6AO يفضل بيتنسخ بعد ما اتشال."""
+    import json as _json
+    import datetime as _dt
+    meta_path = ROOT / "data" / "codes-meta.json"
+    if not meta_path.exists():
+        add("WARN", "28 dead codes", "site", "codes-meta.json missing")
+        return
+    meta = _json.loads(meta_path.read_text(encoding="utf-8"))
+    today = _dt.date.today()
+    live = set()
+    for c in meta.get("codes", []):
+        exp = c.get("expires")
+        if exp:
+            try:
+                if _dt.date.fromisoformat(exp) < today:
+                    continue
+            except ValueError:
+                pass
+        if c.get("code"):
+            live.add(c["code"].lower())
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        for c in set(re.findall(r'data-code="([^"]+)"', s)):
+            if re.fullmatch(r"[A-Za-z0-9]{2,20}", c) and c.lower() not in live:
+                add("FAIL", "28 dead codes", rel, 'data-code="%s" is not in codes-meta.json' % c)
+                bad += 1
+        for c in set(re.findall(r'<div class="coupon-code">([^<]+)</div>', s)):
+            c = c.strip()
+            if c and c.lower() not in live:
+                add("FAIL", "28 dead codes", rel, 'coupon box shows "%s", not in codes-meta.json' % c)
+                bad += 1
+    for name in ("offers.json", "offers-new-year.json"):
+        p = ROOT / "data" / name
+        if not p.exists():
+            continue
+        doc = _json.loads(p.read_text(encoding="utf-8"))
+        for o in doc.get("offers", []):
+            c = o.get("code")
+            if c and c.lower() not in live:
+                add("FAIL", "28 dead codes", "data/" + name,
+                    'offer "%s" carries code "%s" not in codes-meta.json' % (o.get("id"), c))
+                bad += 1
+    if not bad:
+        add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
+
 def check_descriptions(rels):
     """قاعدة ٢٨ ديسمبر ٢٠٢٦: وصف الميتا لازم يكون جملة كاملة تنتهي بعلامة وقف،
     ومش أطول من ١٦٠ حرف، ومش لازق الـH1 في نص الوصف من غير فاصل — الوصف
@@ -1406,6 +1456,7 @@ def main():
         ("25", lambda: check_figure_origin(rels)),
         ("26", lambda: check_video_range(rels, fetcher)),
         ("27", lambda: check_block_ownership(rels)),
+        ("28", lambda: check_dead_codes(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
