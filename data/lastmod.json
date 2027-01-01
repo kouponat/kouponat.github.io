@@ -288,7 +288,7 @@
   "lastmod": "2027-01-01"
  },
  "https://kouponat.pages.dev/changelog": {
-  "hash": "37b6eaab8b828c43a3745efaa3ed71c2cd7bcb8b497774def34ff22beed7c868",
+  "hash": "2cbc8d2d29471403540e39ecfb037f50761f8bd0a448a1b3089c92ab9880c4b4",
   "lastmod": "2027-01-01"
  },
  "https://kouponat.pages.dev/clarks": {
@@ -305,6 +305,10 @@
  },
  "https://kouponat.pages.dev/dar-al-maratib": {
   "hash": "6aefb8c1b5f8fa376ed01d9265c4ecdcf39a51fbbb64cd9b378df2f517b59d6b",
+  "lastmod": "2027-01-01"
+ },
+ "https://kouponat.pages.dev/deliveroo": {
+  "hash": "0cff7b9a6bff74f4d9651bfd82269dd81ea5d1048a974e910e288b88a4f0fc1f",
   "lastmod": "2027-01-01"
  },
  "https://kouponat.pages.dev/dermazon": {
@@ -608,7 +612,7 @@
   "lastmod": "2027-01-01"
  },
  "https://kouponat.pages.dev/en/changelog": {
-  "hash": "63dd9ddf7693244a602809c3043c88fb563ee06a1888b4177f3c91a256fd4343",
+  "hash": "00047113c710213c2aab3cd0c4adb7f0ae39afba6532e4a8183ff95856928af4",
   "lastmod": "2027-01-01"
  },
  "https://kouponat.pages.dev/en/clarks": {
@@ -625,6 +629,10 @@
  },
  "https://kouponat.pages.dev/en/dar-al-maratib": {
   "hash": "b2573455429beddfb15e312722b7e99bdef25d30a0f9e22907400cac43878b70",
+  "lastmod": "2027-01-01"
+ },
+ "https://kouponat.pages.dev/en/deliveroo": {
+  "hash": "a24175b268c760072983be07b587fcf9f63d2c778004faa3e2fa1f7038d70236",
   "lastmod": "2027-01-01"
  },
  "https://kouponat.pages.dev/en/dermazon": {
