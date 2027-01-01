@@ -40,6 +40,8 @@ python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 
 python3 scripts/build/ensure_footer.py || true
+# سطر الدول في الفوتر: قائمة واحدة موحّدة على كل الصفحات
+python3 tools/fix_footer_countries.py
 python3 scripts/build/telegram_footer.py || true
 python3 scripts/build/jsonld_dates.py || true
 python3 /workspace/kouponat-internal/scripts/cachebust.py
@@ -78,6 +80,8 @@ python3 scripts/build/code_spans.py
 # تواريخ مفهومة تاني — blocks/updates بيعيدوا بناء الـchangelog بتواريخ ISO
 python3 tools/fix_iso_dates.py >/dev/null
 python3 scripts/build/ensure_footer.py || true
+# سطر الدول في الفوتر: قائمة واحدة موحّدة على كل الصفحات
+python3 tools/fix_footer_countries.py
 python3 scripts/build/telegram_footer.py || true
 python3 /workspace/kouponat-internal/scripts/cachebust.py
 python3 scripts/build/sitemap_lastmod.py
