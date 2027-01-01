@@ -195,6 +195,8 @@ def build_changelog():
         def neutral(t):
             for a, b in NETWORDS:
                 t = t.replace(a, b)
+            # علامة النسبة في نص عربي: ٪ مش % (البوابة بترفض % جوه العربي)
+            t = re.sub(r'(?<=[٠-٩0-9])\s?%', '٪', t)
             return t
         if lang == 'ar':
             items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, neutral(t).replace('|', ' ')) for d, t in rows)
