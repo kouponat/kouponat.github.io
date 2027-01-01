@@ -12,10 +12,10 @@ python3 scripts/build/verified.py
 python3 scripts/build/search.py
 python3 scripts/build/codes.py
 python3 scripts/build/blocks.py
-python3 scripts/build/updates.py
 python3 scripts/build/umrah_pages.py
 python3 scripts/build/umrah_hub.py
 python3 scripts/build/chrome.py
+python3 scripts/build/updates.py
 python3 scripts/build/code_links.py
 python3 scripts/build/internal_links.py
 
@@ -62,9 +62,9 @@ late=$(git status --porcelain | awk '{print $2}' | grep -E '\.html$' || true)
 git commit -q -m "$msg"
 # السجل والخريطة بيتولّدوا بعد الكوميت عشان يسجّلوا الكوميت نفسه، وبعدها amend
 # (لسه مش مدفوع، فمفيش rewrite على origin).
+python3 scripts/build/chrome.py
 python3 scripts/build/blocks.py
 python3 scripts/build/updates.py
-python3 scripts/build/chrome.py
 python3 scripts/build/ensure_footer.py || true
 python3 scripts/build/telegram_footer.py || true
 python3 /workspace/kouponat-internal/scripts/cachebust.py
