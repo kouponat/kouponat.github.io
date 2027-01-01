@@ -20,8 +20,10 @@ fi
 
 changed=$(git diff --name-only origin/main..HEAD)
 
-echo "== refresh sitemap lastmod for the whole batch"
-python3 /workspace/kouponat-internal/scripts/build_sitemap.py || true
+echo "== refresh sitemap lastmod for the whole batch (بصمة المحتوى، مش تاريخ البيلد)"
+# build_sitemap.py القديم كان بيحسب lastmod من تاريخ آخر كوميت لكل صفحة، وكل
+# كوميت بيلد بيلمس كل الصفحات فكان بيرجّع النهاردة للكل. بقى sitemap_lastmod.py
+# هو المصدر الوحيد: بصمة sha256 على المحتوى في data/lastmod.json.
 python3 scripts/build/home_articles.py
 python3 scripts/build/store_article_cta.py
 python3 scripts/build/sitemap_priority.py
@@ -33,10 +35,10 @@ python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
 python3 scripts/build/articles_index.py
 python3 scripts/build/sitemap_plain.py
-# ١ يناير ٢٠٢٧ — lastmod من تاريخ تغيّر المحتوى الحقيقي، مش تاريخ الدفعة.
-# من غير السطر ده كل رابط في الخريطة بياخد تاريخ النهاردة كل يوم، وجوجل بيسقط
-# ثقته في lastmod وبيتعامل مع الموقع كأنه بيتغيّر كله كل يوم.
-python3 scripts/build/sitemap_lastmod.py || true
+python3 scripts/build/sitemap_lastmod.py
+if ! git diff --quiet data/lastmod.json sitemap-plain.xml; then
+  git add data/lastmod.json sitemap-plain.xml
+fi
 if ! git diff --quiet sitemap.xml; then
   git add sitemap.xml
   git commit -q -m "خريطة الموقع: تحديث lastmod مع دفعة النشر"

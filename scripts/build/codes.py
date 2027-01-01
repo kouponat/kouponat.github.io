@@ -270,29 +270,6 @@ def score_html(r, lang):
 
 
 
-O_NOTE_AR = {
-    'O': 'فيه <code class="c">o</code> حرف مش <code class="c">0</code> صفر',
-    '0': 'فيه <code class="c">0</code> صفر مش <code class="c">o</code> حرف',
-    'both': 'فيه <code class="c">o</code> حرف و<code class="c">0</code> صفر',
-}
-O_NOTE_EN = {
-    'O': 'has the letter <code class="c">o</code>, not a <code class="c">0</code>',
-    '0': 'has a <code class="c">0</code> zero, not the letter <code class="c">o</code>',
-    'both': 'has the letter <code class="c">o</code> and a <code class="c">0</code>',
-}
-
-
-def o_note(code, lang):
-    """تنبيه صغير جنب أي كود فيه o أو 0. الحرفين معروضين مع بعض بخط الكود
-    (الصفر فيه منقوط) عشان العميل يفرّق. ما بيغيّرش شكل الكود نفسه."""
-    has_o = 'O' in code.upper().replace('0', '')
-    has_z = '0' in code
-    if not (has_o or has_z):
-        return ''
-    kind = 'both' if (has_o and has_z) else ('O' if has_o else '0')
-    return '<small class="cnote">%s</small>' % (O_NOTE_AR if lang == 'ar' else O_NOTE_EN)[kind]
-
-
 def table_html(rows, lang, store=None):
     if not rows:
         return ''
@@ -320,8 +297,8 @@ def table_html(rows, lang, store=None):
                      if lang == 'ar' else
                      {'cashback': 'Cashback on the order', 'cart': 'Discount on the order',
                       'link': 'Store offer', 'programme': 'Store programme'}.get(kind, 'Store offer'))
-        h += ('<tr><td>%s</td><td><b>%s</b>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
-              % (offer, r['code'], o_note(r['code'], lang),
+        h += ('<tr><td>%s</td><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+              % (offer, r['code'],
                  (r['added_on'] or ('غير معروف' if lang == 'ar' else 'unknown')),
                  (r['verified_on'] or ('غير معروف' if lang == 'ar' else 'unknown')),
                  badge_html(r, lang), score_html(r, lang)))
@@ -479,14 +456,13 @@ def inject_bars(rows_by_slug, search_rows, meta_map):
                 continue
             s = read(p)
             s = re.sub(r'<div class="cbar">.*?(?:</details></div>|</span></span></div>)', '', s, flags=re.S)
-            s = re.sub(r'(<div class="coupon-code">[^<]*</div>)<small class="cnote">[^<]*</small>', r'\1', s)
             m = re.search(r'<div class="coupon-code">([^<]+)</div>', s)
             if not m:
                 continue
             code = m.group(1).strip()
             row = next((x for x in rows if x['code'] == code), rows[0])
             bar = coupon_bar([row], lang, meta_map.get((slug, code), {}), store)
-            s = s[:m.end()] + o_note(code, lang) + bar + s[m.end():]
+            s = s[:m.end()] + bar + s[m.end():]
             with open(p, 'w', encoding='utf-8') as f:
                 f.write(s)
             n += 1

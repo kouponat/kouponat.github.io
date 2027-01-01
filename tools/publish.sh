@@ -36,7 +36,11 @@ python3 tools/guard_local.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 
+python3 scripts/build/ensure_footer.py || true
+python3 scripts/build/jsonld_dates.py || true
 python3 /workspace/kouponat-internal/scripts/cachebust.py
+# lastmod من بصمة المحتوى — بيتقاس آخر خطوة، بعد كل اللي بيكتب في الصفحات
+python3 scripts/build/sitemap_lastmod.py
 files=$(git status --porcelain | awk '{print $2}')
 if [ -z "$files" ]; then echo "nothing to publish"; exit 0; fi
 html=$(echo "$files" | grep '\.html$' || true)
@@ -48,12 +52,9 @@ rm -f .git/HEAD.lock
 add_files=""
 for f in $files; do [ -e "$f" ] && add_files="$add_files $f"; done
 [ -n "$add_files" ] && git add -A -- $add_files
-python3 scripts/build/sitemap_lastmod.py || true
-python3 scripts/build/ensure_footer.py || true
-python3 scripts/build/jsonld_dates.py || true
 
 # ملفات بتتحدّث جوه التشغيل نفسه (حالة lastmod والخريطة) — تتضاف قبل الكوميت
-for f in data/lastmod/state.json sitemap.xml; do [ -e "$f" ] && git add -- "$f"; done
+for f in data/lastmod.json sitemap.xml sitemap-plain.xml; do [ -e "$f" ] && git add -- "$f"; done
 # صفحات عدّلتها سكربتات ما بعد الكوميت (فوتر / تواريخ) — تتضاف بالاسم مش بـadd -A
 late=$(git status --porcelain | awk '{print $2}' | grep -E '\.html$' || true)
 [ -n "$late" ] && git add -- $late
