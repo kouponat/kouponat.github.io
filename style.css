@@ -3549,3 +3549,6 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 /* plate-contain: أي لوجو جوه بلاطة لازم يدخل جوّاها بالكامل */
 .logo-plate img, .st-plate img, .logo-chip img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:center}
 .st-plate img{max-height:34px}
+
+/* سطر توضيحي صغير تحت رقم في /stats */
+.facts .st-note{display:block;margin:.3rem 0 0;font-size:.8rem;line-height:1.55;color:#5a6372;font-weight:400}
