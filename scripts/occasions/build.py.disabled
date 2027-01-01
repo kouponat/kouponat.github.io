@@ -38,7 +38,32 @@ def read(p):
         return f.read()
 
 
+def preserve_head(path, out):
+    """ميتا التحقق والـCSP بتاعة الصفحة المنشورة بتفضل زي ما هي.
+
+    ١ يناير ٢٠٢٧: البيلد ده كان بيكتب قالب <head> من عنده، فمسح ميتا تحقق
+    بنترست وضيّق الـCSP. دلوقتي أي ميتا موجودة في الصفحة القديمة ومش في الجديد
+    بتتنقل زي ما هي، والـCSP بيتاخد من القديم بالحرف.
+    """
+    full = os.path.join(ROOT, path)
+    if not os.path.exists(full):
+        return out
+    old = read(path)
+    m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">', old)
+    if m:
+        out = re.sub(r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*(">)',
+                     lambda mm: mm.group(1) + m.group(1) + mm.group(2), out, count=1)
+    for tag in re.findall(r'<meta (?:name|property)="[^"]+"[^>]*>', old):
+        key = re.search(r'(?:name|property)="([^"]+)"', tag).group(1)
+        if key in ('description', 'viewport', 'theme-color', 'robots', 'referrer'):
+            continue
+        if ('"%s"' % key) not in out:
+            out = out.replace('</head>', tag + '\n</head>', 1)
+    return out
+
+
 def write(p, s):
+    s = preserve_head(p, s)
     full = os.path.join(ROOT, p)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf-8') as f:
