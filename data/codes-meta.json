@@ -88,16 +88,6 @@
    "name_en": "Perfume Co"
   },
   {
-   "slug": "miniso",
-   "code": "CM6AO",
-   "verified_on": "2026-12-28",
-   "kind": "cart",
-   "expires": null,
-   "name_ar": "ميني سو",
-   "name_en": "MINISO",
-   "cap": 100.0
-  },
-  {
    "slug": "noon",
    "code": "ARWA2014",
    "verified_on": "2026-12-26",

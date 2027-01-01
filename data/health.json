@@ -567,8 +567,8 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "CM6AO",
-   "verified_on": "2026-12-28",
+   "code": null,
+   "verified_on": null,
    "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
