@@ -53,6 +53,19 @@ def ar_date(d):
     return '%s-%s-%s' % (ar(d.year), ar('%02d' % d.month), ar('%02d' % d.day))
 
 
+
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def ar_words(iso):
+    """'2026-12-26' → '٢٦ ديسمبر ٢٠٢٦' — التاريخ في الواجهة بيتكتب بالكلمات مش ISO."""
+    try:
+        y, m, d = iso.split('-')
+        return '%s %s %s' % (ar(str(int(d))), AR_MONTHS[int(m) - 1], ar(str(int(y))))
+    except Exception:
+        return iso
+
 def added_on(rel):
     """أول كوميت ظهر فيه الملف — تاريخ حقيقي مش مكتوب بالإيد."""
     try:
@@ -442,7 +455,7 @@ def coupon_bar(rows, lang, meta_row, store):
         names = [COUNTRIES_AR.get(c, c) if lang == 'ar' else c.upper() for c in store['co']]
         bits.append(('الدول: ' + ' · '.join(names)) if lang == 'ar' else ('Countries: ' + ' · '.join(names)))
     if d:
-        bits.append(('آخر تحقق: %s' % d) if lang == 'ar' else ('Last verified: %s' % d))
+        bits.append(('آخر تحقق: %s' % ar_words(d)) if lang == 'ar' else ('Last verified: %s' % d))
     return ('<div class="cbar"><span class="cb %s">%s%s</span>%s'
             '<span class="ci" tabindex="0" role="button" aria-label="%s">i'
             '<span class="ci-body">%s</span></span></div>'
