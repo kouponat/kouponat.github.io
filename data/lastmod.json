@@ -1,7 +1,7 @@
 {
  "https://kouponat.pages.dev/": {
-  "hash": "abc61fb94723121533665a237b083e30c245610e2c942d3e9312219641317477",
-  "lastmod": "2027-01-01T21:12:56+02:00"
+  "hash": "39a764fe9ecb3f51cac5c833b17e5bd4bb6032630bb93a0953801af9719dc2c3",
+  "lastmod": "2027-01-01T21:37:22+02:00"
  },
  "https://kouponat.pages.dev/9dates": {
   "hash": "a3f724372df258d912c986642618364aa9a147f119eedd1c1ee774b2f91aff15",
@@ -28,8 +28,8 @@
   "lastmod": "2027-01-01T20:54:19+02:00"
  },
  "https://kouponat.pages.dev/aivi": {
-  "hash": "3609f97849d79341590d443a8a1a3a14f5b486184c7a1af015f1a84bdefd0da9",
-  "lastmod": "2027-01-01T21:22:01+02:00"
+  "hash": "4ebf572d3248a8049a885b63c65492e4b29f253ceb1cb3fa96f5f9dbd0fc0fc8",
+  "lastmod": "2027-01-01T21:37:22+02:00"
  },
  "https://kouponat.pages.dev/alarbash": {
   "hash": "5e1ba8b2bb06528fcd01d331e81faac396071a906de688e60353ce62811bc376",
@@ -38,6 +38,10 @@
  "https://kouponat.pages.dev/aliexpress": {
   "hash": "fd9609cb5109720ff75935e1bd11b6dac13a69253966ff9e1f051f2d1c82d8cd",
   "lastmod": "2027-01-01T21:08:41+02:00"
+ },
+ "https://kouponat.pages.dev/all-stores": {
+  "hash": "90e34486fa309ddae5756d8b7e9d5c3f6fc89bb3b7932e9bac8859503b00785c",
+  "lastmod": "2027-01-01T21:37:22+02:00"
  },
  "https://kouponat.pages.dev/alnjmah": {
   "hash": "958e417b38183497c34bb9c7aff5f3101563407205b58b62864db7098f6d54cd",
@@ -296,8 +300,8 @@
   "lastmod": "2027-01-01T20:54:19+02:00"
  },
  "https://kouponat.pages.dev/changelog": {
-  "hash": "4ad2598576488acde48524699358ecc340279c85fa1e085968d9fbca8486a71f",
-  "lastmod": "2027-01-01T21:22:06+02:00"
+  "hash": "646e0fde1abc4f3319051fa34418d1b5252645253050766ac614fa696a7a2232",
+  "lastmod": "2027-01-01T21:37:30+02:00"
  },
  "https://kouponat.pages.dev/clarks": {
   "hash": "4dafb207c852d5ca61af1fd1e4ce10767fe3c95cdf86dc52ea4d794e2031c40c",
@@ -332,8 +336,8 @@
   "lastmod": "2027-01-01T20:54:19+02:00"
  },
  "https://kouponat.pages.dev/en/": {
-  "hash": "52a522020fc79c923a06e3b7c9da5e8fc704d7879fa475ec4aa76a396c4d7511",
-  "lastmod": "2027-01-01T21:12:56+02:00"
+  "hash": "061c0ba9572b9d954dcfd8597943011fc55d01b96e543094c79094d5e3e6e4cb",
+  "lastmod": "2027-01-01T21:37:22+02:00"
  },
  "https://kouponat.pages.dev/en/9dates": {
   "hash": "65bca78c4dd9a22463aaf1c8a6a4a13fc3bd916474e3e1b1050e7408ad6e5129",
@@ -370,6 +374,10 @@
  "https://kouponat.pages.dev/en/aliexpress": {
   "hash": "4e7dee00216aace895256142f5f33b097f547778fdb18aa0fcf5ddbf4c120031",
   "lastmod": "2027-01-01T21:08:41+02:00"
+ },
+ "https://kouponat.pages.dev/en/all-stores": {
+  "hash": "82f7bc203730c538de08be8b020a48ad9ab729d2533720ed64b974871fe31610",
+  "lastmod": "2027-01-01T21:37:22+02:00"
  },
  "https://kouponat.pages.dev/en/alnjmah": {
   "hash": "8b4d6b4fddd934805fe5235b5320caa20a40f796542ad6034845b912aab39c4d",
@@ -628,8 +636,8 @@
   "lastmod": "2027-01-01T20:54:19+02:00"
  },
  "https://kouponat.pages.dev/en/changelog": {
-  "hash": "b7854bf66707d699be57daccf0706727629eb7a5dd0a2b2e80af1d8cb20dd5a6",
-  "lastmod": "2027-01-01T21:22:06+02:00"
+  "hash": "1333c0d6761728552dc56c64e0943d1e5749ac5dfc70e36cbcfcf33c190edd89",
+  "lastmod": "2027-01-01T21:37:30+02:00"
  },
  "https://kouponat.pages.dev/en/clarks": {
   "hash": "43b656d1a220b2341f88499ad2563cfed5f5282ab54cfcb30aabbffb626c5a85",

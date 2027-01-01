@@ -104,10 +104,12 @@ def linkify_countries(cf, lang='ar'):
 LINKS_STRIP = {
     'ar': ('<div class="wrap"><p class="chrome-links">'
            '<a href="https://kouponat.pages.dev/verified">أكواد متحقق منها النهاردة</a>'
+           '<a href="https://kouponat.pages.dev/all-stores">كل المتاجر</a>'
            '<a href="https://kouponat.pages.dev/articles/first-order">كود أول طلب: ليه بيدي أكتر</a>'
            '</p></div>'),
     'en': ('<div class="wrap"><p class="chrome-links">'
            '<a href="https://kouponat.pages.dev/en/verified">Codes verified today</a>'
+           '<a href="https://kouponat.pages.dev/en/all-stores">All stores</a>'
            '<a href="https://kouponat.pages.dev/en/articles/first-order">First-order codes: why they give more</a>'
            '</p></div>'),
 }
