@@ -54,6 +54,9 @@ python3 scripts/build/jsonld_dates.py || true
 
 # ملفات بتتحدّث جوه التشغيل نفسه (حالة lastmod والخريطة) — تتضاف قبل الكوميت
 for f in data/lastmod/state.json sitemap.xml; do [ -e "$f" ] && git add -- "$f"; done
+# صفحات عدّلتها سكربتات ما بعد الكوميت (فوتر / تواريخ) — تتضاف بالاسم مش بـadd -A
+late=$(git status --porcelain | awk '{print $2}' | grep -E '\.html$' || true)
+[ -n "$late" ] && git add -- $late
 git commit -q -m "$msg"
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/kouponat-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 git fetch -q origin
