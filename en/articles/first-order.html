@@ -41,7 +41,7 @@
    "description": "A first-order code usually beats the store's regular code, because the store is paying to win a new customer. The condition, the mistakes that get it rejected, and verified codes.",
    "inLanguage": "en",
    "datePublished": "2027-01-01",
-   "dateModified": "2027-01-01T17:32:00+02:00",
+   "dateModified": "2027-01-01T20:50:56+02:00",
    "author": {
     "@type": "Organization",
     "name": "Al-Koud Al-Sah"
@@ -149,20 +149,6 @@
 <script src="https://kouponat.pages.dev/app.js?v=181563af" defer></script>
 <script data-goatcounter="https://kouponat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-<script id="src-param">
-(function () {
-  var src = new URLSearchParams(location.search).get('src');
-  if (src !== 'yt' && src !== 'tt') return;   // anything else (or no src) stays site
-  var from = 'aff_sub=site-';
-  var to   = 'aff_sub=' + src + '-';
-  var attrs = ['href', 'data-open', 'data-href'];
-  document.querySelectorAll('a[href*="aff_sub=site-"], [data-open*="aff_sub=site-"], [data-href*="aff_sub=site-"]').forEach(function (el) {
-    attrs.forEach(function (attr) {
-      var v = el.getAttribute(attr);
-      if (v && v.indexOf(from) !== -1) el.setAttribute(attr, v.split(from).join(to));
-    });
-  });
-})();
-</script>
+<script src="/src-param.js?v=1" defer></script>
 </body>
 </html>

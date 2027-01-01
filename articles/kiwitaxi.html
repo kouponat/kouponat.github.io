@@ -166,20 +166,6 @@
 </div>
 <script src="https://kouponat.pages.dev/app.js?v=181563af" defer></script>
 <script data-goatcounter="https://kouponat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script id="src-param">
-(function () {
-  var src = new URLSearchParams(location.search).get('src');
-  if (src !== 'yt' && src !== 'tt') return;   // anything else (or no src) stays site
-  var from = 'aff_sub=site-';
-  var to   = 'aff_sub=' + src + '-';
-  var attrs = ['href', 'data-open', 'data-href'];
-  document.querySelectorAll('a[href*="aff_sub=site-"], [data-open*="aff_sub=site-"], [data-href*="aff_sub=site-"]').forEach(function (el) {
-    attrs.forEach(function (attr) {
-      var v = el.getAttribute(attr);
-      if (v && v.indexOf(from) !== -1) el.setAttribute(attr, v.split(from).join(to));
-    });
-  });
-})();
-</script>
+<script src="/src-param.js?v=1" defer></script>
 </body>
 </html>
