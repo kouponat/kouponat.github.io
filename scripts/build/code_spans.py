@@ -53,7 +53,20 @@ def wrap_text(text, codes):
     return out
 
 
-def process(html, codes):
+O_NOTE_AR = {'O': 'بحرف o مش صفر', '0': 'بصفر مش حرف o', 'both': 'فيه حرف o وفيه صفر'}
+O_NOTE_EN = {'O': 'letter o, not zero', '0': 'zero, not letter o', 'both': 'letter o and a zero'}
+
+
+def o_note(code, lang):
+    has_o = 'O' in code.upper().replace('0', '')
+    has_z = '0' in code
+    if not (has_o or has_z):
+        return ''
+    kind = 'both' if (has_o and has_z) else ('O' if has_o else '0')
+    return '<small class="cnote">%s</small>' % (O_NOTE_AR if lang == 'ar' else O_NOTE_EN)[kind]
+
+
+def process(html, codes, lang='ar'):
     parts = re.split(r'(<[^>]+>)', html)
     out = []
     skip_depth = 0
@@ -77,7 +90,15 @@ def process(html, codes):
             out.append(part)
             continue
         out.append(wrap_text(part, codes))
-    return ''.join(out)
+    res = ''.join(out)
+    if 'class="cnote"' not in html:
+        # أول كود ظاهر على الصفحة فيه o أو 0 — يتكتب جنبه التنبيه مرة واحدة
+        for m in re.finditer(r'<code class="c">([^<]+)</code>', res):
+            n = o_note(m.group(1), lang)
+            if n:
+                res = res[:m.end()] + n + res[m.end():]
+                break
+    return res
 
 
 def main():
@@ -89,7 +110,8 @@ def main():
         if any(x in rel.parts for x in ('.git', 'node_modules', 'fonts')):
             continue
         src = p.read_text(encoding='utf-8')
-        new = process(src, codes)
+        lang = 'en' if rel.parts and rel.parts[0] == 'en' else 'ar'
+        new = process(src, codes, lang)
         if new != src:
             n = new.count('<code class="c">') - src.count('<code class="c">')
             total += n
