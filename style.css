@@ -3308,6 +3308,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 
 .cl-wrap{overflow-x:auto;margin:14px 0}
 .cnote{display:inline-block;font-size:11px;line-height:1.5;color:#6b7a8d;background:#f2f5f9;border-radius:6px;padding:1px 6px;margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
+.cnote code{font-size:11px;background:none;padding:0;color:#3d4d63}
 .cl{width:100%;border-collapse:collapse;font-size:.88rem}
 .cl th,.cl td{padding:9px 10px;text-align:start;border-bottom:1px solid #e8edf4;white-space:nowrap}
 .cl th{background:#f5f8fc;font-weight:700;color:#20334d}

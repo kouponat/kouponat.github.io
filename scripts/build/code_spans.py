@@ -53,8 +53,16 @@ def wrap_text(text, codes):
     return out
 
 
-O_NOTE_AR = {'O': 'بحرف o مش صفر', '0': 'بصفر مش حرف o', 'both': 'فيه حرف o وفيه صفر'}
-O_NOTE_EN = {'O': 'letter o, not zero', '0': 'zero, not letter o', 'both': 'letter o and a zero'}
+O_NOTE_AR = {
+    'O': 'فيه <code class="c">o</code> حرف مش <code class="c">0</code> صفر',
+    '0': 'فيه <code class="c">0</code> صفر مش <code class="c">o</code> حرف',
+    'both': 'فيه <code class="c">o</code> حرف و<code class="c">0</code> صفر',
+}
+O_NOTE_EN = {
+    'O': 'has the letter <code class="c">o</code>, not a <code class="c">0</code>',
+    '0': 'has a <code class="c">0</code> zero, not the letter <code class="c">o</code>',
+    'both': 'has the letter <code class="c">o</code> and a <code class="c">0</code>',
+}
 
 
 def o_note(code, lang):
@@ -91,9 +99,16 @@ def process(html, codes, lang='ar'):
             continue
         out.append(wrap_text(part, codes))
     res = ''.join(out)
-    if 'class="cnote"' not in html:
+    # تنبيهات قديمة في نص الصفحة تتشال وتتعاد (اللي جنب كارت الكود أو جوه خلية جدول بتفضل)
+    res = re.sub(r'(?<!</div>)(?<!</b>)<small class="cnote">.*?</small>', '', res, flags=re.S)
+    if 'class="cnote"' not in res:
         # أول كود ظاهر على الصفحة فيه o أو 0 — يتكتب جنبه التنبيه مرة واحدة
         for m in re.finditer(r'<code class="c">([^<]+)</code>', res):
+            if len(m.group(1)) < 3:
+                continue
+            pre = res[:m.start()]
+            if max(pre.rfind('<h1'), pre.rfind('<h2'), pre.rfind('<h3')) > max(pre.rfind('</h1>'), pre.rfind('</h2>'), pre.rfind('</h3>')):
+                continue
             n = o_note(m.group(1), lang)
             if n:
                 res = res[:m.end()] + n + res[m.end():]

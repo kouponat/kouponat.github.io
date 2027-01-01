@@ -270,12 +270,21 @@ def score_html(r, lang):
 
 
 
-O_NOTE_AR = {'O': 'بحرف o مش صفر', '0': 'بصفر مش حرف o', 'both': 'فيه حرف o وفيه صفر'}
-O_NOTE_EN = {'O': 'letter o, not zero', '0': 'zero, not letter o', 'both': 'letter o and a zero'}
+O_NOTE_AR = {
+    'O': 'فيه <code class="c">o</code> حرف مش <code class="c">0</code> صفر',
+    '0': 'فيه <code class="c">0</code> صفر مش <code class="c">o</code> حرف',
+    'both': 'فيه <code class="c">o</code> حرف و<code class="c">0</code> صفر',
+}
+O_NOTE_EN = {
+    'O': 'has the letter <code class="c">o</code>, not a <code class="c">0</code>',
+    '0': 'has a <code class="c">0</code> zero, not the letter <code class="c">o</code>',
+    'both': 'has the letter <code class="c">o</code> and a <code class="c">0</code>',
+}
 
 
 def o_note(code, lang):
-    """تنبيه صغير جنب أي كود فيه o أو 0 — العميل بيلخبط بينهم. ما بيغيّرش شكل الكود."""
+    """تنبيه صغير جنب أي كود فيه o أو 0. الحرفين معروضين مع بعض بخط الكود
+    (الصفر فيه منقوط) عشان العميل يفرّق. ما بيغيّرش شكل الكود نفسه."""
     has_o = 'O' in code.upper().replace('0', '')
     has_z = '0' in code
     if not (has_o or has_z):
