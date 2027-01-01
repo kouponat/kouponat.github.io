@@ -1,22 +1,31 @@
 {
- "generated_at": "2027-01-01T05:07:58+00:00",
- "count": 71,
- "ok": 54,
+ "generated_at": "2027-01-01T23:12:56+00:00",
+ "count": 70,
+ "ok": 50,
  "unverified": [
   "adidas",
+  "asos",
+  "deliveroo",
   "hm",
   "jumia",
+  "kiwitaxi",
+  "lg",
+  "miniso",
   "namshi",
   "namshi-saudi",
   "namshi-uae",
   "nazih",
-  "next",
   "noon",
   "noon-egypt",
   "noon-saudi",
+  "shein"
+ ],
+ "broken": [
+  "mamas-and-papas",
+  "mamas-and-papas-uae",
+  "next",
   "victorias-secret"
  ],
- "broken": [],
  "stores": [
   {
    "status": "ok",
@@ -33,7 +42,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "unverified",
@@ -43,14 +52,14 @@
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men%2Fbrands%2Fadidas&sub_id1=adidas-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men%2Fbrands%2Fadidas&sub_id1=adidas-ar&aff_sub=site-adidas-ar",
    "attribution": "tracked",
    "http": 403,
    "ok": false,
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -60,14 +69,14 @@
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&sub_id1=agoda-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&sub_id1=agoda-ar&aff_sub=site-agoda-ar",
    "attribution": "tracked",
    "http": 200,
    "ok": true,
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -84,7 +93,24 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "aivi",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=2020&aff_id=170265&url=https%3A%2F%2Faivi.com%2Fsa-ar%2F&sub_id1=aivi-ar&aff_sub=site-aivi-ar",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -101,7 +127,24 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "aliexpress",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=5ee4bc9dbffe2&a_bid=d987c32b&chan=aliexpress-ar",
+   "attribution": "tracked",
+   "http": 302,
+   "ok": true,
+   "error": "http error",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -116,9 +159,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "cm6o",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -135,24 +178,24 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "asos",
    "name": null,
    "langs": [
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1903&aff_id=170265&url=https%3A%2F%2Fwww.asos.com%2Fwomen%2F&sub_id1=asos-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1903&aff_id=170265&url=https%3A%2F%2Fwww.asos.com%2Fsa%2F&sub_id1=asos-ar&aff_sub=site-asos-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": null,
+   "ok": false,
+   "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -169,7 +212,7 @@
    "error": null,
    "code": "CM6C2",
    "verified_on": "2026-12-27",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -184,9 +227,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "CM6R",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -203,7 +246,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -220,7 +263,24 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "buy-egypt",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://buy.com.eg/ref/b422igmp",
+   "attribution": "unknown",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -237,7 +297,7 @@
    "error": null,
    "code": "CF25",
    "verified_on": "2026-12-26",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -252,8 +312,8 @@
    "ok": true,
    "error": null,
    "code": "OM510",
-   "verified_on": "2026-12-26",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "verified_on": "2027-01-02",
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -269,7 +329,24 @@
    "error": null,
    "code": "CM6Q",
    "verified_on": "2026-12-26",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
+  },
+  {
+   "status": "unverified",
+   "slug": "deliveroo",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": null,
+   "attribution": "unknown",
+   "http": null,
+   "ok": false,
+   "error": "no link",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -283,14 +360,14 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "C55",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
    "slug": "dkny",
-   "name": "دي كي إن واي",
+   "name": null,
    "langs": [
     "ar"
    ],
@@ -299,9 +376,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "T17",
-   "verified_on": "2026-12-25",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -318,7 +395,7 @@
    "error": null,
    "code": "CM6X",
    "verified_on": "2026-12-30",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -335,7 +412,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -352,7 +429,7 @@
    "error": null,
    "code": "CM62",
    "verified_on": "2026-12-27",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "unverified",
@@ -362,14 +439,14 @@
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men&sub_id1=hm-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men&sub_id1=hm-ar&aff_sub=site-adidas-ar",
    "attribution": "tracked",
    "http": 403,
    "ok": false,
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -386,7 +463,7 @@
    "error": null,
    "code": "CM6AN",
    "verified_on": "2026-12-27",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -403,27 +480,27 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "jumia",
-   "name": "جوميا مصر",
+   "name": null,
    "langs": [
     "ar",
     "en"
    ],
-   "link": "https://jforce.jumia.com.eg/s/1EDVe9e",
-   "attribution": "click",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "link": null,
+   "attribution": "unknown",
+   "http": null,
+   "ok": false,
+   "error": "no link",
    "code": null,
-   "verified_on": "2027-01-01",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "kiwitaxi",
    "name": null,
    "langs": [
@@ -432,12 +509,12 @@
    ],
    "link": "https://kiwitaxi.tpo.lv/tzvW7i9f",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": 429,
+   "ok": false,
+   "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -452,12 +529,12 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "cm6o",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "lg",
    "name": null,
    "langs": [
@@ -466,12 +543,12 @@
    ],
    "link": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=dbdf89ec&chan=lg-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": 403,
+   "ok": false,
+   "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -487,12 +564,12 @@
    "error": null,
    "code": "CM6HC",
    "verified_on": "2026-12-26",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
    "slug": "lusha",
-   "name": "لوشا",
+   "name": null,
    "langs": [
     "ar",
     "en"
@@ -502,42 +579,42 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "LA",
-   "verified_on": "2026-12-25",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
-   "status": "ok",
+   "status": "broken",
    "slug": "mamas-and-papas",
    "name": null,
    "langs": [
     "ar"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265&sub_id1=mamas-and-papas-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265&sub_id1=mamas-and-papas-ar&aff_sub=site-mamas-and-papas-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
-   "code": "ADM45",
+   "http": 404,
+   "ok": false,
+   "error": "http error",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
-   "status": "ok",
+   "status": "broken",
    "slug": "mamas-and-papas-uae",
    "name": null,
    "langs": [
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265&sub_id1=mamas-and-papas-uae-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265&sub_id1=mamas-and-papas-uae-ar&aff_sub=site-mamas-and-papas-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
-   "code": "ADM45",
+   "http": 404,
+   "ok": false,
+   "error": "http error",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -551,25 +628,26 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "WALEED10",
-   "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
-  },
-  {
-   "status": "ok",
-   "slug": "miniso",
-   "name": "ميني سو",
-   "langs": [
-    "ar"
-   ],
-   "link": "https://miniso.sa/?a_aid=664d0203263e9&a_cid=4f8d865e&chan=miniso-ar",
-   "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
+  },
+  {
+   "status": "unverified",
+   "slug": "miniso",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": null,
+   "attribution": "unknown",
+   "http": null,
+   "ok": false,
+   "error": "no link",
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -583,9 +661,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "MOTASUQ",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -602,7 +680,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -619,7 +697,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -636,7 +714,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -653,12 +731,12 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
    "slug": "nakeel-aljwa",
-   "name": "نخيل العجوة",
+   "name": null,
    "langs": [
     "ar",
     "en"
@@ -668,14 +746,14 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "CM6L",
-   "verified_on": "2026-12-25",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "unverified",
    "slug": "namshi",
-   "name": "نمشي",
+   "name": null,
    "langs": [
     "ar"
    ],
@@ -684,9 +762,9 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": "C5M18",
-   "verified_on": "2026-12-25",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "unverified",
@@ -701,9 +779,9 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": "nms330",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "unverified",
@@ -718,14 +796,14 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": "nms330",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
    "slug": "natural-touch",
-   "name": "ناتشورال تاتش",
+   "name": null,
    "langs": [
     "ar"
    ],
@@ -734,9 +812,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "CM6IF",
-   "verified_on": "2026-12-25",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -753,7 +831,7 @@
    "error": null,
    "code": "na20",
    "verified_on": "2026-12-28",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "unverified",
@@ -770,24 +848,24 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
-   "status": "unverified",
+   "status": "broken",
    "slug": "next",
    "name": null,
    "langs": [
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=2010&aff_id=170265&url=https%3A%2F%2Fwww.next.ae%2Fen%2Fwomen&sub_id1=next-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=2010&aff_id=170265&url=https%3A%2F%2Fwww.next.ae%2Fen%2Fwomen&sub_id1=next-ar&aff_sub=site-next-ar",
    "attribution": "tracked",
-   "http": 403,
+   "http": 404,
    "ok": false,
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -797,14 +875,14 @@
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1907&aff_id=170265&url=https%3A%2F%2Fwww.nike.ae%2Fen%2Fmen.html&sub_id1=nike-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1907&aff_id=170265&url=https%3A%2F%2Fwww.nike.ae%2Fen%2Fmen.html&sub_id1=nike-ar&aff_sub=site-nike-ar",
    "attribution": "tracked",
    "http": 200,
    "ok": true,
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "unverified",
@@ -818,9 +896,9 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": "ARWA2014",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "unverified",
@@ -837,7 +915,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "unverified",
@@ -852,9 +930,9 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": "ARWA2014",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -868,9 +946,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "AD15",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -886,7 +964,7 @@
    "error": null,
    "code": "8AFR",
    "verified_on": "2026-12-26",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -902,7 +980,7 @@
    "error": null,
    "code": "ADM77",
    "verified_on": "2026-12-26",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -919,24 +997,24 @@
    "error": null,
    "code": "CM61",
    "verified_on": "2026-12-29",
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
-   "status": "ok",
+   "status": "unverified",
    "slug": "shein",
    "name": null,
    "langs": [
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=2037&aff_id=170265&url=https%3A%2F%2Far.shein.com%2F%3Fclick_id%3D{transaction_id}&sub_id1=shein-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=2037&aff_id=170265&sub_id1=shein-ar&url=https%3A%2F%2Fsa.shein.com%2F&aff_sub=site-shein-ar",
    "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
+   "http": null,
+   "ok": false,
+   "error": "URLError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -953,7 +1031,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -968,9 +1046,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "LA11",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -980,14 +1058,14 @@
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1579&aff_id=170265&sub_id1=sun-and-sand-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1579&aff_id=170265&sub_id1=sun-and-sand-ar&aff_sub=site-sun-and-sand-ar",
    "attribution": "tracked",
    "http": 302,
    "ok": true,
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -1004,7 +1082,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -1019,9 +1097,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "CM6Y",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -1030,14 +1108,14 @@
    "langs": [
     "ar"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1913&aff_id=170265&sub_id1=the-luxury-closet-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1913&aff_id=170265&sub_id1=the-luxury-closet-ar&aff_sub=site-the-luxury-closet-ar",
    "attribution": "tracked",
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "WELCOME10",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -1054,7 +1132,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -1064,31 +1142,31 @@
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1580&aff_id=170265&url=https%3A%2F%2Fwww.underarmour.ae%2Fen%2Fmen&sub_id1=under-armour-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1580&aff_id=170265&url=https%3A%2F%2Fwww.underarmour.ae%2Fen%2Fmen&sub_id1=under-armour-ar&aff_sub=site-under-armour-ar",
    "attribution": "tracked",
    "http": 200,
    "ok": true,
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
-   "status": "unverified",
+   "status": "broken",
    "slug": "victorias-secret",
    "name": null,
    "langs": [
     "ar",
     "en"
    ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1648&aff_id=170265&url=https%3A%2F%2Fwww.victoriassecret.ae%2Fen%2Fvictorias-secret%2Fshop-bras&sub_id1=victorias-secret-ar",
+   "link": "https://go.urtrackinglink.com/aff_c?offer_id=1648&aff_id=170265&url=https%3A%2F%2Fwww.victoriassecret.ae%2Fen%2Fvictorias-secret%2Fshop-bras&sub_id1=victorias-secret-ar&aff_sub=site-victorias-secret-ar",
    "attribution": "tracked",
-   "http": 403,
+   "http": 404,
    "ok": false,
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -1103,9 +1181,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "YESIMX",
+   "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
    "status": "ok",
@@ -1122,92 +1200,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
-  },
-  {
-   "status": "ok",
-   "slug": "aivi",
-   "name": "AIVI",
-   "langs": [
-    "ar",
-    "en"
-   ],
-   "link": "",
-   "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
-   "code": null,
-   "verified_on": null,
-   "checked_at": "2027-01-01T22:00:00+00:00"
-  },
-  {
-   "status": "ok",
-   "slug": "aliexpress",
-   "name": "علي إكسبرس",
-   "langs": [
-    "ar",
-    "en"
-   ],
-   "link": "",
-   "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
-   "code": null,
-   "verified_on": null,
-   "checked_at": "2027-01-01T22:00:00+00:00"
-  },
-  {
-   "status": "ok",
-   "slug": "deliveroo",
-   "name": "دليفرو",
-   "langs": [
-    "ar",
-    "en"
-   ],
-   "link": "",
-   "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
-   "code": null,
-   "verified_on": null,
-   "checked_at": "2027-01-01T22:00:00+00:00"
-  },
-  {
-   "status": "ok",
-   "slug": "madinah-hotels",
-   "name": "فنادق المدينة",
-   "langs": [
-    "ar",
-    "en"
-   ],
-   "link": "",
-   "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
-   "code": null,
-   "verified_on": null,
-   "checked_at": "2027-01-01T22:00:00+00:00"
-  },
-  {
-   "status": "ok",
-   "slug": "makkah-hotels",
-   "name": "فنادق مكة",
-   "langs": [
-    "ar",
-    "en"
-   ],
-   "link": "",
-   "attribution": "tracked",
-   "http": 200,
-   "ok": true,
-   "error": null,
-   "code": null,
-   "verified_on": null,
-   "checked_at": "2027-01-01T22:00:00+00:00"
+   "checked_at": "2027-01-01T23:12:56+00:00"
   }
  ]
 }
