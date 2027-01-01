@@ -60,6 +60,18 @@ for f in data/lastmod.json sitemap.xml sitemap-plain.xml; do [ -e "$f" ] && git 
 late=$(git status --porcelain | awk '{print $2}' | grep -E '\.html$' || true)
 [ -n "$late" ] && git add -- $late
 git commit -q -m "$msg"
+# السجل والخريطة بيتولّدوا بعد الكوميت عشان يسجّلوا الكوميت نفسه، وبعدها amend
+# (لسه مش مدفوع، فمفيش rewrite على origin).
+python3 scripts/build/updates.py
+python3 scripts/build/chrome.py
+python3 scripts/build/ensure_footer.py || true
+python3 scripts/build/telegram_footer.py || true
+python3 /workspace/kouponat-internal/scripts/cachebust.py
+python3 scripts/build/sitemap_lastmod.py
+if [ -n "$(git status --porcelain)" ]; then
+  git add -- $(git status --porcelain | awk '{print $2}')
+  git commit -q --amend --no-edit
+fi
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/kouponat-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 git fetch -q origin
 git rebase origin/main >/dev/null
