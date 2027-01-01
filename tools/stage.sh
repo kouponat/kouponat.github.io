@@ -17,6 +17,8 @@ python3 scripts/build/search.py
 python3 scripts/build/codes.py
 python3 scripts/build/blocks.py
 python3 scripts/build/updates.py
+python3 scripts/build/umrah_pages.py
+python3 scripts/build/umrah_hub.py
 python3 scripts/build/chrome.py
 python3 scripts/build/code_links.py
 python3 scripts/build/internal_links.py
@@ -24,6 +26,10 @@ python3 scripts/build/home_articles.py
 python3 scripts/build/store_article_cta.py
 python3 scripts/build/sitemap_priority.py
 python3 scripts/build/article_related.py
+python3 scripts/build/head_meta.py
+python3 scripts/build/counts.py
+python3 scripts/build/csp.py
+python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
 python3 scripts/build/articles_index.py
 python3 scripts/build/sitemap_plain.py
@@ -33,6 +39,7 @@ echo "   مفيش رقم ولا ادعاء يتبعت لمحمد قبل ما ا�
 echo "   تقرير وكيل تاني مش مصدر — دليل مبدئي بس. لو التأكد مش ممكن: قول إنه غير متأكد أو متقولوش."
 
 echo "== prepublish check"
+python3 tools/guard_local.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 

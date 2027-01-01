@@ -25,6 +25,21 @@ END = '<!-- code-ledger:end -->'
 TODAY = datetime.date.today()
 
 
+def official_case(rows):
+    """الحالة الرسمية للكود بتيجي من codes-meta.json، مش من نص الصفحة (٣١ ديسمبر ٢٠٢٦)."""
+    meta = {}
+    try:
+        for c in json.load(open(os.path.join(ROOT, 'data', 'codes-meta.json'), encoding='utf-8'))['codes']:
+            meta[c['code'].lower()] = c['code']
+    except Exception:
+        return rows
+    for r in rows:
+        want = meta.get(str(r.get('code', '')).lower())
+        if want:
+            r['code'] = want
+    return rows
+
+
 def read(p):
     with open(p, encoding='utf-8') as f:
         return f.read()
@@ -59,6 +74,7 @@ def meta():
     return out
 
 
+META_BY_SLUG = {}
 TEXT_MAP = {}
 
 
@@ -124,6 +140,10 @@ def score(source_known, tested, verified_on, has_note):
 
 def main():
     M = meta()
+    global META_BY_SLUG
+    META_BY_SLUG = {}
+    for _c in M.values():
+        META_BY_SLUG.setdefault(_c.get('slug'), {})[_c.get('code')] = _c
     L = ledger_rows()
     global TM
     TM = ledger_text()
@@ -179,7 +199,8 @@ def main():
                         status = 'expired'
                 except Exception:
                     pass
-            tested = kind == 'cart'
+            # الكاش باك بيتحقق برضه في سلة حقيقية (الإجمالي ما بيتغيّرش والكاش باك بيظهر)
+            tested = kind in ('cart', 'cashback')
             vdate = None
             if ver:
                 try:
@@ -196,7 +217,9 @@ def main():
                          'expires': exp})
         rows.sort(key=lambda r: ({'cart': 0, 'store': 1, 'unverified': 2}[r['badge']],
                                  r['status'] == 'expired', -(r['score'] or 0)))
-        stores.append({'slug': slug, 'rows': rows})
+        _m = next((v for v in META_BY_SLUG.get(slug, {}) .values()), {})
+        stores.append({'slug': slug, 'rows': rows,
+                       'name_ar': _m.get('name_ar') or slug, 'name_en': _m.get('name_en') or slug})
 
     # استثناءات مقصودة: كود مش متحقق عندنا ومينفعش ياخد شارة تحقق من السجل
     OVERRIDES = {
@@ -245,7 +268,9 @@ def score_html(r, lang):
     return '<span class="cs %s">%s</span>' % (col, ar(v) if lang == 'ar' else v)
 
 
-def table_html(rows, lang):
+
+
+def table_html(rows, lang, store=None):
     if not rows:
         return ''
     h = ('<h2>%s</h2>\n' % ('سجل الأكواد' if lang == 'ar' else 'Code ledger'))
@@ -261,7 +286,17 @@ def table_html(rows, lang):
     for r in rows:
         r['verified_on'] = (r['verified_on'] or '').translate(AR2) or None
         r['added_on'] = (r['added_on'] or '').translate(AR2) or None
-        offer = (BADGE_AR if lang == 'ar' else BADGE_EN)[r['badge']]
+        if store:
+            offer = (store.get('name_ar') if lang == 'ar' else store.get('name_en')) or store.get('slug')
+        else:
+            offer = ''
+        if not offer:
+            kind = (r.get('kind') or '').lower()
+            offer = ({'cashback': 'كاش باك على الطلب', 'cart': 'خصم على الطلب',
+                      'link': 'عرض المتجر', 'programme': 'برنامج المتجر'}.get(kind, 'عرض المتجر')
+                     if lang == 'ar' else
+                     {'cashback': 'Cashback on the order', 'cart': 'Discount on the order',
+                      'link': 'Store offer', 'programme': 'Store programme'}.get(kind, 'Store offer'))
         h += ('<tr><td>%s</td><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
               % (offer, r['code'],
                  (r['added_on'] or ('غير معروف' if lang == 'ar' else 'unknown')),
@@ -284,7 +319,7 @@ def inject(stores):
             if not os.path.exists(p):
                 continue
             s = read(p)
-            block = '%s\n%s%s\n' % (START, table_html(rows, lang), END)
+            block = '%s\n%s%s\n' % (START, table_html(rows, lang, next((x for x in stores if x['slug'] == slug), None)), END)
             if START in s:
                 s = re.sub(re.escape(START) + r'.*?' + re.escape(END), block.strip(), s, flags=re.S)
             elif '<footer class="site-foot">' in s:

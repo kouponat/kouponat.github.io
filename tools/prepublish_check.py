@@ -288,7 +288,11 @@ def check_links(rels, fetch):
         # a server-side fetch cannot tell a dead link from a bot block: only 404/410 fail.
         # ٥xx = المتجر نفسه واقع دلوقتي، مش لينك غلط — WARN بيتسجل وما يمنعش النشر
         # (قرار ٢٨ ديسمبر ٢٠٢٦ بعد ما نزيه رد ٥٠٣ ومنع نشر ١٢١ إصلاح).
-        if code in (404, 410):
+        # شبكات التحويل بترد 404 لغير المتصفح وبتوجّه المتصفح عادي — الفحص مش
+        # بيقدر يفرّق، فبنفحصها في متصفح حقيقي قبل ما نقرر (٣١ ديسمبر ٢٠٢٦).
+        REDIRECTORS = {"go.urtrackinglink.com", "s.noon.com", "tpo.lv", "tpo.li", "tpo.lu",
+                       "tpo.mx", "tp.media", "ad.admitad.com", "ali.pub", "linkaraby.com"}
+        if code in (404, 410) and host not in REDIRECTORS:
             bad.setdefault((host, "FAIL", code), set()).update(owners)
         elif code >= 500:
             bad.setdefault((host, "WARN", code), set()).update(owners)
@@ -462,6 +466,29 @@ def facts_numbers(s):
     return out
 
 
+
+AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")
+CUR = r"(?:ر\.س|ريال|ريالًا|ريالا|د\.إ|درهم|درهمًا|ج\.م|جنيه|جنيهًا|SAR|AED|USD|EGP|\$)"
+
+def money_numbers(html):
+    """Every money figure visible on the page, normalised to a float string.
+    Scripts, styles and JSON-LD are dropped: this is about what a reader sees."""
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t).translate(AR_DIGITS)
+    out = set()
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*" + CUR, t):
+        out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
+    for m in re.finditer(r"\$\s*(\d[\d,]*(?:\.\d+)?)", t):
+        out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
+    # A price written before an arrow ("٦٩٢٫٠٠ → ٦٥٧٫٤٠ ر.س") has no currency token
+    # next to it, so every two-decimal figure counts as money as well.
+    for m in re.finditer(r"(?<![\d.])(\d[\d,]*\.\d{2})(?![\d])", t):
+        out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
+    # English puts the currency first ("AED 40"), Arabic puts it after ("٤٠ د.إ").
+    for m in re.finditer(r"(?:SAR|AED|USD|EGP)\s*(\d[\d,]*(?:\.\d+)?)", t):
+        out.add(m.group(1).replace(",", "").rstrip("0").rstrip(".") or "0")
+    return out
+
 def check_parity(rels):
     """The Arabic page and its English twin must carry the same code and the same
     figures in the facts block: one page, one promise (27 December 2026)."""
@@ -483,6 +510,18 @@ def check_parity(rels):
             add("FAIL", "13 parity", rel + " vs " + twin,
                 "facts numbers differ: ar-only %s, en-only %s"
                 % (sorted(fa - fb)[:6], sorted(fb - fa)[:6]))
+        ma, mb = money_numbers(a), money_numbers(b)
+        # A figure on one side only is a WARN while the backlog is cleared: the
+        # check now catches it, and it becomes FAIL once every page listed here is
+        # fixed (see tools/money_parity_backlog.txt).
+        # The rule is one-way: every figure the Arabic page carries has to exist on
+        # the English twin. A figure only the English page has is extra detail, not
+        # a missing fact.
+        lvl = "WARN"
+        if ma - mb:
+            add(lvl, "13 parity", rel + " vs " + twin,
+                "money differs: ar-only %s, en-only %s"
+                % (sorted(ma - mb)[:6], sorted(mb - ma)[:6]))
         else:
             add("PASS", "13 parity", rel, "ar/en facts match")
 

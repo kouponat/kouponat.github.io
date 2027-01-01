@@ -649,6 +649,7 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   }
   bar.addEventListener('click',function(e){
     var b=e.target.closest('.cf-btn'); if(!b) return;
+    if(b.tagName==='A' && b.getAttribute('href')) return; /* links navigate to the country page */
     apply(b.getAttribute('data-c'));
   });
 })();
@@ -660,7 +661,12 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
   var cards=grid.querySelectorAll('.code-card'); if(!cards.length) return;
   if(!('IntersectionObserver' in window)) return;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('codes-anim');
+  var root=document.documentElement;
+  root.classList.add('codes-anim');
+  /* failsafe: the cards are visible by default in the CSS; the class above only
+     turns on the fade. If the observer stays quiet on a slow phone, drop the
+     class so nothing is left invisible. */
+  setTimeout(function(){ root.classList.remove('codes-anim'); }, 1800);
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
@@ -931,55 +937,118 @@ var COUNTER_URL = '';
   });
 })();
 
-/* Newsletter band (MailerLite) — added Dec 29, 2026 */
+/* Newsletter band — MailerLite (own form, JSONP submit; CSP-safe, no inline script) */
 (function(){
   if(window.__mlBand) return; window.__mlBand=1;
   var EN=(document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0;
-  var FORM=EN?'NiJIdT':'mAn6v2';
-  var css=[
-    '.ml-band{padding:28px 0 6px}',
-    '.ml-band .wrap{max-width:1100px;margin:0 auto;padding:0 16px}',
-    '.ml-band .ml-card{background:#fff;border:1px solid #e3e6e9;border-radius:16px;padding:20px 20px 6px;max-width:560px;margin:0 auto;box-shadow:0 18px 40px -30px rgba(15,26,44,.55)}',
-    '.ml-band .ml-form-embedContainer{direction:rtl}',
-    '.ml-band .ml-form-embedContainer h4,.ml-band .ml-form-embedContainer p,.ml-band .ml-form-embedContainer label{text-align:right !important}',
-    '.ml-band .ml-form-embedContainer .ml-form-fieldRow input{text-align:right !important;direction:rtl}',
-    '.ml-band .ml-form-embedContainer .ml-form-embedSubmit button{background:linear-gradient(180deg,#f7c463,#f0b23c) !important;color:#0f1a2c !important;font-weight:700 !important}',
-    'html[lang="en"] .ml-band .ml-form-embedContainer{direction:ltr}',
-    'html[lang="en"] .ml-band .ml-form-embedContainer h4,html[lang="en"] .ml-band .ml-form-embedContainer p,html[lang="en"] .ml-band .ml-form-embedContainer label,html[lang="en"] .ml-band .ml-form-fieldRow input{text-align:left !important;direction:ltr}',
-    '@media(max-width:560px){.ml-band{padding:20px 0 4px}.ml-band .ml-card{padding:14px 12px 4px}}'
-  ].join('');
-  var st=document.createElement('style'); st.type='text/css'; st.appendChild(document.createTextNode(css)); document.head.appendChild(st);
+  var FID=EN?'208200618974643532':'208200390415484372';
+  var EP='https://assets.mailerlite.com/jsonp/2892932/forms/'+FID+'/subscribe';
+  var T=EN?{
+    h:'New offers and codes',
+    p:'Nothing else: one email when a tested code or offer lands. Unsubscribe any time.',
+    ph:'Your email', b:'Subscribe', ok:'Done!',
+    okp:'Your first offer is on its way to your inbox. Nothing else, and you can unsubscribe any time.',
+    bad:'That email doesn\u2019t look right. Check it and try again.',
+    cap:'Tick \u201cI\u2019m not a robot\u201d first.',
+    err:'Could not sign you up right now. Try again in a moment.'
+  }:{
+    h:'\u0639\u0631\u0648\u0636 \u0648\u0623\u0643\u0648\u0627\u062f \u062c\u062f\u064a\u062f\u0629',
+    p:'\u0645\u0634 \u0623\u0643\u062a\u0631: \u0643\u0648\u062f \u0623\u0648 \u0639\u0631\u0636 \u0645\u062a\u062d\u0642\u0642 \u064a\u0648\u0635\u0644\u0643 \u0623\u0648\u0644 \u0645\u0627 \u064a\u0646\u0632\u0644\u060c \u0648\u062a\u0642\u062f\u0631 \u062a\u0644\u063a\u064a \u0641\u064a \u0623\u064a \u0648\u0642\u062a.',
+    ph:'\u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a', b:'\u0627\u0634\u062a\u0631\u0643', ok:'\u062a\u0645!',
+    okp:'\u0627\u0628\u0639\u062a\u0644\u0646\u0627 \u062a\u0623\u0643\u064a\u062f \u0639\u0644\u0649 \u0628\u0631\u064a\u062f\u0643 \u0648\u0647\u0646\u0628\u0639\u062a\u0644\u0643 \u0643\u0644 \u0643\u0648\u062f \u062c\u062f\u064a\u062f',
+    bad:'\u0627\u0644\u0625\u064a\u0645\u064a\u0644 \u0645\u0634 \u0645\u0638\u0628\u0648\u0637. \u0631\u0627\u062c\u0639\u0647 \u0648\u062c\u0631\u0628 \u062a\u0627\u0646\u064a.',
+    cap:'\u0639\u0644\u0651\u0645 \u0639\u0644\u0649 \u00ab\u0623\u0646\u0627 \u0645\u0634 \u0631\u0648\u0628\u0648\u062a\u00bb \u0627\u0644\u0623\u0648\u0644.',
+    err:'\u0645\u0634 \u0639\u0627\u0631\u0641\u064a\u0646 \u0646\u0633\u062c\u0644\u0643 \u062f\u0644\u0648\u0642\u062a\u064a. \u062c\u0631\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.'
+  };
   function build(){
     if(document.getElementById('ml-band')) return;
     var sec=document.createElement('section'); sec.className='ml-band'; sec.id='ml-band';
-    var d=document.createElement('div'); d.className='wrap';
-    var c=document.createElement('div'); c.className='ml-card';
-    var f=document.createElement('div'); f.className='ml-embedded'; f.setAttribute('data-form',FORM);
-    c.appendChild(f); d.appendChild(c); sec.appendChild(d);
+    var wrap=document.createElement('div'); wrap.className='wrap';
+    var card=document.createElement('div'); card.className='ml-card';
+    var h=document.createElement('h2'); h.textContent=T.h;
+    var p=document.createElement('p'); p.className='ml-p'; p.textContent=T.p;
+    var form=document.createElement('form'); form.setAttribute('novalidate','novalidate');
+    var row=document.createElement('div'); row.className='ml-row';
+    var inp=document.createElement('input'); inp.type='email'; inp.name='email'; inp.placeholder=T.ph; inp.autocomplete='email'; inp.setAttribute('aria-label',T.ph);
+    var hp=document.createElement('input'); hp.type='text'; hp.className='ml-hp'; hp.tabIndex=-1; hp.autocomplete='off'; hp.setAttribute('aria-hidden','true');
+    var btn=document.createElement('button'); btn.type='submit'; btn.textContent=T.b;
+    var msg=document.createElement('p'); msg.className='ml-msg'; msg.setAttribute('role','status');
+    row.appendChild(inp); row.appendChild(btn);
+    form.appendChild(row); form.appendChild(hp); form.appendChild(msg);
+    card.appendChild(h); card.appendChild(p); card.appendChild(form);
+    wrap.appendChild(card); sec.appendChild(wrap);
     var hero=document.querySelector('section.hero')||document.querySelector('.phero-home');
     var foot=document.querySelector('footer.site-foot')||document.querySelector('footer');
     if(hero&&hero.parentNode){hero.parentNode.insertBefore(sec,hero.nextSibling);}
     else if(foot&&foot.parentNode){foot.parentNode.insertBefore(sec,foot);}
     else{document.body.appendChild(sec);}
-    var s=document.createElement('script');
-    s.text="(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2892932');";
-    document.body.appendChild(s);
+    /* ٣١ ديسمبر ٢٠٢٦ — مفيش reCAPTCHA: الودجت كان بيتقص تحت الـCSP ومش بنتحقق من التوكن عندنا.
+       الحماية: honeypot مخفي + فحص وقت (أقل من ٣ ثواني = بوت) + تهدئة من نفس المتصفح.
+       فلترة السبام على السيرفر مسؤولية MailerLite. */
+    var shownAt=Date.now();
+    var RL_KEY='kouponat_nl_last', RL_MIN=60000; /* إرسال واحد كل دقيقة من نفس المتصفح */
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(hp.value) return;                       /* honeypot: البوتات بتملاه */
+      if(Date.now()-shownAt < 3000) return;      /* أسرع من ٣ ثواني = بوت */
+      try{
+        var last=parseInt(localStorage.getItem(RL_KEY)||'0',10);
+        if(last && Date.now()-last < RL_MIN){ msg.className='ml-msg err'; msg.textContent=T.err; return; }
+      }catch(x){}
+      var v=(inp.value||'').replace(/\s+/g,'');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){msg.className='ml-msg err'; msg.textContent=T.bad; inp.focus(); return;}
+      btn.disabled=true; msg.className='ml-msg'; msg.textContent='';
+      var done=false;
+      var to=setTimeout(function(){ if(!done){done=true; btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err;} },20000);
+      try{ localStorage.setItem(RL_KEY,String(Date.now())); }catch(x){}
+      var url=EP+'?fields[email]='+encodeURIComponent(v)+'&ml-submit=1';
+      fetch(url,{credentials:'omit',mode:'cors'})
+        .then(function(r){return r.json();})
+        .then(function(res){
+          if(done) return; done=true; clearTimeout(to); btn.disabled=false;
+          if(res&&res.success){ form.reset(); msg.className='ml-msg ok'; msg.innerHTML='<strong>'+T.ok+'</strong> '+T.okp; }
+          else { msg.className='ml-msg err'; msg.textContent=T.err; }
+        })
+        .catch(function(){ if(done) return; done=true; clearTimeout(to); btn.disabled=false; msg.className='ml-msg err'; msg.textContent=T.err; });
+    });
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build);}else{build();}
 })();
 
-/* ٢٩ ديسمبر ٢٠٢٦ — فيديو الصفحات: الزائر بيدوس تشغيل بنفسه، والكنترولات
-   بتظهر بعد أول ضغطة عشان ما تغطّيش محتوى الفيلم (صندوق «الرابط في الوصف»). */
+/* store films hosted on our own server: the overlay play button must actually play */
 (function(){
-  document.addEventListener('click', function(e){
-    var b = e.target && e.target.closest ? e.target.closest('.vplay') : null;
-    if(!b) return;
-    var w = b.parentNode, v = w && w.querySelector('video');
-    if(!v) return;
-    v.controls = true;
-    v.muted = false;   /* الضغط نفسه إيماءة مستخدم — الصوت يشتغل مع التشغيل */
-    var pr = v.play();
-    if(pr && pr.then){ pr.then(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, function(){ if(b.parentNode) b.parentNode.removeChild(b); }); }
-    else { if(b.parentNode) b.parentNode.removeChild(b); }
+  function show(w,v){ if(w) w.classList.add('playing'); if(!v.hasAttribute('controls')) v.setAttribute('controls',''); }
+  function hide(w){ if(w) w.classList.remove('playing'); }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.vplay'):null;
+    if(b){
+      e.preventDefault();
+      var w=b.closest('.vwrap'); var v=w&&w.querySelector('video');
+      var yt=w&&w.getAttribute('data-yt');
+      if(!v && yt){                       // فيلم على يوتيوب: الـiframe بيتحمّل بس عند الضغط
+        if(w.querySelector('iframe')) return;
+        var f=document.createElement('iframe');
+        f.src='https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0';
+        f.title=w.getAttribute('data-yt-title')||'فيديو المتجر';
+        f.setAttribute('allow','accelerometer; autoplay; encrypted-media; picture-in-picture');
+        f.setAttribute('allowfullscreen','');
+        f.setAttribute('loading','lazy');
+        f.className='vframe';
+        w.appendChild(f); w.classList.add('playing');
+        return;
+      }
+      if(!v) return;
+      if(v.paused){ show(w,v); var p=v.play(); if(p&&p.catch) p.catch(function(){ hide(w); }); }
+      else { v.pause(); hide(w); }
+      return;
+    }
+    var t=e.target.closest?e.target.closest('.vwrap video'):null;
+    if(t && t.paused){ show(t.closest('.vwrap'),t); var q=t.play(); if(q&&q.catch) q.catch(function(){}); }
+  });
+  ['pause','ended'].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      var v=e.target;
+      if(v && v.tagName==='VIDEO') hide(v.closest('.vwrap'));
+    },true);
   });
 })();

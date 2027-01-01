@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-31T04:51:35+00:00",
- "count": 65,
- "ok": 52,
+ "generated_at": "2027-01-01T05:07:58+00:00",
+ "count": 67,
+ "ok": 54,
  "unverified": [
   "6th-street",
   "adidas",
   "hm",
-  "khedab",
+  "jumia",
   "namshi",
   "namshi-saudi",
   "namshi-uae",
@@ -34,7 +34,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -51,7 +51,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -68,7 +68,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -85,7 +85,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -102,7 +102,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -119,12 +119,12 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
    "slug": "alnjmah",
-   "name": "عبايات النجمة",
+   "name": null,
    "langs": [
     "ar",
     "en"
@@ -134,9 +134,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "CM6O",
-   "verified_on": "2026-12-29",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -153,7 +153,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -170,7 +170,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -187,7 +187,7 @@
    "error": null,
    "code": "CM6C2",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -204,7 +204,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -221,7 +221,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -238,7 +238,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -255,7 +255,7 @@
    "error": null,
    "code": "CF25",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -271,7 +271,7 @@
    "error": null,
    "code": "OM520",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -287,12 +287,12 @@
    "error": null,
    "code": "CM6Q",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
    "slug": "dermazon",
-   "name": "ديرمازون",
+   "name": null,
    "langs": [
     "ar"
    ],
@@ -301,9 +301,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "C55",
-   "verified_on": "2026-12-24",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -319,7 +319,7 @@
    "error": null,
    "code": "T17",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -336,7 +336,7 @@
    "error": null,
    "code": "CM6X",
    "verified_on": "2026-12-30",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -353,7 +353,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -370,7 +370,7 @@
    "error": null,
    "code": "CM62",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -387,7 +387,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -404,7 +404,7 @@
    "error": null,
    "code": "CM6AN",
    "verified_on": "2026-12-27",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -421,11 +421,11 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
-   "slug": "khedab",
+   "slug": "jumia",
    "name": null,
    "langs": [
     "ar",
@@ -438,7 +438,24 @@
    "error": "no link",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "kiwitaxi",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://kiwitaxi.tpo.lv/tzvW7i9f",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -455,7 +472,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -472,7 +489,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -488,7 +505,7 @@
    "error": null,
    "code": "CM6HC",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -505,7 +522,7 @@
    "error": null,
    "code": "LA",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -521,7 +538,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -538,24 +555,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
-  },
-  {
-   "status": "ok",
-   "slug": "metal-art",
-   "name": "تفاصيل ستور",
-   "langs": [
-    "ar",
-    "en"
-   ],
-   "link": "https://metalartshops.com/",
-   "attribution": "unknown",
-   "http": 200,
-   "ok": true,
-   "error": null,
-   "code": "CM6Y",
-   "verified_on": "2026-12-24",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -571,7 +571,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -587,7 +587,7 @@
    "error": null,
    "code": "CM6AO",
    "verified_on": "2026-12-28",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -603,12 +603,12 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
    "slug": "mumzworld-bahrain",
-   "name": "ممزورلد",
+   "name": null,
    "langs": [
     "ar",
     "en"
@@ -618,9 +618,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "MOTASUQ",
-   "verified_on": "2026-12-24",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -637,7 +637,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -654,7 +654,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -671,7 +671,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -688,7 +688,7 @@
    "error": null,
    "code": "CM6L",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -704,7 +704,7 @@
    "error": "TimeoutError",
    "code": "C5M18",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -721,7 +721,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -738,7 +738,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -754,7 +754,7 @@
    "error": null,
    "code": "CM6IF",
    "verified_on": "2026-12-25",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -771,7 +771,7 @@
    "error": null,
    "code": "na20",
    "verified_on": "2026-12-28",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -788,7 +788,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -805,7 +805,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -822,7 +822,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -838,24 +838,24 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
    "slug": "noon-egypt",
-   "name": "نون مصر",
+   "name": null,
    "langs": [
     "ar",
     "en"
    ],
-   "link": "https://www.noon.com/egypt-en/",
-   "attribution": "none",
+   "link": "https://s.noon.com/Rp17jX5QPbA",
+   "attribution": "tracked",
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": "34MN8",
-   "verified_on": "2026-12-25",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -872,7 +872,7 @@
    "error": "TimeoutError",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -888,7 +888,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -904,7 +904,7 @@
    "error": null,
    "code": "8AFR",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -920,7 +920,7 @@
    "error": null,
    "code": "ADM77",
    "verified_on": "2026-12-26",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -937,7 +937,7 @@
    "error": null,
    "code": "CM61",
    "verified_on": "2026-12-29",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -954,7 +954,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -971,12 +971,12 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
    "slug": "sukkar-store",
-   "name": "متجر السكر",
+   "name": null,
    "langs": [
     "ar",
     "en"
@@ -986,9 +986,9 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "LA11",
-   "verified_on": "2026-12-24",
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -1005,7 +1005,7 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -1022,7 +1022,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -1039,7 +1039,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -1055,7 +1055,24 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "tiqets",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://tiqets.tpo.lv/GsQeUvbC",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -1072,7 +1089,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "unverified",
@@ -1089,7 +1106,24 @@
    "error": "http error",
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
+  },
+  {
+   "status": "ok",
+   "slug": "yesim",
+   "name": null,
+   "langs": [
+    "ar",
+    "en"
+   ],
+   "link": "https://yesim.tpo.lv/cl1Gqxty",
+   "attribution": "tracked",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "code": null,
+   "verified_on": null,
+   "checked_at": "2027-01-01T05:07:58+00:00"
   },
   {
    "status": "ok",
@@ -1106,7 +1140,7 @@
    "error": null,
    "code": null,
    "verified_on": null,
-   "checked_at": "2026-12-31T04:51:35+00:00"
+   "checked_at": "2027-01-01T05:07:58+00:00"
   }
  ]
 }

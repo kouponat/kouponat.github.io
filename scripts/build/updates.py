@@ -72,7 +72,7 @@ def build(lang):
         for d, c in items:
             what = "اتأكد الكاش باك في سلة حقيقية" if c.get("kind") == "cashback" else "اتأكد الكود في سلة حقيقية"
             cells.append('<tr><td>%s %s</td><td><a href="%s/%s">%s</a></td><td dir="ltr">%s</td><td>%s</td></tr>'
-                         % (ar(d.day), AR_M[d.month], BASE, c["slug"], c.get("name_ar", c["slug"]),
+                         % (ar(d.day), AR_M[d.month], BASE, c.get("page") or c["slug"], c.get("name_ar", c["slug"]),
                             c.get("code") or "—", what))
         return "".join(cells), len(items)
     cells = []
@@ -83,7 +83,7 @@ def build(lang):
     for d, c in items:
         what = "Cashback confirmed in a real cart" if c.get("kind") == "cashback" else "Code confirmed in a real cart"
         cells.append('<tr><td>%d %s</td><td><a href="%s/en/%s">%s</a></td><td dir="ltr">%s</td><td>%s</td></tr>'
-                     % (d.day, EN_M[d.month], BASE, c["slug"], c.get("name_en", c["slug"]),
+                     % (d.day, EN_M[d.month], BASE, c.get("page") or c["slug"], c.get("name_en", c["slug"]),
                         c.get("code") or "—", what))
     return "".join(cells), len(items)
 

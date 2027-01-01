@@ -7,8 +7,8 @@
    "name_en": "Qasr Alawani",
    "logo": "https://kouponat.pages.dev/img/lg/qasralawani-logo.png",
    "code": "8AFR",
-   "pct_ar": "١٠٪ بحد ١٠",
-   "pct_en": "10% capped at 10",
+   "pct_ar": "١٠٪ بحد ١٥",
+   "pct_en": "10% capped at 15",
    "note_ar": "سلة حقيقية · ٢٤ ديسمبر ٢٠٢٦",
    "note_en": "Real cart test · 24 Dec 2026",
    "open": "https://qasralawani.com/"
@@ -24,7 +24,7 @@
    "pct_en": "10% · Cap AED 40",
    "note_ar": "سلة حقيقية · ٢٤ ديسمبر ٢٠٢٦",
    "note_en": "Real cart test · 24 Dec 2026",
-   "open": "https://www.mumzworld.com/"
+   "open": "https://www.mumzworld.com/sa-en"
   },
   {
    "id": "namshi",
@@ -48,9 +48,9 @@
    "code": "ADM77",
    "pct_ar": "١٥٪",
    "pct_en": "15%",
-   "note_ar": "سلة حقيقية · ٢٢ ديسمبر ٢٠٢٦",
-   "note_en": "Real cart test · 22 Dec 2026",
-   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d1e8d7b5"
+   "note_ar": "سلة حقيقية · ٣١ ديسمبر ٢٠٢٦",
+   "note_en": "Real cart test · 31 Dec 2026",
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d1e8d7b5&chan=index-ar"
   },
   {
    "id": "dkny",
@@ -63,7 +63,7 @@
    "pct_en": "20%",
    "note_ar": "سلة حقيقية · ٢٥ ديسمبر ٢٠٢٦",
    "note_en": "Real cart test · 25 Dec 2026",
-   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=17c3e489"
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=17c3e489&chan=index-ar"
   },
   {
    "id": "mamas-and-papas",
@@ -76,7 +76,7 @@
    "pct_en": "15%",
    "note_ar": "سلة حقيقية · ٢٤ ديسمبر ٢٠٢٦",
    "note_en": "Real cart test · 24 Dec 2026",
-   "open": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265"
+   "open": "https://go.urtrackinglink.com/aff_c?offer_id=1638&aff_id=170265&sub_id1=index-ar"
   },
   {
    "id": "clarks",
@@ -89,7 +89,7 @@
    "pct_en": "20% · Full-price items",
    "note_ar": "سلة حقيقية · ٢٥ ديسمبر ٢٠٢٦",
    "note_en": "Real cart test · 25 Dec 2026",
-   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1d2a5e80"
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1d2a5e80&chan=index-ar"
   },
   {
    "id": "perfume-co",
@@ -102,7 +102,7 @@
    "pct_en": "10%",
    "note_ar": "سلة حقيقية · ٢٧ ديسمبر ٢٠٢٦",
    "note_en": "Real cart test · 27 Dec 2026",
-   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4"
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4&chan=index-ar"
   },
   {
    "id": "miniso",
@@ -113,9 +113,9 @@
    "code": "CM6AO",
    "pct_ar": "١٠٪",
    "pct_en": "10%",
-   "note_ar": "سلة حقيقية · ٢٢ ديسمبر ٢٠٢٦",
-   "note_en": "Real cart test · 22 Dec 2026",
-   "open": "https://miniso.sa/?utm_source=linkaraby&utm_medium=referral&a_aid=664d0203263e9&a_bid=6dfcadad"
+   "note_ar": "سلة حقيقية · ٢٨ ديسمبر ٢٠٢٦",
+   "note_en": "Real cart test · 28 Dec 2026",
+   "open": "https://miniso.sa/?utm_source=linkaraby&utm_medium=referral&a_aid=664d0203263e9&a_bid=6dfcadad&chan=index-ar"
   },
   {
    "id": "noon",
@@ -155,19 +155,6 @@
    "note_ar": "سلة حقيقية · ٢٥ ديسمبر ٢٠٢٦",
    "note_en": "Real cart test · 25 Dec 2026",
    "open": "https://ntshop.sa/"
-  },
-  {
-   "id": "tfasel",
-   "layout": "photo",
-   "name_ar": "تفاصيل ستور",
-   "name_en": "Tfasel Stor",
-   "logo": "https://kouponat.pages.dev/img/lg/tfasel-logo.png",
-   "code": "CM6Y",
-   "pct_ar": "٥٪ · بدون سقف",
-   "pct_en": "5% · No cap",
-   "note_ar": "سلة حقيقية · ٢٦ ديسمبر ٢٠٢٦",
-   "note_en": "Real cart test · 26 Dec 2026",
-   "open": "https://tfaselstor.com/"
   }
  ]
 }

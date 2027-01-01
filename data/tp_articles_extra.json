@@ -1,0 +1,577 @@
+{
+ "yesim": {
+  "ar": [
+   [
+    "مين محتاج eSIM ومين مايحتاجهوش",
+    [
+     "الـeSIM أنسب حاجة لرحلة قصيرة أو متوسطة، أو لرحلة بتمر على أكتر من بلد. في الحالتين إنت عايز بيانات من غير ما تدور على شريحة في كل مطار، وده اللي الباقة الإقليمية بتعمله.",
+     "ولو إنت مسافر تقعد شهور في بلد واحد، الشريحة المحلية بتبقى أرخص في الاستخدام الطويل، بس محتاجة تسجيل ورقم ومكان تشتري منه. الاختيار هنا مش عن التقنية، هو عن مدة الرحلة وحاجتك لرقم محلي."
+    ]
+   ],
+   [
+    "إزاي تتأكد إن بلدك داخل في التغطية",
+    [
+     "دي أهم خطوة وأسهل واحدة: افتح صفحة الباقة واقرا قايمة البلدان. لو البلد مش في القايمة، الباقة مش هتشتغل فيه، ومهما كان السعر حلو مش هيفيدك.",
+     "وبعد ما تتأكد، بص على مدة الباقة: باقة ٣٠ يوم مش معناها إنك لازم تسافر ٣٠ يوم، معناها إن الصلاحية ٣٠ يوم من التفعيل. ولو رحلتك ١٠ أيام، الباقة الأطول بتفضل صالحة للرحلة الجاية لو التفعيل لسه في المدة المسموحة."
+    ]
+   ],
+   [
+    "الباقات: إيه الفرق بينها وإزاي تختار",
+    [
+     "صفحة الباقة بتقول إن المدد بتتغير من يوم واحد لحد ٣٦٥ يوم، وإن حجم البيانات من ٥٠٠ ميجا لحد باقات غير محدودة، وفيه باقات دفع حسب الاستخدام. الاختيار بينهم مش بالخمين، هو بثلاث حاجات: عدد أيام الرحلة، نوع استخدامك، وعدد الأجهزة اللي هتشبك.",
+     "لو رحلتك قصيرة ومحتاج تشيك على واتساب وخرايط، الباقة الصغيرة كفاية. ولو بتشتغل من اللابتوب أو بترفع صور وفيديو، الباقة الصغيرة هتخلص بسرعة ومش هتلاقي نت في نص اليوم. وفي الباقات غير المحدودة، الصفحة بتقول إن السرعة من ٥ لـ١٠ ميجا في الثانية للباقة كلها، من غير حد يومي — ده مش نفس سرعة البيت، وهو مناسب للمراسلة والخرايط والتصفح، مش للرفع الكبير.",
+     "وفيه نقطة بتحسب لناس كتير: الباقة الواحدة ممكن تخدم أكتر من بلد، فلو رحلتك فيها محطتين، مش محتاج باقة لكل بلد. بس لازم تتأكد إن البلدين في قايمة التغطية، لأن ده الشرط الحقيقي."
+    ]
+   ],
+   [
+    "إزاي تحسب استهلاكك قبل ما تشتري",
+    [
+     "أسهل طريقة إنك تبص على استهلاكك الحالي في تليفونك: الإعدادات بتوريك استهلاك آخر شهر لكل تطبيق. الرقم ده هو اللي بتقيس عليه، مش تخمين.",
+     "والاستخدام في السفر بيتغير: الخرايط بتستهلك أكتر لما بتمشي بمسارات، والصور والفيديو بتاكل بيانات أكتر بكتير من الرسائل. ولو هتشارك النت مع حد تاني (hotspot مسموح حسب الصفحة)، احسب إن الاستهلاك هيتضاعف. والقاعدة العملية: خد باقة أكبر شوية من استهلاكك المعتاد بدل ما تشتري شحن في نص الرحلة."
+    ]
+   ],
+   [
+    "خطوات التفعيل بالتفصيل",
+    [
+     "التثبيت بيحصل وانت في بيتك، والتفعيل بيحصل لما توصل. الترتيب ده مهم لأن التفعيل بيبدأ مدة الباقة.",
+     "الخطوات: افتح إعدادات التليفون، اختار «شريحة» أو «خطوط الموبايل»، ضيف شريحة جديدة، وامسح كود الـQR اللي وصلك بعد الشراء. بعد كده سمّي الشريحة باسم واضح زي «سفر» عشان متتلخبطش مع شريحتك الأساسية. سيب خط البيانات للشريحة الجديدة مقفول لحد ما تسافر، وسيب شريحتك الأساسية شغالة للمكالمات والرسائل.",
+     "لما توصل: فعّل خط البيانات على شريحة السفر، وشغّل التجوال عليها لو التليفون بيطلبه، واستنى دقيقة لحد ما الشبكة تظهر. لو مش ظاهرة، راجع إن الشريحة مفعّلة في الإعدادات وإنك في بلد داخل في التغطية. ولو التليفون بيستخدم شريحتين، اتأكد إن خط البيانات متحدد على شريحة السفر مش على الأساسية."
+    ]
+   ],
+   [
+    "إمتى eSIM مش مناسب",
+    [
+     "فيه حالات واضحة يكون فيها الـeSIM مش الحل. الأولى: تليفون مش بيدعم eSIM، وده أشهر سبب، ومفيش حل برمجي له. التانية: تليفون مقفول على شبكة شركة معينة، لأن الشريحة مش هتشتغل بره.",
+     "التالتة: محتاج رقم تليفون محلي لمكالمات ورسائل (بنك، حجز، مطعم). الـeSIM بيانات بس، فمش هيديك رقم. الرابعة: مسافر يقعد شهور في بلد واحد، والشريحة المحلية بتبقى أرخص في المدى الطويل. ولو إنت من الحالات دي، الحل مش إنك تشتري eSIM وتتعامل معاه، الحل إنك تختار حاجة تانية من الأول."
+    ]
+   ],
+   [
+    "الفرق بين eSIM والتجوال والشريحة المحلية",
+    [
+     "التجوال: بتستخدم شريحتك زي ما هي، ومفيش تثبيت ولا إعدادات، بس السعر بيتحدد من شركتك وممكن يكون غالي، وسرعة النت بتتأثر بالاتفاقيات بين الشبكات.",
+     "الشريحة المحلية: أرخص في الاستخدام الطويل، بس بتحتاج مكان تشتري منه وتسجيل ورقم، وبتخليك من غير رقمك الأساسي لو التليفون بياخد شريحة واحدة.",
+     "الـeSIM: بتشتريه قبل السفر، وبيتحمّل رقميًا، وبتحتفظ برقمك الأساسي للمكالمات والرسائل، وخط البيانات بيروح على شريحة السفر. ميزته الوقت والوضوح، وعيبه إنه مربوط بنوع التليفون، وبيانات بس من غير رقم."
+    ]
+   ],
+   [
+    "تغطية باقة الشرق الأوسط: إيه اللي تراجعه لكل بلد",
+    [
+     "الباقة بتغطي مصر والإمارات والسعودية والكويت حسب صفحة الباقة. ومع إن الباقة واحدة، كل بلد ليه تفاصيل: نوع الشبكة المتاحة (٣G أو ٤G أو ٥G) بيتحدد من مزود الخدمة في البلد نفسه، زي ما الصفحة بتقول.",
+     "قبل السفر، راجع تلات حاجات لكل بلد: هل البلد في القايمة، هل الباقة بتغطي الأيام اللي هتقعدها، وهل محتاج نت في أكتر من مدينة. ولو رايح بلد مش في القايمة، الباقة مش هتشتغل فيه، والحل باقة تانية أو شريحة محلية."
+    ]
+   ],
+   [
+    "أسئلة قبل الشراء: قرار في تلات خطوات",
+    [
+     "الخطوة الأولى: هل تليفونك بيدعم eSIM ومش مقفول على شبكة؟ لو لأ، وقف هنا. الخطوة التانية: هل البلد اللي مسافرها في قايمة تغطية الباقة؟ لو لأ، اختار باقة تانية. الخطوة التالتة: هل حجم البيانات كافي لأيام الرحلة واستخدامك؟ لو مش متأكد، خد الحجم الأكبر درجة واحدة.",
+     "ولو التلاتة تمام، إنت جاهز. الحاجات دي بتوفر عليك مشكلة أكبر من أي خصم، لأن eSIM مش هيتصلح في المطار لو التليفون مش داعمه."
+    ]
+   ],
+   [
+    "حاجات بتفرق في أول رحلة",
+    [
+     "أول رحلة بـeSIM بتتعلم فيها حاجتين: إن التثبيت لازم يكون قبل السفر مش في المطار، وإن خط البيانات لازم يتحدد على الشريحة الجديدة. الحاجتين دول بيفرقوا أكتر من أي إعداد تاني.",
+     "وحاجة تالتة: احتفظ بصورة كود الـQR في مكان تقدر توصله من غير نت، زي ملاحظات التليفون، لأنك ممكن تحتاجه لو مسحت الشريحة بالغلط."
+    ]
+   ],
+   [
+    "خلاصة القرار",
+    [
+     "لو تليفونك بيدعم eSIM وبلدك في التغطية وحجم البيانات مناسب، الباقة هي الحل الأسرع لبيانات السفر، وبتشتغل من غير أي إعداد في المطار.",
+     "ولو أي شرط من التلاتة مش متحقق، الحل مش eSIM، والحل الأرخص على المدى الطويل هو شريحة محلية أو باقة من شركتك. القرار ده بتاخده وانت في بيتك، وده بالظبط الوقت الصح."
+    ]
+   ]
+  ],
+  "en": [
+   [
+    "Who needs an eSIM, and who does not",
+    [
+     "An eSIM fits a short or medium trip, or a trip that crosses more than one country. In both cases you want data without hunting for a SIM in every airport, which is what a regional plan does.",
+     "If you are moving somewhere for months, a local SIM is cheaper over the long run, but it needs registration, a number and a shop. The choice is not about the technology; it is about the length of the trip and whether you need a local number."
+    ]
+   ],
+   [
+    "How to confirm your country is covered",
+    [
+     "This is the most important step and the easiest: open the plan page and read the country list. If your country is not there, the plan will not work there, and a good price will not help.",
+     "Then look at the duration: a 30-day plan does not mean a 30-day trip, it means 30 days of validity from activation. On a 10-day trip, a longer plan can still serve the next trip if activation stays inside the allowed window."
+    ]
+   ],
+   [
+    "Plans: what the differences are and how to choose",
+    [
+     "The plan page says durations run from one day to 365, data sizes from 500 MB up to unlimited plans, and there are pay-as-you-go options. Choosing between them is not a guess: it comes down to the number of days, the kind of use, and how many devices you connect.",
+     "On a short trip with WhatsApp and maps, a small plan is enough. If you work from a laptop or upload photos and video, a small plan runs out fast and leaves you without data mid-day. On unlimited plans, the page says speeds are 5 to 10 Mbps for the whole plan with no daily cap, which is not home broadband: fine for messaging, maps and browsing, not for big uploads.",
+     "One point that catches people out: a single plan can serve more than one country, so a two-stop trip does not need a plan per country. You still have to check that both countries are in the coverage list, because that is the real condition."
+    ]
+   ],
+   [
+    "How to size your data before buying",
+    [
+     "The easiest method is to look at your current usage in the phone settings, which shows the last month per app. That number is what you measure against, not a guess.",
+     "Travel use differs: maps burn more when you are walking routes, and photos and video eat far more than messages. If you will share the connection (hotspot is allowed per the page), assume the usage doubles. The practical rule: take a plan slightly larger than your normal usage instead of topping up mid-trip."
+    ]
+   ],
+   [
+    "Activation, step by step",
+    [
+     "Install happens at home, activation happens on arrival. The order matters because activation starts the plan duration.",
+     "The steps: open phone settings, pick SIM or mobile lines, add an eSIM, and scan the QR code from your purchase. Then name the line clearly, such as travel, so it does not get confused with your main line. Leave the data line off until you fly, and keep your main line on for calls and messages.",
+     "On arrival: switch the data line on for the travel eSIM, turn on data roaming for that line if the phone asks, and give it a minute to register. If no network appears, check the line is enabled and that you are in a covered country. On a dual-SIM phone, make sure the data line is set to the travel eSIM and not the main one."
+    ]
+   ],
+   [
+    "When an eSIM is the wrong choice",
+    [
+     "There are clear cases where an eSIM is not the answer. First: a phone that does not support eSIM, which is the most common reason and has no software fix. Second: a carrier-locked phone, because the profile will not work abroad.",
+     "Third: you need a local phone number for calls and messages, for a bank, a booking or a restaurant. An eSIM is data only and gives you no number. Fourth: a stay of months in one country, where a local SIM is cheaper over time. If you are in one of these, the answer is not to buy an eSIM and work around it; it is to pick something else from the start."
+    ]
+   ],
+   [
+    "eSIM against roaming and a local SIM",
+    [
+     "Roaming: you use your own SIM with no install and no settings, but the price is set by your carrier and can be high, and speed depends on the agreements between networks.",
+     "A local SIM: cheaper for long use, but needs a shop, registration and a number, and leaves you without your own number if the phone takes one SIM.",
+     "An eSIM: bought before the trip, installed digitally, your own number stays for calls and messages, and the data line moves to the travel plan. The win is time and clarity; the cost is being tied to a phone that supports it, and data only with no number."
+    ]
+   ],
+   [
+    "Middle East coverage: what to check per country",
+    [
+     "The plan covers Egypt, the UAE, Saudi Arabia and Kuwait per the plan page. One plan, but each country has its own detail: the network type available, 3G, 4G or 5G, is set by the local provider, as the page says.",
+     "Before you fly, check three things per country: is it in the list, does the plan cover the days you are staying, and will you need data in more than one city. If you are going somewhere not in the list, the plan will not work there, and the answer is another plan or a local SIM."
+    ]
+   ],
+   [
+    "Before you buy: a three-step decision",
+    [
+     "Step one: does your phone support eSIM and is it unlocked? If not, stop here. Step two: is your destination in the plan coverage list? If not, choose another plan. Step three: is the data size enough for the days and your usage? If unsure, take one size up.",
+     "If all three are fine, you are set. These checks save you a bigger problem than any discount, because an eSIM cannot be fixed at the airport if the phone does not support it."
+    ]
+   ]
+  ]
+ },
+ "kiwitaxi": {
+  "ar": [
+   [
+    "نوع العربية وعدد الحقائب",
+    [
+     "نوع العربية بيتحدد على عدد الركاب والحقائب، مش على عدد الركاب بس. عربية تكفي أربعة أشخاص من غير شنط مش هتكفي نفس الأربعة وكل واحد شنطة كبيرة.",
+     "ولما تحجز، اكتب العدد الفعلي مش المتوقع. لو الحقائب أكتر من اللي كتبته، السواق ممكن يوصل بعربية مش هتستوعب، والوقت اللي هتضيعه في المطار ده مش هيتعوض."
+    ]
+   ],
+   [
+    "إزاي تلاقي السواق في مطار كبير",
+    [
+     "في المطارات الكبيرة فيه أكتر من صالة وصول، وكل صالة ليها مخارج مختلفة. التأكيد بيكتب نقطة اللقاء بالتفصيل، ودي الحاجة الوحيدة اللي بتمنع اللف.",
+     "ولو مش لاقي السواق، الدعم شغال ٢٤ ساعة حسب المنصة، وممكن تكلمهم من المطار. الأفضل إنك تفتح التأكيد قبل الهبوط وتحفظ اسم نقطة اللقاء ورقم الدعم على تليفونك، لأن النت في المطار ممكن يكون ضعيف."
+    ]
+   ],
+   [
+    "إزاي بيتحدد السعر",
+    [
+     "المنصة بتقول على صفحتها إن السعر اللي بتشوفه هو اللي بتدفعه، وإن مفيش رسوم مخفية. والسعر بيتحدد على أساس المسافة ونوع العربية وعدد الركاب والحقائب، وأي خدمة إضافية بتضيفها قبل الدفع.",
+     "يعني السعر مش بيتغير في الطريق. ده الفرق الحقيقي عن التوصيل غير المحجوز، اللي سعره بيتكلم في آخر المشوار. وأي إضافة بتختارها بنفسك بتظهر في الإجمالي قبل الدفع، مش بعد الوصول."
+    ]
+   ],
+   [
+    "أنواع العربيات وإزاي تختار",
+    [
+     "الاختيار بين أنواع العربيات مش عن الرفاهية، هو عن الحاجة: عدد الركاب، عدد الحقائب، ولو فيه كرسي أطفال. عربية صغيرة لشخصين وشنطة واحدة تختلف عن عربية عائلية لأربعة وشنطتين.",
+     "ولو إنت مسافر مع ناس تانيين، احسب الحقائب الكبيرة بس، مش كل شنطة صغيرة، لأن دي اللي بتحدد حجم الصندوق. ولو محتاج كرسي أطفال، ضيفه في الحجز مش بعد الوصول، لأن السواق مش هيجيبه في العربية."
+    ]
+   ],
+   [
+    "مطار الغردقة وشرم الشيخ: اللي بيختلف",
+    [
+     "في مطارات البحر الأحمر، الرحلات السياحية بتيجي في موجات، وصالة الوصول بتزدحم في نفس الوقت. الحجز المقدم بيفرق هنا أكتر من أي مكان، لأن العرض العشوائي في اللحظة دي بيكون أغلى.",
+     "والحاجة اللي لازم تتكتب صح: وقت الوصول ورقم الرحلة. الوقت اللي بتحسبه هو وقت هبوط الطيارة، مش وقت خروجك من الجوازات، لأن السواق بيستناك من الهبوط، ومدة الانتظار بتبدأ من هناك."
+    ]
+   ],
+   [
+    "دبي وأبوظبي: المسافات والوقت",
+    [
+     "المسافات في الإمارات أطول مما بتتوقع، والطريق من مطار دبي لبعض المناطق بياخد وقت في الذروة. اختار نوع العربية بناءً على عدد الشنط، وحدد العنوان بدقة: اسم الفندق لوحده مش كفاية، لأن الفنادق ليها أكتر من مدخل.",
+     "ولو رايح من دبي لأبوظبي أو العكس، ده مش توصيل مطار قصير، ده مشوار بين إمارتين. اكتب العنوان النهائي كامل، واتأكد إن نوع الحجز بيغطي المسافة دي قبل الدفع."
+    ]
+   ],
+   [
+    "الدفع والإلغاء والتعديل",
+    [
+     "الدفع بيحصل على المنصة وقت الحجز، وفي خيارات دفع مختلفة حسب صفحتها. وبعد الحجز بتوصلك قسيمة فيها تفاصيل الرحلة ونقطة اللقاء.",
+     "والإلغاء وإعادة الجدولة متاحين، بس شروطهم بتختلف حسب نوع الحجز. اقرا الشرط قبل الدفع، ومتفتكرش إن كل الحجوزات ليها نفس المرونة. ولو خطتك ممكن تتغير، اختار النوع اللي بيسمح بده من الأول."
+    ]
+   ],
+   [
+    "قايمة قبل ما تحجز",
+    [
+     "حدد المدينة ونقطة الاستلام بالتفصيل (المطار ورقم الصالة لو معروف). اكتب وقت الوصول الصح ورقم الرحلة. اختار عدد الحقائب الفعلي. ضيف كرسي الأطفال لو محتاج. اقرا شرط الإلغاء. اتأكد من العملة اللي هتدفع بيها، لأن التحويل بيحصل عند البنك بتاعك مش عند المنصة."
+    ]
+   ],
+   [
+    "الفرق بين التوصيل الخاص والمشترك",
+    [
+     "التوصيل الخاص معناه العربية ليك لوحدك، وبتتحرك في الوقت اللي يناسبك. المشترك معناه العربية بتاخد أكتر من راكب، وده أرخص في الغالب بس بياخد وقت أطول لأنه بيقف لناس تانية.",
+     "ولو معاك أطفال أو شنط كتير أو رحلة طويلة من المطار، الخاص أوفر للوقت والأعصاب. ولو المسافة قصيرة ومعاك شنطة واحدة، المشترك اختيار معقول."
+    ]
+   ],
+   [
+    "لو الرحلة اتغيرت بعد الحجز",
+    [
+     "التعديل ممكن حسب نوع الحجز، بس الأفضل تعدل بدري مش في يوم السفر. ولو الطيارة اتأجلت، رقم الرحلة هو اللي بيحميك، لأن المنصة بتتابع الهبوط الفعلي.",
+     "ولو مشيت قبل الميعاد، ده مش تأخير، ومدة الانتظار بتبدأ من وقت الوصول اللي كتبته. عشان كده اكتب رقم الرحلة، ومتكتبش وقت متوقع من عندك."
+    ]
+   ],
+   [
+    "الوصول في الليل: اللي بيتغير",
+    [
+     "لو رحلتك بتوصل بعد نص الليل، فيه حاجتين بيتغيروا: عدد العربيات المتاحة بيقل، والسعر ممكن يختلف حسب نوع الحجز. احجز بدري في الحالة دي، ومتسيبش الحجز لآخر ساعة.",
+     "وبيضاف شرط تاني: اسم الفندق والعنوان لازم يكونوا مكتوبين بالتفصيل، لأن في الليل المحلات مقفولة ومفيش حد تسأله. ولو الفندق ليه مدخل خدمة مش المدخل الرئيسي، اكتب ده في ملاحظات الحجز."
+    ]
+   ],
+   [
+    "الشنط والأطفال: تفاصيل صغيرة بتفرق",
+    [
+     "عربية الأطفال بتتحسب شنطة في أغلب الحجوزات، ولو مش كاتبها ممكن تلاقي مكان ضيق. وكرسي الأطفال مش موجود في العربية افتراضيًا، لازم تضيفه.",
+     "ولو معاك أكتر من طفل، اكتب أعمارهم في الملاحظات. بعض السواقين بيجهزوا الكرسي حسب السن، وده بيوفر وقت عند الاستلام."
+    ]
+   ],
+   [
+    "مين بيستفيد أكتر من الحجز المقدم",
+    [
+     "الحجز المقدم بيفيد أكتر الناس اللي معاها شنط كتير، أو أطفال، أو وصول في الليل، أو رحلة أول مرة لبلد مش عارفها. في الحالات دي، السعر مش أهم من إن في حد مستنيك بالاسم.",
+     "وبيفيد كمان اللي رحلته فيها أكتر من محطة: كل توصيل محجوز مقدمًا بيقلل القرارات اللي بتاخدها وانت تعبان. ولو إنت مسافر لوحدك بشنطة صغيرة في النهار، ممكن توفر بمشترك أو مواصلات عامة، والقرار هنا سعر مش راحة."
+    ]
+   ],
+   [
+    "إزاي تتعامل لو الرحلة اتأجلت في نفس اليوم",
+    [
+     "أول حاجة: رقم الرحلة هو اللي بيحميك، لأن المنصة بتتابع الهبوط الفعلي. تاني حاجة: بلغ الدعم لو التأخير طويل، لأن الانتظار له مدة محددة حسب المنصة.",
+     "وتالت حاجة: خليك في مكان فيه نت عشان توصلك تحديثات الحجز. ولو التأخير هيخليك توصل بعد نص الليل، اتأكد من عنوان الفندق ومدخله، لأن دي الحاجة اللي بتتعب فيها أكتر في الوقت ده."
+    ]
+   ],
+   [
+    "قبل ما تدوس دفع: خمس دقايق مراجعة",
+    [
+     "راجع العنوان اللي كتبته: اسم الفندق أو الشارع ورقم المبنى. راجع رقم الرحلة ووقت الوصول. راجع عدد الحقائب والركاب. راجع نوع العربية لو معاك شنط كبيرة. راجع شرط الإلغاء والعملة اللي هتدفع بيها.",
+     "الخمس دقايق دول بيمنعوا أغلب المشاكل اللي بتحصل بعد الوصول، وأغلبها مش مشكلة في المنصة، هي معلومة ناقصة في الحجز."
+    ]
+   ],
+   [
+    "ملاحظة على الأسعار والعملات",
+    [
+     "الأسعار بتظهر على المنصة وقت الحجز وبتختلف حسب المدينة ونوع العربية والمسافة، ومفيش سعر ثابت طول السنة. عشان كده إحنا مش بنكتب أي رقم على الصفحة.",
+     "ولو الدفع بعملة غير عملتك، التحويل بيحصل عند البنك بتاعك مش عند المنصة، والرقم النهائي في كشف حسابك هو اللي بيتحسب. خد بالك من ده لو بتقارن سعرين بعملتين مختلفتين."
+    ]
+   ],
+   [
+    "سؤال أخير قبل الحجز: هل محتاج توصيل مقدمًا أصلًا",
+    [
+     "لو مطارك فيه مترو أو باص بيوصل لمنطقتك في وقت مناسب، ومفيش معاك شنط كتير، ممكن توفر. ولو وصولك بعد نص الليل، أو معاك أطفال، أو أول مرة تزور البلد، الحجز المقدم أوفر للوقت والأعصاب.",
+     "الاختيار ده مش قاعدة عامة، هو حساب بسيط: كام بتوفر، وكام بتدفع في الوقت والتعب. ولو الفرق صغير، اختار اللي يخليك توصل مرتاح."
+    ]
+   ]
+  ],
+  "en": [
+   [
+    "Car type and luggage count",
+    [
+     "The car type is set by passengers and luggage together, not by passengers alone. A car that seats four with no bags will not seat the same four with a large suitcase each.",
+     "When you book, enter the real count rather than the expected one. If the bags are more than you typed, the driver can arrive with a car that does not fit them, and the time lost at the airport does not come back."
+    ]
+   ],
+   [
+    "Finding the driver in a large airport",
+    [
+     "Large airports have more than one arrivals hall, each with different exits. The confirmation writes the meeting point in detail, and that is the one thing that stops you circling.",
+     "If you cannot find the driver, support runs 24/7 per the platform and you can call from the airport. Better still, open the confirmation before landing and save the meeting point and the support number on your phone, because airport data can be weak."
+    ]
+   ],
+   [
+    "How the fare is set",
+    [
+     "The platform says on its page that the fare you see is the fare you pay, with no hidden fees. The fare is set by distance, car type, passenger and luggage count, and any extra you add before paying.",
+     "So the fare does not change on the way. That is the real difference from an unbooked transfer, where the price gets discussed at the end of the ride. Any extra you choose shows in the total before payment, not after arrival."
+    ]
+   ],
+   [
+    "Car types and how to pick one",
+    [
+     "Choosing a car type is not about comfort, it is about need: passenger count, luggage count, and whether a child seat is involved. A small car for two with one bag is not the same as a family car for four with two suitcases.",
+     "Travelling with others, count the large cases rather than every small bag, because those decide the boot. If you need a child seat, add it at booking rather than on arrival, because the driver will not have one in the car."
+    ]
+   ],
+   [
+    "Hurghada and Sharm airports: what differs",
+    [
+     "At Red Sea airports, holiday flights land in waves and arrivals get busy at the same time. Booking ahead matters more there than anywhere, because the random offer at that moment is the most expensive one.",
+     "What has to be right: arrival time and flight number. The time you enter is the landing time, not the time you clear passport control, because the driver waits from landing and the waiting window starts there."
+    ]
+   ],
+   [
+    "Dubai and Abu Dhabi: distance and time",
+    [
+     "Distances in the Emirates are longer than they look, and the road from Dubai airport to some areas takes time at peak hours. Pick the car type by luggage count, and give the exact address: a hotel name alone is not enough, because hotels have more than one entrance.",
+     "Going between Dubai and Abu Dhabi is not a short airport hop, it is a trip between two emirates. Write the full destination and confirm the booking type covers that distance before paying."
+    ]
+   ],
+   [
+    "Payment, cancellation and changes",
+    [
+     "Payment happens on the platform at booking, with payment options listed on its page. After booking you get a voucher with the trip details and the meeting point.",
+     "Cancellation and rescheduling exist, but their terms differ by booking type. Read the term before paying, and do not assume every booking has the same flexibility. If your plans may change, pick the type that allows it from the start."
+    ]
+   ],
+   [
+    "A checklist before you book",
+    [
+     "Set the city and the pickup point in detail (the airport, and the terminal if you know it). Enter the right arrival time and the flight number. Choose the real luggage count. Add a child seat if needed. Read the cancellation term. Check the currency you will pay in, because the conversion happens at your bank, not at the platform."
+    ]
+   ],
+   [
+    "Private transfer against a shared one",
+    [
+     "A private transfer means the car is yours and moves on your schedule. A shared one carries more than one passenger, usually costs less, and takes longer because it stops for others.",
+     "With children, a lot of luggage, or a long ride from the airport, private saves time and nerves. On a short ride with one bag, shared is a reasonable choice."
+    ]
+   ],
+   [
+    "If the trip changes after booking",
+    [
+     "Changes are possible depending on the booking type, but change early rather than on the day. If the flight is delayed, the flight number is what protects you, because the platform tracks the actual landing.",
+     "Leaving before the agreed time is not a delay, and the waiting window starts from the arrival time you entered. That is why you enter the flight number instead of a time you guessed."
+    ]
+   ],
+   [
+    "Who benefits most from booking ahead",
+    [
+     "Booking ahead helps most when you have a lot of luggage, children, a late-night arrival, or a first trip to a city you do not know. In those cases the price matters less than having someone waiting with your name.",
+     "It also helps on a multi-stop trip: every pre-booked transfer removes a decision you would otherwise make while tired. Travelling alone with one small bag in daylight, a shared ride or public transport can save money, and that is a price decision rather than a comfort one."
+    ]
+   ],
+   [
+    "If the flight is delayed on the day",
+    [
+     "First: the flight number is what protects you, because the platform tracks the actual landing. Second: tell support if the delay is long, because the waiting window has a limit per the platform.",
+     "Third: stay somewhere with a connection so booking updates reach you. If the delay pushes you past midnight, confirm the hotel address and entrance, because that is the part that gets hard at that hour."
+    ]
+   ]
+  ]
+ },
+ "tiqets": {
+  "ar": [
+   [
+    "تذكرة دخول سريع ولا جولة بمرشد",
+    [
+     "التذكرة السريعة بتديك دخول ووقت، وإنت بتمشي لوحدك. الجولة بمرشد بتديك دخول ومعلومات ومجموعة، بس بوقت أطول وسعر أعلى في الغالب.",
+     "لو أول مرة تزور المكان ومحتاج تفهم اللي بتشوفه، الجولة بمرشد بتستاهل. ولو عارف المكان أو عايز تخلص بسرعة وتصوّر، التذكرة السريعة أنسب."
+    ]
+   ],
+   [
+    "توزيع اليوم في دبي",
+    [
+     "دبي حارة في أغلب الشهور، والفترة من الظهر للعصر هي الأصعب. الحل العملي: معلم داخلي في وسط النهار، ومعلم خارجي في الصبح بدري أو بعد المغرب.",
+     "ولو معاك أطفال، مترتبش أكتر من معلمين في اليوم. الوقت اللي بيتضيع في الطريق بين المناطق في دبي أكبر من اللي بتتوقعه، والازدحام بيزيد في أوقات الذروة."
+    ]
+   ],
+   [
+    "أنواع التذاكر: موقوتة، تخطي الطابور، وجولة",
+    [
+     "التذكرة الموقوتة بتديك دخول في وقت محدد، وده النوع الشائع في المعالم اللي بتستقبل أعداد كبيرة. تذكرة تخطي الطابور بتخليك تدخل من مسار منفصل بدل شباك التذاكر، بس لسه بتمر على الأمن.",
+     "والجولة بمرشد تذكرة تالتة مختلفة: فيها وقت أطول، ومجموعة، وشرح. اختيار النوع الصح بيوفر وقت أكتر من أي حاجة تانية، لأن كل نوع ليه مدخل ومسار مختلف في المكان."
+    ]
+   ],
+   [
+    "برج خليفة: الوقت أهم من الطابق",
+    [
+     "برج خليفة من أشهر المعالم في القايمة، والتذكرة بتختار وقت الدخول. الفرق بين وقت ووقت كبير: وقت الغروب هو الأكثر طلبًا، ووقت الصبح بيبقى أهدى وأسرع في الدخول.",
+     "ولو عايز تشوف المدينة نهارًا وليلًا في نفس الزيارة، فيه تذاكر بتسمح بالدخول في فترة محددة. اقرا اللي مكتوب على التذكرة قبل الدفع، لأن الفترات دي بتختلف من تذكرة لتانية."
+    ]
+   ],
+   [
+    "جلوبال فيليج: موسمي",
+    [
+     "جلوبال فيليج مش مفتوح طول السنة، وهو أشهر معلم موسمي في دبي. لو رحلتك في فترة الإغلاق، مش هتلاقي تذاكر، والحل معلم تاني في نفس الأيام.",
+     "ولو رحلتك في الموسم، احجز قبلها بيومين على الأقل، لأن الأيام الأخيرة في الأسبوع بتتزحم. والأسواق والمسرحيات جوه المكان ليها مواعيد منفصلة، فاختار اللي يناسب وقتك."
+    ]
+   ],
+   [
+    "سفاري الصحراء: اللي بيتغير حسب العرض",
+    [
+     "سفاري الصحراء مش منتج واحد: فيه سفاري بالعربية، وسفاري مع عشاء، وسفاري بالدراجة الرباعية، وكل واحد ليه مدة ومحتوى مختلف. العنوان اللي بتشتريه هو اللي بيحدد اللي هتعمله.",
+     "اقرا اللي مشمول: النقل من الفندق ولا لأ، والعشاء، والتصوير، ومدة الرحلة. ولو معاك أطفال، راجع شرط السن لأن بعض الأنشطة ليها حد أدنى."
+    ]
+   ],
+   [
+    "التذكرة على الموبايل",
+    [
+     "التذاكر بتوصل على تليفونك، وبتتدخل بباركود عند المدخل. الحاجة اللي لازم تعملها قبل اليوم: افتح التذكرة ونزّلها على التليفون، لأن النت في المعالم المزدحمة ممكن يكون ضعيف.",
+     "ولو معاك أكتر من شخص، كل واحد محتاج تذكرته. نزّل التذاكر كلها على تليفون واحد قبل اليوم، أو ابعتها لكل واحد فيكم عشان محدش يستنى عند المدخل."
+    ]
+   ],
+   [
+    "لو التذكرة مش متاحة",
+    [
+     "لو الوقت اللي عايزه مش متاح، فيه حلين: تاريخ تاني قريب، أو معلم تاني في نفس المنطقة. وفي دبي، المعالم القريبة من بعضها بتخليك تغير الخطة من غير ما تضيع اليوم.",
+     "ومتشتريش تذكرة من مصدر مش رسمي عشان توفر، لأن التذاكر دي ممكن متتقراش عند المدخل. المنصة الرسمية أو شباك المعلم هما الطريقين الآمنين."
+    ]
+   ],
+   [
+    "إزاي تختار بين معلمين في يوم واحد",
+    [
+     "القاعدة: ابدأ بالمعلم اللي وقته مقفول، وبعده المعلم اللي بيشتغل بمواعيد مفتوحة. ولو الاتنين بمواعيد، خد الأقرب لبعضهم في نفس الفترة.",
+     "وفي دبي، الحر بيفرض ترتيب تاني: معلم داخلي في وسط النهار، وخارجي في الصبح أو بعد المغرب. الترتيب ده بيوفر عليك ساعات انتظار في الشمس."
+    ]
+   ],
+   [
+    "الأسعار والعروض: إيه اللي بيتغير",
+    [
+     "أسعار التذاكر بتتغير مع الموسم والعرض، ومفيش سعر ثابت طول السنة. عشان كده إحنا مش بنكتب سعر على أي صفحة: السعر اللي بتشوفه على المنصة وقت الحجز هو الصحيح.",
+     "ولو لقيت عرض أرخص على موقع تاني، اتأكد إنه نفس التذكرة ونفس التاريخ ونفس الشروط، لأن التذاكر المختلفة ليها محتوى مختلف حتى لو الاسم قريب."
+    ]
+   ],
+   [
+    "دبي في الصيف: التذاكر والتوقيت",
+    [
+     "في الصيف، الفترة من ١١ الصبح لـ٤ العصر صعبة على أي نشاط خارجي. التذاكر الموقوتة بتساعد هنا: اختار معلم داخلي في الفترة دي، وسيب الخارجي للصبح بدري أو بعد المغرب.",
+     "ولو معاك تذاكر خارجية في يوم حر، متخططش أكتر من نشاط واحد في الفترة دي، وخد مياه معاك. بعض المعالم الخارجية بتقلل المواعيد في الصيف، فراجع التذاكر المتاحة قبل ما تحجز."
+    ]
+   ],
+   [
+    "التذاكر العائلية والأطفال",
+    [
+     "بعض المعالم بتدخل الأطفال تحت سن معين مجانًا، وبعضها بيطلب تذكرة من سن أصغر. وده مش واحد في كل مكان، فلازم تراجع صفحة التذكرة قبل الدفع.",
+     "ولو معاك عربية أطفال، مش كل المعالم بتسمح بيها في كل الأقسام. راجع ده في صفحة المكان، لأن ده اللي بيحدد لو هتقدر تدخل بسهولة أو هتضطر تسيبها."
+    ]
+   ],
+   [
+    "إزاي تختار التذكرة الصح في دقيقة",
+    [
+     "بص على تلات حاجات: هل المعلم بوقت محدد ولا مفتوح؟ هل التذكرة فيها دخول بس ولا جولة؟ وهل شرط الإلغاء بيسمح بتغيير لو الخطة اتغيرت؟",
+     "لو التلاتة واضحين، اشترِ. ولو حاجة منهم مش واضحة، اقرا صفحة التذكرة تاني أو اسأل الدعم قبل الدفع، لأن التذاكر مش كلها بترجع."
+    ]
+   ],
+   [
+    "حاجات بتفرق في يوم المعلم",
+    [
+     "الوصول قبل الوقت بـ٢٠ دقيقة بيفرق أكتر من أي حاجة، لأن الأمن والتحقق من التذكرة بياخدوا وقت في المعالم الكبيرة. ولو التذكرة على الموبايل، نزّلها قبل ما تدخل.",
+     "وخد معاك هوية، لأن بعض المعالم بتطلبها مع التذكرة. ولو التذكرة باسم حد تاني، راجع إن الاسم مكتوب صح قبل الدفع."
+    ]
+   ],
+   [
+    "قبل ما تدفع: خمس دقايق مراجعة",
+    [
+     "راجع التاريخ والوقت. راجع نوع التذكرة واللي مشمول فيها. راجع شرط الإلغاء. راجع إن التذكرة بتشتغل من الموبايل. وراجع إن عدد التذاكر يساوي عدد الأشخاص اللي رايحين.",
+     "ولو فيه طفل في المجموعة، راجع شرط السن قبل الدفع، لأن ده اللي بيحدد لو محتاج تذكرة ولا لأ."
+    ]
+   ],
+   [
+    "ملاحظة على الأسعار والعملات",
+    [
+     "أسعار التذاكر بتظهر على المنصة وقت الحجز، وبتتغير مع الموسم والعرض. إحنا مش بنكتب أي سعر على الصفحة، والرقم اللي بتشوفه قبل الدفع هو الصحيح.",
+     "ولو بتدفع بعملة غير عملة الموقع، التحويل بيحصل عند البنك بتاعك، والفرق ممكن يبان في كشف الحساب مش في صفحة الدفع."
+    ]
+   ],
+   [
+    "سؤال أخير: هل التذكرة المسبقة تستاهل دايمًا",
+    [
+     "مش دايمًا. لو المعلم مش مزدحم، والتذكرة في الشباك بنفس السعر، ممكن تشتري في اليوم. التذكرة المسبقة بتستاهل لما يكون الوقت محدد، أو المعلم مشهور، أو اليوم اللي رايح فيه في موسم.",
+     "وفي دبي، المعالم المشهورة بتبيع مواعيدها بسرعة في المواسم، فالحجز المسبق بيحميك من إنك توصل وتلاقي الوقت اللي عايزه مش متاح."
+    ]
+   ],
+   [
+    "آخر حاجة: احتفظ بتذاكرك في مكان واحد",
+    [
+     "اعمل فولدر في تليفونك فيه كل تذاكر الرحلة، وسمّي كل تذكرة باسم المعلم والتاريخ. ولو معاك مجموعة، ابعتها لهم في نفس اليوم اللي اشتريتها فيه.",
+     "الترتيب ده بيوفر وقت عند المدخل، وبيخليك تلاقي التذكرة الصح في ثانية لو حد سألك عليها."
+    ]
+   ]
+  ],
+  "en": [
+   [
+    "Skip-the-line ticket or a guided tour",
+    [
+     "A fast ticket gives you entry and a time, and you walk through on your own. A guided tour gives you entry, information and a group, usually with more time and a higher price.",
+     "If it is your first visit and you want to understand what you are looking at, the tour earns its price. If you know the place or want to move fast and take photos, the fast ticket fits better."
+    ]
+   ],
+   [
+    "Shaping the day in Dubai",
+    [
+     "Dubai is hot for most of the year, and the middle of the day is the hardest stretch. The practical answer: an indoor attraction at midday, and an outdoor one early or after sunset.",
+     "With children, do not plan more than two attractions in a day. Travel time between Dubai areas is longer than it looks, and traffic grows at peak hours."
+    ]
+   ],
+   [
+    "Ticket types: timed, skip the line, and guided",
+    [
+     "A timed ticket gives entry at a set time, and that is the usual type at attractions that take large numbers. A skip-the-line ticket lets you use a separate lane instead of the ticket office, but you still pass security.",
+     "A guided tour is a third, different ticket: more time, a group, and commentary. Picking the right type saves more time than anything else, because each type has its own entrance and route inside the venue."
+    ]
+   ],
+   [
+    "Burj Khalifa: the time matters more than the floor",
+    [
+     "The Burj Khalifa is one of the best-known entries on the list, and the ticket picks an entry time. The difference between one time and another is large: sunset is the most requested slot, while morning is calmer and quicker to enter.",
+     "If you want the city by day and by night in one visit, some tickets allow entry within a set window. Read what the ticket says before paying, because those windows differ from one ticket to the next."
+    ]
+   ],
+   [
+    "Global Village: seasonal",
+    [
+     "Global Village is not open all year, and it is the best-known seasonal attraction in Dubai. If your trip falls in the closed period, there are no tickets, and the answer is another attraction on those days.",
+     "If your trip is in season, book at least two days ahead, because the last days of the week get busy. The markets and shows inside run on their own schedules, so pick what fits your time."
+    ]
+   ],
+   [
+    "Desert safaris: what changes by offer",
+    [
+     "A desert safari is not one product: there is a dune drive, a safari with dinner, a quad-bike safari, and each has a different length and content. The title you buy is what sets what you actually do.",
+     "Read what is included: hotel pickup or not, dinner, photography, and the trip length. With children, check the age rule, because some activities have a minimum age."
+    ]
+   ],
+   [
+    "The ticket on your phone",
+    [
+     "Tickets arrive on your phone and are scanned at the entrance. What you must do before the day: open the ticket and download it, because data at busy attractions can be weak.",
+     "If you are more than one person, each person needs their own ticket. Download them all on one phone before the day, or send each person theirs so nobody is stuck at the entrance."
+    ]
+   ],
+   [
+    "If the ticket you want is not available",
+    [
+     "If your preferred time is not available, there are two answers: a nearby date, or another attraction in the same area. In Dubai, attractions close to each other let you change the plan without losing the day.",
+     "Do not buy from an unofficial source to save money, because those tickets can fail to scan at the entrance. The official platform or the attraction box office are the safe routes."
+    ]
+   ],
+   [
+    "Choosing between two attractions in one day",
+    [
+     "The rule: start with the one that has a fixed slot, then the one with open timing. If both are timed, take the two closest to each other in the same window.",
+     "In Dubai the heat imposes its own order: an indoor attraction at midday, an outdoor one early or after sunset. That order saves you hours of standing in the sun."
+    ]
+   ],
+   [
+    "Prices and offers: what moves",
+    [
+     "Ticket prices move with the season and the offer, and there is no fixed price all year. That is why we print no price on any page: the price you see on the platform at booking is the right one.",
+     "If you find a cheaper offer elsewhere, check it is the same ticket, the same date and the same terms, because different tickets have different content even when the name looks close."
+    ]
+   ],
+   [
+    "Dubai in summer: tickets and timing",
+    [
+     "In summer, the stretch from 11am to 4pm is hard for anything outdoors. Timed tickets help here: pick an indoor attraction for that window and leave the outdoor one for early morning or after sunset.",
+     "With outdoor tickets on a hot day, do not plan more than one activity in that window, and carry water. Some outdoor attractions cut their slots in summer, so check available tickets before booking."
+    ]
+   ],
+   [
+    "Family tickets and children",
+    [
+     "Some attractions let children under a certain age in free, others require a ticket from a younger age. It is not the same everywhere, so check the ticket page before paying.",
+     "With a stroller, not every attraction allows it in every section. Check that on the venue page, because it decides whether you walk in easily or have to leave it behind."
+    ]
+   ]
+  ]
+ }
+}

@@ -20,15 +20,25 @@ fi
 
 changed=$(git diff --name-only origin/main..HEAD)
 
-echo "== refresh sitemap lastmod for the whole batch"
-python3 /workspace/kouponat-internal/scripts/build_sitemap.py || true
+echo "== refresh sitemap lastmod for the whole batch (بصمة المحتوى، مش تاريخ البيلد)"
+# build_sitemap.py القديم كان بيحسب lastmod من تاريخ آخر كوميت لكل صفحة، وكل
+# كوميت بيلد بيلمس كل الصفحات فكان بيرجّع النهاردة للكل. بقى sitemap_lastmod.py
+# هو المصدر الوحيد: بصمة sha256 على المحتوى في data/lastmod.json.
 python3 scripts/build/home_articles.py
 python3 scripts/build/store_article_cta.py
 python3 scripts/build/sitemap_priority.py
 python3 scripts/build/article_related.py
+python3 scripts/build/head_meta.py
+python3 scripts/build/counts.py
+python3 scripts/build/csp.py
+python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
 python3 scripts/build/articles_index.py
 python3 scripts/build/sitemap_plain.py
+python3 scripts/build/sitemap_lastmod.py
+if ! git diff --quiet data/lastmod.json sitemap-plain.xml; then
+  git add data/lastmod.json sitemap-plain.xml
+fi
 if ! git diff --quiet sitemap.xml; then
   git add sitemap.xml
   git commit -q -m "خريطة الموقع: تحديث lastmod مع دفعة النشر"
@@ -41,6 +51,8 @@ python3 scripts/build/search.py
 python3 scripts/build/codes.py
 python3 scripts/build/blocks.py
 python3 scripts/build/updates.py
+python3 scripts/build/umrah_pages.py
+python3 scripts/build/umrah_hub.py
 python3 scripts/build/chrome.py
 python3 scripts/build/code_links.py
 # ٢٩ ديسمبر ٢٠٢٦ — سطر الملخص وشارات العروض (من data/codes.json)
@@ -59,7 +71,12 @@ if ! git diff --quiet; then
   changed="$changed"$'\n'"$(git diff --name-only HEAD~1..HEAD)"
 fi
 
+python3 scripts/build/sitemap_lastmod.py || true
+python3 scripts/build/ensure_footer.py || true
+python3 scripts/build/jsonld_dates.py || true
+
 echo "== prepublish check"
+python3 tools/guard_local.py
 python3 tools/prepublish_check.py
 
 echo "== push"
@@ -70,3 +87,6 @@ printf '%s\n' $changed | grep -v -E '(^|/)404\.html$' | python3 /workspace/koupo
 
 git log --oneline -1
 echo "deployed $ahead commit(s)"
+
+echo "== gh-pages (نسخة noindex لـkouponat.github.io)"
+bash tools/build_gh_pages.sh || echo "gh-pages: اتخطى (مش بلوكر للنشر)"

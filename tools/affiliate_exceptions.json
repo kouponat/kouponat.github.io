@@ -1,7 +1,7 @@
 {
  "_comment": "استثناءات بوابة النشر — مكان واحد. أي استثناء جديد لازم موافقة صريحة من main (٢٩ ديسمبر ٢٠٢٦). السبب مكتوب لكل سطر، والبوابة بتحمّل من هنا بدل ما تكون القوايم مبعثرة في الكود.",
  "social": {
-  "reason": "حساباتنا على السوشيال — مش لينكات أفلييت (بنترست اتضاف ٣٠ ديسمبر ٢٠٢٦ بقرار main)",
+  "reason": "حساباتنا على السوشيال — مش لينكات أفلييت (بنترست اتضاف ٣٠ ديسمبر ٢٠٢٦ بقرار main · تليجرام t.me اتضاف ١ يناير ٢٠٢٧ بعد ما القناة بقت لايف)",
   "hosts": [
    "youtube.com",
    "youtu.be",
@@ -9,6 +9,7 @@
    "instagram.com",
    "facebook.com",
    "x.com",
+   "t.me",
    "twitter.com",
    "linkedin.com",
    "snapchat.com",
@@ -48,7 +49,8 @@
  "known_untagged": {
   "reason": "إيوا: اللينك فيه تتبّع فعلًا (subid=kouponat-eyewa عبر dorinebumont) لكن المسار مش بيحدد بلد — مسألة توجيه مش تسريب كليكات (قرار main ٢٩ ديسمبر). وعرض إيوا على أدميتاد مش شامل مصر، فزراير إيوا اتشالت من صفحات مصر وسابت المحتوى.",
   "hosts": [
-   "eyewa.com"
+   "eyewa.com",
+   "jforce.jumia.com.eg"
   ]
  },
  "short_tracking_hosts": {
@@ -61,6 +63,14 @@
   "reason": "متاجر مستنية لينك من وكيل الشبكات — مش استثناء دائم",
   "hosts": [
    "qasralawani"
+  ]
+ },
+ "travelpayouts_short": {
+  "reason": "لينكات Travelpayouts المختصرة (tpo.lv) — الـsub id جوه اللينك نفسه مش بارامتر، اتأكدنا من x-url-full إن sub_id بيتبعت للشبكة (قرار main ٣١ ديسمبر ٢٠٢٦: yesim · kiwitaxi · tiqets)",
+  "hosts": [
+   "yesim.tpo.lv",
+   "kiwitaxi.tpo.lv",
+   "tiqets.tpo.lv"
   ]
  }
 }

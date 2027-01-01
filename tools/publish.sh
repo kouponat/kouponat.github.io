@@ -13,6 +13,8 @@ python3 scripts/build/search.py
 python3 scripts/build/codes.py
 python3 scripts/build/blocks.py
 python3 scripts/build/updates.py
+python3 scripts/build/umrah_pages.py
+python3 scripts/build/umrah_hub.py
 python3 scripts/build/chrome.py
 python3 scripts/build/code_links.py
 python3 scripts/build/internal_links.py
@@ -25,11 +27,21 @@ echo "== language switch on every page (زر اللغة يوري اللغة ال
 python3 tools/add_lang_switch.py
 
 echo "== prepublish check"
+python3 scripts/build/head_meta.py
+python3 scripts/build/counts.py
+python3 scripts/build/csp.py
+python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
+python3 tools/guard_local.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 
+python3 scripts/build/ensure_footer.py || true
+python3 scripts/build/telegram_footer.py || true
+python3 scripts/build/jsonld_dates.py || true
 python3 /workspace/kouponat-internal/scripts/cachebust.py
+# lastmod من بصمة المحتوى — بيتقاس آخر خطوة، بعد كل اللي بيكتب في الصفحات
+python3 scripts/build/sitemap_lastmod.py
 files=$(git status --porcelain | awk '{print $2}')
 if [ -z "$files" ]; then echo "nothing to publish"; exit 0; fi
 html=$(echo "$files" | grep '\.html$' || true)
@@ -41,6 +53,12 @@ rm -f .git/HEAD.lock
 add_files=""
 for f in $files; do [ -e "$f" ] && add_files="$add_files $f"; done
 [ -n "$add_files" ] && git add -A -- $add_files
+
+# ملفات بتتحدّث جوه التشغيل نفسه (حالة lastmod والخريطة) — تتضاف قبل الكوميت
+for f in data/lastmod.json sitemap.xml sitemap-plain.xml; do [ -e "$f" ] && git add -- "$f"; done
+# صفحات عدّلتها سكربتات ما بعد الكوميت (فوتر / تواريخ) — تتضاف بالاسم مش بـadd -A
+late=$(git status --porcelain | awk '{print $2}' | grep -E '\.html$' || true)
+[ -n "$late" ] && git add -- $late
 git commit -q -m "$msg"
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/kouponat-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 git fetch -q origin

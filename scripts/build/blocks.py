@@ -85,7 +85,7 @@ def build(rows, art):
                 stat.append(('%d كود' % len(codes)) if lang == 'ar' else ('%d codes' % len(codes)))
             if r.get('d'):
                 d_en = (r['d'] or '').translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')).replace('٪', '%')
-                stat.append((('أفضل خصم %s' % r['d']) if lang == 'ar' else ('Best discount %s' % d_en)))
+                stat.append((('أعلى خصم عندنا %s' % r['d']) if lang == 'ar' else ('Highest discount we list %s' % d_en)))
             if stat:
                 h.append('<div class="sbox">%s</div>' % ''.join('<span>%s</span>' % x for x in stat))
             h.append('<div class="sb-grid">')
@@ -132,9 +132,12 @@ def build(rows, art):
                     name = x['en'] if lang == 'en' else x['n']
                     cnt = x['cnt']
                     meta = ('%d codes' % cnt if lang == 'en' else '%d كود' % cnt) if cnt else ''
-                    cards.append('<a class="sb-store" href="%s/%s%s"><img src="%s" alt="%s" loading="lazy" width="34" height="34"><b>%s</b><span>%s</span></a>'
-                                 % (SITE, pre, x['u'].strip('/').replace('.html', ''), x['l'],
-                                    ('%s logo' % name) if lang == 'en' else ('شعار %s' % name), name, meta))
+                    # لو المتجر مالوش لوجو مسجّل، منكتبش <img> بمسار فاضي (صورة مكسورة للزائر)
+                    logo = (x.get('l') or '').strip()
+                    img = ('<img src="%s" alt="%s" loading="lazy" width="34" height="34">'
+                           % (logo, ('%s logo' % name) if lang == 'en' else ('شعار %s' % name))) if logo else ''
+                    cards.append('<a class="sb-store" href="%s/%s%s">%s<b>%s</b><span>%s</span></a>'
+                                 % (SITE, pre, x['u'].strip('/').replace('.html', ''), img, name, meta))
                 h.append('<h2>%s</h2><div class="sb-stores">%s</div>'
                          % ('Similar offers' if lang == 'en' else 'عروض مشابهة', ''.join(cards)))
             h.append('</section>')
@@ -179,8 +182,22 @@ def build_changelog():
               % ('ar' if lang == 'ar' else 'en', url, 'en' if lang == 'ar' else 'ar', alt, SITE + '/changelog'))
         head = head.replace('<link rel="canonical"', hl + '<link rel="canonical"', 1)
         head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
+        # ٣١ ديسمبر ٢٠٢٦: سجل التغييرات مفتوح لأي زائر — ممنوع يظهر فيه اسم شبكة.
+        # رسايل الكوميت القديمة فيها أسماء، فبنحيّدها وقت العرض مش في التاريخ.
+        NETWORDS = [
+            ('برنامج لينك عربي', 'برنامج المتجر'), ('لينك عربي', 'برنامج المتجر'),
+            ('لوحة كودماب', 'لوحة الحملة'), ('كودماب', 'لوحة الحملة'),
+            ('شبكة DCMnetwork', 'برنامج المتجر'), ('DCMnetwork', 'برنامج المتجر'), ('DCM Network', 'برنامج المتجر'),
+            ('Travelpayouts', 'برنامج متجر شريك'), ('travelpayouts', 'برنامج متجر شريك'),
+            ('Admitad', 'برنامج المتجر'), ('JForce', 'برنامج المتجر'),
+            ('(DCM)', 'من المتجر'), ('DCM', 'برنامج المتجر'), ('dcm', 'برنامج المتجر'),
+        ]
+        def neutral(t):
+            for a, b in NETWORDS:
+                t = t.replace(a, b)
+            return t
         if lang == 'ar':
-            items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, t.replace('|', ' ')) for d, t in rows)
+            items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, neutral(t).replace('|', ' ')) for d, t in rows)
         else:
             items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, sha) for d, sha in shas)
         if lang == 'ar':
