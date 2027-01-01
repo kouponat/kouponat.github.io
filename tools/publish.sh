@@ -37,6 +37,7 @@ python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 
 python3 scripts/build/ensure_footer.py || true
+python3 scripts/build/telegram_footer.py || true
 python3 scripts/build/jsonld_dates.py || true
 python3 /workspace/kouponat-internal/scripts/cachebust.py
 # lastmod من بصمة المحتوى — بيتقاس آخر خطوة، بعد كل اللي بيكتب في الصفحات
