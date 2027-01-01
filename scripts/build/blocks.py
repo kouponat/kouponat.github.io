@@ -199,7 +199,15 @@ def build_changelog():
         if lang == 'ar':
             items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, neutral(t).replace('|', ' ')) for d, t in rows)
         else:
-            items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, sha) for d, sha in shas)
+            # ١ يناير ٢٠٢٧: الإنجليزي كان بيعرض هاش الكوميت — يتغيّر مع كل amend
+            # ومفيدش الزائر. بقى يعرض رسالة الكوميت لو إنجليزي، وإلا سطر ثابت.
+            def en_line(d, t):
+                # أي حرف عربي في الرسالة → سطر إنجليزي ثابت (البوابة بترفض عربي في الإنجليزي)
+                if any('\u0600' <= c <= '\u06ff' for c in t):
+                    return 'Site update'
+                latin = sum(1 for c in t if 'a' <= c.lower() <= 'z')
+                return neutral(t) if latin >= 3 else 'Site update'
+            items = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (d, en_line(d, t)) for d, t in rows)
         if lang == 'ar':
             body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/">الرئيسية</a> ← سجل التغييرات</p>'
                     '<h1>سجل التغييرات</h1><p class="lead">كل تغيير على الموقع بتاريخه، من سجل النشر نفسه — مفيش سطر مكتوب بالإيد.</p></div></section>'
