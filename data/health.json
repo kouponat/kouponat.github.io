@@ -3,7 +3,6 @@
  "count": 67,
  "ok": 54,
  "unverified": [
-  "6th-street",
   "adidas",
   "hm",
   "jumia",
@@ -19,23 +18,6 @@
  ],
  "broken": [],
  "stores": [
-  {
-   "status": "unverified",
-   "slug": "6th-street",
-   "name": null,
-   "langs": [
-    "ar",
-    "en"
-   ],
-   "link": "https://go.urtrackinglink.com/aff_c?offer_id=2020&aff_id=170265&url=https%3A%2F%2Fwww.aivi.com%2F&sub_id1=6th-street-ar",
-   "attribution": "tracked",
-   "http": 403,
-   "ok": false,
-   "error": "http error",
-   "code": null,
-   "verified_on": null,
-   "checked_at": "2027-01-01T05:07:58+00:00"
-  },
   {
    "status": "ok",
    "slug": "9dates",
