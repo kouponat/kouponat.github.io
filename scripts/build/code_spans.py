@@ -100,7 +100,14 @@ def process(html, codes, lang='ar'):
         out.append(wrap_text(part, codes))
     res = ''.join(out)
     # تنبيهات قديمة في نص الصفحة تتشال وتتعاد (اللي جنب كارت الكود أو جوه خلية جدول بتفضل)
-    res = re.sub(r'(?<!</div>)(?<!</b>)<small class="cnote">.*?</small>', '', res, flags=re.S)
+    keep = []
+    def _stash(m):
+        keep.append(m.group(0))
+        return '\x00CNOTE%d\x00' % (len(keep) - 1)
+    res = re.sub(r'<div class="coupon-code">[^<]*</div><small class="cnote">.*?</small>', _stash, res, flags=re.S)
+    res = re.sub(r'(?<!</b>)<small class="cnote">.*?</small>', '', res, flags=re.S)
+    for i, k in enumerate(keep):
+        res = res.replace('\x00CNOTE%d\x00' % i, k)
     if 'class="cnote"' not in res:
         # أول كود ظاهر على الصفحة فيه o أو 0 — يتكتب جنبه التنبيه مرة واحدة
         for m in re.finditer(r'<code class="c">([^<]+)</code>', res):
