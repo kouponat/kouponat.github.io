@@ -3535,3 +3535,9 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .vwrap.playing .vplay{display:none}
 .vwrap.vport{max-width:380px;width:auto;margin-inline:auto}
 .vwrap.vport video{aspect-ratio:9/16;max-height:78vh}
+
+/* wide food gallery on link-only store pages (16:9-ish source images) */
+.prod-grid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prod-grid.wide .prod-card img{aspect-ratio:2/1}
+@media(max-width:760px){.prod-grid.wide{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.prod-grid.wide{grid-template-columns:1fr}}
