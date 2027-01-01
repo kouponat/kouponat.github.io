@@ -26,6 +26,8 @@ echo "   تقرير وكيل تاني مش مصدر — دليل مبدئي بس
 echo "== language switch on every page (زر اللغة يوري اللغة اللي هتروحلها)"
 python3 tools/add_lang_switch.py
 
+python3 tools/add_subids.py
+
 echo "== prepublish check"
 python3 scripts/build/head_meta.py
 python3 scripts/build/counts.py
