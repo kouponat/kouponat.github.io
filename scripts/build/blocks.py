@@ -85,7 +85,7 @@ def build(rows, art):
                 stat.append(('%d كود' % len(codes)) if lang == 'ar' else ('%d codes' % len(codes)))
             if r.get('d'):
                 d_en = (r['d'] or '').translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')).replace('٪', '%')
-                stat.append((('أفضل خصم %s' % r['d']) if lang == 'ar' else ('Best discount %s' % d_en)))
+                stat.append((('أعلى خصم عندنا %s' % r['d']) if lang == 'ar' else ('Highest discount we list %s' % d_en)))
             if stat:
                 h.append('<div class="sbox">%s</div>' % ''.join('<span>%s</span>' % x for x in stat))
             h.append('<div class="sb-grid">')
