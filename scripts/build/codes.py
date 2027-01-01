@@ -333,6 +333,20 @@ def inject(stores):
 
 
 def build_stats(counts):
+    import json as _json
+    try:
+        _h = _json.load(open(os.path.join(ROOT, 'data', 'health.json'), encoding='utf-8'))
+        _slugs = [x['slug'] for x in _h['stores']]
+        counts['stores_total'] = len(_slugs)
+        _SUF = ('-saudi', '-egypt', '-uae', '-bahrain', '-kuwait', '-qatar', '-oman', '-sa', '-ae', '-eg')
+        def _brand(sl):
+            for suf in _SUF:
+                if sl.endswith(suf) and len(sl) > len(suf) + 2:
+                    return sl[:-len(suf)]
+            return sl
+        counts['stores_brands'] = len({_brand(x) for x in _slugs})
+    except Exception:
+        counts['stores_total'] = counts.get('stores', 0)
     for lang, rel in (('ar', 'stats.html'), ('en', 'en/stats.html')):
         src = 'noon.html' if lang == 'ar' else 'en/noon.html'
         s = read(os.path.join(ROOT, src))
@@ -361,8 +375,10 @@ def build_stats(counts):
             body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/">الرئيسية</a> ← إحصائيات</p>'
                     '<h1>أرقام الموقع</h1><p class="lead">كل رقم هنا بيتحسب من بيانات الموقع نفسها وقت البناء، مش مكتوب بالإيد.</p></div></section>'
                     '<div class="wrap narrow"><dl class="facts">'
-                    '<div><dt>عدد المتاجر</dt><dd>%s</dd></div>'
-                    '<div><dt>عدد الأكواد</dt><dd>%s</dd></div>'
+                    '<div><dt>صفحات متاجر على الموقع</dt><dd>%s</dd></div>'
+                    '<div><dt>متاجر بعد دمج فروع البلد</dt><dd>%s</dd></div>'
+                    '<div><dt>متاجر عليها كود</dt><dd>%s</dd></div>'
+                    '<div><dt>إجمالي الأكواد</dt><dd>%s</dd></div>'
                     '<div><dt>أكواد متحقق منها</dt><dd>%s</dd></div>'
                     '<div><dt>تجارب سلة حقيقية</dt><dd>%s</dd></div>'
                     '<div><dt>أكواد منتهية</dt><dd>%s</dd></div>'
@@ -371,13 +387,15 @@ def build_stats(counts):
                     '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
-                    % (n('stores'), n('total'), n('verified'), n('carts'), n('expired'), ar_date(TODAY)))
+                    % (n('stores_total'), n('stores_brands'), n('stores'), n('total'), n('verified'), n('carts'), n('expired'), ar_date(TODAY)))
         else:
             body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/en/">Home</a> ← Statistics</p>'
                     '<h1>The site in numbers</h1><p class="lead">Every figure here is computed from the site data at build time, none of it is typed by hand.</p></div></section>'
                     '<div class="wrap narrow"><dl class="facts">'
-                    '<div><dt>Stores</dt><dd>%s</dd></div>'
-                    '<div><dt>Codes</dt><dd>%s</dd></div>'
+                    '<div><dt>Store pages on the site</dt><dd>%s</dd></div>'
+                    '<div><dt>Stores after merging country branches</dt><dd>%s</dd></div>'
+                    '<div><dt>Stores with a code</dt><dd>%s</dd></div>'
+                    '<div><dt>Total codes</dt><dd>%s</dd></div>'
                     '<div><dt>Verified codes</dt><dd>%s</dd></div>'
                     '<div><dt>Real cart tests</dt><dd>%s</dd></div>'
                     '<div><dt>Expired codes</dt><dd>%s</dd></div>'
@@ -386,7 +404,7 @@ def build_stats(counts):
                     '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
-                    % (n('stores'), n('total'), n('verified'), n('carts'), n('expired'), TODAY.isoformat()))
+                    % (n('stores_total'), n('stores_brands'), n('stores'), n('total'), n('verified'), n('carts'), n('expired'), TODAY.isoformat()))
         out = head + body + tail
         with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
             f.write(out)
