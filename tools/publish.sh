@@ -48,6 +48,9 @@ rm -f .git/HEAD.lock
 add_files=""
 for f in $files; do [ -e "$f" ] && add_files="$add_files $f"; done
 [ -n "$add_files" ] && git add -A -- $add_files
+python3 scripts/build/sitemap_lastmod.py || true
+python3 scripts/build/jsonld_dates.py || true
+
 git commit -q -m "$msg"
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/kouponat-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 git fetch -q origin

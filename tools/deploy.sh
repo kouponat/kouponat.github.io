@@ -33,6 +33,10 @@ python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
 python3 scripts/build/articles_index.py
 python3 scripts/build/sitemap_plain.py
+# ١ يناير ٢٠٢٧ — lastmod من تاريخ تغيّر المحتوى الحقيقي، مش تاريخ الدفعة.
+# من غير السطر ده كل رابط في الخريطة بياخد تاريخ النهاردة كل يوم، وجوجل بيسقط
+# ثقته في lastmod وبيتعامل مع الموقع كأنه بيتغيّر كله كل يوم.
+python3 scripts/build/sitemap_lastmod.py || true
 if ! git diff --quiet sitemap.xml; then
   git add sitemap.xml
   git commit -q -m "خريطة الموقع: تحديث lastmod مع دفعة النشر"
@@ -64,6 +68,9 @@ if ! git diff --quiet; then
   git commit -q -m "دفعة النشر: إعادة بناء الصفحات"
   changed="$changed"$'\n'"$(git diff --name-only HEAD~1..HEAD)"
 fi
+
+python3 scripts/build/sitemap_lastmod.py || true
+python3 scripts/build/jsonld_dates.py || true
 
 echo "== prepublish check"
 python3 tools/guard_local.py
