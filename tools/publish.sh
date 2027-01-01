@@ -51,6 +51,8 @@ for f in $files; do [ -e "$f" ] && add_files="$add_files $f"; done
 python3 scripts/build/sitemap_lastmod.py || true
 python3 scripts/build/jsonld_dates.py || true
 
+# ملفات بتتحدّث جوه التشغيل نفسه (حالة lastmod والخريطة) — تتضاف قبل الكوميت
+for f in data/lastmod/state.json sitemap.xml; do [ -e "$f" ] && git add -- "$f"; done
 git commit -q -m "$msg"
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/kouponat-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 git fetch -q origin
