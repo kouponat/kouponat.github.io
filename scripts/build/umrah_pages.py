@@ -4,6 +4,7 @@
 لينك أجودا متتبَّع، مفيش كود، مفيش سعر، مفيش وعد بخصم — الصفحة بتشرح إزاي
 الزائر يختار الفندق والتواريخ بنفسه على أجودا.
 """
+import hashlib
 import io
 import os
 import re
@@ -38,9 +39,12 @@ CITIES = [
 
 
 def cssv():
-    m = re.search(r'<link rel="stylesheet" href="/style\.css\?v=([0-9a-f]+)"',
-                  io.open(os.path.join(ROOT, 'clarks.html'), encoding='utf-8').read())
-    return m.group(1) if m else 'x'
+    # بصمة style.css نفسها — مش من صفحة تانية، عشان ما ترجعش 'x'.
+    try:
+        with open(os.path.join(ROOT, 'style.css'), 'rb') as f:
+            return hashlib.sha256(f.read()).hexdigest()[:8]
+    except Exception:
+        return 'x'
 
 
 CSSV = cssv()
