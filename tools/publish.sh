@@ -49,6 +49,7 @@ add_files=""
 for f in $files; do [ -e "$f" ] && add_files="$add_files $f"; done
 [ -n "$add_files" ] && git add -A -- $add_files
 python3 scripts/build/sitemap_lastmod.py || true
+python3 scripts/build/ensure_footer.py || true
 python3 scripts/build/jsonld_dates.py || true
 
 # ملفات بتتحدّث جوه التشغيل نفسه (حالة lastmod والخريطة) — تتضاف قبل الكوميت

@@ -70,6 +70,7 @@ if ! git diff --quiet; then
 fi
 
 python3 scripts/build/sitemap_lastmod.py || true
+python3 scripts/build/ensure_footer.py || true
 python3 scripts/build/jsonld_dates.py || true
 
 echo "== prepublish check"
