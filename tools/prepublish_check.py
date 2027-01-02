@@ -1491,6 +1491,15 @@ def check_unbuyable_stores(rels):
             ok_link.add(slug)
         elif str(v.get("status")) not in ("000",):
             ok_link.add(slug)
+    for slug in [x.get("slug") for x in health.get("stores", [])]:
+        for page in (slug + ".html", "en/" + slug + ".html"):
+            fp = os.path.join(ROOT, page)
+            if not os.path.exists(fp):
+                continue
+            body = read(page)
+            if any(not any(d in h for d in SOCIAL)
+                   for h in re.findall(r'data-open="(https?://[^"]+)"', body)):
+                ok_link.add(slug)
     stores = [x.get("slug") for x in health.get("stores", [])]
     for slug in stores:
         if slug in has_code or slug in ok_link:
@@ -1498,7 +1507,7 @@ def check_unbuyable_stores(rels):
         for page in (slug + ".html", "en/" + slug + ".html"):
             if page in rels:
                 s = read(page)
-                ext = [h for h in re.findall(r'href="(https?://[^"]+)"', s)
+                ext = [h for h in re.findall(r'(?:href|data-open)="(https?://[^"]+)"', s)
                        if not any(d in h for d in SOCIAL)]
                 if ext:
                     continue
