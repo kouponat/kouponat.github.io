@@ -973,6 +973,24 @@ def check_dead_codes(rels):
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
 
+def check_video_schema_match(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): أي VideoObject في السكيما لازم يطابق الفيديو اللي
+    على الصفحة فعلًا. سكيما بتشاور على فيلم تاني = ادعاء غلط."""
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        schema_ids = set(re.findall(r'"(?:embedUrl|contentUrl)":\s*"https://www\.youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)([A-Za-z0-9_-]{11})"', s))
+        if not schema_ids:
+            continue
+        page_ids = set(re.findall(r'youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{11})', s))
+        page_ids |= set(re.findall(r'data-vid="([A-Za-z0-9_-]{11})"', s))
+        orphan = {i for i in schema_ids if i not in page_ids}
+        if orphan:
+            add("FAIL", "31 video schema", rel, "VideoObject على %s ومش على الصفحة" % ", ".join(sorted(orphan)))
+            bad += 1
+    if not bad:
+        add("PASS", "31 video schema", "site", "every VideoObject matches a video on its page")
+
 def check_hreflang_noindex(rels):
     """قاعدة main (٢ يناير ٢٠٢٧): ممنوع hreflang أو x-default يشاور على صفحة noindex.
     صفحات noindex بتتبني واحدة واحدة، وأي إشارة hreflang ليها = تعارض صريح."""
@@ -1763,6 +1781,7 @@ def main():
         ("28", lambda: check_dead_codes(rels)),
         ("29", lambda: check_video_safety(rels)),
         ("30", lambda: check_hreflang_noindex(rels)),
+        ("31", lambda: check_video_schema_match(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:

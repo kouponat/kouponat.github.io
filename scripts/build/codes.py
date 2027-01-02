@@ -394,11 +394,9 @@ def build_stats(counts):
         head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, head, flags=re.S)
         head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url, head, count=1)
         head = re.sub(r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', head)
-        alt = SITE + ('/en/stats' if lang == 'ar' else '/stats')
-        hl = ('<link rel="alternate" hreflang="%s" href="%s">\n<link rel="alternate" hreflang="%s" href="%s">\n'
-              '<link rel="alternate" hreflang="x-default" href="%s">\n'
-              % ('ar' if lang == 'ar' else 'en', url, 'en' if lang == 'ar' else 'ar', alt, SITE + '/stats'))
-        head = head.replace('<link rel="canonical"', hl + '<link rel="canonical"', 1)
+        # /stats صفحة noindex، فممنوع تعلن hreflang (قاعدة main، ٢ يناير ٢٠٢٧:
+        # ممنوع hreflang أو x-default يشاور على صفحة noindex).
+        pass
         head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
         # ٢٩ ديسمبر ٢٠٢٦ — /stats صفحة رقيقة (١٧٢–٢٠٧ كلمة) فمش مفهرسة:
         # noindex,follow وشيلناها من السايتماب. الصفحة نفسها باقية للزائر.
