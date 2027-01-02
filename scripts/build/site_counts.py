@@ -51,6 +51,15 @@ def counts():
             with_button.add(pg[:-5] if pg.endswith('.html') else pg)
     except Exception:
         pass
+    # صفحة فيها data-open خارجي (زرار شراء بيفتح بالجافاسكربت) = قابلة للشراء
+    for sl in slugs:
+        pth = os.path.join(ROOT, sl + '.html')
+        if not os.path.exists(pth):
+            continue
+        body = open(pth, encoding='utf-8').read()
+        if any(not any(d in h for d in SOCIAL)
+               for h in re.findall(r'data-open="(https?://[^"]+)"', body)):
+            with_button.add(sl)
     unbuyable = [sl for sl in slugs if sl not in with_code and sl not in with_button]
     # ٢ يناير ٢٠٢٧ (main): «إجمالي الأكواد» بالكود الفريد مش بالمدخل.
     # ARWA2014 على نون ونون السعودية كود واحد للزائر.
