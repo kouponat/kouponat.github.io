@@ -24,6 +24,10 @@ START = '<!-- code-ledger:start -->'
 END = '<!-- code-ledger:end -->'
 TODAY = datetime.date.today()
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_counts import counts as site_counts  # noqa: E402  — مصدر واحد لأرقام الموقع
+
 
 def official_case(rows):
     """الحالة الرسمية للكود بتيجي من codes-meta.json، مش من نص الصفحة (٣١ ديسمبر ٢٠٢٦)."""
@@ -349,6 +353,7 @@ def inject(stores):
 
 
 def build_stats(counts):
+    counts.update({k: v for k, v in site_counts().items() if isinstance(v, int)})
     import json as _json
     try:
         _h = _json.load(open(os.path.join(ROOT, 'data', 'health.json'), encoding='utf-8'))
@@ -391,8 +396,10 @@ def build_stats(counts):
             body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/">الرئيسية</a> ← إحصائيات</p>'
                     '<h1>أرقام الموقع</h1><p class="lead">كل رقم هنا بيتحسب من بيانات الموقع نفسها وقت البناء، مش مكتوب بالإيد.</p></div></section>'
                     '<div class="wrap narrow"><dl class="facts">'
-                    '<div><dt>صفحات متاجر وخدمات على الموقع</dt><dd>%s</dd><p class="st-note">منها صفحتين فنادق مكة والمدينة</p></div>'
-                    '<div><dt>متاجر بعد دمج فروع البلد</dt><dd>%s</dd></div>'
+                    '<div><dt>صفحات متاجر أساسية</dt><dd>%s</dd><p class="st-note">منها أمازون الإمارات — صفحة أساسية مش فرع</p></div>'
+                    '<div><dt>صفحات فروع بلد</dt><dd>%s</dd><p class="st-note">ممزورلد البحرين والكويت وعمان وقطر · نمشي السعودية والإمارات · ماماز الإمارات · نون السعودية ومصر · باي إيجيبت</p></div>'
+                    '<div><dt>صفحات فنادق</dt><dd>%s</dd><p class="st-note">مكة والمدينة — وصفحة «فنادق مكة والمدينة» دليل مش فندق، مش محسوبة</p></div>'
+                    '<div><dt>إجمالي صفحات المتاجر والفنادق</dt><dd>%s</dd></div>'
                     '<div><dt>متاجر عليها كود</dt><dd>%s</dd></div>'
                     '<div><dt>إجمالي الأكواد</dt><dd>%s</dd></div>'
                     '<div><dt>أكواد متحقق منها</dt><dd>%s</dd></div>'
@@ -403,13 +410,15 @@ def build_stats(counts):
                     '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
-                    % (n('stores_total'), n('stores_brands'), n('stores'), n('total'), n('verified'), n('carts'), n('expired'), ar_date(TODAY)))
+                    % (n('stores'), n('country_branches'), n('hotels'), n('pages_total'), n('stores'), n('total'), n('verified'), n('carts'), n('expired'), ar_date(TODAY)))
         else:
             body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/en/">Home</a> ← Statistics</p>'
                     '<h1>The site in numbers</h1><p class="lead">Every figure here is computed from the site data at build time, none of it is typed by hand.</p></div></section>'
                     '<div class="wrap narrow"><dl class="facts">'
-                    '<div><dt>Store and service pages on the site</dt><dd>%s</dd><p class="st-note">Including two Makkah and Madinah hotel pages</p></div>'
-                    '<div><dt>Stores after merging country branches</dt><dd>%s</dd></div>'
+                    '<div><dt>Core store pages</dt><dd>%s</dd><p class="st-note">Amazon UAE is a core page, not a country branch</p></div>'
+                    '<div><dt>Country branch pages</dt><dd>%s</dd><p class="st-note">Mumzworld Bahrain, Kuwait, Oman, Qatar · Namshi Saudi Arabia and UAE · Mamas &amp; Papas UAE · Noon Saudi Arabia and Egypt · Buy Egypt</p></div>'
+                    '<div><dt>Hotel pages</dt><dd>%s</dd><p class="st-note">Makkah and Madinah — the Makkah &amp; Madinah guide page is a guide, not a hotel, so it is not counted</p></div>'
+                    '<div><dt>Total store and hotel pages</dt><dd>%s</dd></div>'
                     '<div><dt>Stores with a code</dt><dd>%s</dd></div>'
                     '<div><dt>Total codes</dt><dd>%s</dd></div>'
                     '<div><dt>Verified codes</dt><dd>%s</dd></div>'
@@ -420,7 +429,7 @@ def build_stats(counts):
                     '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
-                    % (n('stores_total'), n('stores_brands'), n('stores'), n('total'), n('verified'), n('carts'), n('expired'), TODAY.isoformat()))
+                    % (n('stores'), n('country_branches'), n('hotels'), n('pages_total'), n('stores'), n('total'), n('verified'), n('carts'), n('expired'), TODAY.isoformat()))
         out = head + body + tail
         with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
             f.write(out)

@@ -34,6 +34,8 @@ python3 tools/add_subids.py
 echo "== prepublish check"
 python3 scripts/build/head_meta.py
 python3 scripts/build/counts.py
+# بوابة: أرقام /stats لازم تطابق كروت /all-stores (مصدر واحد: site_counts.py)
+python3 scripts/build/site_counts.py > /dev/null || { echo 'FAIL: أرقام /stats مش مطابقة لكروت /all-stores'; exit 1; }
 python3 scripts/build/csp.py
 python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
