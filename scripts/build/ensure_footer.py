@@ -25,6 +25,23 @@ def social_row(src):
     return m.group(0) if m else None
 
 
+SM_AR = ('<div class="row"><a href="https://kouponat.pages.dev/sitemap">خريطة الموقع: كل الصفحات والمتاجر</a></div>')
+SM_EN = ('<div class="row"><a href="https://kouponat.pages.dev/en/sitemap">Sitemap: every page and store</a></div>')
+
+
+def sitemap_row(s, en):
+    """لينك خريطة الموقع في الفوتر على كل صفحة (main، ٢ يناير ٢٠٢٧)."""
+    fi = s.rfind('<footer')
+    foot = s[fi:] if fi > 0 else ''
+    if 'kouponat.pages.dev/sitemap' in foot or 'kouponat.pages.dev/en/sitemap' in foot:
+        return s, False
+    i = s.rfind('</footer>')
+    if i < 0:
+        return s, False
+    row = SM_EN if en else SM_AR
+    return s[:i] + row + s[i:], True
+
+
 def main():
     ar_f, en_f = footer(AR_SRC), footer(EN_SRC)
     ar_s, en_s = social_row(AR_SRC), social_row(EN_SRC)
@@ -50,7 +67,18 @@ def main():
                             '<footer class="site-foot">\n' + (en_s if en else ar_s), 1)
             f.write_text(s2, encoding="utf-8")
             fixed += 1
-    print("ensure-footer: %d صفحات اتضاف لها الفوتر، %d اتصلح فيها صف السوشيال" % (added, fixed))
+    sm = 0
+    for f in sorted(ROOT.glob("**/*.html")):
+        rel = str(f.relative_to(ROOT))
+        if rel in SKIP or rel.startswith(".git/"):
+            continue
+        s = f.read_text(encoding="utf-8")
+        en = rel.startswith("en/") or '<html lang="en"' in s[:200]
+        s2, did = sitemap_row(s, en)
+        if did:
+            f.write_text(s2, encoding="utf-8")
+            sm += 1
+    print("ensure-footer: %d صفحات اتضاف لها الفوتر، %d اتصلح فيها صف السوشيال، %d اتضاف لها لينك خريطة الموقع" % (added, fixed, sm))
 
 
 if __name__ == "__main__":
