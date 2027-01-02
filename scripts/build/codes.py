@@ -23,6 +23,7 @@ LEDGER = '/workspace/kouponat-internal/verification/VERIFICATION.md'
 START = '<!-- code-ledger:start -->'
 END = '<!-- code-ledger:end -->'
 TODAY = datetime.date.today()
+BRANCH_SLUGS = {'buy-egypt','mamas-and-papas-uae','mumzworld-bahrain','mumzworld-kuwait','mumzworld-oman','mumzworld-qatar','namshi-saudi','namshi-uae','noon-egypt','noon-saudi'}
 
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -182,7 +183,11 @@ def main():
             # ٢٩ ديسمبر ٢٠٢٦: الكود ممكن يتعرض بحروف صغيرة (CM6O) — المطابقة في السجل
             # وفي الـmeta بتتعمل بالحروف الكبيرة، والعرض بيفضل زي ما هو.
             m = M.get((slug, code)) or M.get((slug, code.upper())) or {}
-            if not m:
+            if not m and slug in BRANCH_SLUGS:
+                # ٢ يناير ٢٠٢٧ (main): صفحة الفرع تعرض دليل الفرع نفسه بس.
+                # كود متحقق في سلة الإمارات مش دليل على البحرين → «لسه مااتجربش في سلة البلد دي».
+                m = {}
+            if not m and slug not in BRANCH_SLUGS:
                 # ٢ يناير ٢٠٢٧: صفحات الدول بتستخدم slug مختلف (mumzworld-bahrain)
                 # والكود واحد في codes-meta — المطابقة بالكود نفسه، المصدر واحد.
                 _cand = [_rows[code.upper()] for _rows in META_BY_SLUG.values()
@@ -224,7 +229,7 @@ def main():
             # ٢ يناير ٢٠٢٧ (قاعدة main): شارة «متحقق في سلة» مش تطلعش لكود
             # من غير verified_on في codes-meta. الكود من البرنامج بس → «لسه مااتجربش».
             badge = ('cart' if (tested and ver) else
-                     'programme' if (m and not ver) else
+                     'programme' if (slug in BRANCH_SLUGS or (m and not ver)) else
                      'store' if ver else
                      'unverified')
             sc = score(bool(m), bool(ver), vdate, bool(note))
