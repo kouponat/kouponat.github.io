@@ -357,6 +357,9 @@ def build_stats(counts):
     counts.update({k: v for k, v in _sc.items() if isinstance(v, int)})
     # «إجمالي الأكواد» على الصفحة = الكود الفريد (main، ٢ يناير ٢٠٢٧)
     counts['total'] = _sc['unique_codes']
+    counts['verified'] = _sc['unique_verified']
+    counts['carts'] = _sc['unique_cart']
+    counts['expired'] = _sc['unique_expired']
     import json as _json
     try:
         _h = _json.load(open(os.path.join(ROOT, 'data', 'health.json'), encoding='utf-8'))

@@ -42,6 +42,20 @@ def counts():
         entries = []
     code_entries = len(entries)
     unique_codes = len({c.strip().lower() for c in entries if c and c.strip()})
+    # نفس المنطق للأسطر التانية: الكود الواحد بيتعدّ مرة، بأقوى شارة عنده.
+    rank = {'cart': 3, 'store': 2, 'programme': 1, 'unverified': 0}
+    best = {}
+    for st in rows:
+        for r in st.get('rows', []):
+            k = (r.get('code') or '').strip().lower()
+            if not k:
+                continue
+            cur = best.get(k)
+            if cur is None or rank.get(r.get('badge'), 0) > rank.get(cur.get('badge'), 0):
+                best[k] = r
+    u_verified = sum(1 for r in best.values() if r.get('badge') in ('cart', 'store'))
+    u_cart = sum(1 for r in best.values() if r.get('badge') == 'cart')
+    u_expired = sum(1 for r in best.values() if r.get('status') == 'expired')
     return {
         'stores': stores,
         'country_branches': len(branches),
@@ -51,6 +65,9 @@ def counts():
         'branches_list': branches,
         'single_country': SINGLE_COUNTRY,
         'code_entries': code_entries,
+        'unique_verified': u_verified,
+        'unique_cart': u_cart,
+        'unique_expired': u_expired,
         'unique_codes': unique_codes,
         'cards_match': cards == stores + hotels,
     }
@@ -61,3 +78,5 @@ if __name__ == '__main__':
     print(json.dumps(c, ensure_ascii=False, indent=1))
     assert c['cards_match'], 'كروت /all-stores مش مطابقة: %s' % c
     assert c['unique_codes'] <= c['code_entries'], 'الأكواد الفريدة أكتر من المدخلات: %s' % c
+    assert c['unique_verified'] <= c['unique_codes'], 'أكواد متحقق منها أكتر من الإجمالي: %s' % c
+    assert c['unique_cart'] <= c['unique_verified'], 'تجارب السلة أكتر من المتحقق: %s' % c
