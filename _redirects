@@ -129,3 +129,8 @@
 /contact-us/ /contact 301
 /en/privacy-policy-3 /en/privacy 301
 /en/contact-us /en/contact 301
+# نسخة الشرطة الأخيرة (Cloudflare بيخدم /path/ من /path/index.html)
+/privacy-policy-3/* /privacy 301
+/contact-us/* /contact 301
+/en/privacy-policy-3/* /en/privacy 301
+/en/contact-us/* /en/contact 301
