@@ -3560,12 +3560,12 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .st-card .st-plate img{height:38px}
 
 /* ===== سلايدر الرئيسية (٢ يناير ٢٠٢٧) — بادج HTML فوق الصور ===== */
-.hs{position:relative;display:none;width:100%;margin:0 auto;max-width:1400px;padding:0 12px}
+.hs{position:relative;display:block;width:100%;margin:0 auto;max-width:1400px;padding:0 12px}
 .hs-viewport{display:block;width:100%;overflow:hidden;border-radius:18px}
 .hs-track{display:flex;width:100%;transition:transform .45s ease;will-change:transform}
-.hs-slide{position:relative;flex:0 0 100%;container-type:inline-size;line-height:0}
-.hs-img{display:block;position:relative;z-index:1}
-.hs-img img{width:100%;height:auto;display:block}
+.hs-slide{position:relative;flex:0 0 100%;aspect-ratio:var(--ar,16/9);container-type:inline-size;line-height:0}
+.hs-img{position:absolute;inset:0;display:block;z-index:1}
+.hs-img img{width:100%;height:100%;display:block;object-fit:cover}
 .hs-badge{position:absolute;z-index:2;left:var(--l);bottom:var(--b);width:var(--w);height:var(--h);
   background:var(--bg);color:var(--fg);border:4px solid var(--bd);border-radius:22px;
   box-shadow:0 8px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:flex-start;
@@ -3593,6 +3593,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 @media (max-width:640px){
   .hs{padding:0 8px}
   .hs-viewport{border-radius:14px}
+  .hs-slide{aspect-ratio:var(--arm,1/1)}
   .hs-badge{left:var(--ml);bottom:var(--mb);width:var(--mw);height:var(--mh);border-width:3px;border-radius:20px;padding:2.6cqw}
   .hs-lbl{font-size:5.4cqw;padding-top:1.2cqw}
   .hs-code{font-size:5.37cqw;letter-spacing:1px;padding-top:2.2cqw}

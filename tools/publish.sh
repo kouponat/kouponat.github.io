@@ -44,7 +44,7 @@ python3 tools/guard_local.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 # المرآة (kouponat.github.io) تتبني مع كل نشر — ASOS اتساحت لأنها كانت منفصلة
-bash tools/build_gh_pages.sh || echo "WARN: mirror build failed"
+if [ "${SKIP_MIRROR:-0}" != "1" ]; then bash tools/build_gh_pages.sh || echo "WARN: mirror build failed"; else echo "mirror: skipped (SKIP_MIRROR=1)"; fi
 
 python3 scripts/build/ensure_footer.py || true
 # سطر الدول في الفوتر: قائمة واحدة موحّدة على كل الصفحات
