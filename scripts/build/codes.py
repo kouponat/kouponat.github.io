@@ -178,6 +178,17 @@ def main():
             # ٢٩ ديسمبر ٢٠٢٦: الكود ممكن يتعرض بحروف صغيرة (CM6O) — المطابقة في السجل
             # وفي الـmeta بتتعمل بالحروف الكبيرة، والعرض بيفضل زي ما هو.
             m = M.get((slug, code)) or M.get((slug, code.upper())) or {}
+            if not m:
+                # ٢ يناير ٢٠٢٧: صفحات الدول بتستخدم slug مختلف (mumzworld-bahrain)
+                # والكود واحد في codes-meta — المطابقة بالكود نفسه، المصدر واحد.
+                _cand = [_rows[code.upper()] for _rows in META_BY_SLUG.values()
+                         if code.upper() in _rows]
+                if _cand:
+                    # نفس الكود ممكن يتكرر على أكتر من slug (نون / نون السعودية).
+                    # الأولوية للدليل الأقوى: فيه verified_on، وبعده kind=cart.
+                    m = sorted(_cand, key=lambda c: (bool(c.get('verified_on')),
+                                                     c.get('kind') in ('cart', 'cashback')),
+                               reverse=True)[0]
             cells0 = L.get(code) or L.get(code.upper()) or []
             # ٢ يناير ٢٠٢٧ — مصدر واحد: verified_on وkind من codes-meta.json بس.
             # كان فيه fallback على VERIFICATION.md وخط زمني تاني، وده اللي خلّى
@@ -206,15 +217,18 @@ def main():
                     vdate = datetime.date.fromisoformat(ver)
                 except Exception:
                     vdate = None
-            badge = ('cart' if tested else
+            # ٢ يناير ٢٠٢٧ (قاعدة main): شارة «متحقق في سلة» مش تطلعش لكود
+            # من غير verified_on في codes-meta. الكود من البرنامج بس → «لسه مااتجربش».
+            badge = ('cart' if (tested and ver) else
+                     'programme' if (m and not ver) else
                      'store' if ver else
                      'unverified')
             sc = score(bool(m), bool(ver), vdate, bool(note))
             rows.append({'slug': slug, 'code': code, 'verified_on': ver, 'added_on': add,
                          'status': status, 'kind': kind or 'unknown', 'badge': badge,
-                         'score': sc if (m or note) else None, 'note': note,
+                         'score': (None if badge == 'programme' else sc) if (m or note) else None, 'note': note,
                          'expires': exp})
-        rows.sort(key=lambda r: ({'cart': 0, 'store': 1, 'unverified': 2}[r['badge']],
+        rows.sort(key=lambda r: ({'cart': 0, 'store': 1, 'programme': 2, 'unverified': 3}[r['badge']],
                                  r['status'] == 'expired', -(r['score'] or 0)))
         _m = next((v for v in META_BY_SLUG.get(slug, {}) .values()), {})
         stores.append({'slug': slug, 'rows': rows,
@@ -245,8 +259,10 @@ def main():
                         carts=carts, expired=expired)
 
 
-BADGE_AR = {'cart': 'متحقق في سلة حقيقية', 'store': 'من المتجر', 'unverified': 'غير متحقق'}
-BADGE_EN = {'cart': 'Verified in a real cart', 'store': 'From the store', 'unverified': 'Not verified'}
+BADGE_AR = {'cart': 'متحقق في سلة حقيقية', 'store': 'من المتجر', 'unverified': 'غير متحقق',
+            'programme': 'من برنامج المتجر — لسه مااتجربش'}
+BADGE_EN = {'cart': 'Verified in a real cart', 'store': 'From the store', 'unverified': 'Not verified',
+            'programme': 'From the store programme — not tested yet'}
 
 
 def badge_html(r, lang):
@@ -254,7 +270,8 @@ def badge_html(r, lang):
     if r['status'] == 'expired':
         lab = ('منتهي' if lang == 'ar' else 'Expired')
         return '<span class="cb cb-exp">%s · %s</span>' % (lab, r['verified_on'] or '')
-    cls = {'cart': 'cb-cart', 'store': 'cb-store', 'unverified': 'cb-none'}[r['badge']]
+    cls = {'cart': 'cb-cart', 'store': 'cb-store', 'unverified': 'cb-none',
+           'programme': 'cb-store'}[r['badge']]
     d = r['verified_on'] or ''
     return '<span class="cb %s">%s%s</span>' % (cls, lab, (' · ' + d) if d else '')
 
