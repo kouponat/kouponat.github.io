@@ -39,10 +39,6 @@
   "hash": "f2eb8345c8b5eca376e21709db12a48bf6cfc57adb27adfbd1bfd8e58c20b6fa",
   "lastmod": "2027-01-02T09:37:52+02:00"
  },
- "https://kouponat.pages.dev/all-stores": {
-  "hash": "2f5d0ce1aa8a3427a853f113b229ba6cf0b93d5cfde4a2666261f7daf51ce662",
-  "lastmod": "2027-01-02T09:37:52+02:00"
- },
  "https://kouponat.pages.dev/alnjmah": {
   "hash": "2a66e694c24ef95f3be204e63b429fbfe2c35d9804ad03bfaff6cf5aa60258be",
   "lastmod": "2027-01-02T09:37:52+02:00"
@@ -304,8 +300,8 @@
   "lastmod": "2027-01-02T09:37:52+02:00"
  },
  "https://kouponat.pages.dev/changelog": {
-  "hash": "c75f20bab34e185add2153ea771438c9d2be2621b7e57b474f4f3c328c722c5d",
-  "lastmod": "2027-01-02T14:43:33+02:00"
+  "hash": "56b585d7f1a079fb052c1b0d7f35f653e3eecbbd0d4993614c6f9aa853ad946a",
+  "lastmod": "2027-01-02T15:01:10+02:00"
  },
  "https://kouponat.pages.dev/clarks": {
   "hash": "d2eab434bba15e8b37cf35683eedc0a70e81f1bb903b4d92d620d6887cf498ff",
@@ -313,10 +309,6 @@
  },
  "https://kouponat.pages.dev/commission-disclosure": {
   "hash": "804f5d6e16e2c2ab93ac33f939fc6a96a7af7d37a1642483a1259f7c137ea64e",
-  "lastmod": "2027-01-02T09:37:52+02:00"
- },
- "https://kouponat.pages.dev/contact": {
-  "hash": "de72568d56201045b45ab4c55c207c87f288790f4730d1d31cf64691f0b90bcb",
   "lastmod": "2027-01-02T09:37:52+02:00"
  },
  "https://kouponat.pages.dev/dar-al-maratib": {
@@ -377,10 +369,6 @@
  },
  "https://kouponat.pages.dev/en/aliexpress": {
   "hash": "5c897f78cc295008231b93cf74bd22fe1845dfc78ad15caed762299065000084",
-  "lastmod": "2027-01-02T08:17:21+02:00"
- },
- "https://kouponat.pages.dev/en/all-stores": {
-  "hash": "37001abd9f11fc1ca8c83a659d0c038dbc157fff717eeed33f77a244ec637c43",
   "lastmod": "2027-01-02T08:17:21+02:00"
  },
  "https://kouponat.pages.dev/en/alnjmah": {
@@ -607,45 +595,21 @@
   "hash": "05703e32941e5b7aa6be427e371c36c46bce95437372e5e40eb0c2ad39ca9540",
   "lastmod": "2027-01-02T14:43:33+02:00"
  },
- "https://kouponat.pages.dev/en/category-baby": {
-  "hash": "5218f79f569e8bb95d22a9ee7d7ab48e89ec7d2e403ce96c8f80b2768f1bbe7f",
-  "lastmod": "2027-01-01T22:27:32+02:00"
- },
  "https://kouponat.pages.dev/en/category-beauty": {
   "hash": "e813d987e6f94c0dec781bd38205637839223d578b8565351bf7ba334a8dcd85",
   "lastmod": "2027-01-01T22:29:31+02:00"
  },
- "https://kouponat.pages.dev/en/category-dining": {
-  "hash": "6a65d8fa21622c12b8db3beb63fe46442a2201360cffc6e0264592ac88bfc665",
-  "lastmod": "2027-01-01T22:27:32+02:00"
- },
- "https://kouponat.pages.dev/en/category-electronics": {
-  "hash": "5376b3899734867055debda2ecceb3ec493e0408fa510cbfa08912d0fe0359e6",
-  "lastmod": "2027-01-01T23:51:04+02:00"
- },
  "https://kouponat.pages.dev/en/category-fashion": {
   "hash": "57bbfbde940b0cb8749b9021cc5b05da3ca04e36f09bbfce21a858212c94a8ec",
   "lastmod": "2027-01-02T04:18:51+02:00"
- },
- "https://kouponat.pages.dev/en/category-grocery": {
-  "hash": "b43983575324a9fe89f93e04fdbb4347042ec14c79d3da5c7b3fada6215eabc8",
-  "lastmod": "2027-01-01T22:29:31+02:00"
- },
- "https://kouponat.pages.dev/en/category-home": {
-  "hash": "95b4f17c97b658aab25a63a68a403e048c1e4ace8323b163513cf3ff3b2d8bc0",
-  "lastmod": "2027-01-01T23:51:04+02:00"
- },
- "https://kouponat.pages.dev/en/category-jewellery": {
-  "hash": "d744a302f6ea410faafd7495ce84f45fe3914e552d4b79a5bd600beb7a9fb61c",
-  "lastmod": "2027-01-01T22:27:32+02:00"
  },
  "https://kouponat.pages.dev/en/category-travel": {
   "hash": "f7c563577538f7430e60f6208f013249efb4dfe9b7ede799ecbdc2e187c9381d",
   "lastmod": "2027-01-02T04:47:47+02:00"
  },
  "https://kouponat.pages.dev/en/changelog": {
-  "hash": "388715cc95f84d3aa956957a56bd7dcc6c9d75b6f7e321c761743d02ebec40cb",
-  "lastmod": "2027-01-02T14:43:33+02:00"
+  "hash": "b00a2db6029ee2bafdf7181b786a5b840e24b49467d93d6d8f58615c8a8dfe7c",
+  "lastmod": "2027-01-02T15:01:10+02:00"
  },
  "https://kouponat.pages.dev/en/clarks": {
   "hash": "b54cf7b72de2802f38d3752ca19abf720f3d08ba9c152bf81e16e92a1f8da190",
@@ -654,10 +618,6 @@
  "https://kouponat.pages.dev/en/commission-disclosure": {
   "hash": "f2d45b3d4e1943a27227c8ce98e35383801d0574ab145908b8f2ca6d9142419f",
   "lastmod": "2027-01-01T22:27:32+02:00"
- },
- "https://kouponat.pages.dev/en/contact": {
-  "hash": "b6d004c6fb8c9d50835bcd99efcc98b311f24489f2a541c48f19e5377a1687e4",
-  "lastmod": "2027-01-01T22:29:31+02:00"
  },
  "https://kouponat.pages.dev/en/dar-al-maratib": {
   "hash": "7185a34df9faadb5dfff5ec9e7c28f47b56bf26edd32faa8fbdbbdcbc678dc11",
@@ -716,8 +676,8 @@
   "lastmod": "2027-01-01T22:27:32+02:00"
  },
  "https://kouponat.pages.dev/en/laafii": {
-  "hash": "6f5a3fb5f02648e6ab823c58174a5623fa5f0f9608e807e9ce81fd96998eff0a",
-  "lastmod": "2027-01-02T14:43:33+02:00"
+  "hash": "94ef9e7a65417c7e639c92513bd5558a12cbd31f7714bdbb9d60cb81ba0b609d",
+  "lastmod": "2027-01-02T15:01:10+02:00"
  },
  "https://kouponat.pages.dev/en/lg": {
   "hash": "4dc575b034d7761110f0cb0b9e0645daddefe26e4bf74ec2658fdd6d1ab58644",
@@ -860,20 +820,12 @@
   "lastmod": "2027-01-02T04:47:47+02:00"
  },
  "https://kouponat.pages.dev/en/sculora": {
-  "hash": "c975b03da70189d8aa9efcbcf0f9edb907beb428cff68c7c54b3754708625c73",
-  "lastmod": "2027-01-02T14:43:33+02:00"
- },
- "https://kouponat.pages.dev/en/search": {
-  "hash": "7008306feac25c23f8be42cbdfa0bb5240771e7254b74e06b8e441e393afbf30",
-  "lastmod": "2027-01-01T22:27:32+02:00"
+  "hash": "d3b4f34576b011ada2d4435076d4d2ec4f3c900d919fbf1293e3a9e0e76a777c",
+  "lastmod": "2027-01-02T15:01:10+02:00"
  },
  "https://kouponat.pages.dev/en/shipping-gulf": {
   "hash": "2846edbb268a9cc02882099f8491b9380f8616f29ac9514418841f1a5792b3b0",
   "lastmod": "2027-01-02T01:01:17+02:00"
- },
- "https://kouponat.pages.dev/en/sitemap": {
-  "hash": "1b47e3678c967de19320a38996e79ba5d835356126a8a724a0deac19ab769758",
-  "lastmod": "2027-01-02T04:47:47+02:00"
  },
  "https://kouponat.pages.dev/en/smart-hub": {
   "hash": "ff5339cbf80620e61884e8e4d496c9f6553c2a5f5d56716a284bbb8f52d74ed7",
@@ -1119,16 +1071,8 @@
   "hash": "60da857892ad77ce466784f9ed11e2d95ffde6933f1aad07fd1f6acd2f5807f6",
   "lastmod": "2027-01-02T12:46:14+02:00"
  },
- "https://kouponat.pages.dev/search": {
-  "hash": "c0c2d14f74b6d171bf638bfd97bdab0471025b7451fde6f3d4bacf19750a07b0",
-  "lastmod": "2027-01-01T22:27:32+02:00"
- },
  "https://kouponat.pages.dev/shipping-gulf": {
   "hash": "e6fd81b1bcf69e7f4df05f4e5b814350c28515d824448ad32e1bce5941cb4198",
-  "lastmod": "2027-01-02T09:37:52+02:00"
- },
- "https://kouponat.pages.dev/sitemap": {
-  "hash": "087f456fe6b552f50e1d0f664073bff677dc6ca4aea05e199663b12d4c5d0b3a",
   "lastmod": "2027-01-02T09:37:52+02:00"
  },
  "https://kouponat.pages.dev/smart-hub": {
