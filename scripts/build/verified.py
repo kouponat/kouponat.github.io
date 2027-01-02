@@ -23,6 +23,24 @@ WINDOW_DAYS = 7
 # أكواد اتشالت من الموقع بقرار، فمش بتظهر في الصفحات المولّدة حتى لو ليها سطر ناجح
 EXCLUDE = {}  # C5M18 اتأكد إنه مسجّل على حساب كودماب (٢٧ ديسمبر) — مفيش استثناءات دلوقتي
 
+CODES_META = {}
+try:
+    _cm = json.load(open(os.path.join(ROOT, 'data', 'codes-meta.json'), encoding='utf-8'))
+    CODES_META = {c['code']: c for c in (_cm.get('codes') or [])}
+except Exception:
+    CODES_META = {}
+
+CURRENCIES = [('ج.م', 'EGP'), ('ر.س', 'SAR'), ('د.إ', 'AED'), ('د.ك', 'KWD'),
+              ('ر.ع', 'OMR'), ('د.ب', 'BHD'), ('ر.ق', 'QAR'), ('ريال', 'SAR'),
+              ('درهم', 'AED'), ('دينار', 'KWD'), ('جنيه', 'EGP')]
+
+
+def currency_of(text):
+    for tok, iso in CURRENCIES:
+        if tok in (text or ''):
+            return iso
+    return None
+
 AR_D = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 AR_R = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5,
@@ -142,6 +160,11 @@ def build(today):
         r.update(pg)
         if not r.get('name_en') or re.search(r'[\u0600-\u06FF]', r.get('name_en') or ''):
             r['name_en'] = ' '.join(w.capitalize() for w in pg['path'].strip('/').split('-'))
+        m = CODES_META.get(code, {})
+        r['kind'] = m.get('kind') or 'cart'
+        cap = m.get('cap')
+        r['cap'] = cap
+        r['currency'] = currency_of(page_terms(pg['path'])[0]) if cap is not None else None
         r['iso'] = r['date'].isoformat()
         r['date_ar'] = '%s %s %s' % (ar_num(r['date'].day), AR_MONTH[r['date'].month], ar_num(r['date'].year))
         items.append(r)
