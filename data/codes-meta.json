@@ -15,12 +15,11 @@
   {
    "slug": "the-luxury-closet",
    "code": "WELCOME10",
-   "verified_on": null,
-   "kind": "store",
+   "verified_on": "2027-01-01",
+   "kind": "cart",
    "expires": null,
    "name_ar": "ذا لاكشري كلوزيت",
-   "name_en": "The Luxury Closet",
-   "note": "كود منشور من المتجر نفسه — مش متجرب في سلة عندنا"
+   "name_en": "The Luxury Closet"
   },
   {
    "slug": "mumzworld",
@@ -190,7 +189,9 @@
    "name_ar": "عسل عزران",
    "name_en": "Azran Honey",
    "cap": 100.0,
-   "badge": "cart"
+   "badge": "cart",
+   "requires_login": true,
+   "once_per_customer": true
   },
   {
    "slug": "eseven-store",
