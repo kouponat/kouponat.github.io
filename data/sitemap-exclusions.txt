@@ -1,0 +1,17 @@
+# صفحات مستثناة من سايتماب.xml بقرار (main، ٢ يناير ٢٠٢٧)
+# صفحات وظيفية مش محتاجة فهرسة
+search.html
+en/search.html
+sitemap.html
+en/sitemap.html
+contact.html
+en/contact.html
+# صفحات رقيقة مؤقتًا لحد ما تتوسّع فوق ٤٠٠ كلمة
+all-stores.html
+en/all-stores.html
+en/category-baby.html
+en/category-dining.html
+en/category-electronics.html
+en/category-grocery.html
+en/category-home.html
+en/category-jewellery.html

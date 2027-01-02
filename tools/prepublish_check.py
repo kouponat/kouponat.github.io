@@ -365,7 +365,13 @@ def check_sitemap(rels, fetch):
         return
     locs = re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8"))
     listed = set(locs)
+    excl = set()
+    exf = ROOT / "data" / "sitemap-exclusions.txt"
+    if exf.exists():
+        excl = {l.strip() for l in exf.read_text(encoding="utf-8").split("\n") if l.strip() and not l.strip().startswith("#")}
     for rel in rels:
+        if rel in excl:
+            continue
         u = page_url(rel)
         if u not in listed:
             # ٢٩ ديسمبر ٢٠٢٦ — صفحة noindex مبتتحطش في السايتماب أصلًا (زي /stats).
@@ -927,8 +933,46 @@ def check_dead_codes(rels):
                 add("FAIL", "28 dead codes", "data/" + name,
                     'offer "%s" carries code "%s" not in codes-meta.json' % (o.get("id"), c))
                 bad += 1
+    # أكواد متقاعدة: ذكرها ممنوع في أي حتة في الصفحة (متن، ميتا، سكيما، كابشن فيديو)
+    ret_path = ROOT / "data" / "retired-codes.json"
+    if ret_path.exists():
+        retired = [c["code"] for c in _json.loads(ret_path.read_text(encoding="utf-8")).get("codes", []) if c.get("code")]
+        for rel in rels:
+            src = read(rel)
+            for rc in retired:
+                if re.search(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(rc), src):
+                    add("FAIL", "28 dead codes", rel, "بيذكر كود متقاعد %s" % rc)
+                    bad += 1
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
+
+def check_video_safety(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): أي فيلم على الموقع لازم يشاور على kouponat.pages.dev
+    وكود منشور فعلًا. الفيلم اللي على شاشته الدومين القديم أو كود متقاعد = FAIL."""
+    import json as _json
+    ret_path = ROOT / "data" / "retired-codes.json"
+    retired = []
+    if ret_path.exists():
+        retired = [c["code"] for c in _json.loads(ret_path.read_text(encoding="utf-8")).get("codes", []) if c.get("code")]
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        for m in re.finditer(r'<iframe[^>]+src="([^"]+)"', s):
+            if "kouponat.github.io" in m.group(1):
+                add("FAIL", "29 video host", rel, "iframe على الدومين القديم: %s" % m.group(1)[:80])
+                bad += 1
+        for m in re.finditer(r'<(?:video|source)[^>]+src="([^"]+)"', s):
+            if "kouponat.github.io" in m.group(1):
+                add("FAIL", "29 video host", rel, "فيديو على الدومين القديم: %s" % m.group(1)[:80])
+                bad += 1
+        # كود متقاعد في كابشن أو عنوان فيديو
+        for m in re.finditer(r'(?:class="(?:vid-cap|lv-btn|cl-note)"[^>]*>|data-title=")([^"<]{0,200})', s):
+            for rc in retired:
+                if re.search(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(rc), m.group(1)):
+                    add("FAIL", "29 video host", rel, "كابشن فيديو بيذكر كود متقاعد %s" % rc)
+                    bad += 1
+    if not bad:
+        add("PASS", "29 video host", "site", "every video points at pages.dev and no retired code")
 
 def check_descriptions(rels):
     """قاعدة ٢٨ ديسمبر ٢٠٢٦: وصف الميتا لازم يكون جملة كاملة تنتهي بعلامة وقف،
@@ -1662,6 +1706,7 @@ def main():
         ("26", lambda: check_video_range(rels, fetcher)),
         ("27", lambda: check_block_ownership(rels)),
         ("28", lambda: check_dead_codes(rels)),
+        ("29", lambda: check_video_safety(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
