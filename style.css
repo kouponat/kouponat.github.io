@@ -3563,21 +3563,21 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .hs{position:relative;display:block;width:100%;margin:0 auto;max-width:1400px;padding:0 12px}
 .hs-viewport{display:block;width:100%;overflow:hidden;border-radius:18px}
 .hs-track{display:flex;width:100%;transition:transform .45s ease;will-change:transform}
-.hs-slide{position:relative;flex:0 0 100%;container-type:inline-size;line-height:0}
-.hs-img{display:block;position:relative;z-index:1}
-.hs-img img{width:100%;height:auto;display:block}
+.hs-slide{position:relative;flex:0 0 100%;aspect-ratio:var(--ar,16/9);container-type:inline-size;line-height:0}
+.hs-img{position:absolute;inset:0;display:block;z-index:1}
+.hs-img img{width:100%;height:100%;display:block;object-fit:cover}
 .hs-badge{position:absolute;z-index:2;left:var(--l);bottom:var(--b);width:var(--w);height:var(--h);
   background:var(--bg);color:var(--fg);border:4px solid var(--bd);border-radius:22px;
   box-shadow:0 8px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:flex-start;
-  padding:1.04cqw;text-decoration:none;line-height:1.1;overflow:hidden;cursor:pointer}
-.hs-lbl{font-family:'Noto Kufi Arabic',system-ui,sans-serif;font-weight:700;font-size:1.77cqw;
-  opacity:.88;padding-top:.73cqw}
+  padding:max(8px,1.2cqw) max(8px,1.04cqw);text-decoration:none;line-height:1.05;overflow:hidden;cursor:pointer;justify-content:center;gap:.5cqw}
+.hs-lbl{font-family:'Noto Kufi Arabic',system-ui,sans-serif;font-weight:700;font-size:1.5cqw;line-height:1.15;
+  opacity:.88;padding-top:0}
 .hs-code{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:800;
-  font-size:3.33cqw;letter-spacing:2px;text-align:center;padding-top:2.4cqw}
+  font-size:2.6cqw;line-height:1;letter-spacing:1.5px;text-align:center;padding-top:0}
 .hs-big{font-family:'Noto Kufi Arabic',system-ui,sans-serif;font-weight:800;font-size:3.33cqw;
-  display:flex;align-items:center;justify-content:center;gap:1.2cqw;padding-top:2.4cqw}
+  display:flex;align-items:center;justify-content:center;gap:1.2cqw;padding-top:0;line-height:1.1}
 .hs-arrow{width:2.7cqw;height:auto;flex:0 0 auto}
-.hs-copy{position:absolute;top:1.04cqw;right:1.04cqw;width:1.56cqw;height:1.56cqw;opacity:.9}
+.hs-copy{position:absolute;top:.85cqw;left:.85cqw;right:auto;width:1.4cqw;height:1.4cqw;opacity:.85}
 .hs-badge:focus-visible{outline:3px solid #111;outline-offset:3px}
 .hs-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;
   border:0;background:rgba(15,23,42,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
@@ -3593,6 +3593,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 @media (max-width:640px){
   .hs{padding:0 8px}
   .hs-viewport{border-radius:14px}
+  .hs-slide{aspect-ratio:var(--arm,1/1)}
   .hs-badge{left:var(--ml);bottom:var(--mb);width:var(--mw);height:var(--mh);border-width:3px;border-radius:20px;padding:2.6cqw}
   .hs-lbl{font-size:5.4cqw;padding-top:1.2cqw}
   .hs-code{font-size:5.37cqw;letter-spacing:1px;padding-top:2.2cqw}
@@ -3601,4 +3602,37 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   .hs-copy{width:5cqw;height:5cqw;top:2.6cqw;right:2.6cqw}
   .hs-nav{width:34px;height:34px;font-size:20px}
   .hs-prev{left:6px}.hs-next{right:6px}
+}
+
+/* سلايدر: مواضع البادج لكل سلايد — من badge-spec (٢ يناير ٢٠٢٧) */
+#heroSlider .hs-slide[data-slide="01"] .hs-badge{left:5%;bottom:2.2%;width:29.2%;height:15.9%;background:#F9D915;color:#000;border-color:#000}
+#heroSlider .hs-slide[data-slide="02"] .hs-badge{left:5%;bottom:7.2%;width:29.2%;height:15.9%;background:#14356B;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="03"] .hs-badge{left:5.7%;bottom:3.3%;width:29.2%;height:15.9%;background:#E6007E;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="04"] .hs-badge{left:6.8%;bottom:37.8%;width:29.2%;height:15.9%;background:#000;color:#FFF;border-color:#FF9900}
+#heroSlider .hs-slide[data-slide="05"] .hs-badge{left:5%;bottom:3.0%;width:26.8%;height:14.6%;background:#FF7700;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="06"] .hs-badge{left:5%;bottom:2.2%;width:29.2%;height:15.9%;background:#E50010;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="07"] .hs-badge{left:5%;bottom:2.2%;width:29.2%;height:15.9%;background:#000;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="08"] .hs-badge{left:5%;bottom:1.1%;width:26.8%;height:14.6%;background:#4A2F23;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="09"] .hs-badge{left:65.8%;bottom:2.2%;width:29.2%;height:15.9%;background:#8B6F4E;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="10"] .hs-badge{left:18.6%;bottom:37.4%;width:21.0%;height:11.5%;background:#FFFFFF;color:#1F4E9C;border-color:#1F4E9C}
+@media (max-width:640px){
+  #heroSlider .hs-slide[data-slide="01"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="02"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="03"] .hs-badge{left:3.7%;bottom:3.5%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="04"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="05"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="06"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="07"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="08"] .hs-badge{left:3.7%;bottom:4.6%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="09"] .hs-badge{left:3.7%;bottom:1.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="10"] .hs-badge{left:23.1%;bottom:40.0%;width:53.7%;height:10.0%}
+}
+/* سلايد ١٠ (أجودا): البادج أصغر — خط أصغر لحد ما يدخل مع مساحة ٣٥px */
+#heroSlider .hs-slide[data-slide="10"] .hs-lbl{font-size:1.0cqw}
+#heroSlider .hs-slide[data-slide="10"] .hs-big{font-size:1.7cqw;gap:.6cqw}
+#heroSlider .hs-slide[data-slide="10"] .hs-arrow{width:1.4cqw}
+@media (max-width:640px){
+  #heroSlider .hs-slide[data-slide="10"] .hs-lbl{font-size:4.2cqw}
+  #heroSlider .hs-slide[data-slide="10"] .hs-big{font-size:4.4cqw}
+  #heroSlider .hs-slide[data-slide="10"] .hs-arrow{width:6cqw}
 }
