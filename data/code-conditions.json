@@ -112,7 +112,11 @@
       "auto_applied": true
     },
     "mumzworld|MOTASUQ": {
-      "max_discount": 40
+      "max_discount": 40,
+      "excluded_categories": [
+        "diapers"
+      ],
+      "excluded_note": "الحفاضات مش مؤهلة — المتجر بيرد «The items in your cart aren't eligible»"
     }
   }
 }
