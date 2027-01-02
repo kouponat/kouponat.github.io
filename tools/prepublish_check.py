@@ -973,6 +973,31 @@ def check_dead_codes(rels):
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
 
+def check_sitemap_noindex(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): صفحة noindex ممنوعة تبقى في السايت ماب —
+    السايت ماب بيقول «فهرسني» وnoindex بيقول «متفحصنيش»، والنتيجة «تم الزحف ولم تُفهرس»."""
+    import xml.etree.ElementTree as _ET
+    sm = ROOT / "sitemap.xml"
+    if not sm.exists():
+        return
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    try:
+        locs = [u.find("s:loc", ns).text for u in _ET.parse(str(sm)).getroot().findall("s:url", ns)]
+    except Exception:
+        return
+    bad = 0
+    for loc in locs:
+        rel = loc.replace(BASE, "").strip("/") or "index"
+        for cand in (rel + ".html", rel + "/index.html", rel):
+            if (ROOT / cand).exists() and cand.endswith(".html"):
+                src = (ROOT / cand).read_text(encoding="utf-8", errors="ignore")[:4000]
+                if re.search(r'<meta name="robots" content="[^"]*noindex', src):
+                    add("FAIL", "39 sitemap noindex", cand, "صفحة noindex ومدرجة في sitemap.xml")
+                    bad += 1
+                break
+    if not bad:
+        add("PASS", "39 sitemap noindex", "site", "no noindex page is listed in the sitemap")
+
 def check_no_inline_style(rels):
     """قاعدة main (٢ يناير ٢٠٢٧): أي style= داخلي في أي صفحة = FAIL.
     السبب: CSP بيمنعه، وكل مخالفة بتبان في كونسول الزائر."""
@@ -2007,6 +2032,7 @@ def main():
         ("36", lambda: check_country_matches_target(rels)),
         ("37", lambda: check_store_name(rels)),
         ("38", lambda: check_no_inline_style(rels)),
+        ("39", lambda: check_sitemap_noindex(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
