@@ -996,13 +996,9 @@ def check_title_digits(rels):
             if re.search(r"[٠-٩]", m.group(1)):
                 add("FAIL", "40 title digits", rel, "أرقام هندية في %s" % tag)
                 bad += 1
-        xd = re.search(r'<link rel="alternate" hreflang="x-default" href="([^"]+)">', s)
-        canon = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', s)
-        if xd and canon and xd.group(1) != canon.group(1):
-            add("FAIL", "40 title digits", rel, "x-default بيشاور على %s بدل %s" % (xd.group(1), canon.group(1)))
-            bad += 1
+        # x-default بقى مشترك في الزوج (النسخة العربية) — الفحص التفصيلي في بوابة ٤٤
     if not bad:
-        add("PASS", "40 title digits", "site", "western digits in titles, x-default points at the page itself")
+        add("PASS", "40 title digits", "site", "western digits in titles, x-default handled by gate 44")
 
 def check_sitemap_noindex(rels):
     """قاعدة main (٢ يناير ٢٠٢٧): صفحة noindex ممنوعة تبقى في السايت ماب —
@@ -1926,6 +1922,47 @@ def noindex_page(s):
     return re.search(r'<meta[^>]+name="robots"[^>]+noindex', s, re.I) is not None
 
 
+# ------------------------------------------- 44 x-default مشترك في الزوج
+def check_xdefault(rels):
+    """x-default واحد مشترك للزوج (main، ٢ يناير ٢٠٢٧).
+
+    القاعدة: كل صفحة في المجموعة تعلن نفس قيم hreflang بالظبط. فالـx-default
+    في /X و/en/X لازم يكون النسخة العربية /X. الصفحة اللي ملهاش توأم عربي
+    بتعلن نفسها. وأي اختلاف بين العربي والإنجليزي = FAIL.
+    """
+    ar_pages = {rel[:-5] for rel in rels if rel.endswith(".html") and not rel.startswith("en/")}
+    for rel in rels:
+        if not rel.endswith(".html"):
+            continue
+        s = read(rel)
+        slug = rel[:-5]
+        ar = slug[3:] if slug.startswith("en/") else slug
+        cm = re.search(r'<link rel="canonical" href="([^"]+)"', s)
+        if not cm:
+            continue
+        want = "%s/%s" % (BASE, ar) if ar in ar_pages else cm.group(1)
+        for _lang, _href in re.findall(r'<link rel="alternate" hreflang="([a-z-]+)" href="([^"]*)"', s):
+            if not _href.startswith(BASE):
+                add("FAIL", "44 x-default", rel, "hreflang %s مكتوب غلط: %s" % (_lang, _href[:50]))
+        xs = re.findall(r'<link rel="alternate" hreflang="x-default" href="([^"]+)"', s)
+        if not xs:
+            if noindex_page(s):
+                continue
+            add("FAIL", "44 x-default", rel, "مفيش x-default")
+            continue
+        if len(set(xs)) > 1:
+            add("FAIL", "44 x-default", rel, "أكتر من x-default في نفس الصفحة")
+        if xs[0] != want:
+            add("FAIL", "44 x-default", rel, "x-default = %s والمفروض %s" % (xs[0], want))
+        # العربي والإنجليزي لازم يعلنوا نفس قيم hreflang بالظبط
+        if slug.startswith("en/") and ar in ar_pages:
+            pair = read(ar + ".html")
+            mine = set(re.findall(r'<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)"', s))
+            theirs = set(re.findall(r'<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)"', pair))
+            if mine != theirs:
+                add("FAIL", "44 x-default", rel, "hreflang مختلف عن النسخة العربية: %s" % (sorted(mine ^ theirs),))
+
+
 def check_cta_destinations(rels):
     """٢ يناير ٢٠٢٧ (main): زر الشراء لازم وجهته النهائية ترجع 200 وتفتح المتجر."""
     path = _data_file("link-health.json")
@@ -2171,6 +2208,7 @@ def main():
 
     check_stale_year(rels)
     check_internal_linking(rels)
+    check_xdefault(rels)
     check_cta_destinations(rels)
     check_stats_numbers(rels)
     check_unbuyable_stores(rels)

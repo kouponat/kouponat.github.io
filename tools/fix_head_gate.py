@@ -1,21 +1,34 @@
 #!/usr/bin/env python3
-"""توحيد رأس الصفحة قبل البوابة (قاعدة ٤٠، main ٢ يناير ٢٠٢٧).
-
-المولّدات (counts · verified · updates · المقالات) بترمي أرقام هندية جوه
-<title> والوصف، وبتنسى x-default على صفحات إنجليزي. البوابة بترفض الاتنين،
-فالتصحيح لازم يكون خطوة في البايبلاين — مش تعديل بإيد بيتمسح في أول بناء.
+"""توحيد رأس الصفحة قبل البوابة (قاعدة ٤٠/٤٤، main ٢ يناير ٢٠٢٧).
 
 ١) أي رقم هندي في <title> أو <meta name="description"> بيتحوّل لغربي.
-٢) hreflang="x-default" على أي صفحة بيشاور على الكنونيكال بتاعها نفسه.
+٢) hreflang="x-default" واحد مشترك في الزوج: النسخة العربية (/X) في العربي
+   والإنجليزي، والصفحة اللي ملهاش توأم عربي بتعلن نفسها. (قرار main، ٢ يناير
+   ٢٠٢٧: «كل صفحة في المجموعة تعلن نفس قيم hreflang بالظبط».)
 """
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+BASE = "https://kouponat.pages.dev"
 AR2LAT = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
 
+def ar_twins():
+    """مسارات الصفحات العربية الموجودة فعلًا (بدون en/)."""
+    out = set()
+    for f in ROOT.glob("*.html"):
+        out.add(f.stem)
+    for f in ROOT.glob("**/*.html"):
+        rel = str(f.relative_to(ROOT))
+        if rel.startswith("en/") or rel.startswith(".git/"):
+            continue
+        out.add(rel[:-5])
+    return out
+
+
 def main():
+    twins = ar_twins()
     fixed_digits = fixed_x = 0
     for f in sorted(ROOT.glob("**/*.html")):
         rel = str(f.relative_to(ROOT))
@@ -36,8 +49,16 @@ def main():
         cm = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         if cm:
             canon = cm.group(1)
-            def _fix(mm):
-                return mm.group(0) if mm.group(1) == canon else '<link rel="alternate" hreflang="x-default" href="%s"' % canon
+            slug = rel[:-5]
+            if slug.startswith("en/"):
+                ar_slug = slug[3:]
+            else:
+                ar_slug = slug
+            target = "%s/%s" % (BASE, ar_slug) if ar_slug in twins else canon
+
+            def _fix(mm, target=target):
+                return mm.group(0) if mm.group(1) == target else '<link rel="alternate" hreflang="x-default" href="%s"' % target
+
             s2 = re.sub(r'<link rel="alternate" hreflang="x-default" href="([^"]+)"', _fix, s)
             if s2 != s:
                 s = s2
