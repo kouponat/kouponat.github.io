@@ -3603,3 +3603,27 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   .hs-nav{width:34px;height:34px;font-size:20px}
   .hs-prev{left:6px}.hs-next{right:6px}
 }
+
+/* سلايدر: مواضع البادج لكل سلايد — من badge-spec (٢ يناير ٢٠٢٧) */
+#heroSlider .hs-slide[data-slide="01"] .hs-badge{left:5%;bottom:2.2%;width:29.2%;height:15.9%;background:#F9D915;color:#000;border-color:#000}
+#heroSlider .hs-slide[data-slide="02"] .hs-badge{left:5%;bottom:7.2%;width:29.2%;height:15.9%;background:#14356B;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="03"] .hs-badge{left:5.7%;bottom:3.3%;width:29.2%;height:15.9%;background:#E6007E;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="04"] .hs-badge{left:6.8%;bottom:37.8%;width:29.2%;height:15.9%;background:#000;color:#FFF;border-color:#FF9900}
+#heroSlider .hs-slide[data-slide="05"] .hs-badge{left:5%;bottom:3.0%;width:26.8%;height:14.6%;background:#FF7700;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="06"] .hs-badge{left:5%;bottom:2.2%;width:29.2%;height:15.9%;background:#E50010;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="07"] .hs-badge{left:5%;bottom:2.2%;width:29.2%;height:15.9%;background:#000;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="08"] .hs-badge{left:5%;bottom:1.1%;width:26.8%;height:14.6%;background:#4A2F23;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="09"] .hs-badge{left:65.8%;bottom:2.2%;width:29.2%;height:15.9%;background:#8B6F4E;color:#FFF;border-color:#FFF}
+#heroSlider .hs-slide[data-slide="10"] .hs-badge{left:18.6%;bottom:37.4%;width:21.0%;height:11.5%;background:#FFFFFF;color:#1F4E9C;border-color:#1F4E9C}
+@media (max-width:640px){
+  #heroSlider .hs-slide[data-slide="01"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="02"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="03"] .hs-badge{left:3.7%;bottom:3.5%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="04"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="05"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="06"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="07"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="08"] .hs-badge{left:3.7%;bottom:4.6%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="09"] .hs-badge{left:3.7%;bottom:1.7%;width:92.6%;height:13.9%}
+  #heroSlider .hs-slide[data-slide="10"] .hs-badge{left:23.1%;bottom:40.0%;width:53.7%;height:10.0%}
+}
