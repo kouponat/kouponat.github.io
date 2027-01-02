@@ -31,6 +31,10 @@ echo "== language switch on every page (زر اللغة يوري اللغة ال
 python3 tools/add_lang_switch.py
 python3 tools/fix_lang_switch.py
 
+# خانة الفيلم: أي فيلم جديد اتحط له id في data/film-slots.json واتأكد إنه حي،
+# الـembed بيتحط أوتوماتيك في نفس البناء (main، ٢ يناير ٢٠٢٧).
+python3 tools/attach_films.py
+
 python3 tools/add_subids.py
 
 echo "== prepublish check"

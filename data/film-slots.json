@@ -1,0 +1,24 @@
+{
+  "note": "خانة كل مقال للفيلم الجديد. youtube_id فاضي = الفيلم لسه ما اتنشرش. tools/attach_films.py بيحط الـembed أوتوماتيك أول ما الـid يتحط ويتأكد إنه حي (oembed 200) — نفس يوم النشر (main، ٢ يناير ٢٠٢٧).",
+  "slots": [
+    {"slug": "sculora", "film": "سكولورا v4", "youtube_id": null, "replaces": "I4xeL1tmibI"},
+    {"slug": "bellora", "film": "بيلورا v7", "youtube_id": null, "replaces": "XzCGvN2yJjE"},
+    {"slug": "metro-brazil-code-checkout", "film": "مترو برازيل v6", "youtube_id": null, "replaces": null},
+    {"slug": "qasralawani", "film": "قصر الاواني v11", "youtube_id": null, "replaces": "S3uGGknwtdY"},
+    {"slug": "reebok", "film": "ريبوك (لما يتقرر)", "youtube_id": null, "replaces": null},
+    {"slug": "miniso", "film": "ميني سو الجديد (٦ يناير)", "youtube_id": null, "replaces": null},
+    {"slug": "alnjmah", "film": "عبايات النجمة", "youtube_id": null, "replaces": null},
+    {"slug": "cafe-britt-cf25-cart-test", "film": "كوفي بريت", "youtube_id": null, "replaces": null},
+    {"slug": "lusha-five-percent-cart-test", "film": "لوشا", "youtube_id": null, "replaces": null},
+    {"slug": "mamas-and-papas-code-checkout", "film": "ماماز اند باباز", "youtube_id": null, "replaces": null},
+    {"slug": "natvita-discounted-items", "film": "ناتفيتا", "youtube_id": null, "replaces": null},
+    {"slug": "tfasel-stor", "film": "تفاصيل ستور", "youtube_id": null, "replaces": null},
+    {"slug": "zukhrf", "film": "زخرف", "youtube_id": null, "replaces": null},
+    {"slug": "kiwitaxi", "film": "كيوي تاكسي", "youtube_id": null, "replaces": null},
+    {"slug": "tiqets", "film": "تي كتس", "youtube_id": null, "replaces": null},
+    {"slug": "aliexpress-egypt-checklist", "film": "علي إكسبرس مصر", "youtube_id": null, "replaces": null},
+    {"slug": "buy-egypt-electronics", "film": "باي مصر إلكترونيات", "youtube_id": null, "replaces": null},
+    {"slug": "code-check-before-pay", "film": "إزاي تتأكد إن الكود شغال", "youtube_id": null, "replaces": null},
+    {"slug": "first-order", "film": "كود أول طلب", "youtube_id": null, "replaces": null}
+  ]
+}
