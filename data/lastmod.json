@@ -120,8 +120,8 @@
   "lastmod": "2027-01-02T09:37:52+02:00"
  },
  "https://kouponat.pages.dev/articles/first-order": {
-  "hash": "2f75261edd1347b168babbf296485ccb44f85199b32f07c2797530f0241b54fb",
-  "lastmod": "2027-01-02T14:30:38+02:00"
+  "hash": "21130f72d260d2a139df0df1ec26986b3800fb05d27514a55bbba221eade6a9c",
+  "lastmod": "2027-01-02T15:26:13+02:00"
  },
  "https://kouponat.pages.dev/articles/flat-foot-code-checkout": {
   "hash": "d02d3d9032757810d0e66b006ad57bd7de2dd4b2bfee61131a25bd6fc1a18933",
@@ -300,8 +300,8 @@
   "lastmod": "2027-01-02T09:37:52+02:00"
  },
  "https://kouponat.pages.dev/changelog": {
-  "hash": "38385b9d3f87da93eca826719976f588e79547dc4720b07ea0bc1c2022fe6987",
-  "lastmod": "2027-01-02T15:17:38+02:00"
+  "hash": "d0093c6386cbd400b812a18f1a1dbe1ac235fc5cec7266378fb56c6216d3bdd2",
+  "lastmod": "2027-01-02T15:26:13+02:00"
  },
  "https://kouponat.pages.dev/clarks": {
   "hash": "2a4bc4f8ff76d21a35ddb83af9b077885d336f671073ca951c92c823e43b1299",
@@ -452,8 +452,8 @@
   "lastmod": "2027-01-02T05:21:34+02:00"
  },
  "https://kouponat.pages.dev/en/articles/first-order": {
-  "hash": "33f4b912f4a9a928bff8b5f882f8be3affab27e7f7545e12965e7ca2eb6972ca",
-  "lastmod": "2027-01-02T15:17:38+02:00"
+  "hash": "83d107dec4b228cabac53e4bf63469b5024c31f1f160a2945e413aa6fb04f168",
+  "lastmod": "2027-01-02T15:26:13+02:00"
  },
  "https://kouponat.pages.dev/en/articles/flat-foot-code-checkout": {
   "hash": "d2b06964122626bbd178fb800d0923a6b438b45ca039b4630905f7505ceddcf6",
@@ -608,8 +608,8 @@
   "lastmod": "2027-01-02T04:47:47+02:00"
  },
  "https://kouponat.pages.dev/en/changelog": {
-  "hash": "18c35cc9b3217ff05910808dfab3d36df4eb5488fd1de43c94979d45a8e22a14",
-  "lastmod": "2027-01-02T15:17:38+02:00"
+  "hash": "f4bca4de56708a794c18dbdf9341b05da41ed8ed365f2e331af79fa311090a39",
+  "lastmod": "2027-01-02T15:26:13+02:00"
  },
  "https://kouponat.pages.dev/en/clarks": {
   "hash": "6614866df76be2975e9fad58599a3d5ac51a86e66319594b281a1348bd5416d3",
@@ -652,8 +652,8 @@
   "lastmod": "2027-01-02T15:17:38+02:00"
  },
  "https://kouponat.pages.dev/en/hm": {
-  "hash": "b3764c47cfa439ce58110a5c51be546783d7f2830a977ac93ac28a6ef7637906",
-  "lastmod": "2027-01-02T15:22:59+02:00"
+  "hash": "1e15c714e0c85c55cb30bb6a23d56cb67c87cee94b7972b52515156f34d92a77",
+  "lastmod": "2027-01-02T15:26:13+02:00"
  },
  "https://kouponat.pages.dev/en/istoria": {
   "hash": "c75aa03567ef25dcd8bb1f1594cfe0895fcfad84c32df5fe1c31243f2194254d",
@@ -864,16 +864,16 @@
   "lastmod": "2027-01-02T03:01:42+02:00"
  },
  "https://kouponat.pages.dev/en/updates": {
-  "hash": "d0c426e4eff2234f88fff486b00742ef8ac5b4d10fa9928177ac79ad5da64800",
-  "lastmod": "2027-01-02T15:17:38+02:00"
+  "hash": "0e78a029fce31dcb6448cf3ba6d034f3a2f4696fbcc5b9b100b1a92a68ad29fc",
+  "lastmod": "2027-01-02T15:26:13+02:00"
  },
  "https://kouponat.pages.dev/en/verification-policy": {
   "hash": "70757cab04c4708d90476a2909d628dc932663d900651d8ef926cb4ba813c905",
   "lastmod": "2027-01-01T22:27:32+02:00"
  },
  "https://kouponat.pages.dev/en/verified": {
-  "hash": "9cb0f32ae6f5ea2cab3b623c568d9923eb1c9a4313c8b25f3d027e54738609e8",
-  "lastmod": "2027-01-02T15:17:38+02:00"
+  "hash": "57f9c383d12fc0fdb9f04046f01fe144343abaa3dae0d0fd39fb5668da56d3a0",
+  "lastmod": "2027-01-02T15:26:13+02:00"
  },
  "https://kouponat.pages.dev/en/victorias-secret": {
   "hash": "a4b69de02e1d770debac29e73fcc90ba88a42aae29ded5435027506cdc5cf0df",
@@ -900,8 +900,8 @@
   "lastmod": "2027-01-02T12:46:14+02:00"
  },
  "https://kouponat.pages.dev/hm": {
-  "hash": "86efa3c178ce76fee73376a96a1de4782ecda0bce697b41650e8aa8a1f27cb9a",
-  "lastmod": "2027-01-02T15:22:59+02:00"
+  "hash": "6697d8ca5be44f059c0b0ac5a198385547a2ff0f7114d7c4c4b50282a45c532f",
+  "lastmod": "2027-01-02T15:26:13+02:00"
  },
  "https://kouponat.pages.dev/istoria": {
   "hash": "6558b92d05f986ceb007bfd7726b2297ebc9d918588acf594131ddab7d3fe533",
@@ -1112,8 +1112,8 @@
   "lastmod": "2027-01-02T09:37:52+02:00"
  },
  "https://kouponat.pages.dev/updates": {
-  "hash": "de61edd0e4b833b886fa56186c4fbb77a30b56762774b5ba659d13dc4429b47c",
-  "lastmod": "2027-01-02T15:11:52+02:00"
+  "hash": "dbe8954a331a8c048d0a030cad39c286eb5e146c0216fb8564cdd835235019ef",
+  "lastmod": "2027-01-02T15:26:13+02:00"
  },
  "https://kouponat.pages.dev/verification-policy": {
   "hash": "97541619ae98e418948a76a0e6cdcc59f476bd129666e24b56385b32a0f67c81",
