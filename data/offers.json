@@ -196,7 +196,7 @@
   },
   {
    "id": "reebok",
-   "layout": "photo",
+   "layout": "link",
    "name_ar": "ريبوك",
    "name_en": "REEBOK",
    "pct": "١٥٪",
@@ -205,7 +205,6 @@
    "disc_en": "automatic from the store — the code adds nothing on top",
    "pct_en": "15%",
    "cap_en": "off",
-   "code": "ADM77",
    "note_ar": "الإمارات · الخصم تلقائي · الكود اتجرب ٣١ ديسمبر",
    "note_en": "UAE · automatic discount · code tested 31 December",
    "country": "AE",
@@ -227,7 +226,12 @@
      "href": "https://kouponat.pages.dev/en/reebok",
      "text": "All the offer terms"
     }
-   ]
+   ],
+   "_layout_code": "photo",
+   "head_ar": "رابط شراء",
+   "head_en": "Shopping link",
+   "cta_ar": "افتح المتجر واشترِ",
+   "cta_en": "Open the store and shop"
   },
   {
    "id": "clarks",

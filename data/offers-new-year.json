@@ -47,16 +47,22 @@
   },
   {
    "id": "reebok",
-   "layout": "photo",
+   "layout": "link",
    "name_ar": "ريبوك",
    "name_en": "Reebok",
    "logo": "https://kouponat.pages.dev/img/lg/reebok-logo.png",
-   "code": "ADM77",
    "pct_ar": "١٥٪",
    "pct_en": "15%",
    "note_ar": "سلة حقيقية · ٣١ ديسمبر ٢٠٢٦",
    "note_en": "Real cart test · 31 Dec 2026",
-   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d1e8d7b5&chan=index-ar"
+   "open": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d1e8d7b5&chan=index-ar",
+   "_layout_code": "photo",
+   "head_ar": "رابط شراء",
+   "head_en": "Shopping link",
+   "disc_ar": "بدون كود خصم",
+   "disc_en": "no discount code",
+   "cta_ar": "افتح المتجر واشترِ",
+   "cta_en": "Open the store and shop"
   },
   {
    "id": "dkny",

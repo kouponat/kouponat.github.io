@@ -978,8 +978,8 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": "ADM77",
-   "verified_on": "2026-12-26",
+   "code": null,
+   "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
   {
