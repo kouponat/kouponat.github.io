@@ -2656,9 +2656,12 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .cf-note{text-align:center;font-size:13px;color:#5b6b7d;margin:6px 0 0}
 .st-card[hidden]{display:none}
 
-.lk-order{margin:12px 0 0;font-size:15px;line-height:1.7;color:#f2f6fa}
-.lk-order b{display:block;font-weight:700;color:#fff}
-.lk-order span{display:block;font-size:13px;color:#c3d0dd;margin-top:2px}
+.lk-order{--lko-fg:#1a2230;--lko-b:#0b1d33;--lko-span:#55637a;
+  margin:12px 0 0;font-size:15px;line-height:1.7;color:var(--lko-fg)}
+.lk-order b{display:block;font-weight:700;color:var(--lko-b)}
+.lk-order span{display:block;font-size:13px;color:var(--lko-span);margin-top:2px}
+/* الخلفية الغامقة بتقلب المتغيرات، مش بتتكتب لون ثابت تاني */
+.on-dark .lk-order,.lk-order.on-dark{--lko-fg:#f2f6fa;--lko-b:#fff;--lko-span:#c3d0dd}
 .rc-linkbtn{display:block;text-align:center;padding:10px 12px;margin-bottom:8px;border-radius:10px;border:1px solid rgba(16,32,54,.16);background:#fff;color:#1a2230;font-weight:700;font-size:14px;text-decoration:none}
 .rc-linkbtn:hover{background:#eef2f7}
 
@@ -2861,9 +2864,7 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .phero-store .logo-chip{background:#fff;border:1px solid rgba(15,25,40,.08);box-shadow:0 8px 18px -12px rgba(20,30,50,.55)}
 .phero-store .coupon{box-shadow:0 18px 36px -26px rgba(20,30,50,.5)}
 /* the two spots inside a store hero that were white-on-navy */
-.phero-store .lk-order{color:#33415a}
-.phero-store .lk-order b{color:#0b1d33}
-.phero-store .lk-order span{color:#55637a}
+.phero-store .lk-order{--lko-fg:#33415a;--lko-b:#0b1d33;--lko-span:#55637a}
 .phero-store .days-left{--dl-bg:#fff;--dl-fg:#0b1d33;--dl-bd:rgba(15,25,40,.18);background:#fff;border-color:rgba(15,25,40,.18);color:#0b1d33}
 /* ---------- the store's own products standing in the hero ----------
    Two or three cut-outs from the same catalogue shots the slider uses, bottom
