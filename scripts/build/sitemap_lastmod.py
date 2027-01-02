@@ -7,7 +7,7 @@
 يعني المحتوى ما اتغيّرش → lastmod القديم بيفضل. البصمة اتغيّرت أو الصفحة
 جديدة → النهاردة. الصفحة اتشالت → بتتشال من الملف.
 
-الملف: data/lastmod.json  ->  {"https://kouponat.pages.dev/x": {"hash": "...", "lastmod": "YYYY-MM-DD"}}
+الملف: data/lastmod.json  ->  {"https://kouponat.pages.dev/x": {"hash": "...", "lastmod": "YYYY-MM-DDTHH:MM:SS+02:00"}}
 
 الخريطتين (sitemap.xml وsitemap-plain.xml) بياخدوا lastmod من الملف ده،
 مش من وقت البيلد.
@@ -31,12 +31,33 @@ GIT_SCAN_LIMIT = 60          # أقصى عدد كوميتات بنبصّ فيه�
 
 
 def today():
-    return datetime.datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat()
+    """وقت التغيير بالكامل — تاريخ + ساعة، عشان القيم ما تبقاش كلها متطابقة."""
+    return datetime.datetime.now(ZoneInfo("Africa/Cairo")).isoformat(timespec="seconds")
+
+
+CHROME = (
+    (r"<!--\s*site-chrome:start\s*-->.*?<!--\s*site-chrome:end\s*-->", ""),
+    (r"<!--\s*store-blocks:start\s*-->.*?<!--\s*store-blocks:end\s*-->", ""),
+    (r"<footer\b.*?</footer>", ""),
+)
 
 
 def normalize(text):
-    """المحتوى من غير الحاجات اللي بتتغيّر في كل بيلد."""
+    """محتوى الصفحة نفسها، من غير الهيدر/الفوتر وبلوكات المتاجر.
+
+    تغيير في الفوتر أو الهيدر بيمس كل الصفحات — مش تغيير في محتوى الصفحة،
+    فمش المفروض يزوّد lastmod بتاعها.
+    """
     t = text
+    for pat, rep in CHROME:
+        t = re.sub(pat, rep, t, flags=re.S)
+    # الهيد: العنوان والوصف بس — ترتيب الوسوم وإضافة سكربت أو analytics مش تغيير محتوى
+    m = re.search(r"<head\b.*?</head>", t, flags=re.S)
+    if m:
+        title = re.search(r"<title>(.*?)</title>", m.group(0), flags=re.S)
+        desc = re.search(r'<meta\s+name="description"\s+content="(.*?)"', m.group(0), flags=re.S)
+        t = t[:m.start()] + "HEAD<%s|%s>" % ((title.group(1) if title else ""),
+                                             (desc.group(1) if desc else "")) + t[m.end():]
     t = re.sub(r"\?v=[0-9A-Za-z._-]+", "", t)                  # cache-bust
     t = re.sub(r'nonce="[^"]*"', "", t)                        # nonce
     t = re.sub(r"<!--[^>]*build[^>]*-->", "", t, flags=re.I)    # تعليقات البيلد
@@ -68,7 +89,7 @@ REBUILD_MARKERS = ("إعادة بناء", "cache-bust", "خريطة الموقع
 
 def git_content_date(rel, current_hash):
     """تاريخ آخر كوميت غيّر محتوى الملف فعلًا (بالبصمة، مش بتاريخ الملف)."""
-    log = git("log", "-%d" % GIT_SCAN_LIMIT, "--format=@@%H %cs %s", "--", rel)
+    log = git("log", "-%d" % GIT_SCAN_LIMIT, "--format=@@%H %cI %s", "--", rel)
     entries = []
     for line in log.splitlines():
         if not line.startswith("@@"):

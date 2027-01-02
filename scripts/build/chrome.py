@@ -104,10 +104,12 @@ def linkify_countries(cf, lang='ar'):
 LINKS_STRIP = {
     'ar': ('<div class="wrap"><p class="chrome-links">'
            '<a href="https://kouponat.pages.dev/verified">أكواد متحقق منها النهاردة</a>'
+           '<a href="https://kouponat.pages.dev/all-stores">كل المتاجر</a>'
            '<a href="https://kouponat.pages.dev/articles/first-order">كود أول طلب: ليه بيدي أكتر</a>'
            '</p></div>'),
     'en': ('<div class="wrap"><p class="chrome-links">'
            '<a href="https://kouponat.pages.dev/en/verified">Codes verified today</a>'
+           '<a href="https://kouponat.pages.dev/en/all-stores">All stores</a>'
            '<a href="https://kouponat.pages.dev/en/articles/first-order">First-order codes: why they give more</a>'
            '</p></div>'),
 }
@@ -204,6 +206,9 @@ def _put_before_footer(html, block):
     return html
 
 
+SRC_PARAM = '<script src="/src-param.js?v=1" defer></script>\n'
+
+
 def apply_page(rel, write=True):
     """يحقن المكوّن في صفحة واحدة. يرجّع True لو اتغيّرت."""
     html = read(rel)
@@ -214,10 +219,16 @@ def apply_page(rel, write=True):
     # تكرار القسم تاني قبل الفوتر.
     if rel not in ('index.html', 'en/index.html', 'index.html'):
         new = _put_before_footer(new, articles_html(lang, compact))
+    # ?src=yt / ?src=tt: سكربت خارجي (CSP بيمنع inline)
+    if '<script id="src-param">' in new:
+        new = re.sub(r'<script id="src-param">.*?</script>\n?', SRC_PARAM, new, flags=re.S)
+    if 'src-param.js' not in new:
+        m2 = re.search(r'</body>', new, re.I)
+        new = (new[:m2.start()] + SRC_PARAM + new[m2.start():]) if m2 else new + SRC_PARAM
     if 'app.js' not in new:
         # الشرائط محتاجة app.js (فلتر البلد، العدادات، السلايدر)
         m = re.search(r'</body>', new, re.I)
-        tag = '<script src="/app.js?v=0da7e088" defer></script>\n'
+        tag = '<script src="/app.js?v=f93ec5d8" defer></script>\n'
         new = (new[:m.start()] + tag + new[m.start():]) if m else new + tag
     if new == html:
         return False

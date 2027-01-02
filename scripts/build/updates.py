@@ -118,6 +118,13 @@ def patch_page(path, lang):
                  '<meta name="description" content="%s"' % d, new, count=1)
     new = re.sub(r'<meta property="og:description" content=".*?"',
                  '<meta property="og:description" content="%s"' % d, new, count=1)
+    # التواريخ مش سبب لكتابة الملف: لو المحتوى نفسه ما اتغيّرش، الصفحة بتفضل
+    # بتاريخها القديم بدل ما تاخد تاريخ البيلد (وده اللي كان بيولّد كوميت كل يوم).
+    def _undated(t):
+        t = re.sub(r'\d{4}-\d{2}-\d{2}', 'DATE', t)
+        return re.sub(r'[\u0660-\u0669]{4}-[\u0660-\u0669]{2}-[\u0660-\u0669]{2}', 'DATE', t)
+    if _undated(new) == _undated(h):
+        return False, n
     new = re.sub(r'"dateModified": "\d{4}-\d{2}-\d{2}"', '"dateModified": "%s"' % today.isoformat(), new)
     if new != h:
         p.write_text(new, encoding="utf-8")

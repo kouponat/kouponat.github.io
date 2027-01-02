@@ -41,6 +41,18 @@ MULTI_COUNTRY = {
 CURRENCIES = ('ريال', 'درهم', 'دينار', 'ريال قطري', 'SAR', 'AED', 'KWD', 'QAR', 'BHD', 'OMR')
 
 
+def _is_noindex(slug):
+    """صفحة مخفية (noindex) — متجر مفيهوش كود ولا لينك شراء، مش معروض في القوايم."""
+    for pth in (slug + '.html', 'en/' + slug + '.html'):
+        fp = ROOT / pth
+        try:
+            if fp.exists() and 'noindex' in fp.read_text(encoding='utf-8')[:3000]:
+                return True
+        except Exception:
+            pass
+    return False
+
+
 def check_cards(h, rel):
     """كارت متجر متعدد البلدان لازم يسمّي العملتين أو ما يسمّي عملة خالص."""
     out = []
@@ -85,6 +97,9 @@ def check_page(path):
         start = max(h.rfind('متاجر ', 0, end), h.rfind('Stores', 0, end), 0)
         cards = {c for c in re.findall(r'kouponat\.pages\.dev/([a-z0-9\-]+)"', h[start:end])
                  if c not in NAV and not c.startswith('category-')}
+        # ٢ يناير ٢٠٢٧: الصفحات المخفية (noindex — متجر مفيهوش كود ولا لينك شراء)
+        # مش لازم تكون في الـItemList، لأنها مش معروضة في القوايم أصلًا.
+        cards = {c for c in cards if not _is_noindex(c)}
         if cards - il:
             out.append("%s: ItemList ناقصة متاجر %s" % (rel, sorted(cards - il)))
         if il - cards:

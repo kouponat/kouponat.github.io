@@ -1,3 +1,7 @@
+/asos /category-fashion 301
+/asos.html /category-fashion 301
+/en/asos /en/category-fashion 301
+/en/asos.html /en/category-fashion 301
 /luxury-closet /the-luxury-closet 301
 /luxury-closet.html /the-luxury-closet 301
 /The-Luxury-Closet /the-luxury-closet 301
@@ -62,6 +66,10 @@
 /articles/khedab.html /sa 301
 /en/articles/khedab /en/sa 301
 /en/articles/khedab.html /en/sa 301
+/articles/metal-art /sa 301
+/articles/metal-art.html /sa 301
+/en/articles/metal-art /en/sa 301
+/en/articles/metal-art.html /en/sa 301
 /metal-art /sa 301
 /metal-art.html /sa 301
 /en/metal-art /en/sa 301
@@ -110,3 +118,7 @@
 /articles/sukon-code-checkout.html /articles 301
 /en/articles/sukon-code-checkout /en/articles 301
 /en/articles/sukon-code-checkout.html /en/articles 301
+/6th-street /aivi 301
+/6th-street.html /aivi 301
+/en/6th-street /en/aivi 301
+/en/6th-street.html /en/aivi 301

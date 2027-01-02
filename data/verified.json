@@ -1,7 +1,29 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "window_days": 7,
  "codes": [
+  {
+   "store": "كلاركس",
+   "code": "OM510",
+   "date": "2027-01-02",
+   "before": "مخفّض ١٩٥٫٠٠ + سعر كامل ٤٩٥٫٠٠ (إجمالي ٦٧٠٫٥٠)",
+   "after": "١٧٥٫٥٠ للمخفّض، والسعر الكامل ما اتغيّرش",
+   "diff": "١٩٫٥٠ (١٠٪ على المخفّض بس)",
+   "result": "ناجح — تصحيح مؤكد: OM510 = ١٠٪ على الأصناف المخفّضة بس، ومش بيشتغل على السعر الكامل، ولازم تشيل OM520 الأول (clarksstores.ae، متصفح نضيف، شيك أوت ضيف)",
+   "path": "/clarks",
+   "logo": "https://kouponat.pages.dev/img/clarks-logo.webp",
+   "logo_alt": "شعار كلاركس",
+   "w": "240",
+   "h": "80",
+   "title": "كود خصم كلاركس OM520 لعام ٢٠٢٧",
+   "name_en": "Clarks",
+   "logo_en": "https://kouponat.pages.dev/img/clarks-logo.webp",
+   "logo_alt_en": "Clarks logo",
+   "w_en": "240",
+   "h_en": "80",
+   "iso": "2027-01-02",
+   "date_ar": "٢ يناير ٢٠٢٧"
+  },
   {
    "store": "ايسيفن استور",
    "code": "CM6X",
@@ -22,7 +44,7 @@
    "w_en": "240",
    "h_en": "171",
    "iso": "2026-12-30",
-   "date_ar": "30 ديسمبر 2026"
+   "date_ar": "٣٠ ديسمبر ٢٠٢٦"
   },
   {
    "store": "سكولورا SCULORA",
@@ -44,7 +66,7 @@
    "w_en": "240",
    "h_en": "133",
    "iso": "2026-12-29",
-   "date_ar": "29 ديسمبر 2026"
+   "date_ar": "٢٩ ديسمبر ٢٠٢٦"
   },
   {
    "store": "ناتفيتا",
@@ -66,29 +88,7 @@
    "w_en": "240",
    "h_en": "80",
    "iso": "2026-12-28",
-   "date_ar": "28 ديسمبر 2026"
-  },
-  {
-   "store": "ميني سو",
-   "code": "CM6AO",
-   "date": "2026-12-28",
-   "before": "١١٥٫٦٥ ر.س (منتجات)",
-   "after": "١١٩٫٦٨ ر.س (إجمالي مع الضريبة ١٥٫٦٠)",
-   "diff": "١١٫٥٧ (١٠٫٠٪)",
-   "result": "ناجح — سلة ضيف ١٠ منتجات، وعكس الاختبار: شيل الكود رجّع الإجمالي ١٣٣٫٠٠ وكتابته تاني رجّعت الخصم",
-   "path": "/miniso",
-   "logo": "https://kouponat.pages.dev/img/miniso-logo.webp",
-   "logo_alt": "شعار ميني سو",
-   "w": "120",
-   "h": "40",
-   "title": "كود خصم ميني سو CM6AO لعام ٢٠٢٧",
-   "name_en": "Miniso",
-   "logo_en": "https://kouponat.pages.dev/img/miniso-logo.webp",
-   "logo_alt_en": "Miniso logo",
-   "w_en": "120",
-   "h_en": "40",
-   "iso": "2026-12-28",
-   "date_ar": "28 ديسمبر 2026"
+   "date_ar": "٢٨ ديسمبر ٢٠٢٦"
   },
   {
    "store": "عزران",
@@ -110,7 +110,7 @@
    "w_en": "240",
    "h_en": "251",
    "iso": "2026-12-27",
-   "date_ar": "27 ديسمبر 2026"
+   "date_ar": "٢٧ ديسمبر ٢٠٢٦"
   },
   {
    "store": "آيستوريا iStoria",
@@ -132,7 +132,7 @@
    "w_en": "140",
    "h_en": "144",
    "iso": "2026-12-27",
-   "date_ar": "27 ديسمبر 2026"
+   "date_ar": "٢٧ ديسمبر ٢٠٢٦"
   },
   {
    "store": "فلات فوت",
@@ -154,7 +154,7 @@
    "w_en": "240",
    "h_en": "80",
    "iso": "2026-12-27",
-   "date_ar": "27 ديسمبر 2026"
+   "date_ar": "٢٧ ديسمبر ٢٠٢٦"
   },
   {
    "store": "كلاركس",
@@ -176,29 +176,7 @@
    "w_en": "240",
    "h_en": "80",
    "iso": "2026-12-26",
-   "date_ar": "26 ديسمبر 2026"
-  },
-  {
-   "store": "كلاركس",
-   "code": "OM510",
-   "date": "2026-12-26",
-   "before": "١٩٥٫٠٠ د.إ",
-   "after": "١٧٥٫٥٠ د.إ",
-   "diff": "١٩٫٥٠ (١٠٫٠٪)",
-   "result": "ناجح — ١٠٪ على المنتجات المخفّضة (السيل). سلة ضيف",
-   "path": "/clarks",
-   "logo": "https://kouponat.pages.dev/img/clarks-logo.webp",
-   "logo_alt": "شعار كلاركس",
-   "w": "240",
-   "h": "80",
-   "title": "كود خصم كلاركس OM520 لعام ٢٠٢٧",
-   "name_en": "Clarks",
-   "logo_en": "https://kouponat.pages.dev/img/clarks-logo.webp",
-   "logo_alt_en": "Clarks logo",
-   "w_en": "240",
-   "h_en": "80",
-   "iso": "2026-12-26",
-   "date_ar": "26 ديسمبر 2026"
+   "date_ar": "٢٦ ديسمبر ٢٠٢٦"
   },
   {
    "store": "دار المراتب",
@@ -220,7 +198,7 @@
    "w_en": "200",
    "h_en": "96",
    "iso": "2026-12-26",
-   "date_ar": "26 ديسمبر 2026"
+   "date_ar": "٢٦ ديسمبر ٢٠٢٦"
   },
   {
    "store": "لوكا بيوتي",
@@ -242,7 +220,7 @@
    "w_en": "200",
    "h_en": "96",
    "iso": "2026-12-26",
-   "date_ar": "26 ديسمبر 2026"
+   "date_ar": "٢٦ ديسمبر ٢٠٢٦"
   },
   {
    "store": "كوفي بريت",
@@ -264,29 +242,7 @@
    "w_en": "58",
    "h_en": "66",
    "iso": "2026-12-26",
-   "date_ar": "26 ديسمبر 2026"
-  },
-  {
-   "store": "ريبوك",
-   "code": "ADM77",
-   "date": "2026-12-26",
-   "before": "٧٩٫٠٠ د.إ",
-   "after": "٦٧٫١٥ د.إ",
-   "diff": "١١٫٨٥ (١٥٫٠٪)",
-   "result": "ناجح — إعادة تحقق في سلة ضيف. السطر القديم (٢٢ ديسمبر: ٤٦٩٫٠٠ → ٣٩٨٫٦٥) فضل زي ما هو على الصفحة",
-   "path": "/reebok",
-   "logo": "https://kouponat.pages.dev/img/reebok-logo.webp",
-   "logo_alt": "شعار ريبوك",
-   "w": "240",
-   "h": "80",
-   "title": "ريبوك ADM77: الخصم ١٥٪ تلقائي والكود ما بيزيدش",
-   "name_en": "Reebok",
-   "logo_en": "https://kouponat.pages.dev/img/reebok-logo.webp",
-   "logo_alt_en": "Reebok logo",
-   "w_en": "240",
-   "h_en": "80",
-   "iso": "2026-12-26",
-   "date_ar": "26 ديسمبر 2026"
+   "date_ar": "٢٦ ديسمبر ٢٠٢٦"
   },
   {
    "store": "قصر الأواني",
@@ -308,117 +264,7 @@
    "w_en": "352",
    "h_en": "71",
    "iso": "2026-12-26",
-   "date_ar": "26 ديسمبر 2026"
-  },
-  {
-   "store": "دي كي إن واي",
-   "code": "T17",
-   "date": "2026-12-25",
-   "before": "٣٥٠٫٠٠ ر.س",
-   "after": "٢٨٠٫٠٠ ر.س",
-   "diff": "٧٠٫٠٠ (٢٠٪)",
-   "result": "ناجح — السعودية dkny.sa (أول تجربة سعودية). مع الكويت ٧٥ → ٦٠ د.ك والإمارات ١٠٠ → ٨٠ د.إ: كود واحد ٢٠٪ في التلاتة. مفيش لينك تتبع سعودي في حسابنا لحد الآن",
-   "path": "/dkny",
-   "logo": "https://kouponat.pages.dev/img/dkny-logo.webp",
-   "logo_alt": "شعار دي كي إن واي",
-   "w": "240",
-   "h": "80",
-   "title": "كود خصم دي كي إن واي T17 لعام ٢٠٢٧",
-   "name_en": "DKNY",
-   "logo_en": "https://kouponat.pages.dev/img/dkny-logo.webp",
-   "logo_alt_en": "DKNY logo",
-   "w_en": "240",
-   "h_en": "80",
-   "iso": "2026-12-25",
-   "date_ar": "25 ديسمبر 2026"
-  },
-  {
-   "store": "لوشا",
-   "code": "LA",
-   "date": "2026-12-25",
-   "before": "٩٣٨٫٠٠ ر.س",
-   "after": "٨٩١٫١٠ ر.س",
-   "diff": "٤٦٫٩٠ (٥٫٠٪)",
-   "result": "ناجح — أكبر سلة جربناها. المتجر نفسه بيعلن `LU5` (٥٪ لأول طلب) في بانر، فالـ٥٪ مش ميزة كودنا — ممنوع حصري على /lusha",
-   "path": "/lusha",
-   "logo": "https://kouponat.pages.dev/img/lusha-logo.webp",
-   "logo_alt": "شعار لوشا",
-   "w": "600",
-   "h": "132",
-   "title": "كود خصم لوشا LA لعام ٢٠٢٧",
-   "name_en": "Lusha",
-   "logo_en": "https://kouponat.pages.dev/img/lusha-logo.webp",
-   "logo_alt_en": "Lusha logo",
-   "w_en": "600",
-   "h_en": "132",
-   "iso": "2026-12-25",
-   "date_ar": "25 ديسمبر 2026"
-  },
-  {
-   "store": "نخيل العجوة",
-   "code": "CM6L",
-   "date": "2026-12-25",
-   "before": "١١٢٫١٧ ر.س",
-   "after": "١٠٠٫٩٥ ر.س",
-   "diff": "١١٫٢٢ (١٠٪)",
-   "result": "ناجح — تأكيد تاني (الأول ٢٢ ديسمبر)",
-   "path": "/nakeel-aljwa",
-   "logo": "https://kouponat.pages.dev/img/nakeel-logo.webp",
-   "logo_alt": "شعار نخيل العجوة",
-   "w": "360",
-   "h": "404",
-   "title": "كود خصم نخيل العجوة CM6L لعام ٢٠٢٧",
-   "name_en": "Nakeel Aljwa",
-   "logo_en": "https://kouponat.pages.dev/img/nakeel-logo.webp",
-   "logo_alt_en": "Nakeel Aljwa logo",
-   "w_en": "360",
-   "h_en": "404",
-   "iso": "2026-12-25",
-   "date_ar": "25 ديسمبر 2026"
-  },
-  {
-   "store": "ناتشورال تاتش",
-   "code": "CM6IF",
-   "date": "2026-12-25",
-   "before": "١٢٥٫٩٥ ر.س",
-   "after": "١١٣٫٣٥ ر.س",
-   "diff": "١٢٫٥٩ (١٠٪)",
-   "result": "ناجح — أول تأكيد في سلة حقيقية. الأرقام زي ما السلة عرضتها بالحرف: ١٢٥٫٩٥ − ١٢٫٥٩ = ١١٣٫٣٦ نظريًا، والمتجر عرض ١١٣٫٣٥ — فرق هللة من تقريب المتجر لكل رقم على حدة، مش خطأ في النقل",
-   "path": "/natural-touch",
-   "logo": "https://kouponat.pages.dev/img/nt-logo.webp",
-   "logo_alt": "شعار ناتشورال تاتش",
-   "w": "120",
-   "h": "40",
-   "title": "كود خصم ناتشورال تاتش CM6IF لعام ٢٠٢٧",
-   "name_en": "Natural Touch",
-   "logo_en": "https://kouponat.pages.dev/img/nt-logo.webp",
-   "logo_alt_en": "Natural Touch logo",
-   "w_en": "120",
-   "h_en": "40",
-   "iso": "2026-12-25",
-   "date_ar": "25 ديسمبر 2026"
-  },
-  {
-   "store": "نمشي",
-   "code": "C5M18",
-   "date": "2026-12-25",
-   "before": "٤٥٨٫٠٠ ر.س",
-   "after": "٤٥٨٫٠٠ ر.س",
-   "diff": "كاش باك ١٠٫٠٠ (السقف)",
-   "result": "ناجح",
-   "path": "/namshi",
-   "logo": "https://kouponat.pages.dev/img/namshi-logo.svg",
-   "logo_alt": "شعار نمشي",
-   "w": "240",
-   "h": "80",
-   "title": "كود خصم نمشي nms330 ٢٠٢٧ — كاش باك ٥٪",
-   "name_en": "Namshi",
-   "logo_en": "https://kouponat.pages.dev/img/namshi-logo.svg",
-   "logo_alt_en": "Namshi logo",
-   "w_en": "200",
-   "h_en": "96",
-   "iso": "2026-12-25",
-   "date_ar": "25 ديسمبر 2026"
+   "date_ar": "٢٦ ديسمبر ٢٠٢٦"
   }
  ]
 }

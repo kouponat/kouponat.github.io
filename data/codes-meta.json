@@ -42,16 +42,6 @@
    "name_en": "Namshi"
   },
   {
-   "slug": "reebok",
-   "code": "ADM77",
-   "verified_on": "2026-12-31",
-   "kind": "cart",
-   "expires": null,
-   "name_ar": "ريبوك",
-   "name_en": "Reebok",
-   "note": "الخصم ١٥٪ تلقائي من المتجر — الكود ADM77 بيُقبل ويظهر Discount applied من غير ما يزوّد خصم (سلة ٣١ ديسمبر ٢٠٢٦)"
-  },
-  {
    "slug": "dkny",
    "code": "T17",
    "verified_on": "2026-12-25",
@@ -86,16 +76,6 @@
    "expires": null,
    "name_ar": "برفيوم كو",
    "name_en": "Perfume Co"
-  },
-  {
-   "slug": "miniso",
-   "code": "CM6AO",
-   "verified_on": "2026-12-28",
-   "kind": "cart",
-   "expires": null,
-   "name_ar": "ميني سو",
-   "name_en": "MINISO",
-   "cap": 100.0
   },
   {
    "slug": "noon",
@@ -215,10 +195,11 @@
   {
    "slug": "eseven-store",
    "code": "CM6X",
-   "verified_on": "2026-12-30",
+   "verified_on": "2027-01-01",
    "kind": "cart",
    "expires": "2027-12-30",
-   "cap": 1000
+   "cap": 1000,
+   "note": "١٢٪ على القطع بسعرها الكامل · القطع المخفّضة مستثناة · الكود محتاج تسجيل دخول"
   },
   {
    "slug": "metal-art",
@@ -356,6 +337,46 @@
    "name_en": "Namshi",
    "note": "",
    "page": "namshi"
+  },
+  {
+   "slug": "mamas-and-papas-uae",
+   "code": "ADM45",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ماماز اند باباز",
+   "name_en": "Mamas & Papas",
+   "note": "سلة الإمارات ٢٤ ديسمبر ٢٠٢٦: ١٬٥٩٩٫٠٠ → ١٬٣٥٩٫١٥ د.إ"
+  },
+  {
+   "slug": "namshi",
+   "code": "C5M18",
+   "verified_on": "2026-12-24",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي",
+   "name_en": "Namshi",
+   "note": "كاش باك ١٠٫٠٠ د.إ بعد الشراء، الإجمالي ما اتغيّرش (٢٤ ديسمبر ٢٠٢٦)"
+  },
+  {
+   "slug": "namshi-uae",
+   "code": "nms330",
+   "verified_on": "2026-12-24",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي الإمارات",
+   "name_en": "Namshi UAE",
+   "note": "كاش باك ١٠٫٠٠ د.إ بعد الشراء (٢٤ ديسمبر ٢٠٢٦)"
+  },
+  {
+   "slug": "clarks",
+   "code": "OM510",
+   "verified_on": "2027-01-02",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "كلاركس",
+   "name_en": "Clarks",
+   "note": "سلة حقيقية ٢ يناير ٢٠٢٧ على clarksstores.ae: ١٠٪ على المخفّض بس (١٩٥٫٠٠ → ١٧٥٫٥٠)، والسعر الكامل مفيش عليه خصم. لازم تشيل OM520 الأول."
   }
  ]
 }

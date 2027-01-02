@@ -284,9 +284,12 @@ function num(n){ return IS_EN ? String(n) : arNum(n); }
     var t = Date.parse(d.lastModified);
     if(!isNaN(t)){
       var dt = new Date(t);
-      var mm = String(dt.getMonth()+1).padStart(2,'0');
-      var dd = String(dt.getDate()).padStart(2,'0');
-      el.textContent = num(dt.getFullYear()+'-'+mm+'-'+dd);
+      /* التاريخ بيتكتب بالكلمات مش ISO: «١ يناير ٢٠٢٧» مش «٢٠٢٧-٠١-٠١» */
+      var MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+      var ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+      var arPage = (d.documentElement.getAttribute('lang')||'ar').indexOf('ar')===0;
+      el.textContent = arPage ? (num(dt.getDate())+' '+MA[dt.getMonth()]+' '+num(dt.getFullYear()))
+                              : (dt.getDate()+' '+ME[dt.getMonth()]+' '+dt.getFullYear());
       el.setAttribute('title',T('تاريخ آخر نشر للصفحة','Page last published'));
     }
   });

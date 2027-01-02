@@ -11,11 +11,13 @@ echo "== regenerate verified pages from the ledger"
 python3 scripts/build/verified.py
 python3 scripts/build/search.py
 python3 scripts/build/codes.py
-python3 scripts/build/blocks.py
-python3 scripts/build/updates.py
+# مصدر واحد للأكواد: الكود في offers*.json وhealth.json بيتحسب من codes-meta
+python3 scripts/build/offers_sync.py
 python3 scripts/build/umrah_pages.py
 python3 scripts/build/umrah_hub.py
 python3 scripts/build/chrome.py
+python3 scripts/build/blocks.py
+python3 scripts/build/updates.py
 python3 scripts/build/code_links.py
 python3 scripts/build/internal_links.py
 
@@ -25,18 +27,26 @@ echo "   تقرير وكيل تاني مش مصدر — دليل مبدئي بس
 
 echo "== language switch on every page (زر اللغة يوري اللغة اللي هتروحلها)"
 python3 tools/add_lang_switch.py
+python3 tools/fix_lang_switch.py
+
+python3 tools/add_subids.py
 
 echo "== prepublish check"
 python3 scripts/build/head_meta.py
 python3 scripts/build/counts.py
+# بوابة: أرقام /stats لازم تطابق كروت /all-stores (مصدر واحد: site_counts.py)
+python3 scripts/build/site_counts.py > /dev/null || { echo 'FAIL: أرقام /stats مش مطابقة لكروت /all-stores'; exit 1; }
 python3 scripts/build/csp.py
 python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
+python3 tools/check_cta_links.py || true
 python3 tools/guard_local.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 
 python3 scripts/build/ensure_footer.py || true
+# سطر الدول في الفوتر: قائمة واحدة موحّدة على كل الصفحات
+python3 tools/fix_footer_countries.py
 python3 scripts/build/telegram_footer.py || true
 python3 scripts/build/jsonld_dates.py || true
 python3 /workspace/kouponat-internal/scripts/cachebust.py
@@ -48,6 +58,9 @@ html=$(echo "$files" | grep '\.html$' || true)
 if [ -n "$html" ]; then
   python3 /workspace/kouponat-internal/scripts/bump_dates.py --date "$(date +%F)" $html >/dev/null
 fi
+# تواريخ مفهومة بدل ISO (دفعة تدقيق ١ يناير ٢٠٢٧)
+python3 tools/fix_iso_dates.py >/dev/null
+
 rm -f .git/HEAD.lock
 # الملفات المحذوفة بتتحط في الـindex لوحدها (git rm)؛ الـadd بيتخطاها
 add_files=""
@@ -60,6 +73,27 @@ for f in data/lastmod.json sitemap.xml sitemap-plain.xml; do [ -e "$f" ] && git 
 late=$(git status --porcelain | awk '{print $2}' | grep -E '\.html$' || true)
 [ -n "$late" ] && git add -- $late
 git commit -q -m "$msg"
+# السجل والخريطة بيتولّدوا بعد الكوميت عشان يسجّلوا الكوميت نفسه، وبعدها amend
+# (لسه مش مدفوع، فمفيش rewrite على origin).
+python3 scripts/build/chrome.py
+python3 scripts/build/blocks.py
+python3 scripts/build/updates.py
+# updates.py بيعيد بناء جدول التحديثات من الصفر، فبيرمي تنسيق الأكواد اللي
+# code_spans.py حاططه قبل الكوميت — والنتيجة إن الصفحات دي بتتغيّر في كل بيلد
+# وlastmod بتاعها بيتبمب من غير أي تغيير حقيقي. بنعيد التنسيق بعد التوليد.
+python3 scripts/build/code_spans.py
+# تواريخ مفهومة تاني — blocks/updates بيعيدوا بناء الـchangelog بتواريخ ISO
+python3 tools/fix_iso_dates.py >/dev/null
+python3 scripts/build/ensure_footer.py || true
+# سطر الدول في الفوتر: قائمة واحدة موحّدة على كل الصفحات
+python3 tools/fix_footer_countries.py
+python3 scripts/build/telegram_footer.py || true
+python3 /workspace/kouponat-internal/scripts/cachebust.py
+python3 scripts/build/sitemap_lastmod.py
+if [ -n "$(git status --porcelain)" ]; then
+  git add -- $(git status --porcelain | awk '{print $2}')
+  git commit -q --amend --no-edit
+fi
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/kouponat-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 git fetch -q origin
 git rebase origin/main >/dev/null

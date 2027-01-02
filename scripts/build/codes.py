@@ -23,6 +23,11 @@ LEDGER = '/workspace/kouponat-internal/verification/VERIFICATION.md'
 START = '<!-- code-ledger:start -->'
 END = '<!-- code-ledger:end -->'
 TODAY = datetime.date.today()
+BRANCH_SLUGS = {'buy-egypt','mamas-and-papas-uae','mumzworld-bahrain','mumzworld-kuwait','mumzworld-oman','mumzworld-qatar','namshi-saudi','namshi-uae','noon-egypt','noon-saudi'}
+
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_counts import counts as site_counts  # noqa: E402  — مصدر واحد لأرقام الموقع
 
 
 def official_case(rows):
@@ -52,6 +57,19 @@ def ar(n):
 def ar_date(d):
     return '%s-%s-%s' % (ar(d.year), ar('%02d' % d.month), ar('%02d' % d.day))
 
+
+
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def ar_words(iso):
+    """'2026-12-26' → '٢٦ ديسمبر ٢٠٢٦' — التاريخ في الواجهة بيتكتب بالكلمات مش ISO."""
+    try:
+        y, m, d = iso.split('-')
+        return '%s %s %s' % (ar(str(int(d))), AR_MONTHS[int(m) - 1], ar(str(int(y))))
+    except Exception:
+        return iso
 
 def added_on(rel):
     """أول كوميت ظهر فيه الملف — تاريخ حقيقي مش مكتوب بالإيد."""
@@ -165,24 +183,25 @@ def main():
             # ٢٩ ديسمبر ٢٠٢٦: الكود ممكن يتعرض بحروف صغيرة (CM6O) — المطابقة في السجل
             # وفي الـmeta بتتعمل بالحروف الكبيرة، والعرض بيفضل زي ما هو.
             m = M.get((slug, code)) or M.get((slug, code.upper())) or {}
+            if not m and slug in BRANCH_SLUGS:
+                # ٢ يناير ٢٠٢٧ (main): صفحة الفرع تعرض دليل الفرع نفسه بس.
+                # كود متحقق في سلة الإمارات مش دليل على البحرين → «لسه مااتجربش في سلة البلد دي».
+                m = {}
+            if not m and slug not in BRANCH_SLUGS:
+                # ٢ يناير ٢٠٢٧: صفحات الدول بتستخدم slug مختلف (mumzworld-bahrain)
+                # والكود واحد في codes-meta — المطابقة بالكود نفسه، المصدر واحد.
+                _cand = [_rows[code.upper()] for _rows in META_BY_SLUG.values()
+                         if code.upper() in _rows]
+                if _cand:
+                    # نفس الكود ممكن يتكرر على أكتر من slug (نون / نون السعودية).
+                    # الأولوية للدليل الأقوى: فيه verified_on، وبعده kind=cart.
+                    m = sorted(_cand, key=lambda c: (bool(c.get('verified_on')),
+                                                     c.get('kind') in ('cart', 'cashback')),
+                               reverse=True)[0]
             cells0 = L.get(code) or L.get(code.upper()) or []
-            if not m and cells0:
-                dt = None
-                for c in cells0:
-                    mm = re.search(r'(\d{4}-\d{2}-\d{2})', c)
-                    if mm:
-                        dt = mm.group(1)
-                        break
-                if dt:
-                    tested_here = any(('سلة' in c or 'cart' in c.lower()) for c in cells0)
-                    m = {'verified_on': dt, 'kind': 'cart' if tested_here else 'link'}
-            if (not m) or (not m.get('verified_on')):
-                t = TM.get(code) or TM.get(code.upper())
-                if t and t[0]:
-                    m = dict(m or {})
-                    m['verified_on'] = t[0]
-                    if not m.get('kind'):
-                        m['kind'] = 'cart' if t[1] else 'link'
+            # ٢ يناير ٢٠٢٧ — مصدر واحد: verified_on وkind من codes-meta.json بس.
+            # كان فيه fallback على VERIFICATION.md وخط زمني تاني، وده اللي خلّى
+            # «آخر تحقق: ٢٦ ديسمبر» يفضل على /noon-saudi والسجل بيقول null.
             ver = m.get('verified_on')
             kind = m.get('kind')            # cart | link | None
             exp = m.get('expires')
@@ -207,15 +226,18 @@ def main():
                     vdate = datetime.date.fromisoformat(ver)
                 except Exception:
                     vdate = None
-            badge = ('cart' if tested else
+            # ٢ يناير ٢٠٢٧ (قاعدة main): شارة «متحقق في سلة» مش تطلعش لكود
+            # من غير verified_on في codes-meta. الكود من البرنامج بس → «لسه مااتجربش».
+            badge = ('cart' if (tested and ver) else
+                     'programme' if (slug in BRANCH_SLUGS or (m and not ver)) else
                      'store' if ver else
                      'unverified')
             sc = score(bool(m), bool(ver), vdate, bool(note))
             rows.append({'slug': slug, 'code': code, 'verified_on': ver, 'added_on': add,
                          'status': status, 'kind': kind or 'unknown', 'badge': badge,
-                         'score': sc if (m or note) else None, 'note': note,
+                         'score': (None if badge == 'programme' else sc) if (m or note) else None, 'note': note,
                          'expires': exp})
-        rows.sort(key=lambda r: ({'cart': 0, 'store': 1, 'unverified': 2}[r['badge']],
+        rows.sort(key=lambda r: ({'cart': 0, 'store': 1, 'programme': 2, 'unverified': 3}[r['badge']],
                                  r['status'] == 'expired', -(r['score'] or 0)))
         _m = next((v for v in META_BY_SLUG.get(slug, {}) .values()), {})
         stores.append({'slug': slug, 'rows': rows,
@@ -246,8 +268,10 @@ def main():
                         carts=carts, expired=expired)
 
 
-BADGE_AR = {'cart': 'متحقق في سلة حقيقية', 'store': 'من المتجر', 'unverified': 'غير متحقق'}
-BADGE_EN = {'cart': 'Verified in a real cart', 'store': 'From the store', 'unverified': 'Not verified'}
+BADGE_AR = {'cart': 'متحقق في سلة حقيقية', 'store': 'من المتجر', 'unverified': 'غير متحقق',
+            'programme': 'من برنامج المتجر — لسه مااتجربش'}
+BADGE_EN = {'cart': 'Verified in a real cart', 'store': 'From the store', 'unverified': 'Not verified',
+            'programme': 'From the store programme — not tested yet'}
 
 
 def badge_html(r, lang):
@@ -255,7 +279,8 @@ def badge_html(r, lang):
     if r['status'] == 'expired':
         lab = ('منتهي' if lang == 'ar' else 'Expired')
         return '<span class="cb cb-exp">%s · %s</span>' % (lab, r['verified_on'] or '')
-    cls = {'cart': 'cb-cart', 'store': 'cb-store', 'unverified': 'cb-none'}[r['badge']]
+    cls = {'cart': 'cb-cart', 'store': 'cb-store', 'unverified': 'cb-none',
+           'programme': 'cb-store'}[r['badge']]
     d = r['verified_on'] or ''
     return '<span class="cb %s">%s%s</span>' % (cls, lab, (' · ' + d) if d else '')
 
@@ -333,6 +358,27 @@ def inject(stores):
 
 
 def build_stats(counts):
+    _sc = site_counts()
+    counts.update({k: v for k, v in _sc.items() if isinstance(v, int)})
+    # «إجمالي الأكواد» على الصفحة = الكود الفريد (main، ٢ يناير ٢٠٢٧)
+    counts['total'] = _sc['unique_codes']
+    counts['verified'] = _sc['unique_verified']
+    counts['carts'] = _sc['unique_cart']
+    counts['expired'] = _sc['unique_expired']
+    import json as _json
+    try:
+        _h = _json.load(open(os.path.join(ROOT, 'data', 'health.json'), encoding='utf-8'))
+        _slugs = [x['slug'] for x in _h['stores']]
+        counts['stores_total'] = len(_slugs)
+        _SUF = ('-saudi', '-egypt', '-uae', '-bahrain', '-kuwait', '-qatar', '-oman', '-sa', '-ae', '-eg')
+        def _brand(sl):
+            for suf in _SUF:
+                if sl.endswith(suf) and len(sl) > len(suf) + 2:
+                    return sl[:-len(suf)]
+            return sl
+        counts['stores_brands'] = len({_brand(x) for x in _slugs})
+    except Exception:
+        counts['stores_total'] = counts.get('stores', 0)
     for lang, rel in (('ar', 'stats.html'), ('en', 'en/stats.html')):
         src = 'noon.html' if lang == 'ar' else 'en/noon.html'
         s = read(os.path.join(ROOT, src))
@@ -361,32 +407,40 @@ def build_stats(counts):
             body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/">الرئيسية</a> ← إحصائيات</p>'
                     '<h1>أرقام الموقع</h1><p class="lead">كل رقم هنا بيتحسب من بيانات الموقع نفسها وقت البناء، مش مكتوب بالإيد.</p></div></section>'
                     '<div class="wrap narrow"><dl class="facts">'
-                    '<div><dt>عدد المتاجر</dt><dd>%s</dd></div>'
-                    '<div><dt>عدد الأكواد</dt><dd>%s</dd></div>'
-                    '<div><dt>أكواد متحقق منها</dt><dd>%s</dd></div>'
-                    '<div><dt>تجارب سلة حقيقية</dt><dd>%s</dd></div>'
+                    '<div><dt>صفحات متاجر أساسية</dt><dd>%s</dd><p class="st-note">منها أمازون الإمارات — صفحة أساسية مش فرع</p></div>'
+                    '<div><dt>صفحات فروع بلد</dt><dd>%s</dd><p class="st-note">ممزورلد البحرين والكويت وعمان وقطر · نمشي السعودية والإمارات · ماماز الإمارات · نون السعودية ومصر · باي إيجيبت</p></div>'
+                    '<div><dt>صفحات فنادق</dt><dd>%s</dd><p class="st-note">مكة والمدينة — وصفحة «فنادق مكة والمدينة» دليل مش فندق، مش محسوبة</p></div>'
+                    '<div><dt>إجمالي صفحات المتاجر والفنادق</dt><dd>%s</dd></div>'
+                    '<div><dt>متاجر عليها كود</dt><dd>%s</dd></div>'
+                    '<div><dt>إجمالي الأكواد (بعد تكرار الكود مرة واحدة)</dt><dd>%s</dd></div>'
+                    '<div><dt>أكواد متحقق منها في آخر %s أيام</dt><dd>%s</dd></div>'
+                    '<div><dt>إجمالي تجارب السلة الحقيقية</dt><dd>%s</dd></div>'
                     '<div><dt>أكواد منتهية</dt><dd>%s</dd></div>'
                     '<div><dt>آخر تحديث</dt><dd>%s</dd></div></dl>'
                     '<p class="cl-note">البيانات الخام مجانية للاقتباس بشرط لينك للموقع: '
                     '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
-                    % (n('stores'), n('total'), n('verified'), n('carts'), n('expired'), ar_date(TODAY)))
+                    % (n('stores'), n('country_branches'), n('hotels'), n('pages_total'), n('stores_with_code'), n('total'), n('verified_window_days'), n('verified_7d'), n('carts'), n('expired'), ar_date(TODAY)))
         else:
             body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/en/">Home</a> ← Statistics</p>'
                     '<h1>The site in numbers</h1><p class="lead">Every figure here is computed from the site data at build time, none of it is typed by hand.</p></div></section>'
                     '<div class="wrap narrow"><dl class="facts">'
-                    '<div><dt>Stores</dt><dd>%s</dd></div>'
-                    '<div><dt>Codes</dt><dd>%s</dd></div>'
-                    '<div><dt>Verified codes</dt><dd>%s</dd></div>'
-                    '<div><dt>Real cart tests</dt><dd>%s</dd></div>'
+                    '<div><dt>Core store pages</dt><dd>%s</dd><p class="st-note">Amazon UAE is a core page, not a country branch</p></div>'
+                    '<div><dt>Country branch pages</dt><dd>%s</dd><p class="st-note">Mumzworld Bahrain, Kuwait, Oman, Qatar · Namshi Saudi Arabia and UAE · Mamas &amp; Papas UAE · Noon Saudi Arabia and Egypt · Buy Egypt</p></div>'
+                    '<div><dt>Hotel pages</dt><dd>%s</dd><p class="st-note">Makkah and Madinah — the Makkah &amp; Madinah guide page is a guide, not a hotel, so it is not counted</p></div>'
+                    '<div><dt>Total store and hotel pages</dt><dd>%s</dd></div>'
+                    '<div><dt>Stores with a code</dt><dd>%s</dd></div>'
+                    '<div><dt>Total codes (each code counted once)</dt><dd>%s</dd></div>'
+                    '<div><dt>Codes verified in the last %s days</dt><dd>%s</dd></div>'
+                    '<div><dt>Real cart tests in total</dt><dd>%s</dd></div>'
                     '<div><dt>Expired codes</dt><dd>%s</dd></div>'
                     '<div><dt>Last updated</dt><dd>%s</dd></div></dl>'
                     '<p class="cl-note">Raw data is free to cite with a link back: '
                     '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
-                    % (n('stores'), n('total'), n('verified'), n('carts'), n('expired'), TODAY.isoformat()))
+                    % (n('stores'), n('country_branches'), n('hotels'), n('pages_total'), n('stores_with_code'), n('total'), n('verified_window_days'), n('verified_7d'), n('carts'), n('expired'), TODAY.isoformat()))
         out = head + body + tail
         with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
             f.write(out)
@@ -438,7 +492,7 @@ def coupon_bar(rows, lang, meta_row, store):
         names = [COUNTRIES_AR.get(c, c) if lang == 'ar' else c.upper() for c in store['co']]
         bits.append(('الدول: ' + ' · '.join(names)) if lang == 'ar' else ('Countries: ' + ' · '.join(names)))
     if d:
-        bits.append(('آخر تحقق: %s' % d) if lang == 'ar' else ('Last verified: %s' % d))
+        bits.append(('آخر تحقق: %s' % ar_words(d)) if lang == 'ar' else ('Last verified: %s' % d))
     return ('<div class="cbar"><span class="cb %s">%s%s</span>%s'
             '<span class="ci" tabindex="0" role="button" aria-label="%s">i'
             '<span class="ci-body">%s</span></span></div>'
