@@ -1055,3 +1055,34 @@ var COUNTER_URL = '';
     },true);
   });
 })();
+
+/* سلايدر الرئيسية (٢ يناير ٢٠٢٧) */
+(function(){
+  var root=document.getElementById('heroSlider'); if(!root) return;
+  var track=root.querySelector('.hs-track'), slides=root.querySelectorAll('.hs-slide');
+  var dots=root.querySelector('.hs-dots'), i=0, n=slides.length, timer=null;
+  function go(k){ i=(k+n)%n; track.style.transform='translateX('+(-i*100)+'%)';
+    dots.querySelectorAll('.hs-dot').forEach(function(d,idx){ d.setAttribute('aria-selected', idx===i?'true':'false'); }); }
+  for(var s=0;s<n;s++){ var b=document.createElement('button'); b.type='button'; b.className='hs-dot';
+    b.setAttribute('aria-selected', s===0?'true':'false'); b.setAttribute('aria-label','سلايد '+(s+1));
+    (function(k){ b.addEventListener('click',function(){ go(k); restart(); }); })(s); dots.appendChild(b); }
+  function next(){ go(i+1); } function prev(){ go(i-1); }
+  root.querySelector('.hs-next').addEventListener('click',function(){ next(); restart(); });
+  root.querySelector('.hs-prev').addEventListener('click',function(){ prev(); restart(); });
+  function restart(){ if(timer) clearInterval(timer); timer=setInterval(next, 7000); }
+  restart();
+  root.addEventListener('mouseenter',function(){ if(timer) clearInterval(timer); });
+  root.addEventListener('mouseleave', restart);
+  var t=document.createElement('div'); t.className='hs-toast'; t.setAttribute('role','status'); document.body.appendChild(t);
+  function toast(msg){ t.textContent=msg; t.classList.add('on'); setTimeout(function(){ t.classList.remove('on'); },2000); }
+  root.querySelectorAll('.hs-badge[data-code]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      var code=a.getAttribute('data-code');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(function(){ toast('تم نسخ الكود: '+code); })
+        .catch(function(){ toast('اضغط مطوّل على الكود وانسخه'); });
+      } else { toast('اضغط مطوّل على الكود وانسخه'); }
+    });
+    a.addEventListener('keydown',function(ev){ if(ev.key===' '){ ev.preventDefault(); a.click(); } });
+  });
+})();
