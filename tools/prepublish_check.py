@@ -163,6 +163,23 @@ def check_titles(rels):
 
 # -------------------------------------------------------------------- 4 head
 def check_head(rels):
+    # صفحات noindex (وظيفية أو رقيقة مؤقتًا) مستثناة من شرط hreflang:
+    # ممنوع hreflang يشاور على صفحة noindex، فالصفحة اللي توأمها noindex مبتعلنش hreflang.
+    def _norm(u):
+        q = u.replace(BASE, "")
+        if q.endswith("/"):
+            q += "index.html"
+        if q.endswith(".html"):
+            q = q[:-5]
+        return q.lstrip("/")
+    _noindex = set()
+    for _rel in rels:
+        try:
+            _src = read(_rel)
+        except OSError:
+            continue
+        if re.search(r'<meta name="robots" content="[^"]*noindex', _src):
+            _noindex.add(_norm("/" + _rel))
     for rel in rels:
         s = read(rel)
         self_url = page_url(rel)
@@ -171,7 +188,14 @@ def check_head(rels):
             add("FAIL", "4 head", rel, "%d canonical tags" % len(canon))
         elif canon[0] != self_url:
             add("FAIL", "4 head", rel, "canonical %s != %s" % (canon[0], self_url))
+        if _norm("/" + rel) in _noindex:
+            continue
+        _twin = _norm("/" + (rel[3:] if rel.startswith("en/") else "en/" + rel))
+        if _twin in _noindex:
+            continue
         alts = re.findall(r'<link[^>]*rel="alternate"[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"', s)
+        if any(_norm(a[1]) in _noindex for a in alts):
+            continue
         if len(alts) != len(set(a[0] for a in alts)):
             add("FAIL", "4 head", rel, "duplicate hreflang blocks")
         d = dict(alts)
@@ -946,6 +970,34 @@ def check_dead_codes(rels):
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
 
+def check_hreflang_noindex(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): ممنوع hreflang أو x-default يشاور على صفحة noindex.
+    صفحات noindex بتتبني واحدة واحدة، وأي إشارة hreflang ليها = تعارض صريح."""
+    def norm(u):
+        p = u.replace(BASE, "")
+        if p.endswith("/"):
+            p += "index.html"
+        if p.endswith(".html"):
+            p = p[:-5]
+        return p.lstrip("/")
+    noindex = set()
+    for rel in rels:
+        try:
+            src = read(rel)
+        except OSError:
+            continue
+        if re.search(r'<meta name="robots" content="[^"]*noindex', src):
+            noindex.add(norm("/" + rel))
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        for m in re.finditer(r'<link rel="alternate" hreflang="([^"]*)" href="([^"]+)">', s):
+            if norm(m.group(2)) in noindex:
+                add("FAIL", "30 hreflang", rel, 'hreflang="%s" بيشاور على صفحة noindex: %s' % (m.group(1), m.group(2)))
+                bad += 1
+    if not bad:
+        add("PASS", "30 hreflang", "site", "no hreflang points at a noindex page")
+
 def check_video_safety(rels):
     """قاعدة main (٢ يناير ٢٠٢٧): أي فيلم على الموقع لازم يشاور على kouponat.pages.dev
     وكود منشور فعلًا. الفيلم اللي على شاشته الدومين القديم أو كود متقاعد = FAIL."""
@@ -1707,6 +1759,7 @@ def main():
         ("27", lambda: check_block_ownership(rels)),
         ("28", lambda: check_dead_codes(rels)),
         ("29", lambda: check_video_safety(rels)),
+        ("30", lambda: check_hreflang_noindex(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
