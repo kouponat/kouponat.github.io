@@ -20,6 +20,8 @@ python3 scripts/build/blocks.py
 python3 scripts/build/updates.py
 python3 scripts/build/code_links.py
 python3 scripts/build/internal_links.py
+# قسم المقالات في الرئيسية: يتولّد من صفحات المقالات نفسها، الأحدث الأول (مش قائمة بإيد)
+python3 scripts/build/home_articles.py
 
 echo "== claims gate (rules-registry بند ١٣)"
 echo "   مفيش رقم ولا ادعاء يتبعت لمحمد قبل ما الوكيل المسؤول يتأكد منه بنفسه من المصدر."
