@@ -61,6 +61,8 @@ echo "== check passed, publishing"
 # المرآة (kouponat.github.io) تتبني مع كل نشر — ASOS اتساحت لأنها كانت منفصلة
 if [ "${SKIP_MIRROR:-0}" != "1" ]; then bash tools/build_gh_pages.sh || echo "WARN: mirror build failed"; else echo "mirror: skipped (SKIP_MIRROR=1)"; fi
 
+# الربط الداخلي: كروت الأقسام + خريطة /sitemap الكاملة (main، ٢ يناير ٢٠٢٧)
+python3 tools/build_link_map.py
 python3 scripts/build/ensure_footer.py || true
 # سطر الدول في الفوتر: قائمة واحدة موحّدة على كل الصفحات
 python3 tools/fix_footer_countries.py

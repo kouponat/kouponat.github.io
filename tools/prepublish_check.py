@@ -1876,6 +1876,48 @@ def check_stale_year(rels):
                         "%s فيها سنة %s والسنة الحالية %s: %s" % (name, y, cur, plain[:80]))
 
 
+# ------------------------------------------- 42/43 internal linking (main, 2 Jan 2027)
+def check_internal_linking(rels):
+    """كل صفحة موصولة من صفحة تانية، وكل متجر موصول من صفحة قسمه.
+
+    القاعدة (main، ٢ يناير ٢٠٢٧): أي صفحة مش موصولة من أي صفحة تانية = FAIL،
+    وأي صفحة متجر مش في قسمها = FAIL. الصفحات الوظيفية noindex مستثناة من شرط
+    الأورفان (مش محتاجة فهرسة، بس لازم تفضل موصولة من مكان ما).
+    """
+    import json as _json
+    catfile = ROOT / "data" / "store-categories.json"
+    store_cats = _json.loads(catfile.read_text(encoding="utf-8"))["stores"] if catfile.exists() else {}
+    skip = {"404.html", "google05afa64a1959b871.html"}
+    linked = set()
+    text = {}
+    for rel in rels:
+        s = read(rel)
+        text[rel] = s
+        for m in re.finditer(r'href="https://kouponat\.pages\.dev/([a-z0-9/-]*)"', s):
+            linked.add(m.group(1).rstrip("/"))
+    for rel in rels:
+        if rel in skip:
+            continue
+        slug = rel[:-5] if rel.endswith(".html") else rel
+        if noindex_page(text[rel]):
+            continue
+        if slug not in linked and not any(x.endswith("/" + slug) for x in linked):
+            add("FAIL", "42 orphan pages", rel, "الصفحة مش موصولة من أي صفحة تانية")
+    for slug, v in store_cats.items():
+        for pre, page in (("", "category-%s.html" % v["cat"]), ("en/", "en/category-%s.html" % v["cat"])):
+            if not (ROOT / page).exists():
+                continue
+            body = text.get(page)
+            if body is None:
+                body = read(page)
+            if 'href="https://kouponat.pages.dev/%s%s"' % (pre, slug) not in body:
+                add("FAIL", "43 store not in category", page, "متجر مش موصول من قسمه: " + slug)
+
+
+def noindex_page(s):
+    return re.search(r'<meta[^>]+name="robots"[^>]+noindex', s, re.I) is not None
+
+
 def check_cta_destinations(rels):
     """٢ يناير ٢٠٢٧ (main): زر الشراء لازم وجهته النهائية ترجع 200 وتفتح المتجر."""
     path = os.path.join(ROOT, "data", "link-health.json")
@@ -2098,6 +2140,7 @@ def main():
         fn()
 
     check_stale_year(rels)
+    check_internal_linking(rels)
     check_cta_destinations(rels)
     check_stats_numbers(rels)
     check_unbuyable_stores(rels)
