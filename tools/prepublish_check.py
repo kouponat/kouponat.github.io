@@ -249,6 +249,21 @@ def check_commercial(rels):
 
 
 # ------------------------------------------------------------------- 7 links
+def check_jsonld(rels):
+    """كل بلوك JSON-LD لازم يعدي json.loads — بلوك مكسور = سكيما مش موجودة."""
+    import json as _json
+    for rel in rels:
+        try:
+            s = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        except Exception:
+            continue
+        for i, blk in enumerate(re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S), 1):
+            try:
+                _json.loads(blk)
+            except Exception as e:
+                add("FAIL", "jsonld", rel, "JSON-LD block %d مش JSON صالح: %s" % (i, str(e)[:60]))
+
+
 def check_links(rels, fetch):
     internal = {}
     external = {}
@@ -1582,6 +1597,7 @@ def main():
         ("5", lambda: check_schema(rels)),
         ("6", lambda: check_commercial(rels)),
         ("7", lambda: check_links(rels, fetcher)),
+        ("7b", lambda: check_jsonld(rels)),
         ("8", lambda: check_sitemap(rels, fetcher)),
         ("9", lambda: check_content(rels)),
         ("10", lambda: check_dates(rels)),
