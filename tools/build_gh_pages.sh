@@ -12,22 +12,33 @@ trap 'rm -rf "$SRC" "$PUB"' EXIT
 
 git archive HEAD | tar -x -C "$SRC"
 
-python3 - "$SRC" <<'PY'
-import pathlib, re, sys
+python3 - "$SRC" <<'PYXZ'
+import pathlib, sys
 root = pathlib.Path(sys.argv[1])
+BASE = 'https://kouponat.pages.dev'
 n = 0
-for p in root.rglob('*.html'):
-    s = p.read_text(encoding='utf-8')
-    if 'name="robots"' in s:
-        s = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex,follow">', s, count=1)
-    elif '<head>' in s:
-        s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex,follow">', 1)
+for p in sorted(root.rglob('*.html')):
+    rel = p.relative_to(root).as_posix()
+    if rel.endswith('index.html'):
+        path = '/' + rel[:-len('index.html')]
     else:
-        continue
-    p.write_text(s, encoding='utf-8')
+        path = '/' + rel
+    if path == '/index.html':
+        path = '/'
+    url = BASE + path
+    stub = (
+        '<!doctype html>\n<html><head><meta charset="utf-8">\n'
+        '<meta name="robots" content="noindex,follow">\n'
+        '<link rel="canonical" href="' + url + '">\n'
+        '<meta http-equiv="refresh" content="0; url=' + url + '">\n'
+        '<script>location.replace(' + repr(url) + ');</script>\n'
+        '<title>Redirecting</title>\n</head><body><p>This page moved to '
+        '<a href="' + url + '">' + url + '</a>.</p></body></html>\n'
+    )
+    p.write_text(stub, encoding='utf-8')
     n += 1
-print('gh-pages: noindex on %d pages' % n)
-PY
+print('gh-pages: redirect stub on %d pages' % n)
+PYXZ
 
 printf 'User-agent: *\nDisallow: /\n' > "$SRC/robots.txt"
 : > "$SRC/.nojekyll"
