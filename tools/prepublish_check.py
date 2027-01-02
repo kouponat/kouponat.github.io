@@ -1432,6 +1432,85 @@ def check_cta_destinations(rels):
         elif st != "200":
             add("WARN", "29 cta destination", page, "المتجر رفض البوت (%s) — اتأكد بالمتصفح: %s" % (st, final[:70]))
 
+def check_stats_numbers(rels):
+    """٢ يناير ٢٠٢٧ (main): أي رقم على /stats لازم يطابق مصدره — وإلا FAIL."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("site_counts", os.path.join(ROOT, "scripts", "build", "site_counts.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    c = mod.counts()
+    pairs = {
+        "ar": [("صفحات متاجر أساسية", "stores"), ("صفحات فروع بلد", "country_branches"),
+               ("صفحات فنادق", "hotels"), ("إجمالي صفحات المتاجر والفنادق", "pages_total"),
+               ("متاجر عليها كود", "stores_with_code"),
+               ("إجمالي الأكواد (بعد تكرار الكود مرة واحدة)", "unique_codes"),
+               ("إجمالي تجارب السلة الحقيقية", "unique_cart"), ("أكواد منتهية", "unique_expired")],
+        "en": [("Core store pages", "stores"), ("Country branch pages", "country_branches"),
+               ("Hotel pages", "hotels"), ("Total store and hotel pages", "pages_total"),
+               ("Stores with a code", "stores_with_code"),
+               ("Total codes (each code counted once)", "unique_codes"),
+               ("Real cart tests in total", "unique_cart"), ("Expired codes", "unique_expired")],
+    }
+    AR = "٠١٢٣٤٥٦٧٨٩"
+    for lang, page in (("ar", "stats.html"), ("en", "en/stats.html")):
+        if page not in rels:
+            continue
+        s = read(page)
+        for label, key in pairs[lang]:
+            want = c[key]
+            want_s = "".join(AR[int(d)] for d in str(want)) if lang == "ar" else str(want)
+            m = re.search(r"<dt>" + re.escape(label) + r"</dt><dd>([^<]*)</dd>", s)
+            if not m:
+                add("FAIL", "30 stats numbers", page, "سطر ناقص: " + label)
+            elif m.group(1).strip() != want_s:
+                add("FAIL", "30 stats numbers", page, "%s = %s والمصدر %s" % (label, m.group(1).strip(), want_s))
+    # نافذة التحقق لازم تكون مكتوبة على الصفحة
+    for page, label in (("stats.html", "أكواد متحقق منها في آخر"), ("en/stats.html", "Codes verified in the last")):
+        if page in rels and label not in read(page):
+            add("FAIL", "30 stats numbers", page, "نافذة التحقق مش مكتوبة")
+
+def check_unbuyable_stores(rels):
+    """٢ يناير ٢٠٢٧ (main): متجر مفيهوش كود ومفيش لينك شراء شغال مايتعرضش في أي قايمة."""
+    try:
+        codes = json.load(open(os.path.join(ROOT, "data", "codes.json"), encoding="utf-8"))
+        health = json.load(open(os.path.join(ROOT, "data", "health.json"), encoding="utf-8"))
+        links = json.load(open(os.path.join(ROOT, "data", "link-health.json"), encoding="utf-8"))
+    except Exception as e:
+        add("WARN", "31 unbuyable stores", "-", "ملفات البيانات مش مقروءة: %s" % e)
+        return
+    has_code = {st["slug"] for st in codes if st.get("rows")}
+    SOCIAL = ("youtube.com", "youtu.be", "tiktok.com", "instagram.com", "pinterest",
+              "x.com", "twitter.com", "facebook.com", "t.me", "linkedin.com",
+              "snapchat.com", "kouponat.pages.dev", "schema.org", "w3.org")
+    ok_link = set()
+    for url, v in links.items():
+        page = (v.get("page") or "").replace("en/", "")
+        slug = page[:-5] if page.endswith(".html") else page
+        # لينك شراء موجود على الصفحة = قابل للشراء، حتى لو المتجر رفض البوت
+        if str(v.get("status")) in ("200", "browser-needed"):
+            ok_link.add(slug)
+        elif str(v.get("status")) not in ("000",):
+            ok_link.add(slug)
+    stores = [x.get("slug") for x in health.get("stores", [])]
+    for slug in stores:
+        if slug in has_code or slug in ok_link:
+            continue
+        for page in (slug + ".html", "en/" + slug + ".html"):
+            if page in rels:
+                s = read(page)
+                ext = [h for h in re.findall(r'href="(https?://[^"]+)"', s)
+                       if not any(d in h for d in SOCIAL)]
+                if ext:
+                    continue
+                if not re.search(r'<meta name="robots" content="[^"]*noindex', s):
+                    add("FAIL", "31 unbuyable stores", page, "مفيش كود ومفيش لينك شغال — لازم noindex")
+        for lst in ("all-stores.html", "en/all-stores.html"):
+            if lst in rels and ('/%s"' % slug) in read(lst):
+                add("FAIL", "31 unbuyable stores", lst, "متجر غير قابل للشراء معروض في القايمة: " + slug)
+        sm = os.path.join(ROOT, "sitemap.xml")
+        if os.path.exists(sm) and ("/pages.dev/%s</loc>" % slug) in open(sm, encoding="utf-8").read():
+            add("FAIL", "31 unbuyable stores", "sitemap.xml", "متجر غير قابل للشراء في السايتماب: " + slug)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="skip every HTTP check")
@@ -1492,6 +1571,8 @@ def main():
         fn()
 
     check_cta_destinations(rels)
+    check_stats_numbers(rels)
+    check_unbuyable_stores(rels)
 
     fails = [r for r in results if r[0] == "FAIL"]
     warns = [r for r in results if r[0] == "WARN"]

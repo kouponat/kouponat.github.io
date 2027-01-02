@@ -33,6 +33,25 @@ def counts():
     hotels = len([h for h in HOTELS if os.path.exists(os.path.join(ROOT, h + '.html'))])
     page = open(os.path.join(ROOT, 'all-stores.html'), encoding='utf-8').read()
     cards = len(re.findall(r'class="st-card', page))
+    # ٢ يناير ٢٠٢٧ (main): متجر مفيهوش كود ومفيش لينك شراء شغال مايتعرضش في القوايم
+    SOCIAL = ('youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com', 'pinterest', 'x.com',
+              'twitter.com', 'facebook.com', 't.me', 'linkedin.com', 'snapchat.com',
+              'kouponat.pages.dev', 'schema.org', 'w3.org')
+    # قابل للشراء = عنده كود في codes.json أو عنده زرار شراء اتفحص في link-health.json
+    try:
+        _codes = json.load(open(os.path.join(ROOT, 'data', 'codes.json'), encoding='utf-8'))
+    except Exception:
+        _codes = []
+    with_code = {st['slug'] for st in _codes if st.get('rows')}
+    with_button = set()
+    try:
+        lh = json.load(open(os.path.join(ROOT, 'data', 'link-health.json'), encoding='utf-8'))
+        for v in lh.values():
+            pg = (v.get('page') or '').replace('en/', '')
+            with_button.add(pg[:-5] if pg.endswith('.html') else pg)
+    except Exception:
+        pass
+    unbuyable = [sl for sl in slugs if sl not in with_code and sl not in with_button]
     # ٢ يناير ٢٠٢٧ (main): «إجمالي الأكواد» بالكود الفريد مش بالمدخل.
     # ARWA2014 على نون ونون السعودية كود واحد للزائر.
     try:
@@ -53,6 +72,15 @@ def counts():
             cur = best.get(k)
             if cur is None or rank.get(r.get('badge'), 0) > rank.get(cur.get('badge'), 0):
                 best[k] = r
+    # ٢ يناير ٢٠٢٧ (main): «متاجر عليها كود» = عدد المتاجر اللي ليها صف كود في codes.json
+    stores_with_code = len([st for st in rows if st.get('rows')])
+    # نافذة التحقق من verified.json نفسه (مش رقم مكتوب بالإيد)
+    try:
+        vj = json.load(open(os.path.join(ROOT, 'data', 'verified.json'), encoding='utf-8'))
+        verified_7d = len(vj.get('codes') or [])
+        verified_window = int(vj.get('window_days') or 7)
+    except Exception:
+        verified_7d, verified_window = 0, 7
     u_verified = sum(1 for r in best.values() if r.get('badge') in ('cart', 'store'))
     u_cart = sum(1 for r in best.values() if r.get('badge') == 'cart')
     u_expired = sum(1 for r in best.values() if r.get('status') == 'expired')
@@ -65,11 +93,16 @@ def counts():
         'branches_list': branches,
         'single_country': SINGLE_COUNTRY,
         'code_entries': code_entries,
+        'stores_with_code': stores_with_code,
+        'verified_7d': verified_7d,
+        'verified_window_days': verified_window,
         'unique_verified': u_verified,
         'unique_cart': u_cart,
         'unique_expired': u_expired,
         'unique_codes': unique_codes,
-        'cards_match': cards == stores + hotels,
+        'unbuyable': unbuyable,
+        'unbuyable_stores': [u for u in unbuyable if u not in branches],
+        'cards_match': cards == stores + hotels - len([u for u in unbuyable if u not in branches]),
     }
 
 

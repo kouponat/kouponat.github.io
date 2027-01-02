@@ -412,16 +412,16 @@ def build_stats(counts):
                     '<div><dt>صفحات فنادق</dt><dd>%s</dd><p class="st-note">مكة والمدينة — وصفحة «فنادق مكة والمدينة» دليل مش فندق، مش محسوبة</p></div>'
                     '<div><dt>إجمالي صفحات المتاجر والفنادق</dt><dd>%s</dd></div>'
                     '<div><dt>متاجر عليها كود</dt><dd>%s</dd></div>'
-                    '<div><dt>إجمالي الأكواد</dt><dd>%s</dd></div>'
-                    '<div><dt>أكواد متحقق منها</dt><dd>%s</dd></div>'
-                    '<div><dt>تجارب سلة حقيقية</dt><dd>%s</dd></div>'
+                    '<div><dt>إجمالي الأكواد (بعد تكرار الكود مرة واحدة)</dt><dd>%s</dd></div>'
+                    '<div><dt>أكواد متحقق منها في آخر %s أيام</dt><dd>%s</dd></div>'
+                    '<div><dt>إجمالي تجارب السلة الحقيقية</dt><dd>%s</dd></div>'
                     '<div><dt>أكواد منتهية</dt><dd>%s</dd></div>'
                     '<div><dt>آخر تحديث</dt><dd>%s</dd></div></dl>'
                     '<p class="cl-note">البيانات الخام مجانية للاقتباس بشرط لينك للموقع: '
                     '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
-                    % (n('stores'), n('country_branches'), n('hotels'), n('pages_total'), n('stores'), n('total'), n('verified'), n('carts'), n('expired'), ar_date(TODAY)))
+                    % (n('stores'), n('country_branches'), n('hotels'), n('pages_total'), n('stores_with_code'), n('total'), n('verified_window_days'), n('verified_7d'), n('carts'), n('expired'), ar_date(TODAY)))
         else:
             body = ('<section class="phero small"><div class="wrap narrow"><p class="crumbs"><a href="https://kouponat.pages.dev/en/">Home</a> ← Statistics</p>'
                     '<h1>The site in numbers</h1><p class="lead">Every figure here is computed from the site data at build time, none of it is typed by hand.</p></div></section>'
@@ -431,16 +431,16 @@ def build_stats(counts):
                     '<div><dt>Hotel pages</dt><dd>%s</dd><p class="st-note">Makkah and Madinah — the Makkah &amp; Madinah guide page is a guide, not a hotel, so it is not counted</p></div>'
                     '<div><dt>Total store and hotel pages</dt><dd>%s</dd></div>'
                     '<div><dt>Stores with a code</dt><dd>%s</dd></div>'
-                    '<div><dt>Total codes</dt><dd>%s</dd></div>'
-                    '<div><dt>Verified codes</dt><dd>%s</dd></div>'
-                    '<div><dt>Real cart tests</dt><dd>%s</dd></div>'
+                    '<div><dt>Total codes (each code counted once)</dt><dd>%s</dd></div>'
+                    '<div><dt>Codes verified in the last %s days</dt><dd>%s</dd></div>'
+                    '<div><dt>Real cart tests in total</dt><dd>%s</dd></div>'
                     '<div><dt>Expired codes</dt><dd>%s</dd></div>'
                     '<div><dt>Last updated</dt><dd>%s</dd></div></dl>'
                     '<p class="cl-note">Raw data is free to cite with a link back: '
                     '<a href="https://kouponat.pages.dev/data/codes.json">codes.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/search.json">search.json</a> · '
                     '<a href="https://kouponat.pages.dev/data/verified.json">verified.json</a></p></div>\n'
-                    % (n('stores'), n('country_branches'), n('hotels'), n('pages_total'), n('stores'), n('total'), n('verified'), n('carts'), n('expired'), TODAY.isoformat()))
+                    % (n('stores'), n('country_branches'), n('hotels'), n('pages_total'), n('stores_with_code'), n('total'), n('verified_window_days'), n('verified_7d'), n('carts'), n('expired'), TODAY.isoformat()))
         out = head + body + tail
         with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as f:
             f.write(out)
