@@ -1426,6 +1426,9 @@ def check_cta_destinations(rels):
             add("FAIL", "29 cta destination", page, "دومين الوجهة مش موجود: " + final[:80])
         elif st == "404" and store_side:
             add("FAIL", "29 cta destination", page, "الوجهة النهائية 404: " + final[:80])
+        elif st == "browser-needed":
+            add("WARN", "29 cta destination", page,
+                "متجر محمي — محتاج فحص متصفح (%s)" % (v.get("note") or "config من BOT_PROTECTED"))
         elif st != "200":
             add("WARN", "29 cta destination", page, "المتجر رفض البوت (%s) — اتأكد بالمتصفح: %s" % (st, final[:70]))
 

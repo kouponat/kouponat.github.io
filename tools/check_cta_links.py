@@ -19,6 +19,25 @@ UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/131.0 Safari/537.36')
 
 
+# متاجر معروفة بحماية البوت: curl بيدّي 403/404 مضلّل، والدليل متصفح حقيقي.
+# الفحص بيهم بيتخطى في curl وبيتطلب دليل متصفح في data/link-health-browser.json.
+BOT_PROTECTED = {
+    'hm': 'config-h', 'shein': 'config-h', 'adidas': 'config-a', 'jumia': 'config-a',
+    'nazih': 'config-a', 'the-luxury-closet': 'config-a', 'amazon-ae': 'config-a',
+    'sun-and-sand': 'config-a', 'next': 'config-a', 'victorias-secret': 'config-a',
+}
+
+
+def browser_evidence():
+    path = os.path.join(ROOT, 'data', 'link-health-browser.json')
+    if not os.path.exists(path):
+        return {}
+    try:
+        return json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return {}
+
+
 def main():
     # كاش ٢٠ ساعة: الفحص الكامل بياخد ~٩٠ ثانية، مش لازم كل نشر
     out_path = os.path.join(ROOT, 'data', 'link-health.json')
@@ -36,6 +55,18 @@ def main():
         hrefs = [h.replace('&amp;', '&') for h in re.findall(r'href="(https?://[^"]+)"', s)]
         cta = next((h for h in hrefs if not any(d in h for d in SOC)), None)
         if not cta or cta in out:
+            continue
+        slug = os.path.basename(p)[:-5]
+        if slug in BOT_PROTECTED:
+            ev = browser_evidence().get(slug) or {}
+            if ev.get('status') == '200' and ev.get('verified_at'):
+                out[cta] = {'status': '200', 'final': ev.get('final', cta),
+                            'browser': True, 'config': ev.get('config'),
+                            'page': os.path.relpath(p, ROOT), 'checked_at': ev['verified_at']}
+            else:
+                out[cta] = {'status': 'browser-needed', 'final': cta, 'page': os.path.relpath(p, ROOT),
+                            'checked_at': datetime.datetime.now().isoformat(timespec='seconds'),
+                            'note': 'متجر محمي — محتاج فحص متصفح على %s' % BOT_PROTECTED[slug]}
             continue
         try:
             r = subprocess.run(['curl', '-sSL', '-A', UA, '-m', '20', '-o', '/dev/null',
