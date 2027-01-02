@@ -58,11 +58,18 @@ def normalize(text):
         desc = re.search(r'<meta\s+name="description"\s+content="(.*?)"', m.group(0), flags=re.S)
         t = t[:m.start()] + "HEAD<%s|%s>" % ((title.group(1) if title else ""),
                                              (desc.group(1) if desc else "")) + t[m.end():]
+    # أرقام عربية-هندية → ASCII، وإلا التواريخ والأوقات المكتوبة بالعربي
+    # («٢ يناير ٢٠٢٧» · «باقي ٣٥٨ يوم») مش بتتطابق مع قواعد التنظيف تحت،
+    # والبصمة بتتحرك كل بيلد من غير أي تغيير حقيقي في المحتوى.
+    t = t.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
     t = re.sub(r"\?v=[0-9A-Za-z._-]+", "", t)                  # cache-bust
     t = re.sub(r'nonce="[^"]*"', "", t)                        # nonce
     t = re.sub(r"<!--[^>]*build[^>]*-->", "", t, flags=re.I)    # تعليقات البيلد
     t = re.sub(r"\d{4}-\d{2}-\d{2}T[\d:+.Z-]*", "STAMP", t)    # ISO datetime
     t = re.sub(r"\d{4}-\d{2}-\d{2}", "DATE", t)                # أي تاريخ ظاهر
+    # تواريخ وأيام مكتوبة بالعربي: «٢ يناير ٢٠٢٧» · «١٢ ديسمبر ٢٠٢٦» · «باقي ٣٥٨ يوم»
+    t = re.sub(r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+\d{4}", "DATE", t)
+    t = re.sub(r"باقي\s+\d+\s+يوم", "DAYSLEFT", t)
     t = re.sub(r"\d{1,2}:\d{2}(:\d{2})?", "TIME", t)           # أي وقت ظاهر
     t = re.sub(r"\s+", " ", t)
     return hashlib.sha256(t.encode("utf-8", "replace")).hexdigest()

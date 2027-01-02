@@ -160,6 +160,19 @@ def build(rows, art):
 
 
 def build_changelog():
+    # أكواد متقاعدة ممنوعة على الموقع (قرار محمد ٢ يناير ٢٠٢٧): رسايل الكوميت
+    # بتظهر في /changelog، فلو رسالة فيها اسم كود متقاعد بتتشال قبل العرض.
+    def _scrub_retired(text):
+        try:
+            import json as _j
+            rp = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data', 'retired-codes.json')
+            codes = [c['code'] for c in _j.load(open(rp, encoding='utf-8')).get('codes', []) if c.get('code')]
+        except Exception:
+            codes = []
+        for c in codes:
+            text = re.sub(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(c), '—', text)
+        return text
+
     out = subprocess.run(['git', 'log', '--date=short', '--pretty=%ad|%s', '-n', '60'],
                          cwd=ROOT, capture_output=True, text=True, timeout=30)
     rows = [l.split('|', 1) for l in out.stdout.strip().split('\n') if '|' in l]
@@ -193,6 +206,7 @@ def build_changelog():
             ('(DCM)', 'من المتجر'), ('DCM', 'برنامج المتجر'), ('dcm', 'برنامج المتجر'),
         ]
         def neutral(t):
+            t = _scrub_retired(t)
             for a, b in NETWORDS:
                 t = t.replace(a, b)
             # علامة النسبة في نص عربي: ٪ مش % (البوابة بترفض % جوه العربي)

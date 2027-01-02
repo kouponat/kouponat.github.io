@@ -264,6 +264,46 @@ def check_jsonld(rels):
                 add("FAIL", "jsonld", rel, "JSON-LD block %d مش JSON صالح: %s" % (i, str(e)[:60]))
 
 
+def check_aff_sub(rels):
+    """كل لينك DCM لازم aff_sub = site-<المتجر>-<اللغة>، والمتجر من sub_id1/offer_id/دومين الهدف."""
+    import re as _re, urllib.parse as _up, pathlib as _pl
+    OFFERS = {'2020':'aivi','1945':'hm','252':'agoda','1903':'asos','1584':'menakart','1638':'mamas-and-papas',
+              '1690':'deliveroo','2037':'shein','2009':'next','2010':'next','1907':'nike','1924':'nike',
+              '1925':'nike','1926':'nike','1579':'sun-and-sand','1913':'the-luxury-closet','1580':'under-armour',
+              '1648':'victorias-secret'}
+    # 'adidas' متجر على نفس برنامج hm (offer_id=1945) وبتتبّع منفصل (main، ٢ يناير ٢٠٢٧)
+    KNOWN = set(OFFERS.values()) | {'adidas'}
+    def store_of(q):
+        sub = q.get('sub_id1', '')
+        if sub:
+            base = _re.sub(r'-(ar|en)$', '', sub)
+            if base in KNOWN:
+                return base
+        off = q.get('offer_id', '')
+        if off in OFFERS:
+            return OFFERS[off]
+        tgt = q.get('url')
+        if tgt:
+            host = _up.urlparse(_up.unquote(tgt)).netloc.replace('www.', '')
+            if host:
+                return host.split('.')[0]
+        return None
+    for rel in rels:
+        try:
+            s = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        except Exception:
+            continue
+        parts = _pl.Path(rel).parts
+        lang = 'en' if 'en' in parts[:-1] else 'ar'
+        for u in _re.findall(r'(?:href|data-open)="([^"]*go\.urtrackinglink\.com[^"]*)"', s):
+            plain = u.replace('&amp;', '&')
+            q = dict(x.split('=', 1) for x in _up.urlparse(plain).query.split('&') if '=' in x)
+            st = store_of(q)
+            exp = 'site-%s-%s' % (st, lang)
+            if q.get('aff_sub') != exp:
+                add("FAIL", "8 aff_sub", rel, "aff_sub=%s والمفروض %s" % (q.get('aff_sub'), exp))
+
+
 def check_links(rels, fetch):
     internal = {}
     external = {}
@@ -325,7 +365,13 @@ def check_sitemap(rels, fetch):
         return
     locs = re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8"))
     listed = set(locs)
+    excl = set()
+    exf = ROOT / "data" / "sitemap-exclusions.txt"
+    if exf.exists():
+        excl = {l.strip() for l in exf.read_text(encoding="utf-8").split("\n") if l.strip() and not l.strip().startswith("#")}
     for rel in rels:
+        if rel in excl:
+            continue
         u = page_url(rel)
         if u not in listed:
             # ٢٩ ديسمبر ٢٠٢٦ — صفحة noindex مبتتحطش في السايتماب أصلًا (زي /stats).
@@ -887,8 +933,46 @@ def check_dead_codes(rels):
                 add("FAIL", "28 dead codes", "data/" + name,
                     'offer "%s" carries code "%s" not in codes-meta.json' % (o.get("id"), c))
                 bad += 1
+    # أكواد متقاعدة: ذكرها ممنوع في أي حتة في الصفحة (متن، ميتا، سكيما، كابشن فيديو)
+    ret_path = ROOT / "data" / "retired-codes.json"
+    if ret_path.exists():
+        retired = [c["code"] for c in _json.loads(ret_path.read_text(encoding="utf-8")).get("codes", []) if c.get("code")]
+        for rel in rels:
+            src = read(rel)
+            for rc in retired:
+                if re.search(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(rc), src):
+                    add("FAIL", "28 dead codes", rel, "بيذكر كود متقاعد %s" % rc)
+                    bad += 1
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
+
+def check_video_safety(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): أي فيلم على الموقع لازم يشاور على kouponat.pages.dev
+    وكود منشور فعلًا. الفيلم اللي على شاشته الدومين القديم أو كود متقاعد = FAIL."""
+    import json as _json
+    ret_path = ROOT / "data" / "retired-codes.json"
+    retired = []
+    if ret_path.exists():
+        retired = [c["code"] for c in _json.loads(ret_path.read_text(encoding="utf-8")).get("codes", []) if c.get("code")]
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        for m in re.finditer(r'<iframe[^>]+src="([^"]+)"', s):
+            if "kouponat.github.io" in m.group(1):
+                add("FAIL", "29 video host", rel, "iframe على الدومين القديم: %s" % m.group(1)[:80])
+                bad += 1
+        for m in re.finditer(r'<(?:video|source)[^>]+src="([^"]+)"', s):
+            if "kouponat.github.io" in m.group(1):
+                add("FAIL", "29 video host", rel, "فيديو على الدومين القديم: %s" % m.group(1)[:80])
+                bad += 1
+        # كود متقاعد في كابشن أو عنوان فيديو
+        for m in re.finditer(r'(?:class="(?:vid-cap|lv-btn|cl-note)"[^>]*>|data-title=")([^"<]{0,200})', s):
+            for rc in retired:
+                if re.search(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(rc), m.group(1)):
+                    add("FAIL", "29 video host", rel, "كابشن فيديو بيذكر كود متقاعد %s" % rc)
+                    bad += 1
+    if not bad:
+        add("PASS", "29 video host", "site", "every video points at pages.dev and no retired code")
 
 def check_descriptions(rels):
     """قاعدة ٢٨ ديسمبر ٢٠٢٦: وصف الميتا لازم يكون جملة كاملة تنتهي بعلامة وقف،
@@ -1598,6 +1682,7 @@ def main():
         ("6", lambda: check_commercial(rels)),
         ("7", lambda: check_links(rels, fetcher)),
         ("7b", lambda: check_jsonld(rels)),
+        ("8", lambda: check_aff_sub(rels)),
         ("8", lambda: check_sitemap(rels, fetcher)),
         ("9", lambda: check_content(rels)),
         ("10", lambda: check_dates(rels)),
@@ -1621,6 +1706,7 @@ def main():
         ("26", lambda: check_video_range(rels, fetcher)),
         ("27", lambda: check_block_ownership(rels)),
         ("28", lambda: check_dead_codes(rels)),
+        ("29", lambda: check_video_safety(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:

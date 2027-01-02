@@ -250,7 +250,8 @@ html.js .reveal.in{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
 .art-card h2,.art-card h3{font-size:18.5px;margin:6px 0 8px;line-height:1.45}
 .art-card p{margin:0 0 12px;color:var(--ink-2);font-size:15px;line-height:1.75}
 .art-key{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:#eaf0f7;border-radius:999px;padding:3px 10px}
-.art-more{font-weight:700;color:var(--brand-gold,#d99a2b);font-size:14px}
+.art-more{font-weight:700;color:#8a5a00;font-size:14px}
+a:hover .art-more,a:focus-visible .art-more{color:#6b4600}
 .more-link{font-weight:700;color:var(--teal);font-size:15px}
 .articles-block{margin-top:34px}
 
@@ -361,8 +362,8 @@ html.js .reveal.in{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
 .btn-coupon.copied{animation:pop .45s cubic-bezier(.2,.8,.3,1)}
 @keyframes pop{0%{transform:scale(1)}35%{transform:scale(.97)}70%{transform:scale(1.02)}100%{transform:scale(1)}}
 .days-left{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:10px;padding:4px 10px;border-radius:999px;
-  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);color:#ffffff;font-size:12.5px;font-weight:700}
-.dl-dot{width:7px;height:7px;border-radius:50%;background:#fbe7bd;animation:pulse 2.4s ease-in-out infinite}
+  background:var(--dl-bg,#fbeecb);border:1px solid var(--dl-bd,#e0c184);color:var(--dl-fg,#2a1c05);font-size:12.5px;font-weight:700}
+.dl-dot{width:7px;height:7px;border-radius:50%;background:#a9741a;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
 .days-left.is-past{background:rgba(107,120,115,.12);border-color:rgba(107,120,115,.3);color:#5c6a80}
 .days-left.is-past .dl-dot{animation:none;background:#5c6a80}
@@ -1283,7 +1284,8 @@ html.js .reveal.in{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
 .art-card h2,.art-card h3{font-size:18.5px;margin:6px 0 8px;line-height:1.45}
 .art-card p{margin:0 0 12px;color:var(--ink-2);font-size:15px;line-height:1.75}
 .art-key{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:#eaf0f7;border-radius:999px;padding:3px 10px}
-.art-more{font-weight:700;color:var(--brand-gold,#d99a2b);font-size:14px}
+.art-more{font-weight:700;color:#8a5a00;font-size:14px}
+a:hover .art-more,a:focus-visible .art-more{color:#6b4600}
 .more-link{font-weight:700;color:var(--teal);font-size:15px}
 .articles-block{margin-top:34px}
 
@@ -1394,8 +1396,8 @@ html.js .reveal.in{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
 .btn-coupon.copied{animation:pop .45s cubic-bezier(.2,.8,.3,1)}
 @keyframes pop{0%{transform:scale(1)}35%{transform:scale(.97)}70%{transform:scale(1.02)}100%{transform:scale(1)}}
 .days-left{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:10px;padding:4px 10px;border-radius:999px;
-  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);color:#ffffff;font-size:12.5px;font-weight:700}
-.dl-dot{width:7px;height:7px;border-radius:50%;background:#fbe7bd;animation:pulse 2.4s ease-in-out infinite}
+  background:var(--dl-bg,#fbeecb);border:1px solid var(--dl-bd,#e0c184);color:var(--dl-fg,#2a1c05);font-size:12.5px;font-weight:700}
+.dl-dot{width:7px;height:7px;border-radius:50%;background:#a9741a;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
 .days-left.is-past{background:rgba(107,120,115,.12);border-color:rgba(107,120,115,.3);color:#5c6a80}
 .days-left.is-past .dl-dot{animation:none;background:#5c6a80}
@@ -2654,9 +2656,12 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .cf-note{text-align:center;font-size:13px;color:#5b6b7d;margin:6px 0 0}
 .st-card[hidden]{display:none}
 
-.lk-order{margin:12px 0 0;font-size:15px;line-height:1.7;color:#f2f6fa}
-.lk-order b{display:block;font-weight:700;color:#fff}
-.lk-order span{display:block;font-size:13px;color:#c3d0dd;margin-top:2px}
+.lk-order{--lko-fg:#1a2230;--lko-b:#0b1d33;--lko-span:#55637a;
+  margin:12px 0 0;font-size:15px;line-height:1.7;color:var(--lko-fg)}
+.lk-order b{display:block;font-weight:700;color:var(--lko-b)}
+.lk-order span{display:block;font-size:13px;color:var(--lko-span);margin-top:2px}
+/* الخلفية الغامقة بتقلب المتغيرات، مش بتتكتب لون ثابت تاني */
+.on-dark .lk-order,.lk-order.on-dark{--lko-fg:#f2f6fa;--lko-b:#fff;--lko-span:#c3d0dd}
 .rc-linkbtn{display:block;text-align:center;padding:10px 12px;margin-bottom:8px;border-radius:10px;border:1px solid rgba(16,32,54,.16);background:#fff;color:#1a2230;font-weight:700;font-size:14px;text-decoration:none}
 .rc-linkbtn:hover{background:#eef2f7}
 
@@ -2859,10 +2864,8 @@ html:not(.bgs-ready) .ds-life2[data-store]:not([data-store="clarks"]) .ds-bg2{ba
 .phero-store .logo-chip{background:#fff;border:1px solid rgba(15,25,40,.08);box-shadow:0 8px 18px -12px rgba(20,30,50,.55)}
 .phero-store .coupon{box-shadow:0 18px 36px -26px rgba(20,30,50,.5)}
 /* the two spots inside a store hero that were white-on-navy */
-.phero-store .lk-order{color:#33415a}
-.phero-store .lk-order b{color:#0b1d33}
-.phero-store .lk-order span{color:#55637a}
-.phero-store .days-left{background:rgba(255,255,255,.75);border-color:rgba(15,25,40,.18);color:#0b1d33}
+.phero-store .lk-order{--lko-fg:#33415a;--lko-b:#0b1d33;--lko-span:#55637a}
+.phero-store .days-left{--dl-bg:#fff;--dl-fg:#0b1d33;--dl-bd:rgba(15,25,40,.18);background:#fff;border-color:rgba(15,25,40,.18);color:#0b1d33}
 /* ---------- the store's own products standing in the hero ----------
    Two or three cut-outs from the same catalogue shots the slider uses, bottom
    aligned in the empty half of the hero with a soft grey shadow, so the page
@@ -3311,7 +3314,7 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .sr-help{font-size:.9rem;color:#4a5568}
 
 .cl-wrap{overflow-x:auto;margin:14px 0}
-.cnote{display:inline-block;font-size:11px;line-height:1.5;color:#6b7a8d;background:#f2f5f9;border-radius:6px;padding:1px 6px;margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
+.cnote{display:inline-block;font-size:11px;line-height:1.5;color:#55637a;background:#f2f5f9;border-radius:6px;padding:1px 6px;margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
 .cnote code{font-size:11px;background:none;padding:0;color:#3d4d63}
 .cl{width:100%;border-collapse:collapse;font-size:.88rem}
 .cl th,.cl td{padding:9px 10px;text-align:start;border-bottom:1px solid #e8edf4;white-space:nowrap}
@@ -3636,3 +3639,11 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   #heroSlider .hs-slide[data-slide="10"] .hs-big{font-size:4.0cqw;padding-top:.8cqw}
   #heroSlider .hs-slide[data-slide="10"] .hs-arrow{width:5cqw}
 }
+
+/* ٢ يناير ٢٠٢٧ — أنماط كانت inline واتحولت لـclasses (الـCSP بيرفض style="…") */
+.g9-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.g9-img{width:100%;height:auto;border-radius:10px}
+.g9-cap{font-size:13px;margin-top:6px}
+.g9-fig{margin:0}
+.scroll-progress{transform:scaleX(0)}
+h2.mt0{grid-column:1/-1}

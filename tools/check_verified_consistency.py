@@ -66,6 +66,33 @@ def main():
         if shown != len(verified):
             fails.append('%s: بيقول %d كود متحقق، وverified.json فيه %d' % (rel, shown, len(verified)))
 
+    # ٣) صفحة /verified نفسها: العدد المعروض وكل تاريخ عليها من السجل، مش أرقام مكتوبة.
+    for rel in ('verified.html', 'en/verified.html'):
+        fn = os.path.join(ROOT, rel)
+        if not os.path.exists(fn):
+            continue
+        s = open(fn, encoding='utf-8').read()
+        m = re.search(r'(?:دلوقتي:|Right now:)\s*(?:<b>)?\s*(\d+)\s*(?:كود|codes?)', s)
+        if not m:
+            fails.append('%s: مش لاقي عدد الأكواد المعروض' % rel)
+        else:
+            shown = int(m.group(1).translate(AR_D))
+            if shown != len(verified):
+                fails.append('%s: بيقول %d كود، وverified.json فيه %d' % (rel, shown, len(verified)))
+        dates = re.findall(r'(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})', s)
+        months = {'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'سبتمبر':9,'أكتوبر':10,'نوفمبر':11,'ديسمبر':12}
+        for d, mo, y in dates:
+            mm = months.get(mo) or months.get({v:k for k,v in months.items()}.get(0)) or None
+            if mm is None:
+                names = ['January','February','March','April','May','June','July','August','September','October','November','December']
+                mm = names.index(mo) + 1
+            try:
+                dd = datetime.date(int(y), int(mm), int(d.translate(AR_D)))
+            except ValueError:
+                continue
+            if (today - dd).days > window:
+                fails.append('%s: تاريخ %s أقدم من نافذة %d يوم' % (rel, dd.isoformat(), window))
+
     if fails:
         print('FAIL — التوثيق مش متطابق:')
         for f in fails[:20]:
