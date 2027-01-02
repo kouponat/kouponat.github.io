@@ -5,5 +5,12 @@
   "final": "https://ae.hm.com/en/shop-men",
   "verified_at": "2027-01-02T04:27:30",
   "note": "صفحة H&M الإمارات الحقيقية: ١٣٣ صورة وناف بار كامل. على config-a الصفحة بترجع بيضا فاضية."
+ },
+ "adidas": {
+  "status": "200",
+  "config": "config-h",
+  "final": "https://ae.hm.com/en/shop-men/brands/adidas",
+  "verified_at": "2027-01-02T04:33:25",
+  "note": "صفحة ADIDAS على H&M الإمارات: 135 منتج و371 صورة وعنوان Men Adidas | H&M UAE. المتجر صاحب العمولة هو H&M (offer 1945) مش adidas.com."
  }
 }

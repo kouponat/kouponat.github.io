@@ -3,153 +3,154 @@
   "status": "200",
   "final": "https://9dates.net/?a_aid=664d0203263e9&a_cid=dcf3b7f6",
   "page": "9dates.html",
-  "checked_at": "2027-01-02T04:30:32"
+  "checked_at": "2027-01-02T04:33:46"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men%2Fbrands%2Fadidas&sub_id1=adidas-ar&aff_sub=site-adidas-ar": {
-  "status": "browser-needed",
-  "final": "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men%2Fbrands%2Fadidas&sub_id1=adidas-ar&aff_sub=site-adidas-ar",
+  "status": "200",
+  "final": "https://ae.hm.com/en/shop-men/brands/adidas",
+  "browser": true,
+  "config": "config-h",
   "page": "adidas.html",
-  "checked_at": "2027-01-02T04:30:32",
-  "note": "متجر محمي — محتاج فحص متصفح على config-a"
+  "checked_at": "2027-01-02T04:33:25"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1d2a5e80&chan=ae-ar": {
   "status": "200",
-  "final": "https://codeaven.com/g/x51pfgqns907ddf44fbbea2a6e1fef/?subid=664d0203263e9&subid1=1d2a5e80&subid4=raIN3OOp94x9gZvdUunyxMbB5ZKKNwra",
+  "final": "https://codeaven.com/g/x51pfgqns907ddf44fbbea2a6e1fef/?subid=664d0203263e9&subid1=1d2a5e80&subid4=rL6K0KeyFJqGFG15Qm5VygN8n1eFxg0a",
   "page": "ae.html",
-  "checked_at": "2027-01-02T04:30:32"
+  "checked_at": "2027-01-02T04:33:46"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&sub_id1=agoda-ar&aff_sub=site-agoda-ar": {
   "status": "200",
   "final": "https://www.agoda.com/?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8&pslc=1",
   "page": "agoda.html",
-  "checked_at": "2027-01-02T04:30:33"
+  "checked_at": "2027-01-02T04:33:47"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=2020&aff_id=170265&url=https%3A%2F%2Faivi.com%2Fsa-ar%2F&sub_id1=aivi-ar&aff_sub=site-aivi-ar": {
   "status": "200",
   "final": "https://www.aivi.com:443/sa-ar/",
   "page": "aivi.html",
-  "checked_at": "2027-01-02T04:30:34"
+  "checked_at": "2027-01-02T04:33:48"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=2e2f8972&chan=alarbash-ar": {
   "status": "200",
   "final": "https://alarbashjew.com/en?utm_medium=referral&utm_source=linkaraby",
   "page": "alarbash.html",
-  "checked_at": "2027-01-02T04:30:36"
+  "checked_at": "2027-01-02T04:33:50"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=5ee4bc9dbffe2&a_bid=d987c32b&chan=aliexpress-ar": {
   "status": "200",
-  "final": "https://ar.aliexpress.com/?spm=a2g0o.detail.1000002.1.6d206bcbo3Cx9b&af=5ee4bc9dbffe2&dp=WhV6unItbwyX28UcsxnsWHGUVGpPohwF&cn=308043bf&cv=d987c32b&aff_fcid=2b880314095a4d398a6cd1cbd4ca7057-1798857036937-03689-_dSi1kGu&aff_fsk=_dSi1kGu&aff_platform=portals-tool&sk=_dSi1kGu&aff_trace_key=2b880314095a4d398a6cd1cbd4ca7057-1798857036937-03689-_dSi1kGu&terminal_id=1856fcd358b941259f79ad11d7c1da0c",
+  "final": "https://ar.aliexpress.com/?spm=a2g0o.detail.1000002.1.6d206bcbo3Cx9b&af=5ee4bc9dbffe2&dp=albSpIcYtIuTWlKWe5mz7uOpGXkNHKY2&cn=308043bf&cv=d987c32b&aff_fcid=0e988a463aa646d5bd894a3f026dfc1b-1798857231750-07899-_dSi1kGu&aff_fsk=_dSi1kGu&aff_platform=portals-tool&sk=_dSi1kGu&aff_trace_key=0e988a463aa646d5bd894a3f026dfc1b-1798857231750-07899-_dSi1kGu&terminal_id=0b19b2dd9efe449f8622c1e6a3d750b2",
   "page": "aliexpress.html",
-  "checked_at": "2027-01-02T04:30:37"
+  "checked_at": "2027-01-02T04:33:52"
  },
  "https://www.amazon.ae/?tag=103e52-21": {
   "status": "browser-needed",
   "final": "https://www.amazon.ae/?tag=103e52-21",
   "page": "amazon-ae.html",
-  "checked_at": "2027-01-02T04:30:37",
+  "checked_at": "2027-01-02T04:33:52",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://azranz39.com/ar/%D8%B9%D8%B3%D9%84-%D8%A7%D9%84%D8%B3%D8%AF%D8%B1-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A-%D8%A7%D9%84%D9%81%D8%A7%D8%AE%D8%B1/p429042913": {
   "status": "200",
   "final": "https://azranz39.com/ar/%D8%B9%D8%B3%D9%84-%D8%A7%D9%84%D8%B3%D8%AF%D8%B1-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A-%D8%A7%D9%84%D9%81%D8%A7%D8%AE%D8%B1/p429042913",
   "page": "azran.html",
-  "checked_at": "2027-01-02T04:30:37"
+  "checked_at": "2027-01-02T04:33:52"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fbh-ar%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/bh-ar/desktop?afsrc=1&im_ref=y4QQCx0BgxyeU0bSvHQ-qRYsUkrT5Pw50wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/bh-ar/desktop?afsrc=1&im_ref=SQCT8d0BgxyeU0bSvHQ-qRYsUkrT5Kxx0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "bahrain.html",
-  "checked_at": "2027-01-02T04:30:40"
+  "checked_at": "2027-01-02T04:33:54"
  },
  "https://bellorasa.com/": {
   "status": "200",
   "final": "https://bellorasa.com/",
   "page": "bellora.html",
-  "checked_at": "2027-01-02T04:30:40"
+  "checked_at": "2027-01-02T04:33:54"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=0f1bff5d&chan=blends-ar": {
   "status": "200",
   "final": "https://blendshome.com/",
   "page": "blends.html",
-  "checked_at": "2027-01-02T04:30:42"
+  "checked_at": "2027-01-02T04:33:56"
  },
  "https://bshti.com/?a_aid=664d0203263e9&a_cid=8b95f0eb": {
   "status": "200",
   "final": "https://bshti.com/?a_aid=664d0203263e9&a_cid=8b95f0eb",
   "page": "bshti.html",
-  "checked_at": "2027-01-02T04:30:43"
+  "checked_at": "2027-01-02T04:33:57"
  },
  "https://buy.com.eg/ref/b422igmp": {
   "status": "200",
   "final": "https://buy.com.eg/ar?ref=AFF-MOHAMMAD7506",
   "page": "buy-egypt.html",
-  "checked_at": "2027-01-02T04:30:44"
+  "checked_at": "2027-01-02T04:33:59"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=72e8e68a&chan=cafe-britt-ar": {
   "status": "200",
   "final": "https://cafebritt-saudi.com/en?utm_medium=referral&utm_source=linkaraby",
   "page": "cafe-britt.html",
-  "checked_at": "2027-01-02T04:30:45"
+  "checked_at": "2027-01-02T04:34:00"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4&chan=category-beauty-ar": {
   "status": "200",
   "final": "https://perfumeco.shop/",
   "page": "category-beauty.html",
-  "checked_at": "2027-01-02T04:30:47"
+  "checked_at": "2027-01-02T04:34:01"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d6f3ec7e&chan=category-dining-ar": {
   "status": "200",
   "final": "https://sukkarstore.com/?utm_source=linkaraby&utm_medium=referral",
   "page": "category-dining.html",
-  "checked_at": "2027-01-02T04:30:47"
+  "checked_at": "2027-01-02T04:34:02"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1584&aff_id=170265&url=https%3A%2F%2Fwww.menakart.com%2Fpowerology-richmond-10000mah-magsafe-power-bank-black.html&sub_id1=category-electronics-ar&aff_sub=site-menakart-ar": {
   "status": "403",
   "final": "https://www.menakart.com/powerology-richmond-10000mah-magsafe-power-bank-black.html",
   "page": "category-electronics.html",
-  "checked_at": "2027-01-02T04:30:48"
+  "checked_at": "2027-01-02T04:34:03"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1d2a5e80&chan=category-fashion-ar": {
   "status": "200",
-  "final": "https://codeaven.com/g/x51pfgqns907ddf44fbbea2a6e1fef/?subid=664d0203263e9&subid1=1d2a5e80&subid4=yUL5eeUd3cIU7zShTsrYQjjn2REVSR5A",
+  "final": "https://codeaven.com/g/x51pfgqns907ddf44fbbea2a6e1fef/?subid=664d0203263e9&subid1=1d2a5e80&subid4=zStLsRKwc10RKkaZsuLqVfYqNDB4y6ff",
   "page": "category-fashion.html",
-  "checked_at": "2027-01-02T04:30:49"
+  "checked_at": "2027-01-02T04:34:04"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d6f3ec7e&chan=category-grocery-ar": {
   "status": "200",
   "final": "https://sukkarstore.com/?utm_source=linkaraby&utm_medium=referral",
   "page": "category-grocery.html",
-  "checked_at": "2027-01-02T04:30:50"
+  "checked_at": "2027-01-02T04:34:04"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=17c3e489&chan=category-jewellery-ar": {
   "status": "200",
   "final": "https://dkny.ae/",
   "page": "category-jewellery.html",
-  "checked_at": "2027-01-02T04:30:51"
+  "checked_at": "2027-01-02T04:34:05"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&sub_id1=category-travel-ar&aff_sub=site-agoda-ar": {
   "status": "200",
   "final": "https://www.agoda.com/?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8&pslc=1",
   "page": "category-travel.html",
-  "checked_at": "2027-01-02T04:30:51"
+  "checked_at": "2027-01-02T04:34:06"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&sub_id1=egypt-ar&aff_sub=site-agoda-ar": {
   "status": "200",
   "final": "https://www.agoda.com/?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8&pslc=1",
   "page": "egypt.html",
-  "checked_at": "2027-01-02T04:30:52"
+  "checked_at": "2027-01-02T04:34:07"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fsa-ar%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/sa-ar/desktop?afsrc=1&im_ref=UCzyGW0BgxyeU0bSvHQ-qRYsUkrT5P1Z0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/sa-ar/desktop?afsrc=1&im_ref=SKLyPJ0BgxyeU0bSvHQ-qRYsUkrT5Kx90wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "eyewa.html",
-  "checked_at": "2027-01-02T04:30:54"
+  "checked_at": "2027-01-02T04:34:08"
  },
  "https://flat-foot.com/%D8%B3%D9%84%D9%8A%D8%A8%D8%B1-%D9%85%D9%86%D8%B2%D9%84%D9%8A-%D8%B7%D8%A8%D9%8A-%E2%80%93-ff-cloud-home/p1622670070": {
   "status": "200",
   "final": "https://flat-foot.com/%D8%B3%D9%84%D9%8A%D8%A8%D8%B1-%D9%85%D9%86%D8%B2%D9%84%D9%8A-%D8%B7%D8%A8%D9%8A-%E2%80%93-ff-cloud-home/p1622670070",
   "page": "flat-foot.html",
-  "checked_at": "2027-01-02T04:30:54"
+  "checked_at": "2027-01-02T04:34:09"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men&sub_id1=hm-ar&aff_sub=site-adidas-ar": {
   "status": "200",
@@ -161,280 +162,281 @@
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=2037&aff_id=170265&sub_id1=index-ar&aff_sub=site-shein-ar": {
   "status": "200",
-  "final": "https://us.shein.com/risk/challenge?captcha_type=903&redirection=https%3A%2F%2Fus.shein.com%2Fark%2F6018%3Fonelink%3D52%2F61z3vmu6wugq%26requestId%3Dolw-6d4cihk969uu%26url_from%3Daffiliate_af_b_153_277_0%26click_id%3D13091_121308_14032_1029b9de0ef2c503ca264c16f083ec%26sub_id%3DALL%26source_id%3D14032%26network%3Dads_publish%26keyword%3Dshein_cps&risk-id=E4988162175509075329",
+  "final": "https://us.shein.com/risk/challenge?captcha_type=903&redirection=https%3A%2F%2Fus.shein.com%2Fark%2F6018%3Fonelink%3D52%2F61z3vmu6wugq%26requestId%3Dolw-6d4ct4c90xhb%26url_from%3Daffiliate_af_b_153_277_0%26click_id%3D13091_121308_14032_1029b9de0ef2c503ca264c16f083ec%26sub_id%3DALL%26source_id%3D14032%26network%3Dads_publish%26keyword%3Dshein_cps&risk-id=E4988163809878364928",
   "page": "index.html",
-  "checked_at": "2027-01-02T04:30:55"
+  "checked_at": "2027-01-02T04:34:10"
  },
  "https://istoria.app/": {
   "status": "200",
   "final": "https://istoria.app/",
   "page": "istoria.html",
-  "checked_at": "2027-01-02T04:30:55"
+  "checked_at": "2027-01-02T04:34:11"
  },
  "https://codeaven.com/g/pdanpp6uu2a4d1f33c5262651c44e1/": {
   "status": "200",
   "final": "https://codeaven.com/g/pdanpp6uu2a4d1f33c5262651c44e1/",
   "page": "jashanmal.html",
-  "checked_at": "2027-01-02T04:30:55"
+  "checked_at": "2027-01-02T04:34:11"
  },
  "https://jforce.jumia.com.eg/s/1EDVe9e": {
   "status": "browser-needed",
   "final": "https://jforce.jumia.com.eg/s/1EDVe9e",
   "page": "jumia.html",
-  "checked_at": "2027-01-02T04:30:55",
+  "checked_at": "2027-01-02T04:34:11",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://kiwitaxi.tpo.lv/tzvW7i9f": {
   "status": "200",
-  "final": "https://kiwitaxi.com/?utm_source=travelpayouts&tpo=afc030f387964f519abdf0dec-661816",
+  "final": "https://kiwitaxi.com/?utm_source=travelpayouts&tpo=e770010ec5ea465787f261b33-661816",
   "page": "kiwitaxi.html",
-  "checked_at": "2027-01-02T04:30:57"
+  "checked_at": "2027-01-02T04:34:13"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fkw-ar%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/kw-ar/desktop?afsrc=1&im_ref=ULSSWX0BgxyeU0bSvHQ-qRYsUkrT5P310wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/kw-ar/desktop?afsrc=1&im_ref=S-GW3Y0BgxyeU0bSvHQ-qRYsUkrT5K2l0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "kuwait.html",
-  "checked_at": "2027-01-02T04:30:59"
+  "checked_at": "2027-01-02T04:34:14"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=dbdf89ec&chan=lg-ar": {
   "status": "200",
-  "final": "https://www.lg.com/sa_en/?utm_source=admitad&utm_medium=affiliate&utm_campaign=1366233&admitad_uid=5f6d76c0dcac419e71f139fd99824b3a",
+  "final": "https://www.lg.com/sa_en/?utm_source=admitad&utm_medium=affiliate&utm_campaign=1366233&admitad_uid=366e37e688693f55c049bd22c532939f",
   "page": "lg.html",
-  "checked_at": "2027-01-02T04:31:00"
+  "checked_at": "2027-01-02T04:34:15"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&url_id=23037&aff_sub=site-agoda-ar": {
   "status": "200",
   "final": "https://www.agoda.com/ar-ae/city/medina-sa.html?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8",
   "page": "madinah-hotels.html",
-  "checked_at": "2027-01-02T04:31:01"
+  "checked_at": "2027-01-02T04:34:16"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&url_id=23035&aff_sub=site-agoda-ar": {
   "status": "200",
   "final": "https://www.agoda.com/ar-ae/city/mecca-sa.html?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8",
   "page": "makkah-hotels.html",
-  "checked_at": "2027-01-02T04:31:01"
+  "checked_at": "2027-01-02T04:34:16"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1a251d80&chan=metro-brazil-ar": {
   "status": "200",
-  "final": "https://metrobrazil.com/ar/?subid=664d0203263e9&utm_source=affiliate&utm_medium=admitad&utm_campaign=1366233&utm_content=2cdce1d9a96a21770b92563b0766a03e&admitad_uid=2cdce1d9a96a21770b92563b0766a03e",
+  "final": "https://metrobrazil.com/ar/?subid=664d0203263e9&utm_source=affiliate&utm_medium=admitad&utm_campaign=1366233&utm_content=ca357953d846238cd25e335f5e20f6ea&admitad_uid=ca357953d846238cd25e335f5e20f6ea",
   "page": "metro-brazil.html",
-  "checked_at": "2027-01-02T04:31:02"
+  "checked_at": "2027-01-02T04:34:17"
  },
  "https://miniso.sa/?a_aid=664d0203263e9&a_cid=4f8d865e&chan=miniso-ar": {
   "status": "200",
   "final": "https://miniso.sa/?a_aid=664d0203263e9&a_cid=4f8d865e&chan=miniso-ar",
   "page": "miniso.html",
-  "checked_at": "2027-01-02T04:31:03"
+  "checked_at": "2027-01-02T04:34:17"
  },
  "https://ajwa.com.sa/": {
   "status": "200",
   "final": "https://ajwa.com.sa/",
   "page": "nakeel-aljwa.html",
-  "checked_at": "2027-01-02T04:31:03"
+  "checked_at": "2027-01-02T04:34:18"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=932d1d10&chan=natvita-ar": {
   "status": "200",
   "final": "https://natvita.sa/en?utm_medium=referral&utm_source=linkaraby",
   "page": "natvita.html",
-  "checked_at": "2027-01-02T04:31:04"
+  "checked_at": "2027-01-02T04:34:19"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=2ee85612&chan=nazih-ar": {
   "status": "browser-needed",
   "final": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=2ee85612&chan=nazih-ar",
   "page": "nazih.html",
-  "checked_at": "2027-01-02T04:31:04",
+  "checked_at": "2027-01-02T04:34:19",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=2010&aff_id=170265&url=https%3A%2F%2Fwww.next.ae%2Fen%2Fwomen&sub_id1=next-ar&aff_sub=site-next-ar": {
   "status": "browser-needed",
   "final": "https://go.urtrackinglink.com/aff_c?offer_id=2010&aff_id=170265&url=https%3A%2F%2Fwww.next.ae%2Fen%2Fwomen&sub_id1=next-ar&aff_sub=site-next-ar",
   "page": "next.html",
-  "checked_at": "2027-01-02T04:31:04",
+  "checked_at": "2027-01-02T04:34:19",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1907&aff_id=170265&url=https%3A%2F%2Fwww.nike.ae%2Fen%2Fmen.html&sub_id1=nike-ar&aff_sub=site-nike-ar": {
   "status": "200",
   "final": "https://www.nike.ae/en/men.html",
   "page": "nike.html",
-  "checked_at": "2027-01-02T04:31:05"
+  "checked_at": "2027-01-02T04:34:20"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fom-ar%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/om-ar/desktop?afsrc=1&im_ref=U-URog0BgxyeU0bSvHQ-qRYsUkrT5P3t0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/om-ar/desktop?afsrc=1&im_ref=0Xywm%3A0BlxyeU0bSvHQ-qRYsUkrT5K2Z0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "oman.html",
-  "checked_at": "2027-01-02T04:31:07"
+  "checked_at": "2027-01-02T04:34:21"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fqa-ar%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/qa-ar/desktop?afsrc=1&im_ref=Rz91%3AV0BgxyeU0bSvHQ-qRYsUkrT5P3Z0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/qa-ar/desktop?afsrc=1&im_ref=0kq2%3AX0BlxyeU0bSvHQ-qRYsUkrT5K2d0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "qatar.html",
-  "checked_at": "2027-01-02T04:31:09"
+  "checked_at": "2027-01-02T04:34:22"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d1e8d7b5&chan=reebok-ar": {
   "status": "200",
-  "final": "https://ficca2021.com/g/c03arsuvru07ddf44fbbf3199c6ed1/?subid=664d0203263e9&subid1=d1e8d7b5&subid4=Yur1BQ5Wu24JfY0bYcr5ygNJbC2xocvQ",
+  "final": "https://ficca2021.com/g/c03arsuvru07ddf44fbbf3199c6ed1/?subid=664d0203263e9&subid1=d1e8d7b5&subid4=4DH6AmIHCm8qJOsrYE1AtgnwoD4s8guW",
   "page": "reebok.html",
-  "checked_at": "2027-01-02T04:31:09"
+  "checked_at": "2027-01-02T04:34:23"
  },
  "https://www.dermazonestore.com/?a_aid=664d0203263e9&a_cid=6afaa00a&chan=sa-ar": {
   "status": "200",
   "final": "https://www.dermazonestore.com/?a_aid=664d0203263e9&a_cid=6afaa00a&chan=sa-ar",
   "page": "sa.html",
-  "checked_at": "2027-01-02T04:31:10"
+  "checked_at": "2027-01-02T04:34:23"
  },
  "https://sculorawear.com/": {
   "status": "200",
   "final": "https://sculorawear.com/",
   "page": "sculora.html",
-  "checked_at": "2027-01-02T04:31:10"
+  "checked_at": "2027-01-02T04:34:24"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=58e97758&chan=smart-hub-ar": {
   "status": "200",
   "final": "https://smarthubone.com/",
   "page": "smart-hub.html",
-  "checked_at": "2027-01-02T04:31:11"
+  "checked_at": "2027-01-02T04:34:25"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1579&aff_id=170265&sub_id1=sun-and-sand-ar&aff_sub=site-sun-and-sand-ar": {
   "status": "browser-needed",
   "final": "https://go.urtrackinglink.com/aff_c?offer_id=1579&aff_id=170265&sub_id1=sun-and-sand-ar&aff_sub=site-sun-and-sand-ar",
   "page": "sun-and-sand.html",
-  "checked_at": "2027-01-02T04:31:11",
+  "checked_at": "2027-01-02T04:34:25",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://temu.to/k/p8k4fffl8lm": {
   "status": "200",
-  "final": "https://www.temu.com/kuiper/uk1.html?subj=bundle-un&_bg_fs=1&_p_mat2_type=a1001&_p_jump_id=875&_x_vst_scene=adg&_p_rfs=1&_x_ads_channel=kol_affiliate&_x_campaign=affiliate&_x_cid=6017123801kol_affiliate&_x_ads_csite=affiliate&g_site=100&g_lg=en&g_region=211&g_ccy&_x_ns_adg_stid=b9c97a5ef31646c4_nj4sr1p",
+  "final": "https://www.temu.com/kuiper/uk1.html?subj=bundle-un&_bg_fs=1&_p_mat2_type=a1001&_p_jump_id=875&_x_vst_scene=adg&_p_rfs=1&_x_ads_channel=kol_affiliate&_x_campaign=affiliate&_x_cid=6017123801kol_affiliate&_x_ads_csite=affiliate&g_site=100&g_lg=en&g_region=211&g_ccy&_x_ns_adg_stid=ebaf1a9a05604ac0_nj4spce",
   "page": "temu.html",
-  "checked_at": "2027-01-02T04:31:12"
+  "checked_at": "2027-01-02T04:34:26"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1913&aff_id=170265&sub_id1=the-luxury-closet-ar&aff_sub=site-the-luxury-closet-ar": {
   "status": "browser-needed",
   "final": "https://go.urtrackinglink.com/aff_c?offer_id=1913&aff_id=170265&sub_id1=the-luxury-closet-ar&aff_sub=site-the-luxury-closet-ar",
   "page": "the-luxury-closet.html",
-  "checked_at": "2027-01-02T04:31:12",
+  "checked_at": "2027-01-02T04:34:26",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://tiqets.tpo.lv/GsQeUvbC": {
   "status": "200",
-  "final": "https://www.tiqets.com/en/dubai-attractions-c60005/?partner=travelpayouts.com&tq_campaign=f8534d8d7b0e4c48a89d9131d-661816&tq_click_id=f8534d8d7b0e4c48a89d9131d-661816",
+  "final": "https://www.tiqets.com/en/dubai-attractions-c60005/?partner=travelpayouts.com&tq_campaign=c4c42e527e5343df82f13a2e9-661816&tq_click_id=c4c42e527e5343df82f13a2e9-661816",
   "page": "tiqets.html",
-  "checked_at": "2027-01-02T04:31:13"
+  "checked_at": "2027-01-02T04:34:27"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1580&aff_id=170265&url=https%3A%2F%2Fwww.underarmour.ae%2Fen%2Fmen&sub_id1=under-armour-ar&aff_sub=site-under-armour-ar": {
   "status": "200",
   "final": "https://www.underarmour.ae/en/men",
   "page": "under-armour.html",
-  "checked_at": "2027-01-02T04:31:14"
+  "checked_at": "2027-01-02T04:34:27"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1648&aff_id=170265&url=https%3A%2F%2Fwww.victoriassecret.ae%2Fen%2Fvictorias-secret%2Fshop-bras&sub_id1=victorias-secret-ar&aff_sub=site-victorias-secret-ar": {
   "status": "browser-needed",
   "final": "https://go.urtrackinglink.com/aff_c?offer_id=1648&aff_id=170265&url=https%3A%2F%2Fwww.victoriassecret.ae%2Fen%2Fvictorias-secret%2Fshop-bras&sub_id1=victorias-secret-ar&aff_sub=site-victorias-secret-ar",
   "page": "victorias-secret.html",
-  "checked_at": "2027-01-02T04:31:14",
+  "checked_at": "2027-01-02T04:34:27",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://yesim.tpo.lv/cl1Gqxty": {
   "status": "200",
-  "final": "https://yesim.app/regions/middle-east-esim/?im_ref=Rj9zKs0BgxyeU0bSvHQ-qRYsUkrT5PyR0wBbRY0&sharedid=661816_&irpid=1209822&deep_link_sub2=irpid.1209822&deep_link_sub3=clickId.Rj9zKs0BgxyeU0bSvHQ-qRYsUkrT5PyR0wBbRY0&irgwc=1&afsrc=1",
+  "final": "https://yesim.app/regions/middle-east-esim/?im_ref=0p21cr0BlxyeU0bSvHQ-qRYsUkrT5Kzh0wBbRY0&sharedid=661816_&irpid=1209822&deep_link_sub2=irpid.1209822&deep_link_sub3=clickId.0p21cr0BlxyeU0bSvHQ-qRYsUkrT5Kzh0wBbRY0&irgwc=1&afsrc=1",
   "page": "yesim.html",
-  "checked_at": "2027-01-02T04:31:15"
+  "checked_at": "2027-01-02T04:34:29"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men%2Fbrands%2Fadidas&sub_id1=adidas-en&aff_sub=site-adidas-en": {
-  "status": "browser-needed",
-  "final": "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men%2Fbrands%2Fadidas&sub_id1=adidas-en&aff_sub=site-adidas-en",
+  "status": "200",
+  "final": "https://ae.hm.com/en/shop-men/brands/adidas",
+  "browser": true,
+  "config": "config-h",
   "page": "en/adidas.html",
-  "checked_at": "2027-01-02T04:31:15",
-  "note": "متجر محمي — محتاج فحص متصفح على config-a"
+  "checked_at": "2027-01-02T04:33:25"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1d2a5e80&chan=ae-en": {
   "status": "200",
-  "final": "https://codeaven.com/g/x51pfgqns907ddf44fbbea2a6e1fef/?subid=664d0203263e9&subid1=1d2a5e80&subid4=ns4Nmf1JVu7cjIzsbA21bvvuA3HDQTSt",
+  "final": "https://codeaven.com/g/x51pfgqns907ddf44fbbea2a6e1fef/?subid=664d0203263e9&subid1=1d2a5e80&subid4=zrvoCWaYMk9LxiTNa74fMswpl8XHWMtP",
   "page": "en/ae.html",
-  "checked_at": "2027-01-02T04:31:16"
+  "checked_at": "2027-01-02T04:34:30"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&sub_id1=agoda-en&aff_sub=site-agoda-en": {
   "status": "200",
   "final": "https://www.agoda.com/?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8&pslc=1",
   "page": "en/agoda.html",
-  "checked_at": "2027-01-02T04:31:17"
+  "checked_at": "2027-01-02T04:34:31"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=2020&aff_id=170265&url=https%3A%2F%2Faivi.com%2Fsa-en%2F&sub_id1=aivi-en&aff_sub=site-aivi-en": {
   "status": "200",
   "final": "https://www.aivi.com:443/sa-en/",
   "page": "en/aivi.html",
-  "checked_at": "2027-01-02T04:31:18"
+  "checked_at": "2027-01-02T04:34:32"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=2e2f8972&chan=alarbash-en": {
   "status": "200",
   "final": "https://alarbashjew.com/en?utm_medium=referral&utm_source=linkaraby",
   "page": "en/alarbash.html",
-  "checked_at": "2027-01-02T04:31:19"
+  "checked_at": "2027-01-02T04:34:33"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=5ee4bc9dbffe2&a_bid=d987c32b&chan=aliexpress-en": {
   "status": "200",
-  "final": "https://ar.aliexpress.com/?spm=a2g0o.detail.1000002.1.6d206bcbo3Cx9b&af=5ee4bc9dbffe2&dp=eUqPCk771JkgLsU9vGol3EPG8sAge8uY&cn=308043bf&cv=d987c32b&aff_fcid=e4064bab1ddd42f3bd0f4a50fbe7f75e-1798857080406-06969-_dSi1kGu&aff_fsk=_dSi1kGu&aff_platform=portals-tool&sk=_dSi1kGu&aff_trace_key=e4064bab1ddd42f3bd0f4a50fbe7f75e-1798857080406-06969-_dSi1kGu&terminal_id=60fe61ec3fb648e180384f8e92b0e5e1",
+  "final": "https://ar.aliexpress.com/?spm=a2g0o.detail.1000002.1.6d206bcbo3Cx9b&af=5ee4bc9dbffe2&dp=PpVlEOssHHC8KBcXpnO3qqZNojyyWRgj&cn=308043bf&cv=d987c32b&aff_fcid=98fe93db3d9249b3b7b0cd298a1856be-1798857274483-05119-_dSi1kGu&aff_fsk=_dSi1kGu&aff_platform=portals-tool&sk=_dSi1kGu&aff_trace_key=98fe93db3d9249b3b7b0cd298a1856be-1798857274483-05119-_dSi1kGu&terminal_id=6cfd8f1c52ca41c280d948cce60ee467",
   "page": "en/aliexpress.html",
-  "checked_at": "2027-01-02T04:31:20"
+  "checked_at": "2027-01-02T04:34:35"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fbh-en%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/bh-en/desktop?afsrc=1&im_ref=Rum2Rx0BgxyeU0bSvHQ-qRYsUkrT5Pyp0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/bh-en/desktop?afsrc=1&im_ref=0eCwaw0BlxyeU0bSvHQ-qRYsUkrT5KzN0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "en/bahrain.html",
-  "checked_at": "2027-01-02T04:31:24"
+  "checked_at": "2027-01-02T04:34:36"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=0f1bff5d&chan=blends-en": {
   "status": "200",
   "final": "https://blendshome.com/",
   "page": "en/blends.html",
-  "checked_at": "2027-01-02T04:31:26"
+  "checked_at": "2027-01-02T04:34:39"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=6c17b6b4&chan=category-beauty-en": {
   "status": "200",
   "final": "https://perfumeco.shop/",
   "page": "en/category-beauty.html",
-  "checked_at": "2027-01-02T04:31:27"
+  "checked_at": "2027-01-02T04:34:40"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d6f3ec7e&chan=category-dining-en": {
   "status": "200",
   "final": "https://sukkarstore.com/?utm_source=linkaraby&utm_medium=referral",
   "page": "en/category-dining.html",
-  "checked_at": "2027-01-02T04:31:28"
+  "checked_at": "2027-01-02T04:34:41"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=1d2a5e80&chan=category-fashion-en": {
   "status": "200",
-  "final": "https://codeaven.com/g/x51pfgqns907ddf44fbbea2a6e1fef/?subid=664d0203263e9&subid1=1d2a5e80&subid4=1mcMP6789RpvKwSozFsuPAs09Au2WMee",
+  "final": "https://codeaven.com/g/x51pfgqns907ddf44fbbea2a6e1fef/?subid=664d0203263e9&subid1=1d2a5e80&subid4=1CpH1ddNmyNiBqJyPCbvxiAw5r0x1Yyv",
   "page": "en/category-fashion.html",
-  "checked_at": "2027-01-02T04:31:29"
+  "checked_at": "2027-01-02T04:34:41"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d6f3ec7e&chan=category-grocery-en": {
   "status": "200",
   "final": "https://sukkarstore.com/?utm_source=linkaraby&utm_medium=referral",
   "page": "en/category-grocery.html",
-  "checked_at": "2027-01-02T04:31:29"
+  "checked_at": "2027-01-02T04:34:42"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=17c3e489&chan=category-jewellery-en": {
   "status": "200",
   "final": "https://dkny.ae/",
   "page": "en/category-jewellery.html",
-  "checked_at": "2027-01-02T04:31:30"
+  "checked_at": "2027-01-02T04:34:43"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&sub_id1=category-travel-en&aff_sub=site-agoda-en": {
   "status": "200",
   "final": "https://www.agoda.com/?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8&pslc=1",
   "page": "en/category-travel.html",
-  "checked_at": "2027-01-02T04:31:31"
+  "checked_at": "2027-01-02T04:34:44"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&sub_id1=egypt-en&aff_sub=site-agoda-en": {
   "status": "200",
   "final": "https://www.agoda.com/?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8&pslc=1",
   "page": "en/egypt.html",
-  "checked_at": "2027-01-02T04:31:31"
+  "checked_at": "2027-01-02T04:34:45"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fsa-en%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/sa-en/desktop?afsrc=1&im_ref=R9jxPA0BgxyeU0bSvHQ-qRYsUkrT5PUh0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/sa-en/desktop?afsrc=1&im_ref=xWj0Pw0BlxyeU0bSvHQ-qRYsUkrT5Kwl0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "en/eyewa.html",
-  "checked_at": "2027-01-02T04:31:33"
+  "checked_at": "2027-01-02T04:34:46"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1945&aff_id=170265&url=https%3A%2F%2Fae.hm.com%2Fen%2Fshop-men&sub_id1=hm-en&aff_sub=site-adidas-en": {
   "status": "200",
@@ -446,108 +448,108 @@
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=2037&aff_id=170265&sub_id1=index-en&aff_sub=site-shein-en": {
   "status": "200",
-  "final": "https://us.shein.com/risk/challenge?captcha_type=903&redirection=https%3A%2F%2Fus.shein.com%2Fark%2F6018%3Fonelink%3D52%2F61z3vmu6wugq%26requestId%3Dolw-6d4ckmigketp%26url_from%3Daffiliate_af_b_153_277_0%26click_id%3D13091_121308_14032_1029b9de0ef2c503ca264c16f083ec%26sub_id%3DALL%26source_id%3D14032%26network%3Dads_publish%26keyword%3Dshein_cps&risk-id=E4988162501934993921",
+  "final": "https://us.shein.com/risk/challenge?captcha_type=903&redirection=https%3A%2F%2Fus.shein.com%2Fark%2F6018%3Fonelink%3D52%2F61z3vmu6wugq%26requestId%3Dolw-6d4cv7bfd4ai%26url_from%3Daffiliate_af_b_153_277_0%26click_id%3D13091_121308_14032_1029b9de0ef2c503ca264c16f083ec%26sub_id%3DALL%26source_id%3D14032%26network%3Dads_publish%26keyword%3Dshein_cps&risk-id=E4988164124736395905",
   "page": "en/index.html",
-  "checked_at": "2027-01-02T04:31:34"
+  "checked_at": "2027-01-02T04:34:48"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fkw-en%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/kw-en/desktop?afsrc=1&im_ref=WzLwFI0BgxyeU0bSvHQ-qRYsUkrT5PUB0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/kw-en/desktop?afsrc=1&im_ref=xhHS380BlxyeU0bSvHQ-qRYsUkrT5Kwp0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "en/kuwait.html",
-  "checked_at": "2027-01-02T04:31:35"
+  "checked_at": "2027-01-02T04:34:49"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=dbdf89ec&chan=lg-en": {
   "status": "200",
-  "final": "https://www.lg.com/sa_en/?utm_source=admitad&utm_medium=affiliate&utm_campaign=1366233&admitad_uid=2f7fddf4b32f5e578257fc97e05cdb07",
+  "final": "https://www.lg.com/sa_en/?utm_source=admitad&utm_medium=affiliate&utm_campaign=1366233&admitad_uid=29ecd7abeb9651f078d459462d4b58cc",
   "page": "en/lg.html",
-  "checked_at": "2027-01-02T04:31:36"
+  "checked_at": "2027-01-02T04:34:50"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&url_id=23036&aff_sub=site-agoda-en": {
   "status": "200",
   "final": "https://www.agoda.com/en-gb/city/medina-sa.html?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8",
   "page": "en/madinah-hotels.html",
-  "checked_at": "2027-01-02T04:31:37"
+  "checked_at": "2027-01-02T04:34:51"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=252&aff_id=170265&url_id=23034&aff_sub=site-agoda-en": {
   "status": "200",
   "final": "https://www.agoda.com/en-gb/city/mecca-sa.html?cid=1780130&tag=170265&utm_campaign=252&utm_source=dcmnetwork&utm_medium=affiliate&utm_content=170265_1023dceee21c2c6b963fa91e3acde8",
   "page": "en/makkah-hotels.html",
-  "checked_at": "2027-01-02T04:31:37"
+  "checked_at": "2027-01-02T04:34:52"
  },
  "https://miniso.sa/?a_aid=664d0203263e9&a_cid=4f8d865e&chan=miniso-en": {
   "status": "200",
   "final": "https://miniso.sa/?a_aid=664d0203263e9&a_cid=4f8d865e&chan=miniso-en",
   "page": "en/miniso.html",
-  "checked_at": "2027-01-02T04:31:37"
+  "checked_at": "2027-01-02T04:34:52"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=2ee85612&chan=nazih-en": {
   "status": "browser-needed",
   "final": "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=2ee85612&chan=nazih-en",
   "page": "en/nazih.html",
-  "checked_at": "2027-01-02T04:31:37",
+  "checked_at": "2027-01-02T04:34:52",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=2010&aff_id=170265&url=https%3A%2F%2Fwww.next.ae%2Fen%2Fwomen&sub_id1=next-en&aff_sub=site-next-en": {
   "status": "browser-needed",
   "final": "https://go.urtrackinglink.com/aff_c?offer_id=2010&aff_id=170265&url=https%3A%2F%2Fwww.next.ae%2Fen%2Fwomen&sub_id1=next-en&aff_sub=site-next-en",
   "page": "en/next.html",
-  "checked_at": "2027-01-02T04:31:37",
+  "checked_at": "2027-01-02T04:34:52",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1907&aff_id=170265&url=https%3A%2F%2Fwww.nike.ae%2Fen%2Fmen.html&sub_id1=nike-en&aff_sub=site-nike-en": {
   "status": "200",
   "final": "https://www.nike.ae/en/men.html",
   "page": "en/nike.html",
-  "checked_at": "2027-01-02T04:31:38"
+  "checked_at": "2027-01-02T04:34:53"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fom-en%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/om-en/desktop?afsrc=1&im_ref=WVR0fX0BgxyeU0bSvHQ-qRYsUkrT5PUJ0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/om-en/desktop?afsrc=1&im_ref=xHzT3h0BlxyeU0bSvHQ-qRYsUkrT5Kwd0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "en/oman.html",
-  "checked_at": "2027-01-02T04:31:40"
+  "checked_at": "2027-01-02T04:34:54"
  },
  "https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fqa-en%2F&subid=kouponat-eyewa": {
   "status": "200",
-  "final": "https://eyewa.com/qa-en/desktop?afsrc=1&im_ref=WhewKk0BgxyeU0bSvHQ-qRYsUkrT5PUZ0wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
+  "final": "https://eyewa.com/qa-en/desktop?afsrc=1&im_ref=xpRRqD0BlxyeU0bSvHQ-qRYsUkrT5Kw90wBbRY0&irgwc=1&irpid=2706011&sharedid=2545199",
   "page": "en/qatar.html",
-  "checked_at": "2027-01-02T04:31:43"
+  "checked_at": "2027-01-02T04:34:56"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=d1e8d7b5&chan=reebok-en": {
   "status": "200",
-  "final": "https://ficca2021.com/g/c03arsuvru07ddf44fbbf3199c6ed1/?subid=664d0203263e9&subid1=d1e8d7b5&subid4=mHCGhXHVEDflz93HLJu2dBXbazL6zOX8",
+  "final": "https://ficca2021.com/g/c03arsuvru07ddf44fbbf3199c6ed1/?subid=664d0203263e9&subid1=d1e8d7b5&subid4=0MVucLqj8BybRSJsjCizdYq9pIseHELx",
   "page": "en/reebok.html",
-  "checked_at": "2027-01-02T04:31:43"
+  "checked_at": "2027-01-02T04:34:56"
  },
  "https://www.dermazonestore.com/?a_aid=664d0203263e9&a_cid=6afaa00a&chan=sa-en": {
   "status": "200",
   "final": "https://www.dermazonestore.com/?a_aid=664d0203263e9&a_cid=6afaa00a&chan=sa-en",
   "page": "en/sa.html",
-  "checked_at": "2027-01-02T04:31:43"
+  "checked_at": "2027-01-02T04:34:57"
  },
  "https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=664d0203263e9&a_bid=58e97758&chan=smart-hub-en": {
   "status": "200",
   "final": "https://smarthubone.com/",
   "page": "en/smart-hub.html",
-  "checked_at": "2027-01-02T04:31:44"
+  "checked_at": "2027-01-02T04:34:58"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1579&aff_id=170265&sub_id1=sun-and-sand-en&aff_sub=site-sun-and-sand-en": {
   "status": "browser-needed",
   "final": "https://go.urtrackinglink.com/aff_c?offer_id=1579&aff_id=170265&sub_id1=sun-and-sand-en&aff_sub=site-sun-and-sand-en",
   "page": "en/sun-and-sand.html",
-  "checked_at": "2027-01-02T04:31:44",
+  "checked_at": "2027-01-02T04:34:58",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1580&aff_id=170265&url=https%3A%2F%2Fwww.underarmour.ae%2Fen%2Fmen&sub_id1=under-armour-en&aff_sub=site-under-armour-en": {
   "status": "200",
   "final": "https://www.underarmour.ae/en/men",
   "page": "en/under-armour.html",
-  "checked_at": "2027-01-02T04:31:45"
+  "checked_at": "2027-01-02T04:34:59"
  },
  "https://go.urtrackinglink.com/aff_c?offer_id=1648&aff_id=170265&url=https%3A%2F%2Fwww.victoriassecret.ae%2Fen%2Fvictorias-secret%2Fshop-bras&sub_id1=victorias-secret-en&aff_sub=site-victorias-secret-en": {
   "status": "browser-needed",
   "final": "https://go.urtrackinglink.com/aff_c?offer_id=1648&aff_id=170265&url=https%3A%2F%2Fwww.victoriassecret.ae%2Fen%2Fvictorias-secret%2Fshop-bras&sub_id1=victorias-secret-en&aff_sub=site-victorias-secret-en",
   "page": "en/victorias-secret.html",
-  "checked_at": "2027-01-02T04:31:45",
+  "checked_at": "2027-01-02T04:34:59",
   "note": "متجر محمي — محتاج فحص متصفح على config-a"
  }
 }
