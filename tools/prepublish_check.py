@@ -973,6 +973,28 @@ def check_dead_codes(rels):
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
 
+def check_video_alive(rels, fetch):
+    """قاعدة main (٢ يناير ٢٠٢٧): فيديو 404 على صفحة أسوأ من مفيش فيديو.
+    كل فيديو على الموقع لازم يعدّي oembed ويرجع 200 قبل البناء."""
+    if fetch is None:
+        return
+    ids = {}
+    for rel in rels:
+        s = read(rel)
+        found = set(re.findall(r'youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{11})', s))
+        found |= set(re.findall(r'data-vid="([A-Za-z0-9_-]{11})"', s))
+        found |= set(re.findall(r'"contentUrl":\s*"https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})"', s))
+        for vid in found:
+            ids.setdefault(vid, []).append(rel)
+    bad = 0
+    for vid, pages in ids.items():
+        code, _ = fetch("https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=%s&format=json" % vid)
+        if code != 200:
+            add("FAIL", "33 video alive", ", ".join(sorted(set(pages))[:3]), "فيديو %s مش موجود على يوتيوب (oembed %s)" % (vid, code))
+            bad += 1
+    if not bad:
+        add("PASS", "33 video alive", "site", "%d فيديو كلهم موجودين على يوتيوب" % len(ids))
+
 def check_title_code_promise(rels):
     """قاعدة main (٢ يناير ٢٠٢٧): عنوان بيوعد بكود والمقال مفيهوش كود شغال = FAIL.
     - أي كود مذكور في الـH1 أو الـtitle لازم يكون نشط في codes-meta.json.
@@ -1828,6 +1850,7 @@ def main():
         ("30", lambda: check_hreflang_noindex(rels)),
         ("31", lambda: check_video_schema_match(rels)),
         ("32", lambda: check_title_code_promise(rels)),
+        ("33", lambda: check_video_alive(rels, fetcher)),
     ]
     for num, fn in checks:
         if only and num not in only:
