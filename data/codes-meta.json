@@ -377,6 +377,17 @@
    "name_ar": "كلاركس",
    "name_en": "Clarks",
    "note": "سلة حقيقية ٢ يناير ٢٠٢٧ على clarksstores.ae: ١٠٪ على المخفّض بس (١٩٥٫٠٠ → ١٧٥٫٥٠)، والسعر الكامل مفيش عليه خصم. لازم تشيل OM520 الأول."
+  },
+  {
+   "slug": "noon-egypt",
+   "code": "34MN8",
+   "verified_on": "2027-01-02",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "نون مصر",
+   "name_en": "noon Egypt",
+   "cap": 50.0,
+   "badge": "cart"
   }
  ]
 }

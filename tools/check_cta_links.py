@@ -52,7 +52,8 @@ def main():
         s = open(p, encoding='utf-8').read()
         if 'data-code=' not in s and 'btn-coupon' not in s and 'show-code' not in s:
             continue
-        hrefs = [h.replace('&amp;', '&') for h in re.findall(r'href="(https?://[^"]+)"', s)]
+        # ٢ يناير ٢٠٢٧: زرار الشراء ممكن يبني اللينك بالجافاسكربت في data-open — لازم يتقرا
+        hrefs = [h.replace('&amp;', '&') for h in re.findall(r'(?:href|data-open)="(https?://[^"]+)"', s)]
         cta = next((h for h in hrefs if not any(d in h for d in SOC)), None)
         if not cta or cta in out:
             continue
