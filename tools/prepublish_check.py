@@ -973,6 +973,51 @@ def check_dead_codes(rels):
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
 
+def check_title_code_promise(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): عنوان بيوعد بكود والمقال مفيهوش كود شغال = FAIL.
+    - أي كود مذكور في الـH1 أو الـtitle لازم يكون نشط في codes-meta.json.
+    - صفحة متجر بتوعد بـ«كود خصم» ومفيهاش data-code نشط = FAIL.
+    «مفيش كود» و«بدون كود» مش وعد، فمش بتتحسب."""
+    import datetime as _dt
+    try:
+        meta = json.loads((ROOT / "data" / "codes-meta.json").read_text(encoding="utf-8")).get("codes", [])
+    except Exception:
+        return
+    today = _dt.date.today()
+    live = set()
+    for c in meta:
+        exp = c.get("expires")
+        if exp:
+            try:
+                if _dt.date.fromisoformat(exp) < today:
+                    continue
+            except ValueError:
+                pass
+        if c.get("code"):
+            live.add(c["code"].lower())
+    NO_PROMISE = ("مفيش كود", "بدون كود", "من غير كود", "no code", "without a code", "no coupon")
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        ti = re.search(r"<title>(.*?)</title>", s, re.S)
+        head = " ".join(re.sub("<[^>]+>", " ", x.group(1)) for x in (h1, ti) if x)
+        low = head.lower()
+        if any(n.lower() in low for n in NO_PROMISE):
+            continue
+        tokens = set(re.findall(r"(?<![A-Za-z0-9])([A-Z]{2,6}\d{2,4})(?![A-Za-z0-9])", head))
+        for t in tokens:
+            if t.lower() not in live:
+                add("FAIL", "32 title code", rel, "العنوان بيوعد بكود %s ومش نشط في codes-meta.json" % t)
+                bad += 1
+        if 'class="phero phero-store"' in s and re.search(r"كود خصم|discount code|coupon code", head, re.I):
+            page_codes = {c.lower() for c in re.findall(r'data-code="([A-Za-z0-9]{2,20})"', s)}
+            if not (page_codes & live):
+                add("FAIL", "32 title code", rel, "صفحة متجر عنوانها بيوعد بكود ومفيش كود نشط عليها")
+                bad += 1
+    if not bad:
+        add("PASS", "32 title code", "site", "every title that promises a code has a live one")
+
 def check_video_schema_match(rels):
     """قاعدة main (٢ يناير ٢٠٢٧): أي VideoObject في السكيما لازم يطابق الفيديو اللي
     على الصفحة فعلًا. سكيما بتشاور على فيلم تاني = ادعاء غلط."""
@@ -1782,6 +1827,7 @@ def main():
         ("29", lambda: check_video_safety(rels)),
         ("30", lambda: check_hreflang_noindex(rels)),
         ("31", lambda: check_video_schema_match(rels)),
+        ("32", lambda: check_title_code_promise(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
