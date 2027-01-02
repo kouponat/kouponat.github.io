@@ -33,6 +33,15 @@ def counts():
     hotels = len([h for h in HOTELS if os.path.exists(os.path.join(ROOT, h + '.html'))])
     page = open(os.path.join(ROOT, 'all-stores.html'), encoding='utf-8').read()
     cards = len(re.findall(r'class="st-card', page))
+    # ٢ يناير ٢٠٢٧ (main): «إجمالي الأكواد» بالكود الفريد مش بالمدخل.
+    # ARWA2014 على نون ونون السعودية كود واحد للزائر.
+    try:
+        rows = json.load(open(os.path.join(ROOT, 'data', 'codes.json'), encoding='utf-8'))
+        entries = [r['code'] for st in rows for r in st.get('rows', [])]
+    except Exception:
+        entries = []
+    code_entries = len(entries)
+    unique_codes = len({c.strip().lower() for c in entries if c and c.strip()})
     return {
         'stores': stores,
         'country_branches': len(branches),
@@ -41,6 +50,8 @@ def counts():
         'pages_total': stores + len(branches) + hotels,
         'branches_list': branches,
         'single_country': SINGLE_COUNTRY,
+        'code_entries': code_entries,
+        'unique_codes': unique_codes,
         'cards_match': cards == stores + hotels,
     }
 
@@ -49,3 +60,4 @@ if __name__ == '__main__':
     c = counts()
     print(json.dumps(c, ensure_ascii=False, indent=1))
     assert c['cards_match'], 'كروت /all-stores مش مطابقة: %s' % c
+    assert c['unique_codes'] <= c['code_entries'], 'الأكواد الفريدة أكتر من المدخلات: %s' % c
