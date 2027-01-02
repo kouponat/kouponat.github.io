@@ -159,7 +159,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "cm6o",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -227,7 +227,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "CM6R",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -360,7 +360,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "C55",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -376,7 +376,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "T17",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -529,7 +529,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "cm6o",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -579,7 +579,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "LA",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -595,7 +595,7 @@
    "http": 404,
    "ok": false,
    "error": "http error",
-   "code": null,
+   "code": "ADM45",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -612,7 +612,7 @@
    "http": 404,
    "ok": false,
    "error": "http error",
-   "code": null,
+   "code": "ADM45",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -628,7 +628,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "WALEED10",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -661,7 +661,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "MOTASUQ",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -746,7 +746,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "CM6L",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -762,7 +762,7 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": null,
+   "code": "C5M18",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -779,7 +779,7 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": null,
+   "code": "nms330",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -796,7 +796,7 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": null,
+   "code": "nms330",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -812,7 +812,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "CM6IF",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -896,7 +896,7 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": null,
+   "code": "ARWA2014",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -930,7 +930,7 @@
    "http": null,
    "ok": false,
    "error": "TimeoutError",
-   "code": null,
+   "code": "ARWA2014",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -946,7 +946,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "AD15",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -1046,7 +1046,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "LA11",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -1097,7 +1097,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "CM6Y",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -1113,7 +1113,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "WELCOME10",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
@@ -1181,7 +1181,7 @@
    "http": 200,
    "ok": true,
    "error": null,
-   "code": null,
+   "code": "YESIMX",
    "verified_on": null,
    "checked_at": "2027-01-01T23:12:56+00:00"
   },
