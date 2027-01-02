@@ -21,6 +21,8 @@ for p in sorted(root.rglob('*.html')):
     rel = p.relative_to(root).as_posix()
     if rel.endswith('index.html'):
         path = '/' + rel[:-len('index.html')]
+    elif rel.endswith('.html'):
+        path = '/' + rel[:-len('.html')]
     else:
         path = '/' + rel
     if path == '/index.html':

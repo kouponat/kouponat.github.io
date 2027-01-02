@@ -324,7 +324,10 @@ def check_aff_sub(rels):
             q = dict(x.split('=', 1) for x in _up.urlparse(plain).query.split('&') if '=' in x)
             st = store_of(q)
             exp = 'site-%s-%s' % (st, lang)
-            if q.get('aff_sub') != exp:
+            # قاعدة ٢ يناير ٢٠٢٧ (main): صف بلد صريح على صفحة المتجر مسموح،
+            # الشكل site-<slug>-<cc>-<lang> (مثال site-hm-sa-ar).
+            country_ok = bool(_re.fullmatch(r'site-%s-[a-z]{2}-%s' % (_re.escape(st or ''), lang), q.get('aff_sub') or ''))
+            if q.get('aff_sub') != exp and not country_ok:
                 add("FAIL", "8 aff_sub", rel, "aff_sub=%s والمفروض %s" % (q.get('aff_sub'), exp))
 
 

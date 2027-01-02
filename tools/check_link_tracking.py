@@ -81,7 +81,10 @@ def main():
                 continue
             # (ب)
             want = 'site-%s-%s' % (store_slug, lang)
-            if aff != want and (store_slug, prog) not in overrides:
+            # قاعدة ٢ يناير ٢٠٢٧ (main): صفحة المتجر ممكن يكون فيها صف بلد صريح،
+            # فالشكل المقبول كمان site-<slug>-<cc>-<lang> (مثال site-hm-sa-ar).
+            country_ok = re.fullmatch(r'site-%s-[a-z]{2}-%s' % (re.escape(store_slug), lang), aff)
+            if aff != want and not country_ok and (store_slug, prog) not in overrides:
                 fails.append((rel, 'ب', 'aff_sub=%s والمفروض %s' % (aff, want)))
             # (ج) البرنامج بتاع متجر تاني
             if prog != store_slug and (store_slug, prog) not in overrides:
