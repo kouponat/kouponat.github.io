@@ -47,6 +47,8 @@ python3 tools/guard_local.py
 python3 tools/check_verified_consistency.py
 # قاعدة ٤٠: أي تاريخ تحقق في المتن لازم يطابق verified_on في codes.json
 python3 tools/check_verify_dates.py || { echo "FAIL — تاريخ تحقق في المتن مش مطابق لـcodes.json (قاعدة ٤٠)"; exit 1; }
+# بوابة اللينكات: offer_id · aff_sub · تعارض المتاجر · دومين الوجهة (main، ٢ يناير ٢٠٢٧)
+python3 tools/check_link_tracking.py || { echo "FAIL — بوابة اللينكات: offer_id/aff_sub/تعارض متاجر/دومين وجهة"; exit 1; }
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 # المرآة (kouponat.github.io) تتبني مع كل نشر — ASOS اتساحت لأنها كانت منفصلة

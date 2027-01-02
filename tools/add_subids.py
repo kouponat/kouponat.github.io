@@ -18,7 +18,10 @@ OFFERS = {
     '1924': 'nike', '1925': 'nike', '1926': 'nike', '1579': 'sun-and-sand',
     '1913': 'the-luxury-closet', '1580': 'under-armour', '1648': 'victorias-secret',
 }
-KNOWN = set(OFFERS.values())
+# 'adidas' متجر على نفس برنامج اتش اند ام (offer_id=1945) بس بتتبّع منفصل
+# (قرار main ٢ يناير ٢٠٢٧: aff_sub/sub_id1 = adidas-*). لازم يفضل معروف هنا
+# وإلا السكربت بيرجّع اللينك لـhm في كل بناء.
+KNOWN = set(OFFERS.values()) | {'adidas'}
 
 
 def params(url):

@@ -271,7 +271,8 @@ def check_aff_sub(rels):
               '1690':'deliveroo','2037':'shein','2009':'next','2010':'next','1907':'nike','1924':'nike',
               '1925':'nike','1926':'nike','1579':'sun-and-sand','1913':'the-luxury-closet','1580':'under-armour',
               '1648':'victorias-secret'}
-    KNOWN = set(OFFERS.values())
+    # 'adidas' متجر على نفس برنامج hm (offer_id=1945) وبتتبّع منفصل (main، ٢ يناير ٢٠٢٧)
+    KNOWN = set(OFFERS.values()) | {'adidas'}
     def store_of(q):
         sub = q.get('sub_id1', '')
         if sub:
