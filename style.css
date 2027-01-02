@@ -3625,14 +3625,14 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   #heroSlider .hs-slide[data-slide="07"] .hs-badge{left:3.7%;bottom:3.7%;width:92.6%;height:13.9%}
   #heroSlider .hs-slide[data-slide="08"] .hs-badge{left:3.7%;bottom:4.6%;width:92.6%;height:13.9%}
   #heroSlider .hs-slide[data-slide="09"] .hs-badge{left:3.7%;bottom:1.7%;width:92.6%;height:13.9%}
-  #heroSlider .hs-slide[data-slide="10"] .hs-badge{left:23.1%;bottom:40.0%;width:53.7%;height:10.0%}
+  #heroSlider .hs-slide[data-slide="10"] .hs-badge{left:23.1%;bottom:38.0%;width:53.7%;height:19.0%}
 }
 /* سلايد ١٠ (أجودا): البادج أصغر — خط أصغر لحد ما يدخل مع مساحة ٣٥px */
 #heroSlider .hs-slide[data-slide="10"] .hs-lbl{font-size:1.0cqw}
 #heroSlider .hs-slide[data-slide="10"] .hs-big{font-size:1.7cqw;gap:.6cqw}
 #heroSlider .hs-slide[data-slide="10"] .hs-arrow{width:1.4cqw}
 @media (max-width:640px){
-  #heroSlider .hs-slide[data-slide="10"] .hs-lbl{font-size:4.2cqw}
-  #heroSlider .hs-slide[data-slide="10"] .hs-big{font-size:4.4cqw}
-  #heroSlider .hs-slide[data-slide="10"] .hs-arrow{width:6cqw}
+  #heroSlider .hs-slide[data-slide="10"] .hs-lbl{font-size:3.6cqw;padding-top:0}
+  #heroSlider .hs-slide[data-slide="10"] .hs-big{font-size:4.0cqw;padding-top:.8cqw}
+  #heroSlider .hs-slide[data-slide="10"] .hs-arrow{width:5cqw}
 }
