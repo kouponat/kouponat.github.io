@@ -122,3 +122,10 @@
 /6th-street.html /aivi 301
 /en/6th-street /en/aivi 301
 /en/6th-street.html /en/aivi 301
+# ٢ يناير ٢٠٢٧ (main): مسارات قديمة بترجع 404 — بتتحوّل للصفحات الحقيقية
+/privacy-policy-3 /privacy 301
+/privacy-policy-3/ /privacy 301
+/contact-us /contact 301
+/contact-us/ /contact 301
+/en/privacy-policy-3 /en/privacy 301
+/en/contact-us /en/contact 301

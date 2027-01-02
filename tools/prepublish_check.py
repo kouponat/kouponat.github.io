@@ -22,6 +22,7 @@ Every rule here exists because the same mistake already shipped once:
 """
 import argparse
 import concurrent.futures
+import datetime
 import html as htmllib
 import json
 import os
@@ -1841,6 +1842,40 @@ def check_block_ownership(rels):
                         % (mm2.group(2), sname.group(1)))
 
 
+# ------------------------------------------------- 41 stale year in the head
+AR2LAT = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def check_stale_year(rels):
+    """سنة قديمة في العنوان = الزائر بيفتكر إن الصفحة متأخرة.
+
+    بوابة 40 كانت بتفحص الأرقام الغربية في العنوان، فـ«٢٠٢٦» الهندية عدّت.
+    هنا بنفحص title و og:title و twitter:title و h1 بعد تحويل الهندية لغربية،
+    وأي سنة مختلفة عن السنة الحالية = FAIL. (تواريخ التحقق في متن الصفحة مش
+    داخلة الفحص — دي تواريخ حقيقية من السجل ولازم تفضل زي ما هي.)
+    """
+    cur = str(datetime.date.today().year)
+    for rel in rels:
+        s = read(rel)
+        fields = []
+        m = re.search(r"<title>(.*?)</title>", s, re.S)
+        if m:
+            fields.append(("title", m.group(1)))
+        for pat, name in ((r'property="og:title"\s+content="([^"]*)"', "og:title"),
+                          (r'name="twitter:title"\s+content="([^"]*)"', "twitter:title")):
+            for mm in re.finditer(pat, s):
+                fields.append((name, mm.group(1)))
+        for mm in re.finditer(r"<h1[^>]*>(.*?)</h1>", s, re.S):
+            fields.append(("h1", mm.group(1)))
+        for name, val in fields:
+            plain = re.sub(r"<[^>]+>", " ", htmllib.unescape(val)).translate(AR2LAT)
+            plain = re.sub(r"\s+", " ", plain).strip()
+            for y in re.findall(r"(?<![A-Za-z0-9])(20\d{2})(?![A-Za-z0-9])", plain):
+                if y != cur:
+                    add("FAIL", "41 stale year", rel,
+                        "%s فيها سنة %s والسنة الحالية %s: %s" % (name, y, cur, plain[:80]))
+
+
 def check_cta_destinations(rels):
     """٢ يناير ٢٠٢٧ (main): زر الشراء لازم وجهته النهائية ترجع 200 وتفتح المتجر."""
     path = os.path.join(ROOT, "data", "link-health.json")
@@ -2062,6 +2097,7 @@ def main():
             continue
         fn()
 
+    check_stale_year(rels)
     check_cta_destinations(rels)
     check_stats_numbers(rels)
     check_unbuyable_stores(rels)

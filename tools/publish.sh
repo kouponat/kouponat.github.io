@@ -38,6 +38,8 @@ python3 tools/attach_films.py
 python3 tools/add_subids.py
 
 echo "== prepublish check"
+# قاعدة ٤٠: أرقام غربية في العنوان/الوصف وx-default على الكنونيكال (main، ٢ يناير ٢٠٢٧)
+python3 tools/fix_head_gate.py
 python3 scripts/build/head_meta.py
 python3 scripts/build/counts.py
 # بوابة: أرقام /stats لازم تطابق كروت /all-stores (مصدر واحد: site_counts.py)
@@ -53,6 +55,7 @@ python3 tools/check_verified_consistency.py
 python3 tools/check_verify_dates.py || { echo "FAIL — تاريخ تحقق في المتن مش مطابق لـcodes.json (قاعدة ٤٠)"; exit 1; }
 # بوابة اللينكات: offer_id · aff_sub · تعارض المتاجر · دومين الوجهة (main، ٢ يناير ٢٠٢٧)
 python3 tools/check_link_tracking.py || { echo "FAIL — بوابة اللينكات: offer_id/aff_sub/تعارض متاجر/دومين وجهة"; exit 1; }
+python3 tools/fix_head_gate.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 # المرآة (kouponat.github.io) تتبني مع كل نشر — ASOS اتساحت لأنها كانت منفصلة

@@ -46,13 +46,11 @@ TEMU_RAIL_EN = (
 )
 OFFER_STRIP_AR = (
     '<div class="wrap"><p class="chrome-links"><!-- internal-links:newyear -->'
-    '<a href="%s/offers/new-year">عروض رأس السنة ٢٠٢٧ — المتاجر والعروض</a>'
-    '<a href="%s/updates">آخر التحديثات</a></p></div>' % (BASE, BASE)
+    '<a href="%s/updates">آخر التحديثات</a></p></div>' % (BASE)
 )
 OFFER_STRIP_EN = (
     '<div class="wrap"><p class="chrome-links"><!-- internal-links:newyear -->'
-    '<a href="%s/en/offers/new-year">New Year offers 2027 — the stores and the deals</a>'
-    '<a href="%s/en/updates">Latest updates</a></p></div>' % (BASE, BASE)
+    '<a href="%s/en/updates">Latest updates</a></p></div>' % (BASE)
 )
 
 

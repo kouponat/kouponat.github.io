@@ -6,4 +6,7 @@
   Content-Security-Policy: frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  # ٢ يناير ٢٠٢٧ (main): HTML قديم اتعرض للزوار من كاش الحافة بعنوان ٢٠٢٦.
+  # max-age=0 + must-revalidate = المتصفح والحافة بيسألوا الأصل في كل مرة.
+  Cache-Control: public, max-age=0, must-revalidate
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

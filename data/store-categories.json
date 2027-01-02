@@ -1,0 +1,350 @@
+{
+ "note": "تصنيف كل متجر — معتمد من main ٢ يناير ٢٠٢٧. المصدر الوحيد لبناء كروت الأقسام وخريطة الموقع.",
+ "stores": {
+  "9dates": {
+   "cat": "grocery",
+   "source": "active",
+   "name": "عروض ٩ تمرات ٢٠٢٧"
+  },
+  "adidas": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "أديداس في الإمارات: تسوّق من اتش اند ام"
+  },
+  "agoda": {
+   "cat": "travel",
+   "source": "active",
+   "name": "حجز فنادق أجودا ٢٠٢٧"
+  },
+  "airalo": {
+   "cat": "travel",
+   "source": "active",
+   "name": "إيرالو Airalo: شرائح eSIM للسفر"
+  },
+  "aivi": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "AIVI: ماركات عالمية للرجالي والنسائي والأطفال"
+  },
+  "alarbash": {
+   "cat": "jewellery",
+   "source": "active",
+   "name": "عروض مصاغات الأربش للذهب ٢٠٢٧"
+  },
+  "aliexpress": {
+   "cat": "electronics",
+   "source": "active",
+   "name": "الشراء من علي إكسبرس ٢٠٢٧"
+  },
+  "alnjmah": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم عبايات النجمة cm6o ٢٠٢٧ — خصم ١٠٪ على عبايات وأزياء نسائية"
+  },
+  "amazon-ae": {
+   "cat": "electronics",
+   "source": "active",
+   "name": "أمازون الإمارات: منتجات مختارة ٢٠٢٧"
+  },
+  "azran": {
+   "cat": "grocery",
+   "source": "active",
+   "name": "كود خصم عزران CM6C2 2027"
+  },
+  "bellora": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم بيلورا CM6R ٢٠٢٧ — المتجر بيعلن ١٥٪ على مكياج وعطور وعناية بالبشرة"
+  },
+  "blends": {
+   "cat": "dining",
+   "source": "active",
+   "name": "عروض بلندز ٢٠٢٧"
+  },
+  "bshti": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "عروض بشتي ٢٠٢٧"
+  },
+  "buy-egypt": {
+   "cat": "electronics",
+   "source": "active",
+   "name": "الشراء من باي مصر ٢٠٢٧"
+  },
+  "cafe-britt": {
+   "cat": "grocery",
+   "source": "active",
+   "name": "كود خصم كوفي بريت CF25 ٢٥٪ على الطلب ٢٠٢٧"
+  },
+  "clarks": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم كلاركس OM520 لعام ٢٠٢٧"
+  },
+  "dar-al-maratib": {
+   "cat": "home",
+   "source": "active",
+   "name": "كود خصم دار المراتب CM6Q لعام ٢٠٢٧"
+  },
+  "deliveroo": {
+   "cat": "dining",
+   "source": "active",
+   "name": "دليفرو Deliveroo: اطلب من الرابط — العرض من المتجر مش من كود"
+  },
+  "dermazon": {
+   "cat": "beauty",
+   "source": "active",
+   "name": "كود خصم ديرمازون C55 لعام ٢٠٢٧"
+  },
+  "dkny": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم دي كي إن واي T17 لعام ٢٠٢٧"
+  },
+  "eseven-store": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم ايسيفن استور CM6X ٢٠٢٧ — خصم ١٢٪ على أحذية رياضية وكاجوال"
+  },
+  "eyewa": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "إيوا Eyewa: اشترِ من الرابط، دون كود"
+  },
+  "flat-foot": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم فلات فوت CM62: ٣٠٪ على الأحذية الطبية ودعامات القدم"
+  },
+  "hm": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "اتش اند ام الإمارات والخليج: ملابس رجالي ونسائي وأطفال أونلاين"
+  },
+  "istoria": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود آيستوريا CM6AN — خصم ٣٠٪ على اشتراك السنة"
+  },
+  "jashanmal": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "جاشنمال Jashanmal: اشترِ من الرابط، دون كود"
+  },
+  "jumia": {
+   "cat": "electronics",
+   "source": "active",
+   "name": "جوميا مصر — لينك الشراء"
+  },
+  "kiwitaxi": {
+   "cat": "travel",
+   "source": "active",
+   "name": "توصيل المطار: تحجز قبل السفر بسعر ثابت"
+  },
+  "laafii": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم لايفي cm6o ٢٠٢٧ — خصم ١٥٪ على أزياء ومجوهرات وإكسسوارات"
+  },
+  "lg": {
+   "cat": "electronics",
+   "source": "active",
+   "name": "عروض إل جي السعودية ٢٠٢٧"
+  },
+  "loca-beauty": {
+   "cat": "beauty",
+   "source": "active",
+   "name": "كود خصم لوكا بيوتي CM6HC لعام ٢٠٢٧"
+  },
+  "lusha": {
+   "cat": "beauty",
+   "source": "active",
+   "name": "كود خصم لوشا LA لعام ٢٠٢٧"
+  },
+  "mamas-and-papas-uae": {
+   "cat": "baby",
+   "source": "active",
+   "name": "كود خصم ماماز اند باباز الإمارات ٢٠٢٧"
+  },
+  "mamas-and-papas": {
+   "cat": "baby",
+   "source": "active",
+   "name": "كود خصم ماماز اند باباز ADM45 لعام ٢٠٢٧"
+  },
+  "metro-brazil": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم مترو برازيل WALEED10 لعام ٢٠٢٧"
+  },
+  "miniso": {
+   "cat": "home",
+   "source": "active",
+   "name": "ميني سو السعودية — لينك الشراء"
+  },
+  "mumzworld-bahrain": {
+   "cat": "baby",
+   "source": "active",
+   "name": "كود خصم ممزورلد البحرين ٢٠٢٧"
+  },
+  "mumzworld-kuwait": {
+   "cat": "baby",
+   "source": "active",
+   "name": "كود خصم ممزورلد الكويت ٢٠٢٧"
+  },
+  "mumzworld-oman": {
+   "cat": "baby",
+   "source": "active",
+   "name": "كود خصم ممزورلد عمان ٢٠٢٧"
+  },
+  "mumzworld-qatar": {
+   "cat": "baby",
+   "source": "active",
+   "name": "كود خصم ممزورلد قطر ٢٠٢٧"
+  },
+  "mumzworld": {
+   "cat": "baby",
+   "source": "active",
+   "name": "كود خصم ممزورلد 2027"
+  },
+  "nakeel-aljwa": {
+   "cat": "grocery",
+   "source": "active",
+   "name": "كود خصم نخيل العجوة CM6L لعام ٢٠٢٧"
+  },
+  "namshi-saudi": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم نمشي السعودية ٢٠٢٧"
+  },
+  "namshi-uae": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم نمشي الإمارات ٢٠٢٧"
+  },
+  "namshi": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم نمشي 2027: كاش باك 5٪ بكود nms330"
+  },
+  "natural-touch": {
+   "cat": "beauty",
+   "source": "active",
+   "name": "كود خصم ناتشورال تاتش CM6IF لعام ٢٠٢٧"
+  },
+  "natvita": {
+   "cat": "beauty",
+   "source": "active",
+   "name": "كود خصم ناتفيتا na20 ٢٠٪ على الأصناف الكاملة ٢٠٢٧"
+  },
+  "nazih": {
+   "cat": "beauty",
+   "source": "active",
+   "name": "نزيه السعودية: رابط المتجر الرسمي"
+  },
+  "next": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "نكست الإمارات والسعودية: ملابس نسائية ورجالية وأطفال أونلاين"
+  },
+  "nike": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "نايك في الخليج: أحذية وملابس رياضية من متجر نايك الرسمي"
+  },
+  "noon-egypt": {
+   "cat": "grocery",
+   "source": "active",
+   "name": "كود خصم نون مصر 34MN8 لعام 2027"
+  },
+  "noon-saudi": {
+   "cat": "grocery",
+   "source": "active",
+   "name": "كود خصم نون السعودية ARWA2014 لعام ٢٠٢٧"
+  },
+  "noon": {
+   "cat": "electronics",
+   "source": "active",
+   "name": "كود خصم نون 2027: كاش باك 10٪ مش خصم فوري"
+  },
+  "perfume-co": {
+   "cat": "beauty",
+   "source": "active",
+   "name": "كود خصم برفيوم كو AD15 لعام ٢٠٢٧"
+  },
+  "qasralawani": {
+   "cat": "home",
+   "source": "active",
+   "name": "كود خصم قصر الاواني 2027 بكود 8AFR"
+  },
+  "reebok": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "ريبوك الإمارات — لينك الشراء"
+  },
+  "sculora": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم سكولورا CM61 ٢٠٢٧ — خصم ١٠٪ على أزياء نسائية ومشدات"
+  },
+  "shein": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "شي إن SHEIN: الشراء متوقف مؤقتًا عندنا"
+  },
+  "smart-hub": {
+   "cat": "electronics",
+   "source": "active",
+   "name": "عروض سمارت هب ٢٠٢٧"
+  },
+  "sukkar-store": {
+   "cat": "grocery",
+   "source": "active",
+   "name": "كود خصم متجر السكر LA11 لعام ٢٠٢٧"
+  },
+  "sun-and-sand": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "سن اند ساند سبورتس: ملابس وأحذية رياضية في الإمارات والسعودية والكويت"
+  },
+  "temu": {
+   "cat": "home",
+   "source": "active",
+   "name": "تيمو السعودية: عرض المستخدمين الجدد"
+  },
+  "tfasel-stor": {
+   "cat": "beauty",
+   "source": "active",
+   "name": "كود خصم تفاصيل ستور CM6Y لعام ٢٠٢٧"
+  },
+  "the-luxury-closet": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "كود خصم ذا لاكشري كلوزيت WELCOME10: ١٠٪ على أول عملية شراء ٢٠٢٧"
+  },
+  "tiqets": {
+   "cat": "travel",
+   "source": "active",
+   "name": "تذاكر معالم دبي: اختار الوقت قبل ما توصل"
+  },
+  "under-armour": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "اندر ارمر الإمارات: ملابس وأحذية رياضية بأداء عالي"
+  },
+  "victorias-secret": {
+   "cat": "fashion",
+   "source": "active",
+   "name": "فيكتوريا سيكريت الإمارات: برا وبانتيز ومنتجات تجميل"
+  },
+  "yesim": {
+   "cat": "travel",
+   "source": "active",
+   "name": "eSIM للسفر: بيانات في مصر والخليج من غير شريحة ولا تجوال"
+  },
+  "zukhrf": {
+   "cat": "home",
+   "source": "active",
+   "name": "زخرف: سجاد وشراشف صلاة فاخرة"
+  }
+ }
+}
