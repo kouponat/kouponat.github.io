@@ -973,6 +973,32 @@ def check_dead_codes(rels):
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
 
+def check_store_name(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): اسم المتجر في الصفحة لازم يطابق الاسم اللي على
+    موقع المتجر نفسه (data/store-names.json). ده اللي كان هيمنع «قصر العواني»."""
+    import json as _json
+    np_ = ROOT / "data" / "store-names.json"
+    if not np_.exists():
+        return
+    names = _json.loads(np_.read_text(encoding="utf-8")).get("stores", {})
+    bad = 0
+    for rel in rels:
+        slug = rel.split("/")[-1][:-5]
+        if slug not in names:
+            continue
+        lang = "en" if rel.startswith("en/") else "ar"
+        want = names[slug].get(lang)
+        if not want:
+            continue
+        s = read(rel)
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        head = re.sub("<[^>]+>", " ", h1.group(1)) if h1 else ""
+        if want not in head:
+            add("FAIL", "37 store name", rel, "اسم المتجر في الـH1 مش مطابق لاسم المتجر (%s)" % want)
+            bad += 1
+    if not bad:
+        add("PASS", "37 store name", "site", "store names match the store's own writing")
+
 def check_country_matches_target(rels):
     """قاعدة main (٢ يناير ٢٠٢٧): البلد المكتوب على الصفحة لازم يطابق دومين المتجر
     اللي لينك البرنامج بيوصل له (ماماز: الصفحة كانت بتقول السعودية واللينك .ae)."""
@@ -1966,6 +1992,7 @@ def main():
         ("34", lambda: check_login_required(rels)),
         ("35", lambda: check_cart_claim_ledger(rels)),
         ("36", lambda: check_country_matches_target(rels)),
+        ("37", lambda: check_store_name(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:

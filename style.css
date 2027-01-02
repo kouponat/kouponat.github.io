@@ -3567,6 +3567,9 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .hs-viewport{display:block;width:100%;overflow:hidden;border-radius:18px}
 .hs-track{display:flex;width:100%;transition:transform .45s ease;will-change:transform}
 .hs-slide{position:relative;flex:0 0 100%;aspect-ratio:var(--ar,16/9);container-type:inline-size;line-height:0}
+/* ٢ يناير ٢٠٢٧: نسب الأبعاد بقت كلاسات بدل style= داخلي (مخالفات CSP style-src) */
+.hs-slide{--ar:16/9;--arm:1/1}
+.hs-slide.ar-tall{--arm:1080/1160}
 .hs-img{position:absolute;inset:0;display:block;z-index:1}
 .hs-img img{width:100%;height:100%;display:block;object-fit:cover}
 .hs-badge{position:absolute;z-index:2;left:var(--l);bottom:var(--b);width:var(--w);height:var(--h);

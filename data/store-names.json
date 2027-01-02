@@ -1,0 +1,8 @@
+{
+  "note": "اسم كل متجر زي ما المتجر نفسه بيكتبه — بوابة ٣٧ بتقارن بيه اسم المتجر في الصفحة (main، ٢ يناير ٢٠٢٧).",
+  "stores": {
+    "qasralawani": {"ar": "قصر الاواني", "en": "Qasr Alawani", "source": "qasralawani.com (بالمتصفح، ٢ يناير ٢٠٢٧)"},
+    "miniso": {"ar": "ميني سو", "en": "MINISO", "source": "miniso.sa"},
+    "reebok": {"ar": "ريبوك", "en": "Reebok", "source": "reebok.ae"}
+  }
+}
