@@ -15,11 +15,13 @@
     {
       "slug": "the-luxury-closet",
       "code": "WELCOME10",
-      "verified_on": "2027-01-01",
-      "kind": "cart",
+      "verified_on": null,
+      "kind": "blocked",
       "expires": null,
       "name_ar": "ذا لاكشري كلوزيت",
-      "name_en": "The Luxury Closet"
+      "name_en": "The Luxury Closet",
+      "badge": "unverified",
+      "note": "متعذر التحقق: شبكة منتجات المتجر مش بترندر في السلة."
     },
     {
       "slug": "mumzworld",
@@ -116,12 +118,13 @@
     {
       "slug": "nakeel-aljwa",
       "code": "CM6L",
-      "verified_on": "2026-12-25",
+      "verified_on": "2027-01-02",
       "kind": "cart",
       "expires": "2027-12-18",
       "name_ar": "نخيل العجوة",
       "name_en": "Nakeel Aljwa",
-      "cap": 200.0
+      "cap": 200.0,
+      "note": "١٠٪ بحد أدنى ١ ريال وأقصى ٢٠٠ — سلة ١٢٠٫٠٠ ← ١٠٠٫٩٥ (١٠٪ بالحرف) ٢ يناير ٢٠٢٧"
     },
     {
       "slug": "natural-touch",
@@ -301,25 +304,25 @@
       "slug": "natvita",
       "code": "na20",
       "store": "natvita",
-      "verified_on": "2026-12-28",
-      "kind": "cart",
-      "badge": "cart",
+      "verified_on": null,
+      "kind": "programme",
+      "badge": "unverified",
       "expires": null,
       "name_ar": "ناتفيتا",
       "name_en": "Natvita",
-      "note": ""
+      "note": "خانة الكود في الدفع مش قابلة للكتابة آليًا — النسبة إعلان المتجر: بانر المتجر بيعرض «na20 — ٢٠٪ حتى ١٩٠»."
     },
     {
       "slug": "istoria",
       "code": "CM6AN",
       "store": "istoria",
-      "verified_on": "2026-12-27",
-      "kind": "cart",
-      "badge": "cart",
+      "verified_on": null,
+      "kind": "blocked",
+      "badge": "unverified",
       "expires": null,
       "name_ar": "آيستوريا",
       "name_en": "iStoria",
-      "note": ""
+      "note": "متعذر التحقق: موقع اشتراكات — مفيش سلة أصلًا."
     },
     {
       "slug": "namshi-c5m18",
