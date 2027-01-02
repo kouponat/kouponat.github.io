@@ -1,0 +1,118 @@
+{
+  "what": "شروط الأكواد الحقيقية — مصدرها سجل وكيل الأكواد (CODE_CONDITIONS.md، ٢ يناير ٢٠٢٧ ١٢:٤٠م). المفتاح = slug|code. النص في الصفحات لازم يتولّد من الحقول دي، مش يتكتب بالإيد.",
+  "updated": "2027-01-02",
+  "conditions": {
+    "sculora|CM61": {
+      "needs_login": true
+    },
+    "bellora|CM6R": {
+      "needs_login": true,
+      "once_per_customer": true
+    },
+    "laafii|cm6o": {
+      "needs_login": true
+    },
+    "alnjmah|cm6o": {
+      "needs_login": true,
+      "required_option": "الإزار"
+    },
+    "azran|CM6C2": {
+      "needs_login": true,
+      "max_discount": 100
+    },
+    "the-luxury-closet|WELCOME10": {
+      "needs_login": true,
+      "first_order_only": true,
+      "max_discount": 375.4,
+      "expires": "2027-12-31"
+    },
+    "noon|ARWA2014": {
+      "cashback": true,
+      "needs_login": true,
+      "max_discount": 75,
+      "expires": "2027-04-30"
+    },
+    "noon-saudi|ARWA2014": {
+      "cashback": true,
+      "needs_login": true,
+      "max_discount": 75,
+      "expires": "2027-04-30"
+    },
+    "namshi|nms330": {
+      "cashback": true,
+      "max_discount": 10
+    },
+    "namshi|C5M18": {
+      "cashback": true,
+      "max_discount": 10
+    },
+    "namshi-saudi|nms330": {
+      "cashback": true,
+      "max_discount": 10
+    },
+    "namshi-uae|nms330": {
+      "cashback": true,
+      "max_discount": 10
+    },
+    "dar-al-maratib|CM6Q": {
+      "required_option": "المقاس",
+      "max_discount": 50,
+      "min_order": 1
+    },
+    "cafe-britt|CF25": {
+      "min_order": 175,
+      "max_discount": 10000
+    },
+    "nakeel-aljwa|CM6L": {
+      "min_order": 1,
+      "max_discount": 200,
+      "expires": "2027-12-18"
+    },
+    "eseven-store|CM6X": {
+      "min_order": 1,
+      "max_discount": 1000,
+      "excludes_sale_items": true
+    },
+    "natural-touch|CM6IF": {
+      "expires": "2027-12-20"
+    },
+    "loca-beauty|CM6HC": {
+      "expires": "2027-12-26"
+    },
+    "natvita|na20": {
+      "full_price_only": true,
+      "max_discount": 190
+    },
+    "istoria|CM6AN": {
+      "min_order": 4,
+      "max_discount": 70,
+      "apply_at": "pay.istoria.app"
+    },
+    "qasralawani|8AFR": {
+      "max_discount": 15
+    },
+    "mamas-and-papas-uae|ADM45": {
+      "tiered": "١٥٪ على الكامل / ١٠٪ على المخفّض",
+      "store_code_same": "APP15"
+    },
+    "perfume-co|AD15": {
+      "apply_at": "cart"
+    },
+    "sukkar-store|LA11": {
+      "apply_at": "checkout"
+    },
+    "noon-egypt|34MN8": {
+      "max_discount": 50
+    },
+    "clarks|OM510": {
+      "discounted_only": true
+    },
+    "clarks|OM520": {
+      "full_price_only": true,
+      "auto_applied": true
+    },
+    "mumzworld|MOTASUQ": {
+      "max_discount": 40
+    }
+  }
+}
