@@ -34,6 +34,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+def _data_file(name):
+    """health/link-health مش منشورين: مكانهم kouponat-internal/data (main، ٢ يناير ٢٠٢٧)."""
+    local = os.path.join('/workspace', 'kouponat-internal', 'data', name)
+    if os.path.exists(local):
+        return local
+    return os.path.join(ROOT, 'data', name)
+
+
 ROOT = pathlib.Path(os.environ.get("KOUPONAT_REPO") or pathlib.Path(__file__).resolve().parent.parent)
 BASE = "https://kouponat.pages.dev"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
@@ -1920,7 +1928,7 @@ def noindex_page(s):
 
 def check_cta_destinations(rels):
     """٢ يناير ٢٠٢٧ (main): زر الشراء لازم وجهته النهائية ترجع 200 وتفتح المتجر."""
-    path = os.path.join(ROOT, "data", "link-health.json")
+    path = _data_file("link-health.json")
     if not os.path.exists(path):
         add("WARN", "29 cta destination", "-", "data/link-health.json مش موجود — شغّل tools/check_cta_links.py")
         return
@@ -2007,8 +2015,8 @@ def check_unbuyable_stores(rels):
     """٢ يناير ٢٠٢٧ (main): متجر مفيهوش كود ومفيش لينك شراء شغال مايتعرضش في أي قايمة."""
     try:
         codes = json.load(open(os.path.join(ROOT, "data", "codes.json"), encoding="utf-8"))
-        health = json.load(open(os.path.join(ROOT, "data", "health.json"), encoding="utf-8"))
-        links = json.load(open(os.path.join(ROOT, "data", "link-health.json"), encoding="utf-8"))
+        health = json.load(open(_data_file("health.json"), encoding="utf-8"))
+        links = json.load(open(_data_file("link-health.json"), encoding="utf-8"))
     except Exception as e:
         add("WARN", "31 unbuyable stores", "-", "ملفات البيانات مش مقروءة: %s" % e)
         return

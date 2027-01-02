@@ -9,6 +9,21 @@ import json
 import os
 import re
 
+def _data_file(name):
+    """مسار ملفات البيانات الداخلية (main، ٢ يناير ٢٠٢٧).
+
+    health.json و link-health.json مايتنشروش: بقوا في kouponat-internal/data/،
+    والريبو بيقرا منهم من هناك. لو مش موجودين، بيرجع لنسخة الريبو القديمة.
+    """
+    import os as _os
+    here = _os.path.dirname(_os.path.abspath(__file__))
+    repo = _os.path.abspath(_os.path.join(here, ".."))
+    local = _os.path.join("/workspace", "kouponat-internal", "data", name)
+    if _os.path.exists(local):
+        return local
+    return _os.path.join(repo, "data", name)
+
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 # صفحات فروع البلد: صفحة في health.json باسم متجر + لاحقة بلد.
@@ -26,7 +41,7 @@ SINGLE_COUNTRY = {'amazon-ae': 'أمازون الإمارات'}
 
 
 def counts():
-    health = json.load(open(os.path.join(ROOT, 'data', 'health.json'), encoding='utf-8'))
+    health = json.load(open(_data_file('health.json'), encoding='utf-8'))
     slugs = [x['slug'] for x in health['stores']]
     branches = [s for s in BRANCHES if s in slugs]
     stores = len([s for s in slugs if s not in branches])
@@ -45,7 +60,7 @@ def counts():
     with_code = {st['slug'] for st in _codes if st.get('rows')}
     with_button = set()
     try:
-        lh = json.load(open(os.path.join(ROOT, 'data', 'link-health.json'), encoding='utf-8'))
+        lh = json.load(open(_data_file('link-health.json'), encoding='utf-8'))
         for v in lh.values():
             pg = (v.get('page') or '').replace('en/', '')
             with_button.add(pg[:-5] if pg.endswith('.html') else pg)

@@ -12,6 +12,14 @@ import re
 import subprocess
 import datetime
 
+def _data_file(name):
+    """health/link-health مش منشورين: مكانهم kouponat-internal/data (main، ٢ يناير ٢٠٢٧)."""
+    local = os.path.join('/workspace', 'kouponat-internal', 'data', name)
+    if os.path.exists(local):
+        return local
+    return os.path.join(ROOT, 'data', name)
+
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SOC = ('youtube.com', 'tiktok.com', 'instagram.com', 'pinterest', 'x.com', 't.me',
        'facebook', 'twitter', 'kouponat.pages.dev', 'schema.org', 'w3.org')
@@ -60,7 +68,7 @@ def browser_evidence():
 
 def main():
     # كاش ٢٠ ساعة: الفحص الكامل بياخد ~٩٠ ثانية، مش لازم كل نشر
-    out_path = os.path.join(ROOT, 'data', 'link-health.json')
+    out_path = _data_file('link-health.json')
     if os.path.exists(out_path):
         age = (datetime.datetime.now() - datetime.datetime.fromtimestamp(os.path.getmtime(out_path))).total_seconds()
         if age < 20 * 3600 and '--force' not in os.sys.argv:
@@ -106,7 +114,7 @@ def main():
             out[cta] = {'status': '000', 'final': cta, 'error': str(e)[:120]}
         out[cta]['page'] = os.path.relpath(p, ROOT)
         out[cta]['checked_at'] = datetime.datetime.now().isoformat(timespec='seconds')
-    json.dump(out, open(os.path.join(ROOT, 'data', 'link-health.json'), 'w', encoding='utf-8'),
+    json.dump(out, open(_data_file('link-health.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     bad = {k: v for k, v in out.items() if v['status'] not in ('200',)}
     print('checked %d purchase links | non-200: %d' % (len(out), len(bad)))

@@ -84,7 +84,7 @@ def dedupe(stores):
 
 
 def main():
-    health = json.loads((ROOT / 'data' / 'health.json').read_text(encoding='utf-8'))
+    health = json.loads(open(_data_file('health.json'), encoding='utf-8').read())
     idx_ar = (ROOT / 'index.html').read_text(encoding='utf-8')
     cards = {}
     for m in re.finditer(r'<a class="st-card st-([a-z0-9-]+)"[^>]*data-c="([a-z]*)"[^>]*>(.*?)</a>', idx_ar, re.S):
