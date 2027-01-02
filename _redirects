@@ -147,3 +147,7 @@
 /go/eyewa-kw-ar https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fkw-ar%2F&subid=kouponat-eyewa-2 302
 /go/eyewa-om-ar https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fom-ar%2F&subid=kouponat-eyewa-2 302
 /go/eyewa-qa-ar https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fqa-ar%2F&subid=kouponat-eyewa-2 302
+# ملفات داخلية: ممنوع تبقى متاحة للزائر (main، ٢ يناير ٢٠٢٧)
+/data/health.json / 301
+/data/link-health.json / 301
+/data/link-health-browser.json / 301

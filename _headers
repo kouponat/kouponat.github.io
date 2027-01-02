@@ -10,3 +10,7 @@
   # max-age=0 + must-revalidate = المتصفح والحافة بيسألوا الأصل في كل مرة.
   Cache-Control: public, max-age=0, must-revalidate
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# مجلد data/ داخلي: ممنوع يتخزن على الحافة (main، ٢ يناير ٢٠٢٧)
+/data/*
+  Cache-Control: no-store
