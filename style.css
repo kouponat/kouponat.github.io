@@ -3650,3 +3650,13 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
 .g9-fig{margin:0}
 .scroll-progress{transform:scaleX(0)}
 h2.mt0{grid-column:1/-1}
+
+/* ٢ يناير ٢٠٢٧: أنماط كانت مكتوبة style= جوه الصفحات (مخالفات CSP style-src) بقت كلاسات */
+.u-btn-gold{background:#f7c463;color:#3a2a00;border:0;padding:16px 18px;border-radius:10px;font-weight:800;font-size:17px;text-align:center;margin:14px 0;line-height:1.8;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.u-note-amber{background:#fff4e5;border:1px solid #f0b46a;border-radius:10px;padding:12px 14px;margin:14px 0;font-weight:700}
+.u-red22{font-weight:800;font-size:22px;color:#E62E04}
+.u-my14{margin:14px 0}
+.u-wb-all{word-break:break-all}
+.u-chip-white{background:#fff;display:inline-block;padding:10px 16px;border-radius:12px}
+.u-gc-full{grid-column:1/-1}
+.u-lnk-orange{color:#E2571E;font-weight:700;text-decoration:underline}
