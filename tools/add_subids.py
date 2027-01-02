@@ -12,7 +12,7 @@ ATTRS = re.compile(r'((?:href|data-open|data-url)=")([^"]*go\.urtrackinglink\.co
 
 # أسماء المتاجر من sub_id1 / من دومين الهدف / من offer_id
 OFFERS = {
-    '2020': 'aivi', '1945': 'adidas', '252': 'agoda', '1903': 'asos',
+    '2020': 'aivi', '1945': 'hm', '252': 'agoda', '1903': 'asos',
     '1584': 'menakart', '1638': 'mamas-and-papas', '1690': 'deliveroo',
     '2037': 'shein', '2009': 'next', '2010': 'next', '1907': 'nike',
     '1924': 'nike', '1925': 'nike', '1926': 'nike', '1579': 'sun-and-sand',
@@ -47,7 +47,7 @@ def fix(m, path):
     head, url, tail = m.group(1), m.group(2), m.group(3)
     amp = '&amp;' if '&amp;' in url else '&'
     plain = url.replace('&amp;', '&')
-    lang = 'en' if path.parts[-2:-1] == ('en',) else 'ar'
+    lang = 'en' if 'en' in path.parts[:-1] else 'ar'
     store = store_of(params(plain), path)
     value = f'site-{store}-{lang}'
     plain = re.sub(r'&aff_sub=[^&]*', '', plain)

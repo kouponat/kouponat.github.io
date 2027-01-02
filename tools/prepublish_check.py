@@ -264,6 +264,45 @@ def check_jsonld(rels):
                 add("FAIL", "jsonld", rel, "JSON-LD block %d مش JSON صالح: %s" % (i, str(e)[:60]))
 
 
+def check_aff_sub(rels):
+    """كل لينك DCM لازم aff_sub = site-<المتجر>-<اللغة>، والمتجر من sub_id1/offer_id/دومين الهدف."""
+    import re as _re, urllib.parse as _up, pathlib as _pl
+    OFFERS = {'2020':'aivi','1945':'hm','252':'agoda','1903':'asos','1584':'menakart','1638':'mamas-and-papas',
+              '1690':'deliveroo','2037':'shein','2009':'next','2010':'next','1907':'nike','1924':'nike',
+              '1925':'nike','1926':'nike','1579':'sun-and-sand','1913':'the-luxury-closet','1580':'under-armour',
+              '1648':'victorias-secret'}
+    KNOWN = set(OFFERS.values())
+    def store_of(q):
+        sub = q.get('sub_id1', '')
+        if sub:
+            base = _re.sub(r'-(ar|en)$', '', sub)
+            if base in KNOWN:
+                return base
+        off = q.get('offer_id', '')
+        if off in OFFERS:
+            return OFFERS[off]
+        tgt = q.get('url')
+        if tgt:
+            host = _up.urlparse(_up.unquote(tgt)).netloc.replace('www.', '')
+            if host:
+                return host.split('.')[0]
+        return None
+    for rel in rels:
+        try:
+            s = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        except Exception:
+            continue
+        parts = _pl.Path(rel).parts
+        lang = 'en' if 'en' in parts[:-1] else 'ar'
+        for u in _re.findall(r'(?:href|data-open)="([^"]*go\.urtrackinglink\.com[^"]*)"', s):
+            plain = u.replace('&amp;', '&')
+            q = dict(x.split('=', 1) for x in _up.urlparse(plain).query.split('&') if '=' in x)
+            st = store_of(q)
+            exp = 'site-%s-%s' % (st, lang)
+            if q.get('aff_sub') != exp:
+                add("FAIL", "8 aff_sub", rel, "aff_sub=%s والمفروض %s" % (q.get('aff_sub'), exp))
+
+
 def check_links(rels, fetch):
     internal = {}
     external = {}
@@ -1598,6 +1637,7 @@ def main():
         ("6", lambda: check_commercial(rels)),
         ("7", lambda: check_links(rels, fetcher)),
         ("7b", lambda: check_jsonld(rels)),
+        ("8", lambda: check_aff_sub(rels)),
         ("8", lambda: check_sitemap(rels, fetcher)),
         ("9", lambda: check_content(rels)),
         ("10", lambda: check_dates(rels)),
