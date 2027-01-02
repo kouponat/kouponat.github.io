@@ -1983,6 +1983,26 @@ def check_stats_numbers(rels):
         if page in rels and label not in read(page):
             add("FAIL", "30 stats numbers", page, "نافذة التحقق مش مكتوبة")
 
+def go_targets():
+    """مسارات /go/ من _redirects → اللينك الحقيقي (main، ٢ يناير ٢٠٢٧).
+
+    اللينك بقى مخفي ورا 302 داخلي، فالبوابة لازم تقرا الوجهة من _redirects
+    بدل ما تعتبر المسار الداخلي «لينك مش شغال».
+    """
+    out = {}
+    fp = os.path.join(ROOT, "_redirects")
+    if not os.path.exists(fp):
+        return out
+    for line in open(fp, encoding="utf-8"):
+        line = line.strip()
+        if not line.startswith("/go/"):
+            continue
+        parts = line.split()
+        if len(parts) >= 2:
+            out[BASE + parts[0]] = parts[1]
+    return out
+
+
 def check_unbuyable_stores(rels):
     """٢ يناير ٢٠٢٧ (main): متجر مفيهوش كود ومفيش لينك شراء شغال مايتعرضش في أي قايمة."""
     try:
@@ -2011,8 +2031,10 @@ def check_unbuyable_stores(rels):
             if not os.path.exists(fp):
                 continue
             body = read(page)
-            if any(not any(d in h for d in SOCIAL)
-                   for h in re.findall(r'(?:href|data-open)="(https?://[^"]+)"', body)):
+            go = go_targets()
+            found = re.findall(r'(?:href|data-open)="(https?://[^"]+)"', body)
+            found = [go.get(h, h) for h in found]
+            if any(not any(d in h for d in SOCIAL) for h in found):
                 ok_link.add(slug)
     stores = [x.get("slug") for x in health.get("stores", [])]
     for slug in stores:

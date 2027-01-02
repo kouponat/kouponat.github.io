@@ -35,11 +35,28 @@ def sitemap_row(s, en):
     foot = s[fi:] if fi > 0 else ''
     if 'kouponat.pages.dev/sitemap' in foot or 'kouponat.pages.dev/en/sitemap' in foot:
         return s, False
-    i = s.rfind('</footer>')
-    if i < 0:
+    # اللينك بيتحط في سطر الحقوق جوه الشبكة، مش صف لوحده بره الأعمدة
+    i = s.rfind('<footer')
+    j = s.rfind('</footer>')
+    if i < 0 or j < 0:
         return s, False
-    row = SM_EN if en else SM_AR
-    return s[:i] + row + s[i:], True
+    foot = s[i:j]
+    m = None
+    for m2 in re.finditer(r'<a href="https://kouponat\.pages\.dev/(?:en/)?terms">[^<]*</a>', foot):
+        m = m2
+    label = '<a href="https://kouponat.pages.dev/en/sitemap">Sitemap</a>' if en else '<a href="https://kouponat.pages.dev/sitemap">خريطة الموقع</a>'
+    if not m:
+        # صفحات فوترها قصير: اللينك يتزق جوه آخر عمود قبل سطر الإفصاح
+        k = foot.rfind('<div class="row dim">')
+        if k < 0:
+            k = foot.rfind('</div></div></footer>')
+            if k < 0:
+                return s, False
+        newfoot = foot[:k] + '<div class="row">' + label + '</div>' + foot[k:]
+        return s[:i] + newfoot + s[j:], True
+    label = '<a href="https://kouponat.pages.dev/en/sitemap">Sitemap</a>' if en else '<a href="https://kouponat.pages.dev/sitemap">خريطة الموقع</a>'
+    newfoot = foot[:m.end()] + ' · ' + label + foot[m.end():]
+    return s[:i] + newfoot + s[j:], True
 
 
 def main():

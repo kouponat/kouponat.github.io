@@ -28,6 +28,26 @@ BOT_PROTECTED = {
 }
 
 
+def go_targets():
+    """مسارات /go/ من _redirects → الوجهة الحقيقية (main، ٢ يناير ٢٠٢٧).
+
+    اللينك الخام مابقاش في HTML، فالبوابة تقرا الوجهة من _redirects وتفحصها،
+    بدل ما تعتبر المسار الداخلي «مش لينك شراء» وتسيب الصفحة من غير فحص.
+    """
+    out = {}
+    fp = os.path.join(ROOT, '_redirects')
+    if not os.path.exists(fp):
+        return out
+    for line in open(fp, encoding='utf-8'):
+        line = line.strip()
+        if not line.startswith('/go/'):
+            continue
+        parts = line.split()
+        if len(parts) >= 2:
+            out['https://kouponat.pages.dev' + parts[0]] = parts[1]
+    return out
+
+
 def browser_evidence():
     path = os.path.join(ROOT, 'data', 'link-health-browser.json')
     if not os.path.exists(path):
@@ -54,6 +74,8 @@ def main():
             continue
         # ٢ يناير ٢٠٢٧: زرار الشراء ممكن يبني اللينك بالجافاسكربت في data-open — لازم يتقرا
         hrefs = [h.replace('&amp;', '&') for h in re.findall(r'(?:href|data-open)="(https?://[^"]+)"', s)]
+        _go = go_targets()
+        hrefs = [_go.get(h, h) for h in hrefs]
         cta = next((h for h in hrefs if not any(d in h for d in SOC)), None)
         if not cta or cta in out:
             continue

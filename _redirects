@@ -134,3 +134,16 @@
 /contact-us/* /contact 301
 /en/privacy-policy-3/* /en/privacy 301
 /en/contact-us/* /en/contact 301
+
+# Eyewa: وجهة التحويل بره HTML — إعادة توجيه ٣٠٢ (main، ٢ يناير ٢٠٢٧)
+/go/eyewa https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-bh-ar https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fbh-ar%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-bh-en https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fbh-en%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-sa-en https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fsa-en%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-kw-en https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fkw-en%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-om-en https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fom-en%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-qa-en https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fqa-en%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-sa-ar https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fsa-ar%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-kw-ar https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fkw-ar%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-om-ar https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fom-ar%2F&subid=kouponat-eyewa-2 302
+/go/eyewa-qa-ar https://dorinebeaumont.com/g/5brfq9vg0i3792e3b444b7da7466f8/?ulp=https%3A%2F%2Fwww.eyewa.com%2Fqa-ar%2F&subid=kouponat-eyewa-2 302
