@@ -3660,3 +3660,6 @@ h2.mt0{grid-column:1/-1}
 .u-chip-white{background:#fff !important;display:inline-block !important;padding:10px 16px !important;border-radius:12px !important}
 .u-gc-full{grid-column:1/-1 !important}
 .u-lnk-orange{color:#E2571E !important;font-weight:700 !important;text-decoration:underline !important}
+
+/* ٢ يناير ٢٠٢٧: موضع خلفية الموسم بكلاس بدل style= داخلي (CSP) */
+.season-hero[data-occasion="new-year"]{--sb-pos:50% 42%;--sb-pos-mob:50% 50%}

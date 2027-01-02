@@ -973,6 +973,19 @@ def check_dead_codes(rels):
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
 
+def check_no_inline_style(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): أي style= داخلي في أي صفحة = FAIL.
+    السبب: CSP بيمنعه، وكل مخالفة بتبان في كونسول الزائر."""
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        hits = re.findall(r'\sstyle="[^"]*"', s)
+        if hits:
+            add("FAIL", "38 inline style", rel, "%d خاصية style داخلية — CSP style-src هيرفضها" % len(hits))
+            bad += 1
+    if not bad:
+        add("PASS", "38 inline style", "site", "no inline style attributes anywhere")
+
 def check_store_name(rels):
     """قاعدة main (٢ يناير ٢٠٢٧): اسم المتجر في الصفحة لازم يطابق الاسم اللي على
     موقع المتجر نفسه (data/store-names.json). ده اللي كان هيمنع «قصر العواني»."""
@@ -1993,6 +2006,7 @@ def main():
         ("35", lambda: check_cart_claim_ledger(rels)),
         ("36", lambda: check_country_matches_target(rels)),
         ("37", lambda: check_store_name(rels)),
+        ("38", lambda: check_no_inline_style(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
