@@ -3627,3 +3627,12 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   #heroSlider .hs-slide[data-slide="09"] .hs-badge{left:3.7%;bottom:1.7%;width:92.6%;height:13.9%}
   #heroSlider .hs-slide[data-slide="10"] .hs-badge{left:23.1%;bottom:40.0%;width:53.7%;height:10.0%}
 }
+/* سلايد ١٠ (أجودا): البادج أصغر — خط أصغر لحد ما يدخل مع مساحة ٣٥px */
+#heroSlider .hs-slide[data-slide="10"] .hs-lbl{font-size:1.15cqw}
+#heroSlider .hs-slide[data-slide="10"] .hs-big{font-size:1.95cqw;gap:.8cqw}
+#heroSlider .hs-slide[data-slide="10"] .hs-arrow{width:1.7cqw}
+@media (max-width:640px){
+  #heroSlider .hs-slide[data-slide="10"] .hs-lbl{font-size:4.2cqw}
+  #heroSlider .hs-slide[data-slide="10"] .hs-big{font-size:4.4cqw}
+  #heroSlider .hs-slide[data-slide="10"] .hs-arrow{width:6cqw}
+}
