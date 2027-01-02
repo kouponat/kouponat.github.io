@@ -973,6 +973,28 @@ def check_dead_codes(rels):
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
 
+def check_title_digits(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): السنة في العنوان والوصف بالأرقام الغربية 2027،
+    لأن الأوتوكومبليت والمنافسين كلهم غربي. والنص العربي نفسه بيفضل هندي."""
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        for tag, pat in (("title", r"<title>(.*?)</title>"),
+                         ("description", r'<meta name="description" content="(.*?)"')):
+            m = re.search(pat, s, re.S)
+            if not m:
+                continue
+            if re.search(r"[٠-٩]", m.group(1)):
+                add("FAIL", "40 title digits", rel, "أرقام هندية في %s" % tag)
+                bad += 1
+        xd = re.search(r'<link rel="alternate" hreflang="x-default" href="([^"]+)">', s)
+        canon = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', s)
+        if xd and canon and xd.group(1) != canon.group(1):
+            add("FAIL", "40 title digits", rel, "x-default بيشاور على %s بدل %s" % (xd.group(1), canon.group(1)))
+            bad += 1
+    if not bad:
+        add("PASS", "40 title digits", "site", "western digits in titles, x-default points at the page itself")
+
 def check_sitemap_noindex(rels):
     """قاعدة main (٢ يناير ٢٠٢٧): صفحة noindex ممنوعة تبقى في السايت ماب —
     السايت ماب بيقول «فهرسني» وnoindex بيقول «متفحصنيش»، والنتيجة «تم الزحف ولم تُفهرس»."""
@@ -2033,6 +2055,7 @@ def main():
         ("37", lambda: check_store_name(rels)),
         ("38", lambda: check_no_inline_style(rels)),
         ("39", lambda: check_sitemap_noindex(rels)),
+        ("40", lambda: check_title_digits(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
