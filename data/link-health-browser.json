@@ -12,5 +12,12 @@
   "final": "https://ae.hm.com/en/shop-men/brands/adidas",
   "verified_at": "2027-01-02T04:33:25",
   "note": "صفحة ADIDAS على H&M الإمارات: 135 منتج و371 صورة وعنوان Men Adidas | H&M UAE. المتجر صاحب العمولة هو H&M (offer 1945) مش adidas.com."
+ },
+ "nike": {
+  "status": "200",
+  "config": "config-a",
+  "final": "https://www.nike.ae/en/men.html",
+  "verified_at": "2027-01-02T04:37:15",
+  "note": "صفحة Nike الإمارات للرجال حقيقية: 113 صورة، عنوان Explore Nike Men UAE. لينك تتبّع offer_id=1907 وaff_sub=site-nike-ar."
  }
 }
