@@ -89,7 +89,7 @@ changed = []
 
 # 1) Temu card — home grids (ul.store-index) and country pages (after the stores h2)
 for path, card in (("index.html", TEMU_CARD_AR), ("en/index.html", TEMU_CARD_EN)):
-    if ensure_grid_card(path, card, "internal-links:temu", r'<ul class="store-index[^"]*">\s*'):
+    if ensure_grid_card(path, card, "internal-links:temu", r'<div class="wrap" id="global-brands">.*?<ul class="store-index[^"]*">\s*'):
         changed.append(path)
 
 for path, card, anchor in (("sa.html", TEMU_RAIL_AR, r'<h2 class="mt0">[^<]*السعودية[^<]*</h2>\s*'),
