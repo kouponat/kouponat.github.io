@@ -43,6 +43,8 @@ python3 scripts/build/fix_card_text.py
 python3 scripts/build/code_spans.py
 python3 tools/check_cta_links.py || true
 python3 tools/guard_local.py
+# بوابة التوثيق: أي ادعاء «متحقق في سلة» لازم كوده في verified.json، ورقم /stats يطابق الملف
+python3 tools/check_verified_consistency.py
 python3 tools/prepublish_check.py
 echo "== check passed, publishing"
 # المرآة (kouponat.github.io) تتبني مع كل نشر — ASOS اتساحت لأنها كانت منفصلة
