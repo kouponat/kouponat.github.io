@@ -1,402 +1,403 @@
 {
-  "_comment": "Single source for the verification badge, the JSON-LD dates and the updates page. verified_on is the date the code was tested in a real cart (or null where it was never tested); it must match the line in verification/VERIFICATION.md. cap = أقصى خصم/كاش باك بالعملة الأساسية للمتجر؛ البوابة (فحص ١٥) بتقارن بيه جدول الحقائق في الصفحة.",
-  "updated": "2026-12-30",
-  "codes": [
-    {
-      "slug": "qasralawani",
-      "code": "8AFR",
-      "verified_on": "2027-01-01",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "قصر الأواني",
-      "name_en": "Qasr Alawani",
-      "cap": 15.0
-    },
-    {
-      "slug": "the-luxury-closet",
-      "code": "WELCOME10",
-      "verified_on": "2027-01-01",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "ذا لاكشري كلوزيت",
-      "name_en": "The Luxury Closet",
-      "badge": "cart"
-    },
-    {
-      "slug": "mumzworld",
-      "code": "MOTASUQ",
-      "verified_on": "2026-12-24",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "ممزورلد",
-      "name_en": "Mumzworld",
-      "cap": 40.0
-    },
-    {
-      "slug": "namshi",
-      "code": "nms330",
-      "verified_on": "2026-12-23",
-      "kind": "cashback",
-      "expires": null,
-      "name_ar": "نمشي",
-      "name_en": "Namshi",
-      "badge": "cashback",
-      "note": "كاش باك — الإجمالي ما بينزلش في السلة"
-    },
-    {
-      "slug": "dkny",
-      "code": "T17",
-      "verified_on": "2026-12-25",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "دي كي إن واي",
-      "name_en": "DKNY"
-    },
-    {
-      "slug": "mamas-and-papas",
-      "code": "ADM45",
-      "verified_on": "2026-12-24",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "ماماز اند باباز",
-      "name_en": "Mamas & Papas"
-    },
-    {
-      "slug": "clarks",
-      "code": "OM520",
-      "verified_on": "2026-12-25",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "كلاركس",
-      "name_en": "Clarks"
-    },
-    {
-      "slug": "perfume-co",
-      "code": "AD15",
-      "verified_on": "2026-12-27",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "برفيوم كو",
-      "name_en": "Perfume Co"
-    },
-    {
-      "slug": "noon",
-      "code": "ARWA2014",
-      "verified_on": null,
-      "kind": "cashback",
-      "expires": null,
-      "name_ar": "نون",
-      "name_en": "noon",
-      "cap": 75.0,
-      "badge": "cashback",
-      "requires_login": true,
-      "note": "كاش باك ١٠٪ بحد أقصى ٧٥ بعد الشراء — الإجمالي ما بينزلش في السلة، وخانة الكود معطّلة للضيوف (٢ يناير ٢٠٢٧)."
-    },
-    {
-      "slug": "noon-saudi",
-      "code": "ARWA2014",
-      "verified_on": null,
-      "kind": "cashback",
-      "expires": null,
-      "name_ar": "نون السعودية",
-      "name_en": "noon Saudi Arabia",
-      "cap": 75.0,
-      "badge": "cashback",
-      "requires_login": true,
-      "note": "كاش باك ١٠٪ بحد أقصى ٧٥ بعد الشراء — الإجمالي ما بينزلش في السلة، وخانة الكود معطّلة للضيوف."
-    },
-    {
-      "slug": "metro-brazil",
-      "code": "WALEED10",
-      "verified_on": "2026-12-25",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "مترو برازيل",
-      "name_en": "Metro Brazil"
-    },
-    {
-      "slug": "nakeel-aljwa",
-      "code": "CM6L",
-      "verified_on": "2027-01-02",
-      "kind": "cart",
-      "expires": "2027-12-18",
-      "name_ar": "نخيل العجوة",
-      "name_en": "Nakeel Aljwa",
-      "cap": 200.0,
-      "note": "١٠٪ بحد أدنى ١ ريال وأقصى ٢٠٠ — سلة ١٢٠٫٠٠ ← ١٠٠٫٩٥ (١٠٪ بالحرف) ٢ يناير ٢٠٢٧"
-    },
-    {
-      "slug": "natural-touch",
-      "code": "CM6IF",
-      "verified_on": "2026-12-24",
-      "kind": "cart",
-      "expires": "2027-12-20",
-      "name_ar": "ناتشورال تاتش",
-      "name_en": "Natural Touch"
-    },
-    {
-      "slug": "loca-beauty",
-      "code": "CM6HC",
-      "verified_on": "2026-12-26",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "لوكا بيوتي",
-      "name_en": "Loca Beauty"
-    },
-    {
-      "slug": "sukkar-store",
-      "code": "LA11",
-      "verified_on": "2026-12-24",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "متجر السكر",
-      "name_en": "Sukkar Store"
-    },
-    {
-      "slug": "lusha",
-      "code": "LA",
-      "verified_on": "2026-12-25",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "لوشا",
-      "name_en": "Lusha"
-    },
-    {
-      "slug": "tfasel-stor",
-      "code": "CM6Y",
-      "verified_on": "2026-12-26",
-      "kind": "cart",
-      "expires": "2027-12-24",
-      "name_ar": "تفاصيل ستور",
-      "name_en": "Tfasel Store"
-    },
-    {
-      "slug": "dar-al-maratib",
-      "code": "CM6Q",
-      "verified_on": "2026-12-31",
-      "kind": "cart",
-      "expires": "2027-12-26",
-      "name_ar": "دار المراتب",
-      "name_en": "Dar Al Maratib",
-      "cap": 50.0
-    },
-    {
-      "slug": "dermazon",
-      "code": "C55",
-      "verified_on": "2026-12-26",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "ديرمازون",
-      "name_en": "Dermazon"
-    },
-    {
-      "slug": "azran",
-      "code": "CM6C2",
-      "verified_on": "2026-12-27",
-      "kind": "cart",
-      "expires": "2027-12-27",
-      "name_ar": "عسل عزران",
-      "name_en": "Azran Honey",
-      "cap": 100.0,
-      "badge": "cart",
-      "requires_login": true,
-      "once_per_customer": true
-    },
-    {
-      "slug": "eseven-store",
-      "code": "CM6X",
-      "verified_on": "2027-01-01",
-      "kind": "cart",
-      "expires": "2027-12-30",
-      "cap": 1000,
-      "note": "١٢٪ على القطع بسعرها الكامل · القطع المخفّضة مستثناة · الكود محتاج تسجيل دخول"
-    },
-    {
-      "slug": "metal-art",
-      "code": "CM6Y",
-      "verified_on": null,
-      "kind": "code",
-      "expires": "2027-12-30"
-    },
-    {
-      "slug": "laafii",
-      "code": "cm6o",
-      "verified_on": "2026-12-29",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "لايفي",
-      "name_en": "Laafii"
-    },
-    {
-      "slug": "alnjmah",
-      "code": "cm6o",
-      "verified_on": "2026-12-29",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "عبايات النجمة",
-      "name_en": "Alnijmah Abayas"
-    },
-    {
-      "slug": "sculora",
-      "code": "CM61",
-      "verified_on": "2026-12-29",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "سكولورا",
-      "name_en": "SCULORA"
-    },
-    {
-      "slug": "namshi-saudi",
-      "code": "nms330",
-      "verified_on": "2026-12-23",
-      "kind": "cashback",
-      "expires": null,
-      "name_ar": "نمشي",
-      "name_en": "Namshi"
-    },
-    {
-      "slug": "flat-foot",
-      "code": "CM62",
-      "verified_on": "2026-12-27",
-      "kind": "cart",
-      "expires": "2027-12-27",
-      "name_ar": "فلات فوت",
-      "name_en": "Flat Foot"
-    },
-    {
-      "slug": "yesim",
-      "code": "YESIMX",
-      "verified_on": "2026-12-31",
-      "kind": "cart",
-      "badge": "cart",
-      "expires": null,
-      "name_ar": "ييزيم",
-      "name_en": "Yesim",
-      "note": "الشرق الأوسط ٣ جيجا/٣٠ يوم: ١٦٫٥٠ ← ١٣٫٢٠ $ (خصم ٢٠٪)، والكمية ٢: ٣٣٫٠٠ ← ٢٦٫٤٠ — مفيش سقف"
-    },
-    {
-      "slug": "clarks-om510",
-      "code": "OM510",
-      "store": "clarks",
-      "verified_on": "2026-12-26",
-      "kind": "cart",
-      "badge": "cart",
-      "expires": null,
-      "name_ar": "كلاركس",
-      "name_en": "Clarks",
-      "note": "",
-      "page": "articles/clarks-two-codes-cart-test"
-    },
-    {
-      "slug": "cafe-britt",
-      "code": "CF25",
-      "store": "cafe-britt",
-      "verified_on": "2026-12-26",
-      "kind": "cart",
-      "badge": "cart",
-      "expires": null,
-      "name_ar": "كافيه بريت",
-      "name_en": "Cafe Britt",
-      "note": ""
-    },
-    {
-      "slug": "natvita",
-      "code": "na20",
-      "store": "natvita",
-      "verified_on": "2026-12-28",
-      "kind": "cart",
-      "badge": "cart",
-      "expires": null,
-      "name_ar": "ناتفيتا",
-      "name_en": "Natvita"
-    },
-    {
-      "slug": "istoria",
-      "code": "CM6AN",
-      "store": "istoria",
-      "verified_on": "2026-12-27",
-      "kind": "cart",
-      "badge": "cart",
-      "expires": null,
-      "name_ar": "آيستوريا",
-      "name_en": "iStoria"
-    },
-    {
-      "slug": "namshi-c5m18",
-      "code": "C5M18",
-      "store": "namshi",
-      "verified_on": "2026-12-26",
-      "kind": "cart",
-      "badge": "cart",
-      "expires": null,
-      "name_ar": "نمشي",
-      "name_en": "Namshi",
-      "note": "",
-      "page": "namshi"
-    },
-    {
-      "slug": "mamas-and-papas-uae",
-      "code": "ADM45",
-      "verified_on": "2026-12-24",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "ماماز اند باباز",
-      "name_en": "Mamas & Papas",
-      "note": "سلة الإمارات ٢٤ ديسمبر ٢٠٢٦: ١٬٥٩٩٫٠٠ → ١٬٣٥٩٫١٥ د.إ"
-    },
-    {
-      "slug": "namshi",
-      "code": "C5M18",
-      "verified_on": "2026-12-26",
-      "kind": "cashback",
-      "expires": null,
-      "name_ar": "نمشي",
-      "name_en": "Namshi",
-      "note": "كاش باك ١٠٫٠٠ د.إ بعد الشراء، الإجمالي ما اتغيّرش (٢٤ ديسمبر ٢٠٢٦)",
-      "badge": "cashback"
-    },
-    {
-      "slug": "namshi-uae",
-      "code": "nms330",
-      "verified_on": "2026-12-24",
-      "kind": "cashback",
-      "expires": null,
-      "name_ar": "نمشي الإمارات",
-      "name_en": "Namshi UAE",
-      "note": "كاش باك ١٠٫٠٠ د.إ بعد الشراء (٢٤ ديسمبر ٢٠٢٦)"
-    },
-    {
-      "slug": "clarks",
-      "code": "OM510",
-      "verified_on": "2027-01-02",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "كلاركس",
-      "name_en": "Clarks",
-      "note": "سلة حقيقية ٢ يناير ٢٠٢٧ على clarksstores.ae: ١٠٪ على المخفّض بس (١٩٥٫٠٠ → ١٧٥٫٥٠)، والسعر الكامل مفيش عليه خصم. لازم تشيل OM520 الأول."
-    },
-    {
-      "slug": "noon-egypt",
-      "code": "34MN8",
-      "verified_on": "2027-01-02",
-      "kind": "cart",
-      "expires": null,
-      "name_ar": "نون مصر",
-      "name_en": "noon Egypt",
-      "cap": 50.0,
-      "badge": "cart"
-    },
-    {
-      "slug": "bellora",
-      "code": "CM6R",
-      "verified_on": "2026-12-30",
-      "kind": "store",
-      "expires": null,
-      "name_ar": "بيلورا",
-      "name_en": "Bellora",
-      "requires_login": true,
-      "once_per_customer": true,
-      "note": "الكود موجود عند المتجر، بيتطلب تسجيل دخول ومرة واحدة لكل عميل. النسبة ١٥٪ إعلان المتجر ومش متحققة في سلة بحساب مسجّل."
-    }
-  ]
+ "_comment": "Single source for the verification badge, the JSON-LD dates and the updates page. verified_on is the date the code was tested in a real cart (or null where it was never tested); it must match the line in verification/VERIFICATION.md. cap = أقصى خصم/كاش باك بالعملة الأساسية للمتجر؛ البوابة (فحص ١٥) بتقارن بيه جدول الحقائق في الصفحة.",
+ "updated": "2026-12-30",
+ "codes": [
+  {
+   "slug": "qasralawani",
+   "code": "8AFR",
+   "verified_on": "2027-01-01",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "قصر الأواني",
+   "name_en": "Qasr Alawani",
+   "cap": 15.0
+  },
+  {
+   "slug": "the-luxury-closet",
+   "code": "WELCOME10",
+   "verified_on": "2027-01-01",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ذا لاكشري كلوزيت",
+   "name_en": "The Luxury Closet",
+   "badge": "cart"
+  },
+  {
+   "slug": "mumzworld",
+   "code": "MOTASUQ",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ممزورلد",
+   "name_en": "Mumzworld",
+   "cap": 40.0
+  },
+  {
+   "slug": "namshi",
+   "code": "nms330",
+   "verified_on": "2026-12-23",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي",
+   "name_en": "Namshi",
+   "badge": "cashback",
+   "note": "كاش باك — الإجمالي ما بينزلش في السلة"
+  },
+  {
+   "slug": "dkny",
+   "code": "T17",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "دي كي إن واي",
+   "name_en": "DKNY"
+  },
+  {
+   "slug": "mamas-and-papas",
+   "code": "ADM45",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ماماز اند باباز",
+   "name_en": "Mamas & Papas"
+  },
+  {
+   "slug": "clarks",
+   "code": "OM520",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "كلاركس",
+   "name_en": "Clarks"
+  },
+  {
+   "slug": "perfume-co",
+   "code": "AD15",
+   "verified_on": "2026-12-27",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "برفيوم كو",
+   "name_en": "Perfume Co"
+  },
+  {
+   "slug": "noon",
+   "code": "ARWA2014",
+   "verified_on": null,
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نون",
+   "name_en": "noon",
+   "cap": 75.0,
+   "badge": "cashback",
+   "requires_login": true,
+   "note": "كاش باك ١٠٪ بحد أقصى ٧٥ بعد الشراء — الإجمالي ما بينزلش في السلة، وخانة الكود معطّلة للضيوف (٢ يناير ٢٠٢٧)."
+  },
+  {
+   "slug": "noon-saudi",
+   "code": "ARWA2014",
+   "verified_on": null,
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نون السعودية",
+   "name_en": "noon Saudi Arabia",
+   "cap": 75.0,
+   "badge": "cashback",
+   "requires_login": true,
+   "note": "كاش باك ١٠٪ بحد أقصى ٧٥ بعد الشراء — الإجمالي ما بينزلش في السلة، وخانة الكود معطّلة للضيوف."
+  },
+  {
+   "slug": "metro-brazil",
+   "code": "WALEED10",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "مترو برازيل",
+   "name_en": "Metro Brazil"
+  },
+  {
+   "slug": "nakeel-aljwa",
+   "code": "CM6L",
+   "verified_on": "2027-01-02",
+   "kind": "cart",
+   "expires": "2027-12-18",
+   "name_ar": "نخيل العجوة",
+   "name_en": "Nakeel Aljwa",
+   "cap": 200.0,
+   "note": "١٠٪ بحد أدنى ١ ريال وأقصى ٢٠٠ — سلة ١٢٠٫٠٠ ← ١٠٠٫٩٥ (١٠٪ بالحرف) ٢ يناير ٢٠٢٧"
+  },
+  {
+   "slug": "natural-touch",
+   "code": "CM6IF",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": "2027-12-20",
+   "name_ar": "ناتشورال تاتش",
+   "name_en": "Natural Touch"
+  },
+  {
+   "slug": "loca-beauty",
+   "code": "CM6HC",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "لوكا بيوتي",
+   "name_en": "Loca Beauty"
+  },
+  {
+   "slug": "sukkar-store",
+   "code": "LA11",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "متجر السكر",
+   "name_en": "Sukkar Store"
+  },
+  {
+   "slug": "lusha",
+   "code": "LA",
+   "verified_on": "2026-12-25",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "لوشا",
+   "name_en": "Lusha"
+  },
+  {
+   "slug": "tfasel-stor",
+   "code": "CM6Y",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "expires": "2027-12-24",
+   "name_ar": "تفاصيل ستور",
+   "name_en": "Tfasel Store"
+  },
+  {
+   "slug": "dar-al-maratib",
+   "code": "CM6Q",
+   "verified_on": "2026-12-31",
+   "kind": "cart",
+   "expires": "2027-12-26",
+   "name_ar": "دار المراتب",
+   "name_en": "Dar Al Maratib",
+   "cap": 50.0
+  },
+  {
+   "slug": "dermazon",
+   "code": "C55",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ديرمازون",
+   "name_en": "Dermazon"
+  },
+  {
+   "slug": "azran",
+   "code": "CM6C2",
+   "verified_on": "2026-12-27",
+   "kind": "cart",
+   "expires": "2027-12-27",
+   "name_ar": "عسل عزران",
+   "name_en": "Azran Honey",
+   "cap": 100.0,
+   "badge": "cart",
+   "requires_login": true,
+   "once_per_customer": true
+  },
+  {
+   "slug": "eseven-store",
+   "code": "CM6X",
+   "verified_on": "2027-01-01",
+   "kind": "cart",
+   "expires": "2027-12-30",
+   "cap": 1000,
+   "note": "١٢٪ على القطع بسعرها الكامل · القطع المخفّضة مستثناة · الكود محتاج تسجيل دخول"
+  },
+  {
+   "slug": "metal-art",
+   "code": "CM6Y",
+   "verified_on": null,
+   "kind": "code",
+   "expires": "2027-12-30"
+  },
+  {
+   "slug": "laafii",
+   "code": "cm6o",
+   "verified_on": "2026-12-29",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "لايفي",
+   "name_en": "Laafii"
+  },
+  {
+   "slug": "alnjmah",
+   "code": "cm6o",
+   "verified_on": "2026-12-29",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "عبايات النجمة",
+   "name_en": "Alnijmah Abayas"
+  },
+  {
+   "slug": "sculora",
+   "code": "CM61",
+   "verified_on": "2026-12-29",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "سكولورا",
+   "name_en": "SCULORA"
+  },
+  {
+   "slug": "namshi-saudi",
+   "code": "nms330",
+   "verified_on": "2026-12-23",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي",
+   "name_en": "Namshi"
+  },
+  {
+   "slug": "flat-foot",
+   "code": "CM62",
+   "verified_on": "2026-12-27",
+   "kind": "cart",
+   "expires": "2027-12-27",
+   "name_ar": "فلات فوت",
+   "name_en": "Flat Foot"
+  },
+  {
+   "slug": "yesim",
+   "code": "YESIMX",
+   "verified_on": "2026-12-31",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "ييزيم",
+   "name_en": "Yesim",
+   "note": "الشرق الأوسط ٣ جيجا/٣٠ يوم: ١٦٫٥٠ ← ١٣٫٢٠ $ (خصم ٢٠٪)، والكمية ٢: ٣٣٫٠٠ ← ٢٦٫٤٠ — مفيش سقف"
+  },
+  {
+   "slug": "clarks-om510",
+   "code": "OM510",
+   "store": "clarks",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "كلاركس",
+   "name_en": "Clarks",
+   "note": "",
+   "page": "articles/clarks-two-codes-cart-test"
+  },
+  {
+   "slug": "cafe-britt",
+   "code": "CF25",
+   "store": "cafe-britt",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "كافيه بريت",
+   "name_en": "Cafe Britt",
+   "note": ""
+  },
+  {
+   "slug": "natvita",
+   "code": "na20",
+   "store": "natvita",
+   "verified_on": "2026-12-28",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "ناتفيتا",
+   "name_en": "Natvita"
+  },
+  {
+   "slug": "istoria",
+   "code": "CM6AN",
+   "store": "istoria",
+   "verified_on": "2026-12-27",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "آيستوريا",
+   "name_en": "iStoria"
+  },
+  {
+   "slug": "namshi-c5m18",
+   "code": "C5M18",
+   "store": "namshi",
+   "verified_on": "2026-12-26",
+   "kind": "cart",
+   "badge": "cart",
+   "expires": null,
+   "name_ar": "نمشي",
+   "name_en": "Namshi",
+   "note": "",
+   "page": "namshi"
+  },
+  {
+   "slug": "mamas-and-papas-uae",
+   "code": "ADM45",
+   "verified_on": "2026-12-24",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "ماماز اند باباز",
+   "name_en": "Mamas & Papas",
+   "note": "سلة الإمارات ٢٤ ديسمبر ٢٠٢٦: ١٬٥٩٩٫٠٠ → ١٬٣٥٩٫١٥ د.إ"
+  },
+  {
+   "slug": "namshi",
+   "code": "C5M18",
+   "verified_on": "2026-12-26",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي",
+   "name_en": "Namshi",
+   "note": "كاش باك ١٠٫٠٠ د.إ بعد الشراء، الإجمالي ما اتغيّرش (٢٤ ديسمبر ٢٠٢٦)",
+   "badge": "cashback"
+  },
+  {
+   "slug": "namshi-uae",
+   "code": "nms330",
+   "verified_on": "2026-12-24",
+   "kind": "cashback",
+   "expires": null,
+   "name_ar": "نمشي الإمارات",
+   "name_en": "Namshi UAE",
+   "note": "كاش باك ١٠٫٠٠ د.إ بعد الشراء (٢٤ ديسمبر ٢٠٢٦)"
+  },
+  {
+   "slug": "clarks",
+   "code": "OM510",
+   "verified_on": "2027-01-02",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "كلاركس",
+   "name_en": "Clarks",
+   "note": "سلة حقيقية ٢ يناير ٢٠٢٧ على clarksstores.ae: ١٠٪ على المخفّض بس (١٩٥٫٠٠ → ١٧٥٫٥٠)، والسعر الكامل مفيش عليه خصم. لازم تشيل OM520 الأول."
+  },
+  {
+   "slug": "noon-egypt",
+   "code": "34MN8",
+   "verified_on": "2027-01-02",
+   "kind": "cart",
+   "expires": null,
+   "name_ar": "نون مصر",
+   "name_en": "noon Egypt",
+   "cap": 50.0,
+   "badge": "cart",
+   "note": "٥٪ بسقف ٥٠ ج.م — سلة ضيف ٢ يناير ٢٠٢٧ ٤:٠٤ م: ٢٤٩٫٠٠ ← ٢٣٦٫٥٥، وتأكيد ٤٩٨٫٠٠ ← ٤٧٣٫١٠"
+  },
+  {
+   "slug": "bellora",
+   "code": "CM6R",
+   "verified_on": "2026-12-30",
+   "kind": "store",
+   "expires": null,
+   "name_ar": "بيلورا",
+   "name_en": "Bellora",
+   "requires_login": true,
+   "once_per_customer": true,
+   "note": "الكود موجود عند المتجر، بيتطلب تسجيل دخول ومرة واحدة لكل عميل. النسبة ١٥٪ إعلان المتجر ومش متحققة في سلة بحساب مسجّل."
+  }
+ ]
 }

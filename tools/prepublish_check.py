@@ -973,6 +973,118 @@ def check_dead_codes(rels):
     if not bad:
         add("PASS", "28 dead codes", "site", "every shown code is in codes-meta.json")
 
+def check_country_matches_target(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): البلد المكتوب على الصفحة لازم يطابق دومين المتجر
+    اللي لينك البرنامج بيوصل له (ماماز: الصفحة كانت بتقول السعودية واللينك .ae)."""
+    CC = {'sa': ('السعودية', 'saudi'), 'ae': ('الإمارات', 'uae', 'emirates'),
+          'kw': ('الكويت', 'kuwait'), 'qa': ('قطر', 'qatar'),
+          'jo': ('الأردن', 'jordan'), 'eg': ('مصر', 'egypt')}
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        m = re.search(r'<dt>\s*(?:البلد|Country)\s*</dt>\s*<dd>(.*?)</dd>', s, re.S)
+        if not m:
+            continue
+        stated = re.sub('<[^>]+>', ' ', m.group(1))
+        host = None
+        try:
+            _oc = json.loads((ROOT / "data" / "offer-countries.json").read_text(encoding="utf-8")).get("offers", {})
+        except Exception:
+            _oc = {}
+        for mm in re.finditer(r'(?:href|data-open)="([^"]*(?:urtrackinglink|aff_c)[^"]*)"', s):
+            q = __import__("urllib.parse", fromlist=["unquote", "urlparse"]).unquote(mm.group(1))
+            hm = re.search(r'url=https?://([a-z0-9.-]+)', q)
+            if hm:
+                host = hm.group(1)
+                break
+            om = re.search(r'offer_id=(\d+)', q)
+            if om and _oc.get(om.group(1)) and _oc[om.group(1)] != 'multi':
+                host = _oc[om.group(1)] + '.offer'
+                break
+        if not host:
+            continue
+        sub = host.split('.')[0]
+        if sub not in CC:
+            continue
+        target_words = CC[sub]
+        stated_low = stated.lower()
+        others = [w for cc, words in CC.items() if cc != sub for w in words]
+        if any(o in stated_low for o in others) and not any(t in stated_low for t in target_words):
+            add("FAIL", "36 country match", rel, "الصفحة بتقول بلد تاني واللينك بيروح على %s" % host)
+            bad += 1
+    if not bad:
+        add("PASS", "36 country match", "site", "stated country matches the affiliate target")
+
+def check_cart_claim_ledger(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): أي شارة «متحقق في سلة» لازم يكون لها سطر في سجل
+    التحقق فيه أرقام قبل/بعد وتاريخ — وإلا الادعاء بلا دليل."""
+    import pathlib as _pl
+    cand = [_pl.Path("/workspace/kouponat-internal/verification/VERIFICATION.md"),
+            ROOT.parent / "kouponat-internal" / "verification" / "VERIFICATION.md"]
+    ledger_path = next((c for c in cand if c.exists()), None)
+    if ledger_path is None:
+        return
+    rows = {}
+    for line in ledger_path.read_text(encoding="utf-8").split("\n"):
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 8 or set(cells[0]) <= set("-: "):
+            continue
+        code = re.sub(r"[^A-Za-z0-9]", "", cells[1]).upper()
+        if not re.fullmatch(r"[A-Za-z0-9]{2,20}", code or ""):
+            continue
+        has_nums = bool(re.search(r"\d", cells[3])) and bool(re.search(r"\d", cells[4]))
+        has_time = bool(re.search(r"\d{1,2}:\d{2}", cells[2]))
+        if has_nums:
+            rows.setdefault(code, []).append(has_time)
+    CLAIM_TAGS = ('class="cb cb-cart"', 'class="rail-verified"')
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        # الشارة بتحسب ادعاء سلة بس لو نصها نفسه بيقول كده (مش أي شارة تحقق)
+        claims = [m.start() for m in re.finditer(r'|'.join(re.escape(t) for t in CLAIM_TAGS), s)
+                  if re.search(r'متحقق في سلة|Verified in a real cart|tested in a real cart', s[m.start():m.start() + 260])]
+        if not claims:
+            continue
+        for pos in claims:
+            window = s[max(0, pos - 900):pos]
+            code = None
+            for m in re.finditer(r'data-code="([A-Za-z0-9]{2,20})"|class="coupon-code">([A-Za-z0-9]{2,20})<', window):
+                code = (m.group(1) or m.group(2) or "").upper()
+            if not code:
+                continue
+            if code not in rows:
+                add("FAIL", "35 cart claim", rel, "شارة «متحقق في سلة» للكود %s ومفيش سطر بأرقام في السجل" % code)
+                bad += 1
+            elif not any(rows[code]):
+                add("WARN", "35 cart claim", rel, "سطر الكود %s في السجل من غير ساعة" % code)
+    if not bad:
+        add("PASS", "35 cart claim", "site", "every cart badge has a ledger line with before/after")
+
+def check_login_required(rels):
+    """قاعدة main (٢ يناير ٢٠٢٧): أي كود في قائمة «مقفول على المسجلين» لازم الصفحة
+    تقول قبل خطوة الكود إنه بيتطلب تسجيل دخول، وإلا الزائر بيتفاجئ بالرفض."""
+    import json as _json
+    lp = ROOT / "data" / "login-required-codes.json"
+    if not lp.exists():
+        return
+    locked = {c.upper() for c in _json.loads(lp.read_text(encoding="utf-8")).get("codes", [])}
+    MARK = ("تسجّل دخول", "تسجيل دخول", "سجّل دخول", "sign in", "signed in", "log in")
+    bad = 0
+    for rel in rels:
+        s = read(rel)
+        codes = {c.upper() for c in re.findall(r'data-code="([A-Za-z0-9]{2,20})"', s)}
+        codes |= {c.upper() for c in re.findall(r'class="coupon-code">([A-Za-z0-9]{2,20})<', s)}
+        hit = codes & locked
+        if not hit:
+            continue
+        if not any(m in s for m in MARK):
+            add("FAIL", "34 login required", rel, "الكود %s بيتطلب تسجيل دخول ومفيش سطر بيقول كده" % ", ".join(sorted(hit)))
+            bad += 1
+    if not bad:
+        add("PASS", "34 login required", "site", "every guest-blocked code says sign in first")
+
 def check_video_alive(rels, fetch):
     """قاعدة main (٢ يناير ٢٠٢٧): فيديو 404 على صفحة أسوأ من مفيش فيديو.
     كل فيديو على الموقع لازم يعدّي oembed ويرجع 200 قبل البناء."""
@@ -1851,6 +1963,9 @@ def main():
         ("31", lambda: check_video_schema_match(rels)),
         ("32", lambda: check_title_code_promise(rels)),
         ("33", lambda: check_video_alive(rels, fetcher)),
+        ("34", lambda: check_login_required(rels)),
+        ("35", lambda: check_cart_claim_ledger(rels)),
+        ("36", lambda: check_country_matches_target(rels)),
     ]
     for num, fn in checks:
         if only and num not in only:
