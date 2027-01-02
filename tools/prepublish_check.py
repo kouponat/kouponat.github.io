@@ -1520,6 +1520,38 @@ def check_unbuyable_stores(rels):
         if os.path.exists(sm) and ("/pages.dev/%s</loc>" % slug) in open(sm, encoding="utf-8").read():
             add("FAIL", "31 unbuyable stores", "sitemap.xml", "متجر غير قابل للشراء في السايتماب: " + slug)
 
+def check_code_status_consistency(rels):
+    """٢ يناير ٢٠٢٧ (main): الكود النشط مايصحّش تظهر جنبه جملة إنه وقف/اتشال.
+    الفحص على نافذة ±١٦٠ حرف حوالين الكود نفسه، والكود لازم ٤ حروف على الأقل."""
+    try:
+        meta = json.load(open(os.path.join(ROOT, "data", "codes-meta.json"), encoding="utf-8"))["codes"]
+    except Exception:
+        return
+    active = {c["code"].upper() for c in meta if len(c["code"]) >= 4}
+    STOP = ("اتشال من الموقع", "وقف عن الشغل", "مبقى شغال", "مبقى بيعمل خصم",
+            "retired", "stopped working", "no longer works", "was pulled from the site")
+    for rel in rels:
+        s = read(rel)
+        up = s.upper()
+        for code in active:
+            i = up.find(code)
+            while i != -1:
+                win = s[max(0, i - 100): i + 100]
+                BACK = ("رجع", "رجّعناه", "ورجع", "is back", "restored", "returned", "came back")
+                if any(b in win for b in BACK):
+                    i = up.find(code, i + 1)
+                    continue
+                bad = [w for w in STOP if w in win]
+                if bad:
+                    add("WARN", "32 code status", rel,
+                        "الكود النشط %s وجنبه «%s»" % (code, bad[0]))
+                    break
+                i = up.find(code, i + 1)
+            else:
+                continue
+            break
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="skip every HTTP check")
@@ -1582,6 +1614,7 @@ def main():
     check_cta_destinations(rels)
     check_stats_numbers(rels)
     check_unbuyable_stores(rels)
+    check_code_status_consistency(rels)
 
     fails = [r for r in results if r[0] == "FAIL"]
     warns = [r for r in results if r[0] == "WARN"]
