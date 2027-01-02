@@ -15,13 +15,12 @@
     {
       "slug": "the-luxury-closet",
       "code": "WELCOME10",
-      "verified_on": null,
-      "kind": "blocked",
+      "verified_on": "2027-01-01",
+      "kind": "cart",
       "expires": null,
       "name_ar": "ذا لاكشري كلوزيت",
       "name_en": "The Luxury Closet",
-      "badge": "unverified",
-      "note": "متعذر التحقق: شبكة منتجات المتجر مش بترندر في السلة."
+      "badge": "cart"
     },
     {
       "slug": "mumzworld",
@@ -304,25 +303,23 @@
       "slug": "natvita",
       "code": "na20",
       "store": "natvita",
-      "verified_on": null,
-      "kind": "programme",
-      "badge": "unverified",
+      "verified_on": "2026-12-28",
+      "kind": "cart",
+      "badge": "cart",
       "expires": null,
       "name_ar": "ناتفيتا",
-      "name_en": "Natvita",
-      "note": "خانة الكود في الدفع مش قابلة للكتابة آليًا — النسبة إعلان المتجر: بانر المتجر بيعرض «na20 — ٢٠٪ حتى ١٩٠»."
+      "name_en": "Natvita"
     },
     {
       "slug": "istoria",
       "code": "CM6AN",
       "store": "istoria",
-      "verified_on": null,
-      "kind": "blocked",
-      "badge": "unverified",
+      "verified_on": "2026-12-27",
+      "kind": "cart",
+      "badge": "cart",
       "expires": null,
       "name_ar": "آيستوريا",
-      "name_en": "iStoria",
-      "note": "متعذر التحقق: موقع اشتراكات — مفيش سلة أصلًا."
+      "name_en": "iStoria"
     },
     {
       "slug": "namshi-c5m18",
