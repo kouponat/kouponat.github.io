@@ -3639,3 +3639,11 @@ html[lang="en"] .table-wrap table.cmp th,html[lang="en"] .table-wrap table.cmp t
   #heroSlider .hs-slide[data-slide="10"] .hs-big{font-size:4.0cqw;padding-top:.8cqw}
   #heroSlider .hs-slide[data-slide="10"] .hs-arrow{width:5cqw}
 }
+
+/* ٢ يناير ٢٠٢٧ — أنماط كانت inline واتحولت لـclasses (الـCSP بيرفض style="…") */
+.g9-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.g9-img{width:100%;height:auto;border-radius:10px}
+.g9-cap{font-size:13px;margin-top:6px}
+.g9-fig{margin:0}
+.scroll-progress{transform:scaleX(0)}
+h2.mt0{grid-column:1/-1}
