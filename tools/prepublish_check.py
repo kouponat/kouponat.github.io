@@ -1404,6 +1404,31 @@ def check_block_ownership(rels):
                         % (mm2.group(2), sname.group(1)))
 
 
+def check_cta_destinations(rels):
+    """٢ يناير ٢٠٢٧ (main): زر الشراء لازم وجهته النهائية ترجع 200 وتفتح المتجر."""
+    path = os.path.join(ROOT, "data", "link-health.json")
+    if not os.path.exists(path):
+        add("WARN", "29 cta destination", "-", "data/link-health.json مش موجود — شغّل tools/check_cta_links.py")
+        return
+    try:
+        health = json.load(open(path, encoding="utf-8"))
+    except Exception as e:
+        add("WARN", "29 cta destination", "-", "link-health.json مش مقروء: %s" % e)
+        return
+    TRACK = ("urtrackinglink", "linkaraby", "dcmnetwork", "admitad", "tp.media", "tidd.ly", "awin", "jforce", "sssports.com/sports.html?click_id")
+    for url, v in health.items():
+        st = str(v.get("status") or "")
+        final = v.get("final") or url
+        err = (v.get("error") or "").lower()
+        page = v.get("page") or "-"
+        store_side = not any(t in final for t in TRACK)
+        if st == "000" and ("resolve" in err or "not known" in err):
+            add("FAIL", "29 cta destination", page, "دومين الوجهة مش موجود: " + final[:80])
+        elif st == "404" and store_side:
+            add("FAIL", "29 cta destination", page, "الوجهة النهائية 404: " + final[:80])
+        elif st != "200":
+            add("WARN", "29 cta destination", page, "المتجر رفض البوت (%s) — اتأكد بالمتصفح: %s" % (st, final[:70]))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="skip every HTTP check")
@@ -1462,6 +1487,8 @@ def main():
         if only and num not in only:
             continue
         fn()
+
+    check_cta_destinations(rels)
 
     fails = [r for r in results if r[0] == "FAIL"]
     warns = [r for r in results if r[0] == "WARN"]
