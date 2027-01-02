@@ -849,7 +849,8 @@ var COUNTER_URL = '';
   var root=document.getElementById('heroSlider'); if(!root) return;
   var track=root.querySelector('.hs-track'), slides=root.querySelectorAll('.hs-slide');
   var dots=root.querySelector('.hs-dots'), i=0, n=slides.length, timer=null;
-  function go(k){ i=(k+n)%n; track.style.transform='translateX('+(-i*100)+'%)';
+  var rtl = getComputedStyle(track).direction === 'rtl';
+  function go(k){ i=(k+n)%n; track.style.transform='translateX('+((rtl?1:-1)*i*100)+'%)';
     dots.querySelectorAll('.hs-dot').forEach(function(d,idx){ d.setAttribute('aria-selected', idx===i?'true':'false'); }); }
   for(var s=0;s<n;s++){ var b=document.createElement('button'); b.type='button'; b.className='hs-dot';
     b.setAttribute('aria-selected', s===0?'true':'false'); b.setAttribute('aria-label','سلايد '+(s+1));
