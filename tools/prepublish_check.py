@@ -1498,7 +1498,7 @@ def check_unbuyable_stores(rels):
                 continue
             body = read(page)
             if any(not any(d in h for d in SOCIAL)
-                   for h in re.findall(r'data-open="(https?://[^"]+)"', body)):
+                   for h in re.findall(r'(?:href|data-open)="(https?://[^"]+)"', body)):
                 ok_link.add(slug)
     stores = [x.get("slug") for x in health.get("stores", [])]
     for slug in stores:
